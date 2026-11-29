@@ -4,6 +4,9 @@ import copy
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -104,11 +107,17 @@ class HistoryIntegrationTests(policy_fixture.CPUChecks):
                 "deadline_utc": (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()}}
         config_path, provenance_path = root / "config.json", root / "provenance.json"
         config_pin = save_json(config_path, config)
-        provenance_pin = save_json(provenance_path, {**provenance, "inputs": config["inputs"]})
+        provenance_pin = save_json(provenance_path, {**provenance, "inputs": config["inputs"],
+                                                   "source": worker._source_identity()})
         output = root / "worker"
         output.mkdir()
-        with mock.patch.object(worker, "_source_identity", return_value=continuation_fixture.SOURCE):
-            summary = worker.run(config_path, config_pin, provenance_path, provenance_pin, output, fixture_only=True)
+        result = subprocess.run([sys.executable, "-m", "kenggo.continuation_training",
+            str(config_path), str(provenance_path), str(output), "--config-sha256", config_pin,
+            "--provenance-sha256", provenance_pin, "--fixture-only"],
+            capture_output=True, text=True, timeout=60,
+            env=dict(os.environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        summary = read_json(output / "training_summary.json", file_hash(output / "training_summary.json"))
         self.assertEqual(summary["status"], "completed")
         self.assertEqual(summary["completed_updates"], 2)
         self.assertEqual(len(summary["commits"]), 2)

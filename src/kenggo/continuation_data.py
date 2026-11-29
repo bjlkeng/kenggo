@@ -1,6 +1,7 @@
 """Training-only continuation data and frozen diagnostic samples."""
 
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +11,16 @@ from kenggo.data_splits import read_membership
 from kenggo.encoding import INPUT_KEYS, apply_normalizer
 from kenggo.examples import LABEL_SCHEMA, load_dataset_profile, read_shards, sealed_sources
 from kenggo.supervised import TrainingData
+
+
+@dataclass(frozen=True)
+class Diagnostic:
+    inputs: dict
+    labels: dict
+    rows: tuple
+    ranks: tuple
+    purpose: str
+    sha256: str
 
 
 ROOT = Path(__file__).resolve().parents[2]

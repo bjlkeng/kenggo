@@ -1,6 +1,7 @@
 """The new runtime reuses one allowance and accounts failed commands."""
 
 from datetime import datetime, timedelta, timezone
+import json
 import os
 from pathlib import Path
 import sys
@@ -48,6 +49,22 @@ class HistoryRuntimeTests(unittest.TestCase):
                 auxiliary(root, "too-late", [sys.executable, "-c", "pass"], wall=5, cpu=5)
             self.assertFalse((Path(root) / "auxiliary").exists())
             self.assertEqual(ledger.snapshot()["state"]["entries"], [])
+
+    def test_recovery_health_uses_the_original_ledger_and_never_creates_one(self):
+        with tempfile.TemporaryDirectory() as root:
+            root = Path(root)
+            ledger = self.prepare(root)
+            recovered = root / "recovery"
+            recovered.mkdir()
+            session = json.loads((root / "session.json").read_text())
+            save_json(recovered / "session.json", {**session, "ledger_path": str(ledger.path)})
+            auxiliary(recovered, "recovered", [sys.executable, "-c", "pass"], wall=5, cpu=5)
+            self.assertEqual(len(ledger.snapshot()["state"]["entries"]), 2)
+            self.assertFalse((recovered / "resources.json").exists())
+            ledger.path.unlink()
+            with self.assertRaises(FileNotFoundError):
+                auxiliary(recovered, "missing", [sys.executable, "-c", "pass"], wall=5, cpu=5)
+            self.assertFalse(ledger.path.exists())
 
     def test_process_identity_and_synthetic_history_gradient(self):
         self.addCleanup(restore_rng, rng_state())

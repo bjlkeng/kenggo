@@ -50,7 +50,7 @@ def _fixed(value, expected):
         raise ValueError("Recovery must retain its fixed original and recovery paths")
 
 
-def stopped_unit(unit):
+def stopped_unit(unit, *, output=None, modules=None):
     """Require the original service and any remaining study workers to be dead."""
     result = subprocess.run(["systemctl", "--user", "show", unit,
         "--property=Id", "--property=LoadState", "--property=ActiveState",
@@ -58,7 +58,7 @@ def stopped_unit(unit):
         "--property=ExecMainStartTimestampMonotonic", "--property=InvocationID"], check=True,
         capture_output=True, text=True, timeout=10)
     state = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
-    if (state.get("Id") != ORIGINAL_UNIT or state.get("LoadState") != "loaded"
+    if (state.get("Id") != unit or state.get("LoadState") != "loaded"
             or state.get("ActiveState") not in {"inactive", "failed"}
             or state.get("MainPID") != "0" or "ControlGroup" not in state):
         raise ValueError("The original policy service is not confirmed stopped")
@@ -69,7 +69,8 @@ def stopped_unit(unit):
         directory = CGROUP / group.lstrip("/")
         if directory.exists() and any(item.read_text().strip() for item in directory.rglob("cgroup.procs")):
             raise ValueError("The original policy service still has cgroup processes")
-    modules = {"kenggo.policy_study", "kenggo.policy_jobs", "kenggo.continuation_training"}
+    output = ORIGINAL_OUTPUT if output is None else output
+    modules = modules or {"kenggo.policy_study", "kenggo.policy_jobs", "kenggo.continuation_training"}
     for entry in PROC.iterdir():
         if not entry.name.isdecimal():
             continue
@@ -82,12 +83,12 @@ def stopped_unit(unit):
             if entry.stat().st_uid == os.getuid():
                 raise ValueError("Cannot verify an owned process is outside the original study")
             continue
-        if any(ORIGINAL_UNIT in Path(line.split(":", 2)[-1]).parts for line in memberships.splitlines()):
+        if any(unit in Path(line.split(":", 2)[-1]).parts for line in memberships.splitlines()):
             raise ValueError("The original policy cgroup still has a process")
         arguments = [part.decode("utf-8", errors="replace") for part in command if part]
         if any(arguments[index:index + 2] == ["-m", module]
                for module in modules for index in range(len(arguments) - 1)) and any(
-                str(_path(ORIGINAL_OUTPUT)) in argument or ORIGINAL_OUTPUT in argument
+                str(_path(output)) in argument or output in argument
                 for argument in arguments):
             raise ValueError("An original policy worker is still live")
     return state

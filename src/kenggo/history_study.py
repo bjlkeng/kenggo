@@ -254,9 +254,13 @@ def execute(study):
         stage, _ = study.stage("readiness", study.config(purpose="history-readiness", arm="shared",
             inputs=base, parameters={}), wall=600, cpu=300, output_bytes=256 * 1024**2, gpu=True)
     require_completed(stage)
-    stage, preparation = study.stage("preparation", study.config(purpose="history-preparation", arm="shared",
-        inputs={key: plan["inputs"][key] for key in PREPARATION_KEYS}, parameters={"base_inputs": base}),
-        wall=3600, cpu=3600, output_bytes=2 * 1024**3)
+    stage = study.state["stages"].get("preparation")
+    if stage is None:
+        stage, preparation = study.stage("preparation", study.config(purpose="history-preparation", arm="shared",
+            inputs={key: plan["inputs"][key] for key in PREPARATION_KEYS}, parameters={"base_inputs": base}),
+            wall=3600, cpu=3600, output_bytes=2 * 1024**3)
+    else:
+        preparation = read(stage["summary"])
     require_completed(stage)
     study.state["preparation"] = stage["summary"]
     study.persist()

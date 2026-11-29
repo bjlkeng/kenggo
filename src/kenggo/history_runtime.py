@@ -34,7 +34,7 @@ def snapshot(directory):
     result = {"observed_utc": datetime.now(timezone.utc).isoformat(), "session": session,
               "status": progress["status"], "active_stage": progress.get("active_stage"),
               "failed_attempts": progress.get("failed_attempts", []), "trials": []}
-    result["systemd"] = subprocess.run(["systemctl", "--user", "show", UNIT,
+    result["systemd"] = subprocess.run(["systemctl", "--user", "show", session.get("service_unit", UNIT),
         "--property=ActiveState,SubState,MainPID,InvocationID,ExecMainStartTimestamp,Result,ExecMainStatus"],
         capture_output=True, text=True, timeout=10).stdout
     result["source_status"] = subprocess.check_output(
@@ -80,8 +80,8 @@ def auxiliary(directory, label, command, *, wall=120, cpu=120, output_bytes=64 *
             or any(c not in "abcdefghijklmnopqrstuvwxyz0123456789-_" for c in label)):
         raise ValueError("An auxiliary command needs an existing history study and a simple unique label")
     plan = read_json(session["plan"]["path"], session["plan"]["sha256"])
-    ledger = BudgetLedger(directory / "resources.json", budget_id=plan["budget_id"],
-                          gpu_seconds=session["limits"]["gpu_seconds"])
+    ledger = BudgetLedger.open(session.get("ledger_path", directory / "resources.json"),
+                               budget_id=plan["budget_id"], gpu_seconds=session["limits"]["gpu_seconds"])
     remaining = (datetime.fromisoformat(session["deadline_utc"]) - datetime.now(timezone.utc)).total_seconds()
     anchor = session["controller_identity"]
     if Path("/proc/sys/kernel/random/boot_id").read_text().strip() == anchor["boot_id"]:

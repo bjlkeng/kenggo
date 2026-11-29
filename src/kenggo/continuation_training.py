@@ -2,7 +2,6 @@
 
 import argparse
 from copy import deepcopy
-from dataclasses import dataclass
 from datetime import datetime
 import math
 import os
@@ -17,6 +16,7 @@ import torch
 from kenggo.baseline_training import _source_identity
 from kenggo.checkpoints import (file_hash, json_hash, load_checkpoint, read_json, restore_rng,
                                 rng_state, save_checkpoint, save_json)
+from kenggo.continuation_data import Diagnostic
 from kenggo.encoding import INPUT_KEYS, array_schema
 from kenggo.examples import LABEL_SCHEMA
 from kenggo.kgs_source import RANKS
@@ -51,16 +51,6 @@ def _reference(path):
 def load_training(inputs, *, fixture_only=False):
     from kenggo.continuation_data import load_training as load
     return load(inputs, fixture_only=fixture_only)
-
-
-@dataclass(frozen=True)
-class Diagnostic:
-    inputs: dict
-    labels: dict
-    rows: tuple
-    ranks: tuple
-    purpose: str
-    sha256: str
 
 
 def load_diagnostic(ref, purpose, normalizer_sha256, *, fixture_only=False):
