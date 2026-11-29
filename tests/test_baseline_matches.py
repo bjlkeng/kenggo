@@ -381,6 +381,30 @@ class BaselineMatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.validate(config)
 
+    def test_original_model_dictionaries_load_for_every_existing_match_recipe(self):
+        for recipe in (None, "expanded_e2_matches_v1", "week_review_matches_v1"):
+            if recipe:
+                self.expanded_training(recipe)
+            for form in ("bundle", "training", "both"):
+                with self.subTest(recipe=recipe, form=form):
+                    for arm in pilot.ARMS[:2]:
+                        original = {"blocks": 1, "channels": 16, "rank_conditioned": arm == "conditioned"}
+                        explicit = {**original, "history_input": 0, "history": 0}
+                        self.artifacts[arm]["model_config"] = original if form != "training" else explicit
+                        training = json.loads(Path(self.refs[arm + "_config"]["path"]).read_text())
+                        training["parameters"]["model"] = original if form != "bundle" else explicit
+                        self.save_ref(arm + "_config", training)
+                        self.artifacts[arm]["config_sha256"] = self.refs[arm + "_config"]["sha256"]
+                    self.validate()
+
+    def test_frozen_match_recipes_reject_history_inputs(self):
+        for window in (0, 8):
+            config = copy.deepcopy(self.config)
+            config["parameters"]["learned_artifacts"]["conditioned"]["model_config"].update(
+                history_input=64, history=window)
+            with self.subTest(history=window), self.assertRaisesRegex(ValueError, "frozen architecture"):
+                self.validate(config)
+
     def test_source_and_provenance_and_fixture_scope_must_match(self):
         provenance = self.provenance()
         provenance["inputs"] = {}

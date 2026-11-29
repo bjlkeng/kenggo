@@ -21,7 +21,7 @@ from kenggo.encoding import INPUT_KEYS, array_schema
 from kenggo.examples import LABEL_SCHEMA
 from kenggo.kgs_source import RANKS
 from kenggo.learner import ModelConfig, PopulationModel
-from kenggo import policy_recipe
+from kenggo import history_recipe, policy_recipe
 from kenggo.recorded_statistics import evaluate, prediction_from_logits
 from kenggo.supervised import train_step
 from kenggo.tracking import validate_config
@@ -36,6 +36,7 @@ DEFAULTS = {"batch_size": 128, "learning_rate": 0.001, "clock_dropout": 0.1,
             "max_rounds": 1000, "eval_batch_size": 128, "evaluate_only": False,
             "inference_contract": "komi_comparison_v1", "training_komi_halfpoints": [1, 13],
             "target_round": None}
+POLICY_RECIPES = {module.RECIPE: module for module in (policy_recipe, history_recipe)}
 
 
 def _path(ref):
@@ -114,6 +115,13 @@ def evaluate_epoch(model, diagnostic, *, batch_size=128, device=None, check_budg
     """Measure one fixed checkpoint without changing modes, buffers or training RNGs."""
     if not isinstance(diagnostic, Diagnostic) or type(batch_size) is not int or batch_size < 1:
         raise ValueError("Epoch evaluation requires a pinned diagnostic and positive batch size")
+    history_keys = ("history_actions", "history_colors", "history_valid")
+    history_shape = diagnostic.inputs["history_actions"].shape
+    if (len(history_shape) != 2 or history_shape[1] not in (0, 64)
+            or any(diagnostic.inputs[name].shape != history_shape for name in history_keys)
+            or history_shape[0] != len(diagnostic.rows)
+            or model.config.history_input > history_shape[1]):
+        raise ValueError("Evaluation cannot invent missing history or use an unsupported history shape")
     device = next(model.parameters()).device if device is None else torch.device(device)
     modes = [(module, module.training) for module in model.modules()]
     random_state = rng_state()
@@ -126,6 +134,8 @@ def evaluate_epoch(model, diagnostic, *, batch_size=128, device=None, check_budg
                 stop = offset + batch_size
                 inputs = {name: torch.from_numpy(value[offset:stop].copy()).to(device)
                           for name, value in diagnostic.inputs.items()}
+                if model.config.history_input == 0:
+                    inputs.update({name: inputs[name][:, :0] for name in history_keys})
                 logits, values = model(inputs)
                 logits, values = logits.cpu(), values.cpu()
                 for index, metadata in enumerate(diagnostic.rows[offset:stop], start=offset):
@@ -184,7 +194,10 @@ def evaluate_epoch(model, diagnostic, *, batch_size=128, device=None, check_budg
 def evaluate_diagnostic(model, ref, *, normalizer_sha256, device=None, batch_size=128,
                         purpose="epoch_validation", fixture_only=False, include_predictions=False,
                         check_budget=lambda: None):
-    diagnostic = load_diagnostic(ref, purpose, normalizer_sha256, fixture_only=fixture_only)
+    loader = load_diagnostic
+    if read_json(_path(ref), ref["sha256"]).get("version") == "history_diagnostic_v1":
+        from kenggo.history_data import load_diagnostic as loader
+    diagnostic = loader(ref, purpose, normalizer_sha256, fixture_only=fixture_only)
     return evaluate_epoch(model, diagnostic, device=device, batch_size=batch_size,
                           include_predictions=include_predictions, check_budget=check_budget)
 
@@ -227,20 +240,24 @@ def _parameters(config, fixture_only):
     raw = config["parameters"]
     required = {"recipe", "stage_id", "round_updates", "model", "training_rows", "device",
                 "deadline_utc", "checkpoint_reserve_seconds"}
-    policy = raw.get("recipe") == policy_recipe.RECIPE
-    defaults = DEFAULTS | policy_recipe.DEFAULTS if policy else DEFAULTS
+    recipe = POLICY_RECIPES.get(raw.get("recipe"))
+    policy = recipe is not None
+    history = recipe is history_recipe
+    defaults = DEFAULTS | recipe.DEFAULTS if policy else DEFAULTS
     if not required <= raw.keys() or raw.keys() - required - set(defaults) - {"max_artifact_bytes"}:
         raise ValueError("Unexpected continuation training parameters")
     params = defaults | raw
     if policy:
-        policy_recipe.validate(params)
+        recipe.validate(params)
     model = ModelConfig(**params["model"])
     counts = ("round_updates", "training_rows", "batch_size", "recovery_updates", "patience",
               "max_rounds", "eval_batch_size")
-    if (params["recipe"] not in (RECIPE, policy_recipe.RECIPE) or not isinstance(params["stage_id"], str)
+    if (params["recipe"] not in (RECIPE, *POLICY_RECIPES) or not isinstance(params["stage_id"], str)
             or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", params["stage_id"]) is None
             or any(type(params[name]) is not int or params[name] < 1 for name in counts)
-            or type(params["evaluate_only"]) is not bool or params["model"] != model.__dict__
+            or type(params["evaluate_only"]) is not bool
+            or params["model"] not in (model.to_dict(), model.__dict__)
+            or model.history_input != (64 if history else 0)
             or params["target_round"] is not None and (type(params["target_round"]) is not int
                 or not 0 <= params["target_round"] <= 1000
                 or params["evaluate_only"] != (params["target_round"] == 0))
@@ -274,7 +291,9 @@ def _contract(config, params, data):
                       "normalizer_sha256": data.normalizer_sha256, "split_sha256": data.split_sha256,
                       "row_keys_sha256": json_hash(list(data.row_keys)),
                       "diagnostics": {name: config["inputs"][name]["sha256"]
-                                      for name in ("train_monitor", "epoch_validation")}})
+                                      for name in ("train_monitor", "epoch_validation")},
+                      **({"history_training": config["inputs"]["history_training"]}
+                         if params["recipe"] == history_recipe.RECIPE else {})})
 
 
 def _empty_aggregate():
@@ -294,6 +313,81 @@ def _policy_optimizer(model, params):
     return torch.optim.AdamW([{"params": [parameter for _, parameter in named],
                                "param_names": [name for name, _ in named]}],
                             lr=params["learning_rate"], weight_decay=params["weight_decay"])
+
+
+def _load_parent(config, params, model_config, device):
+    bundle = _parent_bundle(config["inputs"])
+    parent_config = read_json(_path(bundle["config"]), bundle["config"]["sha256"])
+    provenance = read_json(_path(bundle["provenance"]), bundle["provenance"]["sha256"])
+    parent_parameters = parent_config["parameters"]
+    parent_model_config = ModelConfig(**parent_parameters["model"])
+    parent_recipe = parent_parameters.get("recipe")
+    policy = params["recipe"] in POLICY_RECIPES
+    parent_policy = parent_recipe in POLICY_RECIPES
+    migration = params["recipe"] == history_recipe.RECIPE and parent_recipe == policy_recipe.RECIPE
+    same_backbone = all(getattr(parent_model_config, name) == getattr(model_config, name)
+                        for name in ("blocks", "channels", "rank_conditioned"))
+    if (provenance.get("inputs") != parent_config.get("inputs")
+            or not same_backbone
+            or migration and parent_model_config.history_input != 0
+            or not migration and parent_model_config != model_config
+            or parent_policy and not policy
+            or params["recipe"] == history_recipe.RECIPE and not parent_policy):
+        raise ValueError("The parent model, policy recipe or input provenance differs")
+    model = PopulationModel(parent_model_config if migration else model_config).to(device)
+    parent_options = (POLICY_RECIPES[parent_recipe].DEFAULTS | parent_parameters
+                      if parent_policy else params)
+    optimizer = (_policy_optimizer(model, parent_options) if parent_policy
+                 else torch.optim.Adam(model.parameters(), lr=params["learning_rate"]))
+    parent = load_checkpoint(bundle["path"], bundle["sha256"], model, optimizer,
+        config_sha256=json_hash(parent_config), provenance_sha256=json_hash(provenance))
+    bundle["step"] = parent["step"]
+    resumed = (parent["progress"].get("version") == params["recipe"]
+        and parent["progress"].get("stage_id") == params["stage_id"]
+        and parent["progress"].get("arm") == config["arm"])
+    if parent_recipe == history_recipe.RECIPE and not resumed:
+        raise ValueError("A history checkpoint must resume the same arm and frozen training stage")
+    if migration:
+        inherited = model.state_dict()
+        modes = {name: module.training for name, module in model.named_modules()}
+        random_state = rng_state()
+        try:
+            model = PopulationModel(model_config).to(device)
+            expanded = model.state_dict()
+            added = sorted(set(expanded) - set(inherited))
+            expected = (["history_metadata.weight", "history_stem.weight"] if model_config.history else [])
+            if (added != expected or not inherited.keys() <= expanded.keys()
+                    or any(expanded[name].shape != value.shape or expanded[name].dtype != value.dtype
+                           for name, value in inherited.items())
+                    or any(torch.count_nonzero(expanded[name]) for name in added)):
+                raise ValueError("History migration may only add the declared zero-initialized weights")
+            expanded.update(inherited)
+            model.load_state_dict(expanded, strict=True)
+            for name, module in model.named_modules():
+                module.training = modes.get(name, modes[""])
+        finally:
+            restore_rng(random_state)
+        parent["history_initialization"] = {
+            "version": "history_parent_migration_v1", "parent_checkpoint": bundle,
+            "parent_model": parent_model_config.to_dict(), "model": model_config.to_dict(),
+            "copied_parameters": sorted(inherited), "zero_initialized_parameters": added,
+            "optimizer": "reset_AdamW_for_every_arm", "rng": "restored_from_common_parent"}
+    if policy:
+        if not resumed:
+            optimizer = _policy_optimizer(model, params)
+        expected_lr = (parent["progress"].get("policy_schedule") or {}).get("learning_rate", params["learning_rate"])
+        names = [name for name, parameter in model.named_parameters() if parameter.requires_grad]
+        if len(optimizer.param_groups) != 1 or any(
+               group.get("param_names") != names
+               or group["lr"] != (expected_lr if resumed else params["learning_rate"])
+               or group["weight_decay"] != params["weight_decay"]
+               or group["betas"] != (0.9, 0.999) or group["eps"] != 1e-8
+               or group["amsgrad"] or group["maximize"] for group in optimizer.param_groups):
+            raise ValueError("Policy resume optimizer differs from its saved schedule")
+    elif any(group["lr"] != params["learning_rate"] or group.get("weight_decay", 0) != 0
+             for group in optimizer.param_groups):
+        raise ValueError("The parent optimizer differs from the frozen Adam recipe")
+    return model, optimizer, parent, bundle
 
 
 def _initial_progress(parent, parent_bundle, params, config, contract):
@@ -327,7 +421,9 @@ def _initial_progress(parent, parent_bundle, params, config, contract):
             "partial_round": _empty_aggregate(), "epoch_metrics": [], "last_epoch_metrics": None,
             "stopping": {"best_score": None, "tolerance_reference": None, "bad_rounds": 0},
             "best_checkpoint": None, "best_round": None, "best_sampler_step": None,
-            "best_lifetime_updates": None}
+            "best_lifetime_updates": None,
+            **({"history_initialization": deepcopy(parent["history_initialization"])}
+               if "history_initialization" in parent else {})}
 
 
 def run(config_path, config_pin, provenance_path, provenance_pin, output, *, fixture_only=False):
@@ -380,8 +476,9 @@ def run(config_path, config_pin, provenance_path, provenance_pin, output, *, fix
         metrics.update(round=round_index, sampler_step=progress["sampler_step"],
                        lifetime_updates=progress["lifetime_updates"],
                        meaningful_improvement=meaningful, new_raw_best=best)
-        if params["recipe"] == policy_recipe.RECIPE:
-            used, following = policy_recipe.update_schedule(progress, optimizer, params, score, initial=initial)
+        if params["recipe"] in POLICY_RECIPES:
+            used, following = POLICY_RECIPES[params["recipe"]].update_schedule(
+                progress, optimizer, params, score, initial=initial)
             metrics.update(learning_rate_used=used, learning_rate_next=following, value_loss_weight=0.0)
         path = output / f"epoch-{round_index:04d}-metrics.json"
         save_json(path, metrics)
@@ -424,8 +521,8 @@ def run(config_path, config_pin, provenance_path, provenance_pin, output, *, fix
             best_checkpoint=progress["best_checkpoint"] if progress else None,
             final_checkpoint=progress["best_checkpoint"] if progress else None,
             checkpoint_selection="minimum_epoch_validation_nll",
-            patience_exhausted=bool(progress and (policy_recipe.stopped(progress, params)
-                if params["recipe"] == policy_recipe.RECIPE
+            patience_exhausted=bool(progress and (POLICY_RECIPES[params["recipe"]].stopped(progress, params)
+                if params["recipe"] in POLICY_RECIPES
                 else progress["stopping"]["bad_rounds"] >= params["patience"])))
         if progress:
             state.update(epoch_metrics=progress["epoch_metrics"], training_rows=params["training_rows"],
@@ -446,6 +543,9 @@ def run(config_path, config_pin, provenance_path, provenance_pin, output, *, fix
             raise ValueError("Continuation source, inputs and canonical provenance must agree")
         required = {"data", "split", "rules", "examples", "normalizer", "parent_checkpoint", "parent_config",
                     "parent_provenance", "train_monitor", "epoch_validation"}
+        history = params["recipe"] == history_recipe.RECIPE
+        if history:
+            required.add("history_training")
         if not required <= config["inputs"].keys():
             raise ValueError("Continuation requires pinned training, parent and diagnostic inputs")
         for ref in config["inputs"].values():
@@ -465,11 +565,14 @@ def run(config_path, config_pin, provenance_path, provenance_pin, output, *, fix
         if not fixture_only and (platform.python_version() != "3.12.13" or torch.__version__ != "2.15.0+cu132"
                                  or np.__version__ != "2.5.4"):
             raise ValueError("Continuation runtime differs from the pinned CUDA environment")
-        data = load_training(config["inputs"], fixture_only=fixture_only)
+        training_loader, diagnostic_loader = load_training, load_diagnostic
+        if history:
+            from kenggo.history_data import load_training as training_loader, load_diagnostic as diagnostic_loader
+        data = training_loader(config["inputs"], fixture_only=fixture_only)
         if len(data) != params["training_rows"]:
             raise ValueError("Training rows differ from the frozen stage")
-        diagnostics = {name: load_diagnostic(config["inputs"][name], name, data.normalizer_sha256,
-                                            fixture_only=fixture_only)
+        diagnostics = {name: diagnostic_loader(config["inputs"][name], name, data.normalizer_sha256,
+                                              fixture_only=fixture_only)
                        for name in ("train_monitor", "epoch_validation")}
         training_keys = set(data.row_keys)
         monitor_keys = {row["row_key"] for row in diagnostics["train_monitor"].rows}
@@ -480,43 +583,16 @@ def run(config_path, config_pin, provenance_path, provenance_pin, output, *, fix
                 & {row["source_url"] for row in diagnostics["epoch_validation"].rows}):
             raise ValueError("Training and validation diagnostics cannot share games")
         del training_keys
-        model = PopulationModel(model_config).to(device)
-        parent_bundle = _parent_bundle(config["inputs"])
-        parent_config = read_json(_path(parent_bundle["config"]), parent_bundle["config"]["sha256"])
-        parent_provenance = read_json(_path(parent_bundle["provenance"]), parent_bundle["provenance"]["sha256"])
-        if (parent_config["parameters"]["model"] != params["model"]
-                or parent_provenance.get("inputs") != parent_config.get("inputs")):
-            raise ValueError("The parent model and input provenance differ")
-        policy = params["recipe"] == policy_recipe.RECIPE
-        parent_policy = parent_config["parameters"].get("recipe") == policy_recipe.RECIPE
-        if parent_policy and not policy:
-            raise ValueError("Policy-only weights cannot silently resume a joint-loss experiment")
-        optimizer = (_policy_optimizer(model, params) if parent_policy
-                     else torch.optim.Adam(model.parameters(), lr=params["learning_rate"]))
-        parent = load_checkpoint(parent_bundle["path"], parent_bundle["sha256"], model, optimizer,
-            config_sha256=json_hash(parent_config), provenance_sha256=json_hash(parent_provenance))
-        parent_bundle["step"] = parent["step"]
-        resumed = (parent["progress"].get("version") == params["recipe"]
-            and parent["progress"].get("stage_id") == params["stage_id"]
-            and parent["progress"].get("arm") == config["arm"])
-        if policy:
-            if not resumed:
-                optimizer = _policy_optimizer(model, params)
-            expected_lr = (parent["progress"].get("policy_schedule") or {}).get("learning_rate", params["learning_rate"])
-            names = [name for name, parameter in model.named_parameters() if parameter.requires_grad]
-            if len(optimizer.param_groups) != 1 or any(
-                   group.get("param_names") != names
-                   or group["lr"] != (expected_lr if resumed else params["learning_rate"])
-                   or group["weight_decay"] != params["weight_decay"]
-                   or group["betas"] != (0.9, 0.999) or group["eps"] != 1e-8
-                   or group["amsgrad"] or group["maximize"] for group in optimizer.param_groups):
-                raise ValueError("Policy resume optimizer differs from its saved schedule")
-        elif any(group["lr"] != params["learning_rate"] or group.get("weight_decay", 0) != 0
-                 for group in optimizer.param_groups):
-            raise ValueError("The parent optimizer differs from the frozen Adam recipe")
+        policy = params["recipe"] in POLICY_RECIPES
+        model, optimizer, parent, parent_bundle = _load_parent(config, params, model_config, device)
+        if history:
+            state.update(model_parameter_count=sum(parameter.numel() for parameter in model.parameters()),
+                history_parameter_count=sum(parameter.numel() for name, parameter in model.named_parameters()
+                                            if name.startswith("history_")),
+                history_window=model_config.history, history_input=model_config.history_input)
         progress = _initial_progress(parent, parent_bundle, params, config, _contract(config, params, data))
         if policy:
-            policy_recipe.validate_schedule(progress, params)
+            POLICY_RECIPES[params["recipe"]].validate_schedule(progress, params)
         (output / "commits").mkdir()
         if progress["last_epoch_metrics"] is not None:
             ref = progress["last_epoch_metrics"]

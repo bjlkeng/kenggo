@@ -1,6 +1,6 @@
 """Pinned CPU population-policy inference and raw match sampling."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from hashlib import sha256
 from io import BytesIO
 import math
@@ -13,6 +13,7 @@ import torch
 from kenggo.checkpoints import VERSION as CHECKPOINT_VERSION, file_hash, json_hash, read_json
 from kenggo.continuation_data import RECIPE as CONTINUATION_RECIPE, validate_lineage
 from kenggo.policy_recipe import RECIPE as POLICY_RECIPE
+from kenggo.history_recipe import RECIPE as HISTORY_RECIPE
 from kenggo.encoding import Context, INPUT_KEYS, SCALARS, apply_normalizer, encode
 from kenggo.go import Game, PASS, RULES
 from kenggo.kgs_source import RANKS
@@ -62,7 +63,7 @@ def _normalizer(artifacts):
             or config["inputs"]["examples"]["sha256"] != artifacts.examples_sha256):
         raise ValueError("Inference model and inputs differ from the pinned training configuration")
     normalizer = read_json(artifacts.normalizer_path, artifacts.normalizer_sha256)
-    continuation = config["parameters"].get("recipe") in (CONTINUATION_RECIPE, POLICY_RECIPE)
+    continuation = config["parameters"].get("recipe") in (CONTINUATION_RECIPE, POLICY_RECIPE, HISTORY_RECIPE)
     if continuation:
         _, fitted = validate_lineage(config["inputs"], fixture_only=normalizer["fixture_only"])
         if fitted != normalizer:
@@ -74,7 +75,7 @@ def _normalizer(artifacts):
     parameters = config["parameters"]
     training_komi = (13,)
     inference_komi = (13,)
-    if parameters.get("recipe") in (EXPANDED_RECIPE, CONTINUATION_RECIPE, POLICY_RECIPE):
+    if parameters.get("recipe") in (EXPANDED_RECIPE, CONTINUATION_RECIPE, POLICY_RECIPE, HISTORY_RECIPE):
         values = parameters.get("training_komi_halfpoints")
         profile = config["inputs"].get("profile", {})
         if (parameters.get("inference_contract") != KOMI_INFERENCE_CONTRACT
@@ -198,13 +199,13 @@ class LearnedPolicy:
         return self.predict_batch(tensors, normalizer_sha256=self.artifacts.normalizer_sha256)
 
     def predict(self, game, context=Context()):
-        """Encode a verified full-history position with a zero-length model history."""
+        """Encode a verified full-history position using the model's declared input window."""
         if isinstance(game, Game) and game.komi_halfpoints not in self.inference_komi_halfpoints:
             raise ValueError(self._komi_error())
         if (not isinstance(game, Game) or game.status != "playing"
                 or not isinstance(context, Context) or load_game(dump_game(game)) != game):
             raise ValueError("Prediction requires a playable ordinary game with intact history")
-        row = apply_normalizer(encode(game, context, history=0), self._normalizer)
+        row = apply_normalizer(encode(game, context, history=self.artifacts.model_config.history_input), self._normalizer)
         inputs = {key: torch.from_numpy(value[None]) for key, value in row.items()}
         logits, value = self.predict_batch(inputs, normalizer_sha256=self.artifacts.normalizer_sha256)
         return logits[0], float(value[0])
@@ -234,11 +235,11 @@ def learned_agent_profile(id, artifacts, rank, *, source_revision, panel="valida
         "source_revision": source_revision, "checkpoint_sha256": artifacts.checkpoint_sha256,
         "pins": {"checkpoint": artifacts.checkpoint_sha256, "config": artifacts.config_sha256,
                  "provenance": artifacts.provenance_sha256, "normalizer": artifacts.normalizer_sha256,
-                 "examples": artifacts.examples_sha256, "model": json_hash(asdict(artifacts.model_config)),
+                 "examples": artifacts.examples_sha256, "model": json_hash(artifacts.model_config.to_dict()),
                  "implementation": _implementation_pin()},
-        "model": asdict(artifacts.model_config), "rules": RULES, "komi_halfpoints": 13,
+        "model": artifacts.model_config.to_dict(), "rules": RULES, "komi_halfpoints": 13,
         "sampling": "legal_policy_temperature_1", "pass": "raw_policy", "resignation": "never",
-        "history": 0, "legality_history": "full", "value_view": "mover_recorded_outcome",
+        "history": artifacts.model_config.history, "legality_history": "full", "value_view": "mover_recorded_outcome",
         "ending": "exact_first_optional_pinned_empirical_v2"})
 
 

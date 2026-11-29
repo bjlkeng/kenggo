@@ -1,0 +1,88 @@
+{
+  "runs": [
+    {
+      "bundle_id": "920d776794c77e2b6b95faaf266f4c020a9ab84e0c7ff6650683d5da57210c03",
+      "description": "Two models trained on 22,916 moves from 106 games, for 20 epochs (458,320 move presentations). Compared rank input on versus off with the same small board network.",
+      "id": "base-2026-11-14",
+      "notes": [
+        "One training seed. Only a few rank groups have development data; intervals are inconclusive.",
+        "Human SL is an external reference with different history/context and unknown training overlap."
+      ],
+      "short": "14 Nov",
+      "source": {
+        "bytes": 4162253,
+        "path": "runs/e2-manual-review-2026-11-14/review-final.html",
+        "sha256": "89636a1b36062a2a8f756adfcd6a19854cc591e437a4734a3a02944d0e697a84"
+      },
+      "title": "14 Nov \u00b7 small baseline pilot"
+    },
+    {
+      "bundle_id": "52cfd822c7ef71ac94da4fe8324d135f2380b5358d39781ae8ad37fd74475bea",
+      "description": "Four models: rank on/off with 1 million 6.5-komi training moves, or 2 million moves including 0.5 komi. Each trained for 31,250 updates and 4 million move presentations.",
+      "id": "expanded-2026-11-18",
+      "notes": [
+        "One new seed and larger training sets than the small pilot; the development sample also changed. Cross-run differences do not isolate one cause.",
+        "The original Human SL job hit its CPU cap. The saved completion review retains partial reference evidence, 20 of 24 game slots, missing ranks and inconclusive overall intervals."
+      ],
+      "short": "18 Nov",
+      "source": {
+        "bytes": 20823352,
+        "path": "runs/e2-expanded-completion-review-2026-11-19/review.html",
+        "sha256": "9fc7f2616095138bc806db122a049bce41dc8a095b1bc41bb96ffeb5ad37a7f0"
+      },
+      "title": "18\u201319 Nov \u00b7 expanded training"
+    },
+    {
+      "bundle_id": "441bfe36a849192afc96f052360dac1a78d3fc931b03cc093e6a3c3567c7732e",
+      "description": "Reused the exact four expanded models without more training. Evaluated a wider frozen sample: 539 games and 120,450 positions, with complete 6.5-komi Human SL reports and all 24 game slots.",
+      "id": "rerun-2026-11-19",
+      "notes": [
+        "Default comparison uses 12k\u20131d, chosen before prediction. Full 15k\u20131d diagnostics retain missing or weak support.",
+        "Every learned game had a premature-pass flag. Adding rank input worsened outcome error on unseen-account 0.5-komi positions. E2 readiness remains open.",
+        "The eight failed verifier rank-input checks were false positives. A separate saved-evidence assessment passed; the original failed attempt remains recorded."
+      ],
+      "short": "19 Nov",
+      "source": {
+        "bytes": 29444823,
+        "path": "runs/e2-week-owner-review-2026-11-20/worker/review.html",
+        "sha256": "6ea6c35b8c48eeba2d89965898b96ba4e2b0d8669aba6038b17409fcd6bf462c"
+      },
+      "title": "19\u201320 Nov \u00b7 wider evaluation rerun"
+    },
+    {
+      "bundle_id": "80609a4004fd30bc1ac1434b6f9057780ff4ed14fe1923e23591f7932ccd2ecf",
+      "description": "Continued the same 2M-data parent on either 2M or 4M moves (18,126 games in the larger set). Each arm completed six matched intervals, 187,500 new updates and 24 million presentations. A separate 52-game sample selected control interval 1 and candidate interval 3.",
+      "id": "progressive-2026-11-25",
+      "notes": [
+        "One training seed. The fixed comparison reuses 539 complete games; 111,591 of 120,450 positions are in the 12k\u20131d scope. Confirmation and final targets remain closed.",
+        "More data improved move prediction, but value-error regressions against the parent stopped further growth under the preset rule. No new game panel ran; premature passing and E2 readiness remain open.",
+        "The interrupted supervisor and missing validation group were repaired under the original allowance. Seven new games remain validation-only. Earlier failures and the corrected parent-path verifier error are preserved."
+      ],
+      "short": "25 Nov",
+      "source": {
+        "bytes": 26773172,
+        "path": "runs/e2-progressive-completion-2026-11-25/review.html",
+        "sha256": "0b1ae71925db6f516e3162700bc8c0c849efe0cf248e72112e8fa79e87f704b0"
+      },
+      "title": "25 Nov \u00b7 more data with validation stopping"
+    },
+    {
+      "bundle_id": "fa99d0867fdf76288c104f243e32c64f05d9573127063d04f20ebd538cec6e0a",
+      "description": "Continued the same 4M-move parent with four policy-only AdamW settings. All four trials completed at least eight training intervals, with separate fixed training-monitor and 577-game stopping-validation measurements. Selected learning rate 0.001 at interval 4; later scheduling lowered its rate.",
+      "id": "policy-2026-11-26",
+      "notes": [
+        "One seed. Each interval contains 7,813 updates and 1,000,064 move presentations. Realized training amounts and selected intervals differ across trials.",
+        "The fixed comparison reuses 539 complete games and 111,591 in-scope positions. Final and confirmation targets stayed closed. No new complete-game panel or rank qualification.",
+        "Value loss weight was zero; value metrics did not veto policy results. Earlier setup failures and all cumulative charges are retained."
+      ],
+      "short": "26 Nov",
+      "source": {
+        "bytes": 1491346,
+        "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/publication/worker/review.html",
+        "sha256": "6fe0ce18208a75bf7f44a0f84843f0d9f85f0c0dcd3888e4b31c326b36cf3318"
+      },
+      "title": "26 Nov \u00b7 policy-only learning-rate study"
+    }
+  ],
+  "schema": "e2_review_history_v1"
+}

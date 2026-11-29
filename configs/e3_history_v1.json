@@ -1,0 +1,120 @@
+{
+  "arm": "shared",
+  "base_url": "https://api.wandb.ai",
+  "budget_id": "e3-history-three-days-20261129-v1",
+  "comparison": "e3-history-20261129",
+  "entity": "bjlkeng",
+  "inputs": {
+    "fitting_summary": {
+      "path": "/home/bojji/code/kenggo/runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/summary.json",
+      "sha256": "0c4a3f893f99e9153d2f12809366b027e8fe73ceb31c8c802b70c54cba0b623c"
+    },
+    "parent_checkpoint": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/worker/checkpoints/step-0000156252-e85bdcfebc7b4be3a0a1c8e6b2503d59/manifest.json",
+      "sha256": "ee6af6fb19366ccd612f2815c730ad5154d715aaf91e7ebdac540e923ea80a69"
+    },
+    "parent_config": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/config.json",
+      "sha256": "75a0f28d7b6269a0438e28e28349a1cdb43e8ab5a19f2d850b1b728ac5e68058"
+    },
+    "parent_provenance": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/provenance.json",
+      "sha256": "f1dfbceda5126b264183aff883f78df33d4ac15286b6d53b737e3e3cd211209f"
+    },
+    "previous_preparation": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/preparation/worker/summary.json",
+      "sha256": "7e276a3104002717ace5117d28bffd0342c3f14a1c62079b4c9762adc9c41c8f"
+    },
+    "prior_resources": {
+      "path": "runs/e2-policy-tuning-2026-11-26/resources.json",
+      "sha256": "fc9357722af562ed83e8eca33b1d8a5cba905ed88a3b67e6e5842184b2a69c9b"
+    },
+    "protocol": {
+      "path": "plan/e3_history_v1.md",
+      "sha256": "786f28db12917dfe516f608ad177f406e03209da03ee5b43096c4c26b881721c"
+    },
+    "review_history": {
+      "path": "configs/e3_review_history_v1.json",
+      "sha256": "532a39790f95140fdeb71562b12187074f62db583d5af2e1d90a71430890cb75"
+    }
+  },
+  "parameters": {
+    "base_inputs": {
+      "canonical": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/canonical.parquet",
+        "sha256": "49d0c6fc5a725bc9e452052b4af505fbffd065d949b148d63baa672fe44e2ccb"
+      },
+      "cpu_environment": {
+        "path": "uv.lock",
+        "sha256": "967ee006a36704a3fc1f7df278127b46016be5e7e707b5efa2a01cef213e28f1"
+      },
+      "cuda_environment": {
+        "path": "environments/cuda/requirements.lock",
+        "sha256": "1bed946da2e98f08abe964b26f3953b5c0054b7c108fbd33531011ddeca8959e"
+      },
+      "data": {
+        "path": "manifests/e2_komi_study_v1.json",
+        "sha256": "cabea6a5894fb853bb29cb6805529efaa054ed2c010643467356d6bf99c69edc"
+      },
+      "examples": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/examples/manifest.json",
+        "sha256": "913ed187583778dd5f653992516f637dd6a55935ee136af347da32c0f54a4723"
+      },
+      "normalizer": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json",
+        "sha256": "d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754"
+      },
+      "profile": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/profile.json",
+        "sha256": "243dd14047e0021429d8c073ab6f89fc969e199dee09dbadd81b9a9118c34e81"
+      },
+      "rules": {
+        "path": "plan/e2_komi_study_v1.md",
+        "sha256": "50bf9416cf8405cbf51159b27a22564abb69400eecd9a07f102e1c3408e649d8"
+      },
+      "split": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/splits/manifest.json",
+        "sha256": "adcf769f1cf81c7c2a990fba5428ad577852e47e5414de40fcd12619881c82a9"
+      }
+    },
+    "limits": {
+      "cpu_seconds": 388800,
+      "gpu_seconds": 259200,
+      "output_bytes": 103079215104,
+      "publication_seconds": 28800,
+      "wall_seconds": 259200
+    },
+    "model": {
+      "blocks": 8,
+      "channels": 128,
+      "rank_conditioned": true
+    },
+    "output": "runs/e3-history-2026-11-29",
+    "recipe": "e3_history_training_v1",
+    "round_updates": 7813,
+    "stage_id": "history-20261129",
+    "training_rows": 3999997,
+    "trials": [
+      {
+        "history": 0,
+        "id": "history-0"
+      },
+      {
+        "history": 8,
+        "id": "history-8"
+      },
+      {
+        "history": 32,
+        "id": "history-32"
+      },
+      {
+        "history": 64,
+        "id": "history-64"
+      }
+    ]
+  },
+  "project": "kenggo",
+  "purpose": "history-study",
+  "seed": 20261129,
+  "version": "experiment_config_v1"
+}

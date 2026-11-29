@@ -126,7 +126,8 @@ def _validate(config, provenance, provenance_pin, fixture_only):
     for arm in ARMS[:2]:
         fields = dict(bundles[arm])
         model = ModelConfig(**fields["model_config"])
-        if (fields["model_config"] != asdict(model) or model.rank_conditioned != (arm == "conditioned")
+        if (fields["model_config"] not in (model.to_dict(), asdict(model)) or model.history_input != 0
+                or model.rank_conditioned != (arm == "conditioned")
                 or (model.blocks, model.channels) != ((1, 16) if fixture_only else (8, 128))):
             raise ValueError("Learned arms require the frozen architecture and conditioning treatment")
         fields["model_config"] = model
@@ -142,7 +143,7 @@ def _validate(config, provenance, provenance_pin, fixture_only):
         training_provenance = read_json(_path(refs[f"{arm}_provenance"]["path"]), artifacts.provenance_sha256)
         if (training.get("purpose") != "baseline-training" or training.get("seed") != seed
                 or json_hash(training) != artifacts.config_sha256
-                or training.get("parameters", {}).get("model") != asdict(model)
+                or training.get("parameters", {}).get("model") not in (model.to_dict(), asdict(model))
                 or training_provenance.get("version") != "experiment_provenance_v1"
                 or json_hash(training_provenance) != artifacts.provenance_sha256
                 or training_provenance.get("inputs") != training.get("inputs")):

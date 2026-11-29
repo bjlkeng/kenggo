@@ -47,7 +47,7 @@ def _base_parameters(config, fixture_only):
             or parameters.keys() - (set(RECIPE) | {"model", "max_artifact_bytes"})):
         raise ValueError("Unexpected baseline training parameters")
     model_config = ModelConfig(**parameters["model"])
-    if parameters["model"] != model_config.__dict__:
+    if parameters["model"] not in (model_config.to_dict(), model_config.__dict__):
         raise ValueError("Pin every model parameter explicitly")
     for name in ("epochs", "batch_size", "training_rows", "torch_threads"):
         if type(parameters[name]) is not int or parameters[name] < 1:
@@ -83,7 +83,7 @@ def _expanded_parameters(config, fixture_only):
     if not required <= parameters.keys() or parameters.keys() - required - {"max_artifact_bytes"}:
         raise ValueError("Unexpected expanded training parameters")
     model_config = ModelConfig(**parameters["model"])
-    if parameters["model"] != model_config.__dict__:
+    if parameters["model"] not in (model_config.to_dict(), model_config.__dict__):
         raise ValueError("Pin every model parameter explicitly")
     if any(type(parameters[name]) is not int or parameters[name] < 1
            for name in ("updates", "batch_size", "training_rows", "torch_threads")):
