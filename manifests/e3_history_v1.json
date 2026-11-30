@@ -1,0 +1,1120 @@
+{
+  "schema": "e3_history_completion_v1",
+  "bead": "kenggo-kv3.1",
+  "status": "completed",
+  "review_base": "3a4dd480c62caaa3bcc1317d242d615243c7ba67",
+  "production_source": "6953881cddf7c3b7fcd9a53b96bdbb96cf26575a",
+  "implementation_commits": [
+    "69e70130086465beb27df7777fae7e7d68ef4065",
+    "6953881cddf7c3b7fcd9a53b96bdbb96cf26575a"
+  ],
+  "protocol": {
+    "path": "/home/bojji/code/kenggo/plan/e3_history_v1.md",
+    "sha256": "786f28db12917dfe516f608ad177f406e03209da03ee5b43096c4c26b881721c"
+  },
+  "recovery_protocol": {
+    "path": "/home/bojji/code/kenggo/plan/e3_history_recovery_v1.md",
+    "sha256": "f49e7ea237430f16cadee9f0662cd1e1e44934a3cb1e9c4de59bcbb05416c05d"
+  },
+  "plan": {
+    "path": "/home/bojji/code/kenggo/configs/e3_history_v1.json",
+    "sha256": "916861c3cbddf0316485e09f4e67877eead89a447ef86d8ae5ade95f69d662b9"
+  },
+  "launch_utc": "2026-11-29T02:45:26.023657+00:00",
+  "deadline_utc": "2026-12-02T02:45:26.023657+00:00",
+  "training_cutoff_utc": "2026-12-01T18:45:26.023657+00:00",
+  "limits": {
+    "cpu_seconds": 388800,
+    "gpu_seconds": 259200,
+    "output_bytes": 103079215104,
+    "publication_seconds": 28800,
+    "wall_seconds": 259200
+  },
+  "production_evidence": {
+    "session.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/session.json",
+      "sha256": "0619fde37db5f05ca751e21d0595580a91b2564e9ade0eadf7a443865cf80de7"
+    },
+    "summary.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/summary.json",
+      "sha256": "2452ec646faa755660076c1c3fe499ce5e5c044bb77d7464eb33f59998425c73"
+    },
+    "review-input.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/review-input.json",
+      "sha256": "678af1235f12f79d68f5d5a067bb86dc3cca8b1e252d1dd8b55f5e10855ec322"
+    },
+    "selection.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/selection.json",
+      "sha256": "f06d5d18e6647bac534ca3f4f936715a9f6ebd17d4f442e0cc9572b1b16a9232"
+    },
+    "matched-selection.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-selection.json",
+      "sha256": "5a0e6b37dd9d1d34380cf19eb0bee6b50b37d791478d648b9d45bf0daa36c189"
+    }
+  },
+  "recovery_request": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-launch-2026-11-29/recovery-request-v1.json",
+    "sha256": "1599684c6ba5a21643304f12d1e37d3acd508f93d2fb36f93233fa32a7b629a8"
+  },
+  "recovery_launcher": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-launch-2026-11-29/launch-reviewed-history-recovery.py",
+    "sha256": "1e7b0ca8940903b0af2e5b66e7c02aa26421042185a7255e3595e3c67b26b3ca"
+  },
+  "original_summary": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/summary.json",
+    "sha256": "9e55d66322457841155b391b208d9a9a5715f39caf81da0cb7e404451dc8aa58"
+  },
+  "original_publication": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/publication/worker/summary.json",
+    "sha256": "34265b27adb1c8af33882aa0b668780347f52d9d8df85a49fb76766522013aa8"
+  },
+  "retained_failed_attempts": [
+    {
+      "artifacts": {
+        "config.json": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/history-0-epoch00/config.json",
+          "sha256": "c5ca7ecc87fbb273fadd6729de5ebe4b8919fff5ed8e09bd322603928f494920"
+        },
+        "provenance.json": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/history-0-epoch00/provenance.json",
+          "sha256": "b5eb496d0de255a7270edeefa251ed0ee7a54cc9744eb6b785ce70c5ffedf614"
+        },
+        "worker/job.json": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/history-0-epoch00/worker/job.json",
+          "sha256": "b9e7c54815b484cf56f549d166a96c9bc11b82479856d3ebb4c1068b7e22ca65"
+        },
+        "worker/training_progress.json": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/history-0-epoch00/worker/training_progress.json",
+          "sha256": "a1980b503c4b6b94ec069de7063e90b9bccbe6d48814a941304c4535dc6a1fb3"
+        }
+      },
+      "directory": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/history-0-epoch00",
+      "name": "history-0-epoch00",
+      "reason": "RuntimeError: history-0-epoch00: failed / process_exit; no completed summary"
+    }
+  ],
+  "sealed_prior_e2_costs": {
+    "path": "runs/e2-policy-tuning-2026-11-26/resources.json",
+    "sha256": "fc9357722af562ed83e8eca33b1d8a5cba905ed88a3b67e6e5842184b2a69c9b"
+  },
+  "preparation": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/worker/summary.json",
+    "sha256": "ebad166418f5015936ececac630876f39fbc01f7d08ac6aae89e78a0fedf0987"
+  },
+  "parent_checkpoint": {
+    "config": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/config.json",
+      "sha256": "75a0f28d7b6269a0438e28e28349a1cdb43e8ab5a19f2d850b1b728ac5e68058"
+    },
+    "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/worker/checkpoints/step-0000156252-e85bdcfebc7b4be3a0a1c8e6b2503d59/manifest.json",
+    "provenance": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/provenance.json",
+      "sha256": "f1dfbceda5126b264183aff883f78df33d4ac15286b6d53b737e3e3cd211209f"
+    },
+    "sha256": "ee6af6fb19366ccd612f2815c730ad5154d715aaf91e7ebdac540e923ea80a69"
+  },
+  "training_sidecar_row_keys_sha256": "0f19930c289f7de9eb002666df891e338f51ee3aa79977e62d3e1ce03db5c996",
+  "selected_trial_id": "history-64",
+  "matched_round": 8,
+  "trials": [
+    {
+      "id": "history-0",
+      "parameters": {
+        "history": 0
+      },
+      "model_parameter_count": 2410515,
+      "history_parameter_count": 0,
+      "completed_updates": 62504,
+      "presented_examples": 8000512,
+      "committed_epochs": 8,
+      "selected_round": 0,
+      "selected_sampler_step": 0,
+      "selected_lifetime_updates": 156252,
+      "worker_costs": {
+        "cpu_seconds": 5611.046961714999,
+        "wall_seconds": 12621.753560998943,
+        "costed_attempts": 9,
+        "attempts": 9,
+        "scope": "training worker jobs including checkpoint measurements; tracking and final assessment costs are separate"
+      },
+      "best_validation_nll": 2.2906861395248317,
+      "selected": {
+        "config": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch00/config.json",
+          "sha256": "2714a2a63dd0cf2ce7ea6d482f8e1147cf26c909e8a016f01fdbedfcab8ea503"
+        },
+        "kind": "epoch",
+        "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch00/worker/checkpoints/step-0000156252-6f728a42be274b9990eb0d6fc3f97d4e/manifest.json",
+        "provenance": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch00/provenance.json",
+          "sha256": "63a527eb4bc8fc3a65f665999b5cc81e8402bbfec85146b4a505ee5639262587"
+        },
+        "sha256": "fe02860cbc162b6625249a0f883e02022120df865adf8c9247dfe283004a1e90",
+        "step": 156252
+      },
+      "stop_reason": "validation_plateau"
+    },
+    {
+      "id": "history-8",
+      "parameters": {
+        "history": 8
+      },
+      "model_parameter_count": 2421779,
+      "history_parameter_count": 11264,
+      "completed_updates": 132821,
+      "presented_examples": 17001088,
+      "committed_epochs": 17,
+      "selected_round": 11,
+      "selected_sampler_step": 85943,
+      "selected_lifetime_updates": 242195,
+      "worker_costs": {
+        "cpu_seconds": 12094.198316336999,
+        "wall_seconds": 27346.651530565927,
+        "costed_attempts": 18,
+        "attempts": 18,
+        "scope": "training worker jobs including checkpoint measurements; tracking and final assessment costs are separate"
+      },
+      "best_validation_nll": 1.7997920963981477,
+      "selected": {
+        "config": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch11/config.json",
+          "sha256": "38ef66195fa55be92d4a8bd3d56fb50468e9d3eafe651a976276d3f036a7c9fd"
+        },
+        "kind": "epoch",
+        "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch11/worker/checkpoints/step-0000242195-7f0e951519d440ac8975e0a2e8ad01a2/manifest.json",
+        "provenance": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch11/provenance.json",
+          "sha256": "8f50d82115de5ed1adcff4485b78b546090ba32fafdd16ca78a9009104170958"
+        },
+        "sha256": "77ad1e110c2fb70d001ae3e88b5512ec785dfd86dbebd1d65916aa21abd96bdd",
+        "step": 242195
+      },
+      "stop_reason": "validation_plateau"
+    },
+    {
+      "id": "history-32",
+      "parameters": {
+        "history": 32
+      },
+      "model_parameter_count": 2455571,
+      "history_parameter_count": 45056,
+      "completed_updates": 132821,
+      "presented_examples": 17001088,
+      "committed_epochs": 17,
+      "selected_round": 12,
+      "selected_sampler_step": 93756,
+      "selected_lifetime_updates": 250008,
+      "worker_costs": {
+        "cpu_seconds": 11994.097600825999,
+        "wall_seconds": 27255.32318200078,
+        "costed_attempts": 18,
+        "attempts": 18,
+        "scope": "training worker jobs including checkpoint measurements; tracking and final assessment costs are separate"
+      },
+      "best_validation_nll": 1.7964216473517316,
+      "selected": {
+        "config": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch12/config.json",
+          "sha256": "ac4dbd3661b79f7170e99c7ebafc86fd2c75cd496f877f09097020a663e09a8b"
+        },
+        "kind": "epoch",
+        "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch12/worker/checkpoints/step-0000250008-b31a0f894f6f476a96a2ff5b99b74afc/manifest.json",
+        "provenance": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch12/provenance.json",
+          "sha256": "b5449951f621906294490cf1a2d5b0af1fed4cf084436c4ecda4458c579a8748"
+        },
+        "sha256": "0420c0a5d1d443490ebda37d4ad6551a83e8d9acc55245950c641d14b27d5ef5",
+        "step": 250008
+      },
+      "stop_reason": "validation_plateau"
+    },
+    {
+      "id": "history-64",
+      "parameters": {
+        "history": 64
+      },
+      "model_parameter_count": 2500627,
+      "history_parameter_count": 90112,
+      "completed_updates": 132821,
+      "presented_examples": 17001088,
+      "committed_epochs": 17,
+      "selected_round": 12,
+      "selected_sampler_step": 93756,
+      "selected_lifetime_updates": 250008,
+      "worker_costs": {
+        "cpu_seconds": 12090.40870023,
+        "wall_seconds": 27534.31945372466,
+        "costed_attempts": 18,
+        "attempts": 18,
+        "scope": "training worker jobs including checkpoint measurements; tracking and final assessment costs are separate"
+      },
+      "best_validation_nll": 1.7962359021636,
+      "selected": {
+        "config": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch12/config.json",
+          "sha256": "55fc50ee050a4f1a3982eedc19c97e3babf51c9569865654ad02d609c55b0753"
+        },
+        "kind": "epoch",
+        "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch12/worker/checkpoints/step-0000250008-5f4c91acfb18493e83db0a7480337556/manifest.json",
+        "provenance": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch12/provenance.json",
+          "sha256": "435a5449e73eb69adc38f3a511a66f4b7724f09e085490caa7d939048bf62ef7"
+        },
+        "sha256": "192f1b0f74aebd8820938fd5187331d63e95733e75d47a42c8491d8aadad8438",
+        "step": 250008
+      },
+      "stop_reason": "validation_plateau"
+    }
+  ],
+  "assessments": {
+    "history-0": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-history-0/worker/summary.json",
+      "sha256": "b47ed45beca8426db4dc22ea76f1be58d9fd7ed5388763a2914252dda8179c19"
+    },
+    "history-32": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-history-32/worker/summary.json",
+      "sha256": "8838db0954b22a3f55df1476a4aa82983c91a5b8949b3215ebee26c962e501df"
+    },
+    "history-64": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-history-64/worker/summary.json",
+      "sha256": "005303e13810542670285a68ddd7a6c415c4344b44eb3b5707b28f49760d7559"
+    },
+    "history-8": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-history-8/worker/summary.json",
+      "sha256": "315c07154617c9fe3cc6cb1ae1846a137aa6f10aacae096d999657b8d3be8009"
+    },
+    "parent": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-parent/worker/summary.json",
+      "sha256": "7cdfb42a4dcd04f3fb9ac15816ec199ef4e255678e0c515c503ae3ea681c744c"
+    }
+  },
+  "matched_assessments": {
+    "history-0": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-assessment-history-0/worker/summary.json",
+      "sha256": "76a588ba7777e4db82f4c064255ec4e52cbfee7e29632aea5eeb1468de864b1b"
+    },
+    "history-32": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-assessment-history-32/worker/summary.json",
+      "sha256": "fe3e364451b8c05fbd1146a827da239bbbd3c3cb4e86e019e1b794b65f737882"
+    },
+    "history-64": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-assessment-history-64/worker/summary.json",
+      "sha256": "5179523210658ca765f4e41622affb61d158b5f1573d0aae45014621d4871685"
+    },
+    "history-8": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-assessment-history-8/worker/summary.json",
+      "sha256": "33b83c18b3c9cd2efab38a34d1dbebfc998c994ea30421ba83d096c69f3319ce"
+    }
+  },
+  "comparison": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/comparison/worker/summary.json",
+    "sha256": "769a1f0fe4a88b6a259132f824f96107b454441d88e681b7f1e2ee32ed890bd6"
+  },
+  "matched_comparison": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-comparison/worker/summary.json",
+    "sha256": "a49f1264bcfceb4afe78aa8faff7afaf464e4b1c937b949fe6ffbdebbe633787"
+  },
+  "directions": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/directions/worker/summary.json",
+    "sha256": "aad87bddf80b7b5a1cdde9c3d2e5667d85100003aef62eec70814a50a212226a"
+  },
+  "primary_results": {
+    "comparison": {
+      "history-8": {
+        "nll": {
+          "estimate": {
+            "status": "finite",
+            "value": -0.49714680057431243
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              -0.5354267656970068,
+              -0.4588668354516181
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        },
+        "top1": {
+          "estimate": {
+            "status": "finite",
+            "value": 0.10175987868367288
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              0.0960452288998838,
+              0.10747452846746196
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        }
+      },
+      "history-32": {
+        "nll": {
+          "estimate": {
+            "status": "finite",
+            "value": -0.5018359349275472
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              -0.5407780309350867,
+              -0.4628938389200077
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        },
+        "top1": {
+          "estimate": {
+            "status": "finite",
+            "value": 0.103311646145506
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              0.09794757509759489,
+              0.10867571719341712
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        }
+      },
+      "history-64": {
+        "nll": {
+          "estimate": {
+            "status": "finite",
+            "value": -0.5030961738385773
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              -0.5421415075592749,
+              -0.46405084011787967
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        },
+        "top1": {
+          "estimate": {
+            "status": "finite",
+            "value": 0.10398115904654046
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              0.09805535822135593,
+              0.10990695987172498
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        }
+      }
+    },
+    "matched_comparison": {
+      "history-8": {
+        "nll": {
+          "estimate": {
+            "status": "finite",
+            "value": -0.5824772950147499
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              -0.6340760258856136,
+              -0.5308785641438861
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        },
+        "top1": {
+          "estimate": {
+            "status": "finite",
+            "value": 0.10708048742423912
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              0.09947587902207398,
+              0.11468509582640425
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        }
+      },
+      "history-32": {
+        "nll": {
+          "estimate": {
+            "status": "finite",
+            "value": -0.5835070935273233
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              -0.6355503806614397,
+              -0.531463806393207
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        },
+        "top1": {
+          "estimate": {
+            "status": "finite",
+            "value": 0.10492964118446774
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              0.09861466676102455,
+              0.11124461560791092
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        }
+      },
+      "history-64": {
+        "nll": {
+          "estimate": {
+            "status": "finite",
+            "value": -0.5831946262780221
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              -0.6356261342143377,
+              -0.5307631183417065
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        },
+        "top1": {
+          "estimate": {
+            "status": "finite",
+            "value": 0.10424474664475775
+          },
+          "counts": {
+            "accounts": 161,
+            "game_sides": 248,
+            "games": 125,
+            "insufficient": false,
+            "mover_accounts": 159,
+            "moves": 27268
+          },
+          "masked_moves": 0,
+          "missing_ranks": [],
+          "uncertainty": {
+            "status": "available",
+            "interval95": [
+              0.09773353436056949,
+              0.110755958928946
+            ],
+            "method": "weighted_intercept_dyadic_cr0_v1",
+            "reasons": []
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "history": "keep as promising for separately authorized confirmation",
+    "windows": [
+      8,
+      32,
+      64
+    ],
+    "optimal_window_established": false,
+    "promotion": false,
+    "three_seed_confirmation": "not run; required before promotion",
+    "transformer": "deferred",
+    "stacked_boards": "not tested",
+    "readiness_kenggo_ydo_6": "open",
+    "complete_game_strength_and_human_rank": "not established"
+  },
+  "scope": {
+    "ranks": "12k\u20131d",
+    "training_games": 18126,
+    "training_moves": 3999997,
+    "monitor_games": 52,
+    "monitor_rows": 11273,
+    "monitor_in_scope": 11147,
+    "stopping_games": 577,
+    "stopping_rows": 125998,
+    "stopping_in_scope": 124851,
+    "assessment_games": 539,
+    "assessment_rows": 120450,
+    "assessment_in_scope": 111591,
+    "assessment_excluded": 8859,
+    "assessment_prior_use": "Previously used development data; not fresh confirmation",
+    "seeds": [
+      20261129
+    ],
+    "weighting": "equal rank, equal game side within rank, equal valid move within side",
+    "protected_targets_decoded": false
+  },
+  "sealed_review": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/publication/worker/review.html",
+    "sha256": "c4c7cc84d146cd4228bf78b78f582a651dd2db28505e4adf2275607a4264dfe5"
+  },
+  "review_manifest": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/publication/worker/review.json",
+    "sha256": "6343d3fd38d9aa8172fd7e03bf317c68339d0cf002ba345a15da07b7343b4c1c"
+  },
+  "compact_charts": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/charts.html",
+    "sha256": "2609bb8594997d4c7bcba1680480496df87ba7ce28703127f1a1ea5442188da3"
+  },
+  "chart_data": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/chart-data.json",
+    "sha256": "e582d9b8165f340dc409a3c9fc131b53ce04926e4d4c414b33c70d720444da2c"
+  },
+  "final_ledger": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/resources.json",
+    "sha256": "169bc7225dd1bb336f45af9959c014c238874dd9f7f54e14ce6cee4c36b325e6"
+  },
+  "final_accounting": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/final-accounting.json",
+    "sha256": "4601cc6047cbd8da07974f16e1fdc467c0d7fc1f23036610090228d3d35e9347"
+  },
+  "costs": {
+    "cpu_seconds": 47575.67814478719,
+    "allocated_gpu_seconds": 95902.53994,
+    "entries": 262,
+    "reservations": 0,
+    "budget_breached": false,
+    "production_cpu_seconds": 45832.05099275319,
+    "production_elapsed_seconds": 97916.383316,
+    "production_output_bytes": 20149867738,
+    "completion_readonly_cpu_bound": 600,
+    "scope": "Same original ledger, including health, verification, failures, and conservative completion/review/handoff charges. No new allowance.",
+    "post_production_cpu_seconds": 1743.6271520340015,
+    "seal_utc": "2026-11-30T06:38:31.929107+00:00",
+    "elapsed_seconds_at_seal": 100385.905457,
+    "output_bytes_at_seal": 20152484898
+  },
+  "publication_cost_delta": {
+    "cpu_seconds": 13.876763959000527,
+    "elapsed_seconds": 16.2096700000111,
+    "output_bytes": 2715652
+  },
+  "validation": {
+    "verification.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/verification.json",
+      "sha256": "c604ca08373643fc178947c7392b77ce5b3995be569bc3dba8aa7679362c4fdb"
+    },
+    "verify.py": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/verify.py",
+      "sha256": "af0749e0c7edff18c07c59706eee29920b5019022399b1460cd72cacd4fe67ec"
+    },
+    "quality-checks.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/quality-checks.json",
+      "sha256": "ea66113f6ad9bcbc393e6c66a5174a32797bb517b818f17de3d9f76afea12a9f"
+    },
+    "quality_checks.py": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/quality_checks.py",
+      "sha256": "e38af8817325016be31066c652332a5f12f506751cdc1aa05dcf1957f07c5e95"
+    },
+    "quality-tests.log": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/quality-tests.log",
+      "sha256": "0e251b5ccc100063530aadd784a19ed27729ba2da37ac8f0c541107d65221e97"
+    },
+    "browser-evidence.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/browser-evidence.json",
+      "sha256": "24d6acefa145ad991375ee11cfa420b7399061f925d5aa58662401de59c7e021"
+    },
+    "chart-check.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/chart-check.json",
+      "sha256": "2b63c0558f57a7614e133f92c31c2a68b061b7361f9fd907dbb86041a0e46ce3"
+    },
+    "payload-checks.json": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/payload-checks.json",
+      "sha256": "ad632a9094d3c194633b4bc74dbdb48cc1f594826503bba155ed110a28868746"
+    }
+  },
+  "accounted_check_jobs": {
+    "completion-payloads-v2": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-payloads-v2/job.json",
+      "sha256": "da2cba0dba2c2267bbf87e78f06c97c7e950528b765a44739603b97747651411"
+    },
+    "completion-seal-and-review-bound-v1": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-seal-and-review-bound-v1/job.json",
+      "sha256": "44704570a6b51203af8bf1556949c8a1f7878c9285f925509e793336144681cf"
+    },
+    "completion-health-20261130t0616z": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-health-20261130t0616z/job.json",
+      "sha256": "8ed2992fab644b68dde4c768e3d0657592c00ef779c2ba1df874610718bf95b7"
+    },
+    "completion-browser-v1": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-browser-v1/job.json",
+      "sha256": "c9e28594a46b1dbafb277a19c406461133f5b89ed258ae6b8ae2204fcbd25576"
+    },
+    "completion-evidence-v1": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-evidence-v1/job.json",
+      "sha256": "5f285e3fa3bf832a2a20c391458d079e713128613623fcaf930a95bb4385db95"
+    },
+    "completion-stopped-20261130t0618z": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-stopped-20261130t0618z/job.json",
+      "sha256": "d0faaf502ec8b2bf74288a39f559573af4a265fabd5444ad7d08a3b675646bba"
+    },
+    "completion-payloads-v1": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-payloads-v1/job.json",
+      "sha256": "c91539c71c73089cc8da6c827698f8d1bd2feaf404341ad7d50faf387916cd38"
+    },
+    "completion-repository-v1": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-repository-v1/job.json",
+      "sha256": "1a0e21425840be0c23f1fd744323af4eec33131fba29ade894a01dbc8b9f8824"
+    },
+    "completion-charts-v1": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-charts-v1/job.json",
+      "sha256": "11fe15d656a322a4bd7895c89ec1ba28aaaa04e4a913c29e445f3aff0331ddac"
+    },
+    "completion-chart-check-v1": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/auxiliary/completion-chart-check-v1/job.json",
+      "sha256": "fc22b6eef52d157df22d9cda8ed1139a3b9cdc6750388768a2859bb158abbea9"
+    }
+  },
+  "tracking_receipts": {
+    "assessment-history-0": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-history-0/run.json",
+      "sha256": "abf0e83028d465cc801c9626b71c2065ada1d67fdc9247e36d5327845f34c16a"
+    },
+    "assessment-history-32": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-history-32/run.json",
+      "sha256": "69d654b918552685cb1a7bd810784a247f1346896e7dff7cfb65d2ad67ed7a0e"
+    },
+    "assessment-history-64": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-history-64/run.json",
+      "sha256": "0f3ffc689c2fd3ae7f8d4102140d188549ae4ff7f510c0c3635fa8f9fdc4fc58"
+    },
+    "assessment-history-8": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-history-8/run.json",
+      "sha256": "dd294694253f0d51cad28774739f401190e91795c7101ae774902964585b43db"
+    },
+    "assessment-parent": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/assessment-parent/run.json",
+      "sha256": "2f7583596cf570d18d456629a5bddad0d7ccb4aaa95475dceb176cc2acb87c7c"
+    },
+    "comparison": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/comparison/run.json",
+      "sha256": "d33d96198df9bc2d41b0704c22b94203e6bb272ced8439f27aa02432317760c1"
+    },
+    "directions": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/directions/run.json",
+      "sha256": "3d804bcb155310a8e76a4827e8ac5daef1fc35717914f815360b0f90cc4abd54"
+    },
+    "history-0-epoch00": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch00/run.json",
+      "sha256": "e3a02c5c0f188331bb37fd4ef97381df5be7331bab8907c9e32090b4f80f3c22"
+    },
+    "history-0-epoch01": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch01/run.json",
+      "sha256": "8f1d32f4f18a28f0669248902962272e78052f6c75e4dcfb19fb53160aea8dfd"
+    },
+    "history-0-epoch02": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch02/run.json",
+      "sha256": "a20aca52d7f05065a489d79384a516f04e367f1f3f7c30df68b6539538d8ce73"
+    },
+    "history-0-epoch03": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch03/run.json",
+      "sha256": "a19bf81de033b76276e2f927fd35aef8398734fef39b3f6492b8659a41736ae0"
+    },
+    "history-0-epoch04": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch04/run.json",
+      "sha256": "ff326cf92d3c3b4dd4197133bb90635c4d629b3bc066f89e15fa4ba3546324c2"
+    },
+    "history-0-epoch05": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch05/run.json",
+      "sha256": "cba0e26cbc16c83d94794e448dafca3367c4597b7194cb28b2ce08a8f95207e8"
+    },
+    "history-0-epoch06": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch06/run.json",
+      "sha256": "d9092ebb4d3f92e9bcf5625de035dda4047c645f94c8de3b54a6192dbce84043"
+    },
+    "history-0-epoch07": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch07/run.json",
+      "sha256": "efdecfac8ba85e442c67922ae39b27c5669c9181096ad9cf4ee2ea9ac658ae17"
+    },
+    "history-0-epoch08": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-0-epoch08/run.json",
+      "sha256": "9830c92bd885c2b76f48cd3007c4b68e4c43d8411948c10a6135f51d4fdef6f6"
+    },
+    "history-32-epoch00": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch00/run.json",
+      "sha256": "1523c6a9b0dd483b4012d205cbe6a39b31b2551409d178958eeb21fff396fc62"
+    },
+    "history-32-epoch01": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch01/run.json",
+      "sha256": "f53f2d061f6767d385489b786bb96e90e2aeb949ba25f20b9df69af65059d593"
+    },
+    "history-32-epoch02": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch02/run.json",
+      "sha256": "8ca550604c8573d6842ce5b3a01c12e46b0c1eaa06c10ea9501fceaa34050e87"
+    },
+    "history-32-epoch03": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch03/run.json",
+      "sha256": "71cfb8c3adc53067bd620e6f2d43e266b4649e064412dc5a47a4306f546478f3"
+    },
+    "history-32-epoch04": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch04/run.json",
+      "sha256": "17b2c810baea99e47953adf94172afe5c45d985a4a1d9f2181cdc4f0ab23236d"
+    },
+    "history-32-epoch05": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch05/run.json",
+      "sha256": "acbb9841d54d253b28459eae12e7950d83f5f930ea621729044601c6b666ffbf"
+    },
+    "history-32-epoch06": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch06/run.json",
+      "sha256": "afb3540bff11d7eee7a81456be05ad4fffdf4dc53480372b049c47da28ca6da7"
+    },
+    "history-32-epoch07": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch07/run.json",
+      "sha256": "a63725f1b4c5e63b7aab51b1ec2e8f9b06db61f95438865290d47a1cf91d91da"
+    },
+    "history-32-epoch08": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch08/run.json",
+      "sha256": "6e274c4121c83b5c7fd87d046b30323b7abe17390346e45bf93af328c1912bc8"
+    },
+    "history-32-epoch09": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch09/run.json",
+      "sha256": "fa9681406a81d884f0da3d23049d403573572d9ee9c4af15b7c2f91f8189e231"
+    },
+    "history-32-epoch10": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch10/run.json",
+      "sha256": "4c1b5f868bf27d140b51c3bda802e04ede5b4dd8f6932f1d47f8e0ed082ba4b6"
+    },
+    "history-32-epoch11": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch11/run.json",
+      "sha256": "ee1d76c1c1822137e9e750c1d33563b14b6a3f37486d746ad51ae4a04e08f490"
+    },
+    "history-32-epoch12": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch12/run.json",
+      "sha256": "8f5b64b598bdaedd1a3e0ba876c3d17dffe2e3d3366f80ed1593f111e612128a"
+    },
+    "history-32-epoch13": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch13/run.json",
+      "sha256": "b7fa6c5d75f9ab6b866de7bfdd0a7d7899038cc4d7e1cde1b765084c152115e4"
+    },
+    "history-32-epoch14": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch14/run.json",
+      "sha256": "a2d52ad7a317007b7595f1b0270a2631557c03d88393ea39f72657328dc867c3"
+    },
+    "history-32-epoch15": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch15/run.json",
+      "sha256": "bf44873a4449afe2ea01e02e22e3fb8dc50f6d958aa1a45f7301e4245dbc95fe"
+    },
+    "history-32-epoch16": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch16/run.json",
+      "sha256": "063ade12638149f0b7a96158d6da20597fe6daa4876397441ac32b955b40e7b1"
+    },
+    "history-32-epoch17": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-32-epoch17/run.json",
+      "sha256": "a720b0a17dac576992d285bf31568a1d82dda38c19a51ee235cc4ac565324715"
+    },
+    "history-64-epoch00": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch00/run.json",
+      "sha256": "c1b2a1edd12c84e8d5ebf54d5c6110105b158954c3dc800c669810d71f2cd63c"
+    },
+    "history-64-epoch01": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch01/run.json",
+      "sha256": "6cbd9af4abf53aadfa58947019bead4b052b691beedddfa4d51347c8c6e890b4"
+    },
+    "history-64-epoch02": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch02/run.json",
+      "sha256": "311359f7f0a6c3d344f7821ad025c6391ed7170a16e38fbd235262b905ff408c"
+    },
+    "history-64-epoch03": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch03/run.json",
+      "sha256": "6d2caddc823866aefb1d3de204d63937b33afb1cdfdcbc5d8ae16b16b9d8e627"
+    },
+    "history-64-epoch04": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch04/run.json",
+      "sha256": "a2dd5751427d7a34783040084a7df5d3588a648c190a29777b33ddbb8948ad52"
+    },
+    "history-64-epoch05": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch05/run.json",
+      "sha256": "4be1e868a7394da446ef6c7269a8404adb978636059354f2f8f633cde9aa5e0f"
+    },
+    "history-64-epoch06": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch06/run.json",
+      "sha256": "26798bc940cba5219bdd64fffa100142b17db1aa3ed0068097439beb78cadf7a"
+    },
+    "history-64-epoch07": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch07/run.json",
+      "sha256": "d7712103290f3d455d879a72e9f0ebd15280b5cc13d04f90e28cc66648652085"
+    },
+    "history-64-epoch08": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch08/run.json",
+      "sha256": "15bd7f25fecdcc663b0d81688bca90511a84fdea445921c99528f7b7c98b492a"
+    },
+    "history-64-epoch09": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch09/run.json",
+      "sha256": "00cbef57cdfcba83458a7e6fbaa7d83be9468edcef42d3379b515a4129130069"
+    },
+    "history-64-epoch10": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch10/run.json",
+      "sha256": "4a02b7404cccc52cd6b9706e6f308679b28f7f083abb4ea8e7dab55f17d21288"
+    },
+    "history-64-epoch11": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch11/run.json",
+      "sha256": "96896d98d902332606627e2a88f7298925fd76c9363c677150c6d0161aa0470a"
+    },
+    "history-64-epoch12": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch12/run.json",
+      "sha256": "2decb9701946d1fa2b4ba115ce0ba34be9a86903eea0172a7cad97b7d6609a06"
+    },
+    "history-64-epoch13": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch13/run.json",
+      "sha256": "f716b5a0445d89cb2483ad47fdc50cf6c0676b5c58f1a59fe94731ca01c5ad08"
+    },
+    "history-64-epoch14": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch14/run.json",
+      "sha256": "98bb7a5026290abb1c9b6e8185d18fb497dc7a453f69fd513f70bc7dc3ae7412"
+    },
+    "history-64-epoch15": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch15/run.json",
+      "sha256": "1af30cf52753a8f72e34de3dcf30b1a399bef1844cac2c1d7b3738fecf306788"
+    },
+    "history-64-epoch16": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch16/run.json",
+      "sha256": "ed65f91b6b96adc23e9d065d0f58815d8c1e60f24c8bda366682c37ba1b7d02b"
+    },
+    "history-64-epoch17": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-64-epoch17/run.json",
+      "sha256": "16ce313cca24316c4279800448ff1ae48eb8082882f94240ad71fc0c960fd3eb"
+    },
+    "history-8-epoch00": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch00/run.json",
+      "sha256": "54544c33ca1a19644a6418f763fdfa33109bb2101ab32f761f3f870a4c31b07d"
+    },
+    "history-8-epoch01": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch01/run.json",
+      "sha256": "820314842a430b4571d5288b2de01ea831337eada16d887536f6f802998e96e0"
+    },
+    "history-8-epoch02": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch02/run.json",
+      "sha256": "59dea801f2c6b526768906f658103521695862e02c0af65f38a7ccf993a2248a"
+    },
+    "history-8-epoch03": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch03/run.json",
+      "sha256": "7938ce25f273c05b33566f3a0edc23a6b1374670963209346092303aa0cb5ef4"
+    },
+    "history-8-epoch04": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch04/run.json",
+      "sha256": "7baf19dc1623870dc525a72b2facf6a9a4dd0d333e97e090c5e8b109353df31d"
+    },
+    "history-8-epoch05": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch05/run.json",
+      "sha256": "6966dbe316bc3a171f234632a8ee4819a70d9af5de89286946f28ff3f6351b3e"
+    },
+    "history-8-epoch06": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch06/run.json",
+      "sha256": "b54f6bb7df84718b76077b18d86d02b4599cf8d4b39300d2ce45830940c3b11a"
+    },
+    "history-8-epoch07": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch07/run.json",
+      "sha256": "7ca16dbdddd24b1a96beb8aac681444790b54ca4713f06ff2ca5d44147411229"
+    },
+    "history-8-epoch08": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch08/run.json",
+      "sha256": "d91c165e4ef53c6d31802c3e80894de4fa2de67d564fe3836ca44633f97df3b5"
+    },
+    "history-8-epoch09": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch09/run.json",
+      "sha256": "570de82ef8c6990ce5c0432aed95d7f83d1d1f9e9af871ded03958d66435d9d8"
+    },
+    "history-8-epoch10": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch10/run.json",
+      "sha256": "3b15aa6bbb8c2cd8555ef7a8d7cc52b2305f4ecdd2c196ed23099981232a34f7"
+    },
+    "history-8-epoch11": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch11/run.json",
+      "sha256": "957bb6866537947912194e3550b7d577be0beb8d43a36e2d84bdde9cd34859b0"
+    },
+    "history-8-epoch12": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch12/run.json",
+      "sha256": "c979d66d65eab3e954d4b5ae65cd9aea5607c8b0d714b0ff7683b85878108092"
+    },
+    "history-8-epoch13": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch13/run.json",
+      "sha256": "1ce3cb2c5f59de4c6aa57d45610b47e4d0d932fc1738d53a59a60dc087dbf53b"
+    },
+    "history-8-epoch14": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch14/run.json",
+      "sha256": "0becdac0715d4521d5f896eabbb8bf752a146ee536e13d76eb5e092fa09cd6c1"
+    },
+    "history-8-epoch15": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch15/run.json",
+      "sha256": "7299534e06a844d68d9e7db740d94fce045eaae6a5ff8e1293558f97e617595d"
+    },
+    "history-8-epoch16": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch16/run.json",
+      "sha256": "ba11c5971b16dfd4254233e905d79dcb8b99569afe4aa1ebe4c0bc0451eb2765"
+    },
+    "history-8-epoch17": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/history-8-epoch17/run.json",
+      "sha256": "59adae9f0e1e8258284292d7f0a630c90c0ccef8ad03903769dcdccf1ff58936"
+    },
+    "matched-assessment-history-0": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-assessment-history-0/run.json",
+      "sha256": "d3caaf2b0e1c004c1d05d7622d6f5245c55141c32c58495c03d5845bc54a6330"
+    },
+    "matched-assessment-history-32": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-assessment-history-32/run.json",
+      "sha256": "ed75d026131daa5d703c1214b607da30368c72706cde0c7b4cdda9441c13ebf4"
+    },
+    "matched-assessment-history-64": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-assessment-history-64/run.json",
+      "sha256": "8d429da202c5bb1aa1b07d70da3579832d4c08941e1522c0ae7d8d966c416a24"
+    },
+    "matched-assessment-history-8": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-assessment-history-8/run.json",
+      "sha256": "46836eaecdfe7b115cbcaff08b33ff1be3d9cdbe6cd944631840c143bcf1069b"
+    },
+    "matched-comparison": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/matched-comparison/run.json",
+      "sha256": "e2268619ec4b5663be3186db57c8f7c3d1b7ea02e8854bc830f30f752471a3ae"
+    },
+    "preparation": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/run.json",
+      "sha256": "eab7a3a2897e41ab47140e9793c6a36329a94022ce4092448a0254b500031a12"
+    },
+    "publication": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/publication/run.json",
+      "sha256": "ac6b39ed411c61d37026517ecf616feaee5cc80489eb3905e2494ce5aede7d9c"
+    },
+    "readiness": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/readiness/run.json",
+      "sha256": "737b842ef2646bd3f60092588dfd87845c572124fd17dc147a8bd4d398ddd30b"
+    }
+  },
+  "schedule_disabled": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history-completion-2026-11-30/schedule-disabled.json",
+    "sha256": "40e05a660fb729cf32ce18b542357db135c221829934a5f32df6c3764e2f8a96"
+  },
+  "independent_review": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "scope": "All commits and completion files since the recorded bead base, plus retained verification artifacts.",
+    "verdict_record": "Beads kenggo-kv3.1; recorded after this manifest is frozen."
+  }
+}
