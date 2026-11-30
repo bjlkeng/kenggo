@@ -38,8 +38,8 @@ class Context:
 
 
 def array_schema(history):
-    if type(history) is not int or history not in (0, 8, 32, 64):
-        raise ValueError("Model history must be 0, 8, 32 or 64 actual moves")
+    if type(history) is not int or history not in (0, 8, 16, 32, 64):
+        raise ValueError("Model history must be 0, 8, 16, 32 or 64 actual moves")
     return {"board": ("bool", (3, SIZE, SIZE)), "legal": ("bool", (PASS + 1,)),
             "scalars": ("float32", (len(SCALARS),)), "scalar_valid": ("bool", (len(SCALARS),)),
             "ranks": ("int16", (2,)), "rank_valid": ("bool", (2,)),

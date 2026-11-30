@@ -35,7 +35,7 @@ class HistoryInferenceTests(policy_fixture.CPUChecks):
             inputs = lineage_refs(current, fitted)
             profile = root / "profile.json"
             inputs["profile"] = {"path": str(profile), "sha256": save_json(profile, {"fixture_only": True})}
-            model_config = ModelConfig(blocks=1, channels=16, history_input=64, history=8)
+            model_config = ModelConfig(blocks=1, channels=16, history_input=64, history=16)
             config = {"version": "experiment_config_v1", "inputs": inputs,
                 "parameters": {"recipe": history_recipe.RECIPE, "model": model_config.to_dict(),
                     "inference_contract": "komi_comparison_v1", "training_komi_halfpoints": [1, 13]}}
@@ -68,7 +68,7 @@ class HistoryInferenceTests(policy_fixture.CPUChecks):
             self.assertEqual(value, float(expected[1][0]))
             profile = learned_agent.learned_agent_profile("history-fixture", artifacts, None,
                                                         source_revision="a" * 40, panel="candidate").data
-            self.assertEqual(profile["history"], 8)
+            self.assertEqual(profile["history"], 16)
             self.assertEqual(profile["model"], model_config.to_dict())
 
 
@@ -95,13 +95,13 @@ class HistoryIntegrationTests(policy_fixture.CPUChecks):
         parent = save_checkpoint(root / "parent-checkpoint", model, optimizer, step=0,
             progress={"completed_updates": 0, "presented_examples": 0},
             config_sha256=config_pin, provenance_sha256=provenance_pin)
-        config = {**parent_config, "arm": "history-8", "inputs": {**refs,
+        config = {**parent_config, "arm": "history-16", "inputs": {**refs,
             "parent_checkpoint": parent, "parent_config": continuation_fixture.reference(parent_config_path),
             "parent_provenance": continuation_fixture.reference(parent_provenance_path),
             **{name: prepared[name] for name in ("train_monitor", "epoch_validation", "history_training")}},
             "parameters": {"recipe": history_recipe.RECIPE, **history_recipe.DEFAULTS,
                 "stage_id": "history-integration", "round_updates": 2, "training_rows": 8,
-                "model": ModelConfig(blocks=1, channels=16, history_input=64, history=8).to_dict(),
+                "model": ModelConfig(blocks=1, channels=16, history_input=64, history=16).to_dict(),
                 "device": "cpu", "batch_size": 4, "recovery_updates": 2, "eval_batch_size": 2,
                 "checkpoint_reserve_seconds": 5,
                 "deadline_utc": (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()}}
@@ -194,7 +194,7 @@ class HistoryTrainingTests(policy_fixture.CPUChecks):
         old_model.load_state_dict(parent["model"])
         batch, _ = self.base_data.batch(0, 4, 20261129, full_batch=True)
         expected = old_model(batch)
-        for history in (0, 8, 32, 64):
+        for history in (0, 8, 16, 32, 64):
             with self.subTest(history=history):
                 result = self.initial("initial-" + str(history), history=history)
                 saved = self.payload(result["latest_checkpoint"])

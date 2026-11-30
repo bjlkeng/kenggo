@@ -94,7 +94,7 @@ def select_trial(trials):
         next(i for i, item in enumerate(TRIALS) if item["id"] == trial["id"])))
 
 
-def select_committed(trial, diagnostic, parent_step):
+def select_committed(trial, diagnostic, parent_step, *, stage_id=STAGE_ID):
     """Select saved measurements independently of a job's eventual exit status."""
     measured = {}
     for item in trial["training"]:
@@ -118,7 +118,7 @@ def select_committed(trial, diagnostic, parent_step):
                     or checkpoint["kind"] != "epoch" or checkpoint["config"] != stage.get("config")
                     or checkpoint["provenance"] != stage.get("provenance")
                     or config["arm"] != trial["id"] or config["parameters"]["recipe"] != RECIPE
-                    or config["parameters"]["stage_id"] != STAGE_ID
+                    or config["parameters"]["stage_id"] != stage_id
                     or config["parameters"]["model"].get("history_input") != 64
                     or config["parameters"]["model"].get("history") != trial["parameters"]["history"]
                     or config["inputs"]["epoch_validation"] != diagnostic

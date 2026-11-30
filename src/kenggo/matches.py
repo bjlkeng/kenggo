@@ -196,7 +196,7 @@ def make_schedule(*, arms, profiles, pairs, seed, purpose="validation", scope="s
 def validate_schedule(schedule, *, for_execution=False, release_sha256=None):
     if (not isinstance(schedule, dict) or schedule.get("version") != "match_schedule_v1"
             or schedule.get("purpose") not in ("validation", "confirmation", "final")
-            or schedule.get("scope") not in ("setup", "full")
+            or schedule.get("scope") not in ("setup", "full", "human_rank")
             or schedule.get("rules") != RULES or schedule.get("komi_halfpoints") != 13):
         raise ValueError("Invalid match schedule")
     MatchLimits(**schedule["limits"])
@@ -215,6 +215,27 @@ def validate_schedule(schedule, *, for_execution=False, release_sha256=None):
         raise ValueError("A full panel needs all three frozen opponent families")
     if schedule["scope"] == "setup" and families != {"weak"}:
         raise ValueError("Setup scope supports only the explicitly narrower weak panel")
+    if schedule["scope"] == "human_rank":
+        if (purpose != "validation" or families != {"katago_human"}
+                or len(candidates) != 1 or len(opponents) != 1 or schedule["control_arm"] is not None):
+            raise ValueError("Human-rank exploration requires one candidate and one validation Human SL profile")
+        candidate, opponent = candidates[0].data, opponents[0].data
+        if (candidate["family"] != "learned_population" or candidate.get("history") != 16
+                or candidate.get("panel") != "candidate"
+                or candidate.get("policy") != "learned_population_raw_v1"
+                or opponent.get("policy") != "katago_human_raw_v1"
+                or candidate.get("legality_history") != "full" or opponent.get("history") != "full"
+                or not isinstance(candidate.get("model"), dict)
+                or candidate["model"].get("history") != 16 or candidate["model"].get("history_input") != 64
+                or candidate["model"].get("rank_conditioned") is not True
+                or candidate.get("conditioning_rank") != opponent.get("conditioning_rank")
+                or candidate.get("conditioning_rank") not in tuple(f"{r}k" for r in range(12, 0, -1))
+                or candidate.get("human_rank") is not None or opponent.get("human_rank") is not None
+                or candidate.get("sampling") != "legal_policy_temperature_1"
+                or opponent.get("sampling") != "humanPolicy_temperature_1"
+                or candidate.get("pass") != "raw_policy" or opponent.get("pass") != "raw_humanPolicy"
+                or any(p.get("resignation") != "never" for p in (candidate, opponent))):
+            raise ValueError("Human-rank exploration requires matching kyu inputs and raw history-16 play")
     for profile in profiles.values():
         weight = profile.get("weight")
         expected_weight = 1 / len(families) / sum(p["family"] == profile["family"] for p in profiles.values())

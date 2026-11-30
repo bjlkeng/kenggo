@@ -49,7 +49,7 @@ class EncodingTests(unittest.TestCase):
         snapshot = game.snapshot
         self.assertEqual(game.pending_cap, "recurrence")
         baseline = encode(game)
-        for window in (0, 8, 32, 64):
+        for window in (0, 8, 16, 32, 64):
             inputs = encode(game, history=window)
             for name in ("board", "legal", "scalars", "scalar_valid"):
                 np.testing.assert_array_equal(inputs[name], baseline[name])

@@ -48,7 +48,7 @@ class HistoryModelTests(unittest.TestCase):
         raw = model_inputs()
         with torch.no_grad():
             expected = parent(raw)
-        for length in (0, 8, 32, 64):
+        for length in (0, 8, 16, 32, 64):
             with self.subTest(history=length):
                 model = PopulationModel(ModelConfig(blocks=1, channels=16, history_input=64, history=length)).eval()
                 state = model.state_dict()
@@ -64,14 +64,14 @@ class HistoryModelTests(unittest.TestCase):
         self.assertEqual(ModelConfig().to_dict(), {"blocks": 8, "channels": 128, "rank_conditioned": True})
 
     def test_older_valid_moves_are_invisible_but_recent_move_order_and_pass_matter(self):
-        model = PopulationModel(ModelConfig(blocks=1, channels=16, history_input=64, history=8)).eval()
+        model = PopulationModel(ModelConfig(blocks=1, channels=16, history_input=64, history=16)).eval()
         with torch.no_grad():
             model.history_stem.weight.normal_(0, 0.03)
             model.history_metadata.weight.normal_(0, 0.03)
         original = history_inputs()
         older = copy.deepcopy(original)
-        older["history_actions"][:, :-8] = PASS
-        older["history_colors"][:, :-8] *= -1
+        older["history_actions"][:, :-16] = PASS
+        older["history_colors"][:, :-16] *= -1
         with torch.no_grad():
             expected, actual = model(original), model(older)
         for first, second in zip(expected, actual):
@@ -79,7 +79,7 @@ class HistoryModelTests(unittest.TestCase):
         for change in ("order", "pass", "color"):
             modified = copy.deepcopy(original)
             if change == "order":
-                modified["history_actions"][:, -8:] = modified["history_actions"][:, -8:].flip(1)
+                modified["history_actions"][:, -16:] = modified["history_actions"][:, -16:].flip(1)
             elif change == "pass":
                 modified["history_actions"][:, -1] = PASS
             else:
@@ -125,7 +125,7 @@ class HistoryModelTests(unittest.TestCase):
             change(inputs)
             with self.subTest(change=change), self.assertRaises(ValueError):
                 model(inputs)
-        for config in ({"history_input": 8}, {"history": 8}, {"history_input": 64, "history": 16},
+        for config in ({"history_input": 8}, {"history": 8}, {"history_input": 64, "history": 17},
                        {"history_input": True}, {"history_input": 64, "history": True}):
             with self.subTest(config=config), self.assertRaises(ValueError):
                 ModelConfig(**config)

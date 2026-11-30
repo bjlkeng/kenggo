@@ -15,7 +15,7 @@ from kenggo.progressive_jobs import readiness as cuda_readiness
 from kenggo.tracking import validate_config
 
 
-def history_probe(device):
+def history_probe(device, *, window=64):
     import torch
     from kenggo.checkpoints import seed_all
     from kenggo.encoding import encode
@@ -32,7 +32,7 @@ def history_probe(device):
         game = game.play(game.position.to_play, action)
     raw = encode(game, history=64)
     inputs = {name: torch.from_numpy(value.copy()).unsqueeze(0).to(device) for name, value in raw.items()}
-    model = PopulationModel(ModelConfig(blocks=1, channels=16, history_input=64, history=64)).to(device)
+    model = PopulationModel(ModelConfig(blocks=1, channels=16, history_input=64, history=window)).to(device)
     logits, _ = model(inputs)
     torch.nn.functional.cross_entropy(logits, torch.tensor([PASS], device=device)).backward()
     if device == "cuda":
@@ -41,7 +41,7 @@ def history_probe(device):
         grad = getattr(model, name).weight.grad
         if grad is None or not torch.isfinite(grad).all() or not torch.count_nonzero(grad):
             raise ValueError("History features did not receive finite nonzero policy gradients")
-    return "deterministic synthetic history64 forward/backward; no fitting data"
+    return f"deterministic synthetic history{window} forward/backward; no fitting data"
 
 
 def readiness():

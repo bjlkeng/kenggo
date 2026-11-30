@@ -1,0 +1,125 @@
+<style>
+  #kenggo-input-flow { color: var(--foreground, CanvasText); font-family: var(--font-sans, system-ui); }
+  #kenggo-input-flow .inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  #kenggo-input-flow figure { margin: 0; min-width: 0; }
+  #kenggo-input-flow figcaption { margin-top: 8px; }
+  #kenggo-input-flow .drawing { width: 100%; height: 160px; display: block; }
+  #kenggo-input-flow .edge { stroke: var(--foreground, CanvasText); stroke-width: 1; fill: var(--background, Canvas); }
+  #kenggo-input-flow .grid { stroke: var(--border, GrayText); stroke-width: 0.7; fill: none; }
+  #kenggo-input-flow .own { fill: var(--chart-1, Highlight); stroke: var(--chart-1, Highlight); }
+  #kenggo-input-flow .other { fill: var(--background, Canvas); stroke: var(--chart-2, CanvasText); stroke-width: 2; }
+  #kenggo-input-flow .label { font-weight: 500; }
+  #kenggo-input-flow .small { color: var(--muted-foreground, GrayText); margin-top: 4px; }
+  #kenggo-input-flow .gather { width: 100%; height: 52px; display: block; }
+  #kenggo-input-flow .stage { text-align: center; margin: 8px 0; }
+  #kenggo-input-flow .link { display: block; margin: 8px auto; width: 24px; height: 32px; }
+  #kenggo-input-flow .outputs { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+  #kenggo-input-flow .blocks { display: flex; justify-content: center; gap: 5px; margin: 12px 0; }
+  #kenggo-input-flow .blocks span { height: 38px; width: 26px; background: color-mix(in srgb, var(--chart-1, Highlight) 18%, transparent); }
+  #kenggo-input-flow .example { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border, GrayText); }
+  #kenggo-input-flow .example-head { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  #kenggo-input-flow .slots { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; margin: 16px 0; }
+  #kenggo-input-flow .slot { text-align: center; padding: 8px 0; background: var(--secondary, ButtonFace); color: var(--secondary-foreground, ButtonText); }
+  #kenggo-input-flow .slot span { display: block; }
+  #kenggo-input-flow .slot[data-valid="true"] { background: color-mix(in srgb, var(--chart-1, Highlight) 15%, var(--background, Canvas)); color: var(--foreground, CanvasText); }
+  #kenggo-input-flow .slots small { color: var(--muted-foreground, GrayText); }
+  #kenggo-input-flow .legend { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0; }
+  #kenggo-input-flow p { margin: 4px 0; }
+  @media (max-width: 540px) {
+    #kenggo-input-flow .inputs { grid-template-columns: 1fr; gap: 20px; }
+    #kenggo-input-flow figure { display: grid; grid-template-columns: 136px 1fr; gap: 16px; align-items: center; }
+    #kenggo-input-flow .drawing { height: 130px; }
+    #kenggo-input-flow .gather { height: 32px; }
+    #kenggo-input-flow .gather .branch { display: none; }
+    #kenggo-input-flow .outputs { grid-template-columns: 1fr; gap: 16px; }
+    #kenggo-input-flow .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>
+<div id="kenggo-input-flow">
+  <div class="inputs">
+    <figure>
+      <svg class="drawing" viewBox="0 0 200 160" role="img" aria-label="Current board as three layers, plus the legal-move layer">
+        <defs>
+          <pattern id="kif-grid" width="14" height="14" patternUnits="userSpaceOnUse"><path class="grid" d="M14 0H0V14"/></pattern>
+          <marker id="kif-arrow" orient="auto" markerUnits="userSpaceOnUse" refX="8" refY="5" markerWidth="10" markerHeight="10"><path d="M1 1L8 5 1 9" fill="none" stroke="currentColor" stroke-width="1.5"/></marker>
+        </defs>
+        <g transform="matrix(.8 .176 -.36 .56 90 8)">
+          <rect class="edge" x="0" y="0" width="126" height="126"/><rect x="7" y="7" width="112" height="112" fill="url(#kif-grid)"/>
+          <rect class="edge" x="-8" y="16" width="126" height="126"/>
+          <rect class="edge" x="-16" y="32" width="126" height="126"/>
+          <rect class="edge" x="-24" y="48" width="126" height="126"/><rect x="-17" y="55" width="112" height="112" fill="url(#kif-grid)"/>
+          <circle class="own" cx="11" cy="83" r="5"/><circle class="own" cx="25" cy="97" r="5"/>
+          <circle class="other" cx="67" cy="111" r="5"/><circle class="other" cx="81" cy="125" r="5"/>
+        </g>
+      </svg>
+      <figcaption><div class="label">Board now + legal moves</div><div class="small">My stones · their stones · ko point · legal locations</div><div class="small">Legality uses the full game history.</div></figcaption>
+    </figure>
+    <figure>
+      <svg class="drawing" viewBox="0 0 200 160" role="img" aria-label="Sixteen ordered move-marker layers, with pass and validity flags">
+        <g transform="matrix(.8 .176 -.36 .56 90 14)">
+          <rect class="edge" x="0" y="0" width="116" height="110"/>
+          <circle class="other" cx="35" cy="35" r="6"/>
+          <rect class="edge" x="-9" y="24" width="116" height="110"/>
+          <circle class="own" cx="68" cy="55" r="6"/>
+          <rect class="edge" x="-18" y="48" width="116" height="110"/>
+          <rect x="-11" y="55" width="102" height="96" fill="url(#kif-grid)"/>
+          <circle class="other" cx="31" cy="83" r="6"/>
+        </g>
+      </svg>
+      <figcaption><div class="label">Last 16 individual moves</div><div class="small">One signed location marker per move, oldest → newest</div><div class="small">Pass flags + validity flags distinguish passes from padding.</div></figcaption>
+    </figure>
+    <figure>
+      <svg class="drawing" viewBox="0 0 200 160" role="img" aria-label="Rank inputs and masked game metadata">
+        <g transform="matrix(.85 .187 -.3825 .595 65 20)">
+          <path class="edge" d="M0 0H132V146H0Z"/>
+          <path class="grid" d="M10 34H122M10 62H122M10 90H122M10 118H122M85 10V136"/>
+          <path d="M12 18H70M12 48H61M12 76H72M12 104H52M12 132H65" stroke="var(--foreground, CanvasText)" stroke-width="3" fill="none"/>
+          <circle class="own" cx="103" cy="18" r="5"/><circle class="own" cx="103" cy="48" r="5"/>
+          <circle class="other" cx="103" cy="76" r="5"/><circle class="own" cx="103" cy="104" r="5"/>
+        </g>
+      </svg>
+      <figcaption><div class="label">Ranks + game information</div><div class="small">Player ranks, komi, captures, move number, available clock information</div><div class="small">Missing values have explicit masks.</div></figcaption>
+    </figure>
+  </div>
+  <svg class="gather" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+    <line class="branch" x1="16.7%" y1="4" x2="16.7%" y2="22"/><line class="branch" x1="83.3%" y1="4" x2="83.3%" y2="22"/>
+    <line class="branch" x1="16.7%" y1="22" x2="83.3%" y2="22"/><line x1="50%" y1="4" x2="50%" y2="98%" marker-end="url(#kif-arrow)"/>
+  </svg>
+  <div class="stage"><div class="label">Convert to 128 feature maps, then add</div><div class="small">Board filters + history filters + rank/game features</div></div>
+  <svg class="link" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="0" x2="12" y2="30" marker-end="url(#kif-arrow)"/></svg>
+  <div class="stage"><div class="blocks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="label">8 residual blocks refine the patterns</div><div class="small">Each block combines nearby features while retaining its input.</div></div>
+  <svg class="link" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="0" x2="12" y2="30" marker-end="url(#kif-arrow)"/></svg>
+  <div class="outputs">
+    <div><div class="label">Move policy: 361 locations + pass</div><div class="small">Illegal moves get zero probability. Raw play samples one legal move at temperature 1.</div></div>
+    <div><div class="label">Separate value output</div><div class="small">Recorded-outcome prediction. It does not choose moves in these raw-play games.</div></div>
+  </div>
+  <div class="example">
+    <div class="example-head"><span class="label">A four-move opening in 16 slots</span><label class="form-label">Perspective <select class="form-select" id="kif-mover"><option value="B">Black to move</option><option value="W">White to move (sign illustration)</option></select></label></div>
+    <div class="slots" id="kif-slots" aria-label="History slots, oldest first"></div>
+    <p id="kif-detail" aria-live="polite"></p>
+    <div class="small">The color toggle illustrates encoding signs; it does not change the rules or replay the position. Only prior moves enter these slots.</div>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('kenggo-input-flow');
+  const selector = root.querySelector('#kif-mover');
+  const slots = root.querySelector('#kif-slots');
+  const moves = [{color:'B', action:'D4'}, {color:'W', action:'Q16'}, {color:'B', action:'D16'}, {color:'W', action:'pass'}];
+  function draw() {
+    slots.replaceChildren();
+    for (let i=0; i<16; i++) {
+      const move = i>=12 ? moves[i-12] : null;
+      const slot = document.createElement('div'); slot.className='slot'; slot.dataset.valid=String(Boolean(move));
+      const lag = document.createElement('small'); lag.textContent='−'+(16-i);
+      const action = document.createElement('span'); action.textContent=move ? move.action : 'empty';
+      const flag = document.createElement('small');
+      const sign = move && move.color===selector.value ? '+1' : '−1';
+      flag.textContent=move ? sign+' · valid' : 'valid=0';
+      slot.append(lag, action, flag); slots.append(slot);
+    }
+    root.querySelector('#kif-detail').textContent=(selector.value==='B' ? 'Black' : 'White')+' perspective: +1 means my move; −1 means their move. The last pass has a signed pass flag and valid=1, with no board marker.';
+  }
+  selector.addEventListener('change', draw); draw();
+})();
+</script>

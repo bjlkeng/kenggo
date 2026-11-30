@@ -27,7 +27,7 @@ class ModelConfig:
         if type(self.rank_conditioned) is not bool:
             raise ValueError("Rank conditioning must be a boolean")
         if (type(self.history_input) is not int or self.history_input not in (0, 64)
-                or type(self.history) is not int or self.history not in (0, 8, 32, 64)
+                or type(self.history) is not int or self.history not in (0, 8, 16, 32, 64)
                 or self.history > self.history_input):
             raise ValueError("History requires a zero or 64-move input and a supported visible window")
 
