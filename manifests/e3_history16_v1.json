@@ -1,0 +1,4177 @@
+{
+  "schema": "e3_history16_completion_v1",
+  "bead": "kenggo-kv3.3",
+  "review_base": "9c42cd206170c09d3c337fa92b907b0b03460020",
+  "status": "Production and publication completed; independent completion verdict is recorded in Beads",
+  "production_source": {
+    "commit": "fc06053848eb90958e130c4da2eb0d7783fae3ed",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "production_tree": "8b684d4871a404e7ea22c7c6446ec9e33e0cba4b",
+  "protocol": {
+    "path": "/home/bojji/code/kenggo/plan/e3_history16_games_v1.md",
+    "sha256": "553bf6c155e44f530780f685409361b1fe4d22abc3c4bdcc0784a3a239766d69"
+  },
+  "config": {
+    "path": "/home/bojji/code/kenggo/configs/e3_history16_games_v1.json",
+    "sha256": "5db209997afea5b74f851847ee0eb5fee0440674e34b627e490677ace5830c02"
+  },
+  "allowance": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/allowance.json",
+    "sha256": "6cb0c78208b78496546c8ce2ab52d0fddd2a7ff57ec4fedb3ad99a4d266accb8"
+  },
+  "session": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/session.json",
+    "sha256": "b3d4b388b398e09e938ac919bc4cd4aa208b75e5a6fce887eaaceb91f4741d8a"
+  },
+  "launch_request": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/launch-request.json",
+    "sha256": "5ce5ce324a92e3367f1bebf3c9ae7b71ced041dc1161ab1a395b450e7057922e"
+  },
+  "launcher": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/launch-reviewed-history16.py",
+    "sha256": "b4e6693f316c514efb9397e1f527814da13c0d4499bf1e2b3dc58a1d490e512a"
+  },
+  "launch_command": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/launch-command.json",
+    "sha256": "d9c59c14ff8192ca0eca63990eab9e7be72ab1313ac8ee5f5f42584791e46bb7"
+  },
+  "prelaunch_review": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/review-pass2.json",
+    "sha256": "24e1aecc8970e16dfea94588d69cab0c91b512672d206871bd100c42e0a29b52"
+  },
+  "production_summary": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/summary.json",
+    "sha256": "0523ba320e250b93f69209fc9bc5f2e1c432481b1dc47ece88bc2ae0afeab4ba"
+  },
+  "selection": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/selection.json",
+    "sha256": "43a8f23dd4a2f0b368afd9244779a77df29bee1520463b7292170955353f9e28"
+  },
+  "selected_checkpoint": {
+    "config": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch11/config.json",
+      "sha256": "abf1dc278a2a1a8dd3558fd3e7f225d8cdb760a5cc4bedb4c25f69e348fd17b9"
+    },
+    "kind": "epoch",
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch11/worker/checkpoints/step-0000242195-1d746200be604b5e858a51155513fac8/manifest.json",
+    "provenance": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch11/provenance.json",
+      "sha256": "7cfe15e49d760ed31038abd7b78b89ed0ed6ebfe71652c7405ed15014db02852"
+    },
+    "sha256": "7fa95bf79673b71d285123015adc9beee2100b51994d29889f19ec5097d0f431",
+    "step": 242195
+  },
+  "selected_new_updates": 85943,
+  "completed_new_updates": 132821,
+  "selected_interval": 11,
+  "training": {
+    "history-16": {
+      "status": "stopped",
+      "training_rows": 3999997,
+      "completed_updates": 132821,
+      "presented_examples": 17001088,
+      "epoch_metrics": [
+        {
+          "epoch": 1,
+          "next_step": 7813,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951418,
+          "policy_loss": 1.7954108998089795,
+          "value_loss": 0.5031823446227051
+        },
+        {
+          "epoch": 2,
+          "next_step": 15626,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951796,
+          "policy_loss": 1.7486531266509442,
+          "value_loss": 0.5672338338760332
+        },
+        {
+          "epoch": 3,
+          "next_step": 23439,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951370,
+          "policy_loss": 1.7424516952344493,
+          "value_loss": 0.6117378497668284
+        },
+        {
+          "epoch": 4,
+          "next_step": 31252,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951487,
+          "policy_loss": 1.737052595922069,
+          "value_loss": 0.6514715455013377
+        },
+        {
+          "epoch": 5,
+          "next_step": 39065,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951622,
+          "policy_loss": 1.7008866433311207,
+          "value_loss": 0.626881763170148
+        },
+        {
+          "epoch": 6,
+          "next_step": 46878,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951700,
+          "policy_loss": 1.7041547812772257,
+          "value_loss": 0.6742761363649463
+        },
+        {
+          "epoch": 7,
+          "next_step": 54691,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951485,
+          "policy_loss": 1.7070698108865954,
+          "value_loss": 0.6850522155975886
+        },
+        {
+          "epoch": 8,
+          "next_step": 62504,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951269,
+          "policy_loss": 1.7026123945468612,
+          "value_loss": 0.6960282600342834
+        },
+        {
+          "epoch": 9,
+          "next_step": 70317,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951307,
+          "policy_loss": 1.6710969234083521,
+          "value_loss": 0.7043338632205166
+        },
+        {
+          "epoch": 10,
+          "next_step": 78130,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951846,
+          "policy_loss": 1.6751622658875662,
+          "value_loss": 0.7020206623867252
+        },
+        {
+          "epoch": 11,
+          "next_step": 85943,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951376,
+          "policy_loss": 1.6604793611873392,
+          "value_loss": 0.680134846919111
+        },
+        {
+          "epoch": 12,
+          "next_step": 93756,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951541,
+          "policy_loss": 1.6598206705554537,
+          "value_loss": 0.6747067526108184
+        },
+        {
+          "epoch": 13,
+          "next_step": 101569,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951620,
+          "policy_loss": 1.6269723563894303,
+          "value_loss": 0.6561286533972294
+        },
+        {
+          "epoch": 14,
+          "next_step": 109382,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951388,
+          "policy_loss": 1.6229869464318638,
+          "value_loss": 0.6515663636579616
+        },
+        {
+          "epoch": 15,
+          "next_step": 117195,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951582,
+          "policy_loss": 1.6220151493434303,
+          "value_loss": 0.6510012718119196
+        },
+        {
+          "epoch": 16,
+          "next_step": 125008,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951492,
+          "policy_loss": 1.6206539066594954,
+          "value_loss": 0.6425727360628626
+        },
+        {
+          "epoch": 17,
+          "next_step": 132821,
+          "updates": 7813,
+          "presented_examples": 1000064,
+          "policy_count": 1000064,
+          "value_count": 951690,
+          "policy_loss": 1.6088112979482692,
+          "value_loss": 0.6466568682192103
+        }
+      ],
+      "validation_metrics": [
+        {
+          "round": 0,
+          "sampler_step": 0,
+          "lifetime_updates": 156252,
+          "new_raw_best": true,
+          "meaningful_improvement": true,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.9934055813847518,
+            "top1": 0.4678632946309002,
+            "value_mse": 0.5286219982009668,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 2.2906861395248317,
+            "top1": 0.40954882387004354,
+            "value_mse": 1.1897599946893893,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 1,
+          "sampler_step": 7813,
+          "lifetime_updates": 164065,
+          "new_raw_best": true,
+          "meaningful_improvement": true,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.7647796361404924,
+            "top1": 0.5117833666576979,
+            "value_mse": 0.4812562215886412,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8615536039903577,
+            "top1": 0.49369647397151417,
+            "value_mse": 1.1370071821152719,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 2,
+          "sampler_step": 15626,
+          "lifetime_updates": 171878,
+          "new_raw_best": true,
+          "meaningful_improvement": true,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.7417639491721604,
+            "top1": 0.5168463400229208,
+            "value_mse": 0.5017221172824766,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8322488920509865,
+            "top1": 0.49912555690056887,
+            "value_mse": 1.1890161938574835,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 3,
+          "sampler_step": 23439,
+          "lifetime_updates": 179691,
+          "new_raw_best": true,
+          "meaningful_improvement": true,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.7312269023723712,
+            "top1": 0.5161787058394165,
+            "value_mse": 0.5480233025054175,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8217844776488648,
+            "top1": 0.5020357407513106,
+            "value_mse": 1.187913136759933,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 4,
+          "sampler_step": 31252,
+          "lifetime_updates": 187504,
+          "new_raw_best": true,
+          "meaningful_improvement": false,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.7228754199376506,
+            "top1": 0.5189371311181469,
+            "value_mse": 0.5276538150332541,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.820177346986501,
+            "top1": 0.5015095015168323,
+            "value_mse": 1.1572815637037988,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 5,
+          "sampler_step": 39065,
+          "lifetime_updates": 195317,
+          "new_raw_best": true,
+          "meaningful_improvement": true,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6983157925093155,
+            "top1": 0.5286686579511174,
+            "value_mse": 0.53753895015038,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8180962107878245,
+            "top1": 0.5020004145799841,
+            "value_mse": 1.1914246132255986,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 6,
+          "sampler_step": 46878,
+          "lifetime_updates": 203130,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.7057024013702364,
+            "top1": 0.5244428518599724,
+            "value_mse": 0.5200715078338909,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8228126511861718,
+            "top1": 0.5013596995617798,
+            "value_mse": 1.2041951806702,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 7,
+          "sampler_step": 54691,
+          "lifetime_updates": 210943,
+          "new_raw_best": true,
+          "meaningful_improvement": true,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6974386033417546,
+            "top1": 0.5260504299422535,
+            "value_mse": 0.5388191908768079,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8080211495933585,
+            "top1": 0.5038885423120087,
+            "value_mse": 1.1990861086575102,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 8,
+          "sampler_step": 62504,
+          "lifetime_updates": 218756,
+          "new_raw_best": true,
+          "meaningful_improvement": true,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.692565605637396,
+            "top1": 0.5267659650785287,
+            "value_mse": 0.555887829934042,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8020643406558974,
+            "top1": 0.5056283443717304,
+            "value_mse": 1.1781493200599078,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 9,
+          "sampler_step": 70317,
+          "lifetime_updates": 226569,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 0.0003,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6844609575024247,
+            "top1": 0.5258803019455717,
+            "value_mse": 0.608817974998934,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8118863616483825,
+            "top1": 0.5031692219780644,
+            "value_mse": 1.2668295489957784,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 10,
+          "sampler_step": 78130,
+          "lifetime_updates": 234382,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 0.0003,
+          "learning_rate_next": 8.999999999999999e-05,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.671692526242747,
+            "top1": 0.5282341963591454,
+            "value_mse": 0.5994882145041641,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8078935554343007,
+            "top1": 0.5046480747387123,
+            "value_mse": 1.2145810760858529,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 11,
+          "sampler_step": 85943,
+          "lifetime_updates": 242195,
+          "new_raw_best": true,
+          "meaningful_improvement": true,
+          "learning_rate_used": 8.999999999999999e-05,
+          "learning_rate_next": 8.999999999999999e-05,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6489732341771026,
+            "top1": 0.5355724922608126,
+            "value_mse": 0.5422911216864281,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.7980360870305567,
+            "top1": 0.5066102962167249,
+            "value_mse": 1.2118979820435773,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 12,
+          "sampler_step": 93756,
+          "lifetime_updates": 250008,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 8.999999999999999e-05,
+          "learning_rate_next": 8.999999999999999e-05,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6439732744185942,
+            "top1": 0.539261514194525,
+            "value_mse": 0.5456647444192894,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.7983146479886793,
+            "top1": 0.507092744712838,
+            "value_mse": 1.2366341198982589,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 13,
+          "sampler_step": 101569,
+          "lifetime_updates": 257821,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 8.999999999999999e-05,
+          "learning_rate_next": 2.6999999999999996e-05,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6387988817823018,
+            "top1": 0.5397794822994899,
+            "value_mse": 0.5299276768411466,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8073180189043843,
+            "top1": 0.505919322537406,
+            "value_mse": 1.219849242933692,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 14,
+          "sampler_step": 109382,
+          "lifetime_updates": 265634,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 2.6999999999999996e-05,
+          "learning_rate_next": 2.6999999999999996e-05,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6359531463583896,
+            "top1": 0.5384096266243273,
+            "value_mse": 0.513711075244639,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8042821425583606,
+            "top1": 0.5057886908667264,
+            "value_mse": 1.2400856957763473,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 15,
+          "sampler_step": 117195,
+          "lifetime_updates": 273447,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 2.6999999999999996e-05,
+          "learning_rate_next": 8.099999999999999e-06,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6306151897720707,
+            "top1": 0.5421096371951707,
+            "value_mse": 0.510365057608666,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8035006821029833,
+            "top1": 0.5063623156916944,
+            "value_mse": 1.2313605024510204,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 16,
+          "sampler_step": 125008,
+          "lifetime_updates": 281260,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 8.099999999999999e-06,
+          "learning_rate_next": 8.099999999999999e-06,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6301365918034996,
+            "top1": 0.5420494086093661,
+            "value_mse": 0.5189532777573426,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8033527488031216,
+            "top1": 0.5061275903339009,
+            "value_mse": 1.2327528687724358,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        },
+        {
+          "round": 17,
+          "sampler_step": 132821,
+          "lifetime_updates": 289073,
+          "new_raw_best": false,
+          "meaningful_improvement": false,
+          "learning_rate_used": 8.099999999999999e-06,
+          "learning_rate_next": 2.4299999999999996e-06,
+          "value_loss_weight": 0.0,
+          "training_monitor": {
+            "nll": 1.6294592295036348,
+            "top1": 0.5427209301667479,
+            "value_mse": 0.5101460164772127,
+            "rows": 11147,
+            "policy_count": 11147,
+            "value_count": 10883,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7",
+            "excluded_rank_rows": 126,
+            "evaluated_rows": 11273,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          },
+          "validation": {
+            "nll": 1.8058554762069754,
+            "top1": 0.505787139387792,
+            "value_mse": 1.2379205542420688,
+            "rows": 124851,
+            "policy_count": 124851,
+            "value_count": 119769,
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "diagnostic_sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2",
+            "excluded_rank_rows": 1147,
+            "evaluated_rows": 125998,
+            "weighting": "equal ranks, equal game sides within rank, equal valid moves within side"
+          }
+        }
+      ],
+      "training_window": "training interval",
+      "final_checkpoint": {
+        "config": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch11/config.json",
+          "sha256": "abf1dc278a2a1a8dd3558fd3e7f225d8cdb760a5cc4bedb4c25f69e348fd17b9"
+        },
+        "kind": "epoch",
+        "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch11/worker/checkpoints/step-0000242195-1d746200be604b5e858a51155513fac8/manifest.json",
+        "provenance": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch11/provenance.json",
+          "sha256": "7cfe15e49d760ed31038abd7b78b89ed0ed6ebfe71652c7405ed15014db02852"
+        },
+        "sha256": "7fa95bf79673b71d285123015adc9beee2100b51994d29889f19ec5097d0f431",
+        "step": 242195
+      },
+      "selected_sampler_step": 85943,
+      "selected_round": 11,
+      "selected_lifetime_updates": 242195
+    }
+  },
+  "assessments": {
+    "history-16": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/assessment-history-16/worker/summary.json",
+      "sha256": "39a2048180bd89f446756c02177e531a39a2277a1ca16d105718d875efa7e5a2"
+    }
+  },
+  "fixed_development_metrics": {
+    "population_development_komi1": {
+      "history-16": {
+        "metrics": {
+          "aggregate_ranks": [
+            "15k",
+            "14k",
+            "13k",
+            "12k",
+            "11k",
+            "10k",
+            "9k",
+            "8k",
+            "7k",
+            "6k",
+            "5k",
+            "4k",
+            "3k",
+            "2k",
+            "1k",
+            "1d"
+          ],
+          "expected_outputs": 31784,
+          "overall": {
+            "metrics": {
+              "nll": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 1.8181227340143868
+                },
+                "counts": {
+                  "accounts": 144,
+                  "game_sides": 284,
+                  "games": 142,
+                  "insufficient": false,
+                  "mover_accounts": 144,
+                  "moves": 31784
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              },
+              "top1": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 0.507172302629615
+                },
+                "counts": {
+                  "accounts": 144,
+                  "game_sides": 284,
+                  "games": 142,
+                  "insufficient": false,
+                  "mover_accounts": 144,
+                  "moves": 31784
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              },
+              "value_mse": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 1.2349534441578298
+                },
+                "counts": {
+                  "accounts": 136,
+                  "game_sides": 270,
+                  "games": 135,
+                  "insufficient": false,
+                  "mover_accounts": 136,
+                  "moves": 30234
+                },
+                "masked_moves": 1550,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              }
+            }
+          },
+          "review_scope": {
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "expected_outputs": 27558,
+            "overall": {
+              "metrics": {
+                "nll": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.8176800737227272
+                  },
+                  "counts": {
+                    "accounts": 138,
+                    "game_sides": 248,
+                    "games": 131,
+                    "insufficient": false,
+                    "mover_accounts": 137,
+                    "moves": 27558
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.745338460100264,
+                      1.8900216873451905
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "top1": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 0.5061547524507346
+                  },
+                  "counts": {
+                    "accounts": 138,
+                    "game_sides": 248,
+                    "games": 131,
+                    "insufficient": false,
+                    "mover_accounts": 137,
+                    "moves": 27558
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      0.4947694464013385,
+                      0.5175400585001306
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "value_mse": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.2456780106449021
+                  },
+                  "counts": {
+                    "accounts": 131,
+                    "game_sides": 236,
+                    "games": 125,
+                    "insufficient": false,
+                    "mover_accounts": 130,
+                    "moves": 26292
+                  },
+                  "masked_moves": 1266,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.125977158163361,
+                      1.3653788631264432
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                }
+              }
+            },
+            "excluded_rows": 4226
+          }
+        },
+        "rows": 31784,
+        "evidence": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/assessment-history-16/worker/population_development_komi1.json",
+          "sha256": "22ffb48cf46528e9c1447095b4b807b298afd1ace58e0367dc948394f2a186ce"
+        }
+      }
+    },
+    "population_development_komi13": {
+      "history-16": {
+        "metrics": {
+          "aggregate_ranks": [
+            "15k",
+            "14k",
+            "13k",
+            "12k",
+            "11k",
+            "10k",
+            "9k",
+            "8k",
+            "7k",
+            "6k",
+            "5k",
+            "4k",
+            "3k",
+            "2k",
+            "1k",
+            "1d"
+          ],
+          "expected_outputs": 31233,
+          "overall": {
+            "metrics": {
+              "nll": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 168,
+                  "game_sides": 272,
+                  "games": 136,
+                  "insufficient": false,
+                  "mover_accounts": 168,
+                  "moves": 31233
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              },
+              "top1": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 168,
+                  "game_sides": 272,
+                  "games": 136,
+                  "insufficient": false,
+                  "mover_accounts": 168,
+                  "moves": 31233
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              },
+              "value_mse": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 162,
+                  "game_sides": 260,
+                  "games": 130,
+                  "insufficient": false,
+                  "mover_accounts": 162,
+                  "moves": 30081
+                },
+                "masked_moves": 1152,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              }
+            }
+          },
+          "review_scope": {
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "expected_outputs": 29119,
+            "overall": {
+              "metrics": {
+                "nll": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.8138013961553752
+                  },
+                  "counts": {
+                    "accounts": 162,
+                    "game_sides": 255,
+                    "games": 130,
+                    "insufficient": false,
+                    "mover_accounts": 160,
+                    "moves": 29119
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.7587645650393522,
+                      1.8688382272713981
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "top1": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 0.5014470505802486
+                  },
+                  "counts": {
+                    "accounts": 162,
+                    "game_sides": 255,
+                    "games": 130,
+                    "insufficient": false,
+                    "mover_accounts": 160,
+                    "moves": 29119
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      0.4886774987297473,
+                      0.51421660243075
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "value_mse": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.1211546616461812
+                  },
+                  "counts": {
+                    "accounts": 156,
+                    "game_sides": 244,
+                    "games": 124,
+                    "insufficient": false,
+                    "mover_accounts": 154,
+                    "moves": 28089
+                  },
+                  "masked_moves": 1030,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.008526830890566,
+                      1.2337824924017964
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                }
+              }
+            },
+            "excluded_rows": 2114
+          }
+        },
+        "rows": 31233,
+        "evidence": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/assessment-history-16/worker/population_development_komi13.json",
+          "sha256": "0dfdc246c78b194c36e24a5aaab23d1569baf839d95a7ac800bfb2d0d77de7dd"
+        }
+      }
+    },
+    "validation_development_komi1": {
+      "history-16": {
+        "metrics": {
+          "aggregate_ranks": [
+            "15k",
+            "14k",
+            "13k",
+            "12k",
+            "11k",
+            "10k",
+            "9k",
+            "8k",
+            "7k",
+            "6k",
+            "5k",
+            "4k",
+            "3k",
+            "2k",
+            "1k",
+            "1d"
+          ],
+          "expected_outputs": 29484,
+          "overall": {
+            "metrics": {
+              "nll": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 167,
+                  "game_sides": 268,
+                  "games": 134,
+                  "insufficient": false,
+                  "mover_accounts": 167,
+                  "moves": 29484
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              },
+              "top1": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 167,
+                  "game_sides": 268,
+                  "games": 134,
+                  "insufficient": false,
+                  "mover_accounts": 167,
+                  "moves": 29484
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              },
+              "value_mse": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 158,
+                  "game_sides": 248,
+                  "games": 124,
+                  "insufficient": false,
+                  "mover_accounts": 158,
+                  "moves": 28225
+                },
+                "masked_moves": 1259,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              }
+            }
+          },
+          "review_scope": {
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "expected_outputs": 27646,
+            "overall": {
+              "metrics": {
+                "nll": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.822676827719442
+                  },
+                  "counts": {
+                    "accounts": 167,
+                    "game_sides": 252,
+                    "games": 134,
+                    "insufficient": false,
+                    "mover_accounts": 162,
+                    "moves": 27646
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.7662309724334688,
+                      1.8791226830054153
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "top1": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 0.5025427074690799
+                  },
+                  "counts": {
+                    "accounts": 167,
+                    "game_sides": 252,
+                    "games": 134,
+                    "insufficient": false,
+                    "mover_accounts": 162,
+                    "moves": 27646
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      0.4911298958314269,
+                      0.513955519106733
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "value_mse": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.144603121653608
+                  },
+                  "counts": {
+                    "accounts": 158,
+                    "game_sides": 232,
+                    "games": 124,
+                    "insufficient": false,
+                    "mover_accounts": 153,
+                    "moves": 26387
+                  },
+                  "masked_moves": 1259,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.0330926196039643,
+                      1.2561136237032515
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                }
+              }
+            },
+            "excluded_rows": 1838
+          }
+        },
+        "rows": 29484,
+        "evidence": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/assessment-history-16/worker/validation_development_komi1.json",
+          "sha256": "80389a3e9e76239f990993b591739f635a4edd679f75b8d1966b099a9780b880"
+        }
+      }
+    },
+    "validation_development_komi13": {
+      "history-16": {
+        "metrics": {
+          "aggregate_ranks": [
+            "15k",
+            "14k",
+            "13k",
+            "12k",
+            "11k",
+            "10k",
+            "9k",
+            "8k",
+            "7k",
+            "6k",
+            "5k",
+            "4k",
+            "3k",
+            "2k",
+            "1k",
+            "1d"
+          ],
+          "expected_outputs": 27949,
+          "overall": {
+            "metrics": {
+              "nll": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 1.8524275929611886
+                },
+                "counts": {
+                  "accounts": 162,
+                  "game_sides": 254,
+                  "games": 127,
+                  "insufficient": false,
+                  "mover_accounts": 162,
+                  "moves": 27949
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              },
+              "top1": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 0.5007102545588902
+                },
+                "counts": {
+                  "accounts": 162,
+                  "game_sides": 254,
+                  "games": 127,
+                  "insufficient": false,
+                  "mover_accounts": 162,
+                  "moves": 27949
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              },
+              "value_mse": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 1.0956143114005727
+                },
+                "counts": {
+                  "accounts": 158,
+                  "game_sides": 240,
+                  "games": 120,
+                  "insufficient": false,
+                  "mover_accounts": 158,
+                  "moves": 26831
+                },
+                "masked_moves": 1118,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              }
+            }
+          },
+          "review_scope": {
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "expected_outputs": 27268,
+            "overall": {
+              "metrics": {
+                "nll": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.8098332490303175
+                  },
+                  "counts": {
+                    "accounts": 161,
+                    "game_sides": 248,
+                    "games": 125,
+                    "insufficient": false,
+                    "mover_accounts": 159,
+                    "moves": 27268
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.7581936830025615,
+                      1.8614728150580735
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "top1": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 0.5076896091586455
+                  },
+                  "counts": {
+                    "accounts": 161,
+                    "game_sides": 248,
+                    "games": 125,
+                    "insufficient": false,
+                    "mover_accounts": 159,
+                    "moves": 27268
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      0.4971995803902817,
+                      0.5181796379270093
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "value_mse": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.2166947561386554
+                  },
+                  "counts": {
+                    "accounts": 157,
+                    "game_sides": 234,
+                    "games": 118,
+                    "insufficient": false,
+                    "mover_accounts": 155,
+                    "moves": 26150
+                  },
+                  "masked_moves": 1118,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.095562647872427,
+                      1.3378268644048839
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                }
+              }
+            },
+            "excluded_rows": 681
+          }
+        },
+        "rows": 27949,
+        "evidence": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/assessment-history-16/worker/validation_development_komi13.json",
+          "sha256": "9f1bec1b5851020f458dc4b45e3489801def66debb9adbc89e6310f44c0c95d4"
+        }
+      }
+    }
+  },
+  "games_sample": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/games-sample/worker/summary.json",
+    "sha256": "9d1f3a6f2d8213ebe62cad664e7a56e831032d02bae30528eccf9be560253942"
+  },
+  "games_probe": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/games-probe/worker/summary.json",
+    "sha256": "81c377b0b84ad41390dc42391a46e7c0833b6481c6dff0cff469f529058b9740"
+  },
+  "sample_decision": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/sample-decision.json",
+    "sha256": "9e36bc72073490c7826eb4948f3142f6455666a54327eec648d58b6b7ed84092"
+  },
+  "sample_requests": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/sample-requests.json",
+    "sha256": "9653c686aa429f3f068111d5bf3f6455f22dc42a80a7a0a6ff3f4df21fc98021"
+  },
+  "probe_requests": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/probe-requests.json",
+    "sha256": "1d3241bf9e246d4b8ebf86a5b1e3b89f4080b2fde3ceba6ec0b46564a6d141c6"
+  },
+  "publication": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/review-v3.html",
+    "sha256": "38ee06f5049ff1880600b9a7ba4895a882bee9d0908cd4e24654b3a9464f7eaa"
+  },
+  "publication_manifest": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/review-v3.manifest.json",
+    "sha256": "2f48985457952399f034dd3af6bbf4cbd8e0cb55bdff4a8533419dd1736e41f6"
+  },
+  "inline_examples": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/inline-v1.html",
+    "sha256": "124112dad1efd8acae426b1cfcea15a3f41a22cc43045933940ef6b9505ac4d5"
+  },
+  "inline_document": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/inline-document-v1.html",
+    "sha256": "ea9b88220ff7992b944f04a57db6925836d1a9ab3cf14d93ee75a6ac75b1cae2"
+  },
+  "inline_manifest": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/inline-v1.manifest.json",
+    "sha256": "2624bddc19b29c8750720ca6fd99095971e5c14c12ef38e1ea37ea96908e5606"
+  },
+  "input_diagram": {
+    "path": "/home/bojji/code/kenggo/docs/model_inputs.html",
+    "sha256": "c4429f1a4ea40ead9f042e6883954bd10d8e37c0f66488d0f249ba45a4915930"
+  },
+  "rank_results": {
+    "12k": {
+      "statistics": {
+        "by_color": {
+          "B": {
+            "counts": {
+              "D": 0,
+              "L": 83,
+              "N": 100,
+              "U": 3,
+              "W": 14,
+              "missing": 0
+            },
+            "reasons": {
+              "judgment_cpu_budget": 3,
+              "winner_stable_empirical_cleanup": 97
+            },
+            "resolved_score": 0.1443298969072165,
+            "score_bounds": [
+              0.14,
+              0.17
+            ]
+          },
+          "W": {
+            "counts": {
+              "D": 0,
+              "L": 70,
+              "N": 100,
+              "U": 2,
+              "W": 28,
+              "missing": 0
+            },
+            "reasons": {
+              "judgment_cpu_budget": 2,
+              "winner_stable_empirical_cleanup": 98
+            },
+            "resolved_score": 0.28571428571428575,
+            "score_bounds": [
+              0.28,
+              0.30000000000000004
+            ]
+          }
+        },
+        "by_family": {
+          "katago_human": {
+            "counts": {
+              "D": 0,
+              "L": 153,
+              "N": 200,
+              "U": 5,
+              "W": 42,
+              "missing": 0
+            },
+            "reasons": {
+              "judgment_cpu_budget": 5,
+              "winner_stable_empirical_cleanup": 195
+            },
+            "resolved_score": 0.21538461538461537,
+            "score_bounds": [
+              0.21,
+              0.235
+            ]
+          }
+        },
+        "by_profile": {
+          "human-sl-12k": {
+            "counts": {
+              "D": 0,
+              "L": 153,
+              "N": 200,
+              "U": 5,
+              "W": 42,
+              "missing": 0
+            },
+            "reasons": {
+              "judgment_cpu_budget": 5,
+              "winner_stable_empirical_cleanup": 195
+            },
+            "resolved_score": 0.21538461538461537,
+            "score_bounds": [
+              0.21,
+              0.235
+            ]
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 153,
+          "N": 200,
+          "U": 5,
+          "W": 42,
+          "missing": 0
+        },
+        "interval": [
+          0.155,
+          0.295
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "reasons": {
+          "judgment_cpu_budget": 5,
+          "winner_stable_empirical_cleanup": 195
+        },
+        "resolved_score": 0.21538461538461537,
+        "score_bounds": [
+          0.21,
+          0.235
+        ]
+      },
+      "examples": {
+        "W": "s00000006",
+        "L": "s00000000",
+        "U": "s00000050"
+      },
+      "lengths": {
+        "min": 185,
+        "median": 278.0,
+        "max": 452
+      },
+      "latency": {
+        "candidate": {
+          "decisions": 27915,
+          "median_seconds": 0.1365737768355757,
+          "p95_seconds": 0.20590248401276767,
+          "network_calls": {
+            "known": 27915,
+            "unrecorded_decisions": 0
+          }
+        },
+        "opponent": {
+          "decisions": 27924,
+          "median_seconds": 0.3868464339757338,
+          "p95_seconds": 0.46956736617721617,
+          "network_calls": {
+            "known": 0,
+            "unrecorded_decisions": 27924
+          }
+        }
+      },
+      "referee_network_calls": {
+        "known": 10095,
+        "unrecorded_games": 5
+      },
+      "outcome_kinds": {
+        "empirical_score": 195,
+        "unresolved": 5
+      },
+      "parity": {
+        "band": [
+          0.4,
+          0.6
+        ],
+        "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+        "interval95_contains_half": false,
+        "interval95_inside_band": false
+      }
+    },
+    "9k": {
+      "statistics": {
+        "by_color": {
+          "B": {
+            "counts": {
+              "D": 0,
+              "L": 82,
+              "N": 100,
+              "U": 4,
+              "W": 14,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 1,
+              "judgment_cpu_budget": 3,
+              "winner_stable_empirical_cleanup": 96
+            },
+            "resolved_score": 0.14583333333333334,
+            "score_bounds": [
+              0.14,
+              0.18000000000000002
+            ]
+          },
+          "W": {
+            "counts": {
+              "D": 0,
+              "L": 85,
+              "N": 100,
+              "U": 2,
+              "W": 13,
+              "missing": 0
+            },
+            "reasons": {
+              "judgment_cpu_budget": 2,
+              "winner_stable_empirical_cleanup": 98
+            },
+            "resolved_score": 0.1326530612244898,
+            "score_bounds": [
+              0.13,
+              0.15
+            ]
+          }
+        },
+        "by_family": {
+          "katago_human": {
+            "counts": {
+              "D": 0,
+              "L": 167,
+              "N": 200,
+              "U": 6,
+              "W": 27,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 1,
+              "judgment_cpu_budget": 5,
+              "winner_stable_empirical_cleanup": 194
+            },
+            "resolved_score": 0.13917525773195877,
+            "score_bounds": [
+              0.135,
+              0.165
+            ]
+          }
+        },
+        "by_profile": {
+          "human-sl-9k": {
+            "counts": {
+              "D": 0,
+              "L": 167,
+              "N": 200,
+              "U": 6,
+              "W": 27,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 1,
+              "judgment_cpu_budget": 5,
+              "winner_stable_empirical_cleanup": 194
+            },
+            "resolved_score": 0.13917525773195877,
+            "score_bounds": [
+              0.135,
+              0.165
+            ]
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 167,
+          "N": 200,
+          "U": 6,
+          "W": 27,
+          "missing": 0
+        },
+        "interval": [
+          0.09,
+          0.215
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "reasons": {
+          "cleanup_move_budget_exhausted": 1,
+          "judgment_cpu_budget": 5,
+          "winner_stable_empirical_cleanup": 194
+        },
+        "resolved_score": 0.13917525773195877,
+        "score_bounds": [
+          0.135,
+          0.165
+        ]
+      },
+      "examples": {
+        "W": "s00000008",
+        "L": "s00000000",
+        "U": "s00000027"
+      },
+      "lengths": {
+        "min": 155,
+        "median": 280.0,
+        "max": 520
+      },
+      "latency": {
+        "candidate": {
+          "decisions": 28405,
+          "median_seconds": 0.13771822000853717,
+          "p95_seconds": 0.2088405080139637,
+          "network_calls": {
+            "known": 28405,
+            "unrecorded_decisions": 0
+          }
+        },
+        "opponent": {
+          "decisions": 28413,
+          "median_seconds": 0.3873037490993738,
+          "p95_seconds": 0.471052706008777,
+          "network_calls": {
+            "known": 0,
+            "unrecorded_decisions": 28413
+          }
+        }
+      },
+      "referee_network_calls": {
+        "known": 11157,
+        "unrecorded_games": 5
+      },
+      "outcome_kinds": {
+        "empirical_score": 194,
+        "unresolved": 6
+      },
+      "parity": {
+        "band": [
+          0.4,
+          0.6
+        ],
+        "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+        "interval95_contains_half": false,
+        "interval95_inside_band": false
+      }
+    },
+    "6k": {
+      "statistics": {
+        "by_color": {
+          "B": {
+            "counts": {
+              "D": 0,
+              "L": 86,
+              "N": 100,
+              "U": 11,
+              "W": 3,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 3,
+              "judgment_cpu_budget": 8,
+              "winner_stable_empirical_cleanup": 89
+            },
+            "resolved_score": 0.033707865168539325,
+            "score_bounds": [
+              0.03,
+              0.14
+            ]
+          },
+          "W": {
+            "counts": {
+              "D": 0,
+              "L": 87,
+              "N": 100,
+              "U": 7,
+              "W": 6,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 1,
+              "judgment_cpu_budget": 6,
+              "winner_stable_empirical_cleanup": 93
+            },
+            "resolved_score": 0.06451612903225806,
+            "score_bounds": [
+              0.06,
+              0.13
+            ]
+          }
+        },
+        "by_family": {
+          "katago_human": {
+            "counts": {
+              "D": 0,
+              "L": 173,
+              "N": 200,
+              "U": 18,
+              "W": 9,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 4,
+              "judgment_cpu_budget": 14,
+              "winner_stable_empirical_cleanup": 182
+            },
+            "resolved_score": 0.04945054945054945,
+            "score_bounds": [
+              0.045,
+              0.135
+            ]
+          }
+        },
+        "by_profile": {
+          "human-sl-6k": {
+            "counts": {
+              "D": 0,
+              "L": 173,
+              "N": 200,
+              "U": 18,
+              "W": 9,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 4,
+              "judgment_cpu_budget": 14,
+              "winner_stable_empirical_cleanup": 182
+            },
+            "resolved_score": 0.04945054945054945,
+            "score_bounds": [
+              0.045,
+              0.135
+            ]
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 173,
+          "N": 200,
+          "U": 18,
+          "W": 9,
+          "missing": 0
+        },
+        "interval": [
+          0.02,
+          0.18
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "reasons": {
+          "cleanup_move_budget_exhausted": 4,
+          "judgment_cpu_budget": 14,
+          "winner_stable_empirical_cleanup": 182
+        },
+        "resolved_score": 0.04945054945054945,
+        "score_bounds": [
+          0.045,
+          0.135
+        ]
+      },
+      "examples": {
+        "W": "s00000043",
+        "L": "s00000000",
+        "U": "s00000012"
+      },
+      "lengths": {
+        "min": 206,
+        "median": 294.5,
+        "max": 458
+      },
+      "latency": {
+        "candidate": {
+          "decisions": 29939,
+          "median_seconds": 0.13961767801083624,
+          "p95_seconds": 0.21080460911616683,
+          "network_calls": {
+            "known": 29939,
+            "unrecorded_decisions": 0
+          }
+        },
+        "opponent": {
+          "decisions": 29956,
+          "median_seconds": 0.384555512922816,
+          "p95_seconds": 0.4726005408447236,
+          "network_calls": {
+            "known": 0,
+            "unrecorded_decisions": 29956
+          }
+        }
+      },
+      "referee_network_calls": {
+        "known": 12412,
+        "unrecorded_games": 14
+      },
+      "outcome_kinds": {
+        "empirical_score": 182,
+        "unresolved": 18
+      },
+      "parity": {
+        "band": [
+          0.4,
+          0.6
+        ],
+        "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+        "interval95_contains_half": false,
+        "interval95_inside_band": false
+      }
+    },
+    "3k": {
+      "statistics": {
+        "by_color": {
+          "B": {
+            "counts": {
+              "D": 0,
+              "L": 70,
+              "N": 100,
+              "U": 30,
+              "W": 0,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 10,
+              "judgment_cpu_budget": 20,
+              "winner_stable_empirical_cleanup": 70
+            },
+            "resolved_score": 0.0,
+            "score_bounds": [
+              0.0,
+              0.3
+            ]
+          },
+          "W": {
+            "counts": {
+              "D": 0,
+              "L": 75,
+              "N": 100,
+              "U": 24,
+              "W": 1,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 5,
+              "judgment_cpu_budget": 19,
+              "winner_stable_empirical_cleanup": 76
+            },
+            "resolved_score": 0.013157894736842105,
+            "score_bounds": [
+              0.01,
+              0.25
+            ]
+          }
+        },
+        "by_family": {
+          "katago_human": {
+            "counts": {
+              "D": 0,
+              "L": 145,
+              "N": 200,
+              "U": 54,
+              "W": 1,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 15,
+              "judgment_cpu_budget": 39,
+              "winner_stable_empirical_cleanup": 146
+            },
+            "resolved_score": 0.006849315068493151,
+            "score_bounds": [
+              0.005,
+              0.275
+            ]
+          }
+        },
+        "by_profile": {
+          "human-sl-3k": {
+            "counts": {
+              "D": 0,
+              "L": 145,
+              "N": 200,
+              "U": 54,
+              "W": 1,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 15,
+              "judgment_cpu_budget": 39,
+              "winner_stable_empirical_cleanup": 146
+            },
+            "resolved_score": 0.006849315068493151,
+            "score_bounds": [
+              0.005,
+              0.275
+            ]
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 145,
+          "N": 200,
+          "U": 54,
+          "W": 1,
+          "missing": 0
+        },
+        "interval": [
+          0,
+          0.34
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "reasons": {
+          "cleanup_move_budget_exhausted": 15,
+          "judgment_cpu_budget": 39,
+          "winner_stable_empirical_cleanup": 146
+        },
+        "resolved_score": 0.006849315068493151,
+        "score_bounds": [
+          0.005,
+          0.275
+        ]
+      },
+      "examples": {
+        "W": "s00000194",
+        "L": "s00000000",
+        "U": "s00000020"
+      },
+      "lengths": {
+        "min": 200,
+        "median": 301.0,
+        "max": 463
+      },
+      "latency": {
+        "candidate": {
+          "decisions": 30106,
+          "median_seconds": 0.1357946590287611,
+          "p95_seconds": 0.20454188506118953,
+          "network_calls": {
+            "known": 30106,
+            "unrecorded_decisions": 0
+          }
+        },
+        "opponent": {
+          "decisions": 30118,
+          "median_seconds": 0.37932140508200973,
+          "p95_seconds": 0.46493161120451987,
+          "network_calls": {
+            "known": 0,
+            "unrecorded_decisions": 30118
+          }
+        }
+      },
+      "referee_network_calls": {
+        "known": 12314,
+        "unrecorded_games": 39
+      },
+      "outcome_kinds": {
+        "empirical_score": 146,
+        "unresolved": 54
+      },
+      "parity": {
+        "band": [
+          0.4,
+          0.6
+        ],
+        "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+        "interval95_contains_half": false,
+        "interval95_inside_band": false
+      }
+    },
+    "1k": {
+      "statistics": {
+        "by_color": {
+          "B": {
+            "counts": {
+              "D": 0,
+              "L": 55,
+              "N": 100,
+              "U": 45,
+              "W": 0,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 17,
+              "judgment_cpu_budget": 28,
+              "winner_stable_empirical_cleanup": 55
+            },
+            "resolved_score": 0.0,
+            "score_bounds": [
+              0.0,
+              0.45
+            ]
+          },
+          "W": {
+            "counts": {
+              "D": 0,
+              "L": 55,
+              "N": 100,
+              "U": 45,
+              "W": 0,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 18,
+              "judgment_cpu_budget": 27,
+              "winner_stable_empirical_cleanup": 55
+            },
+            "resolved_score": 0.0,
+            "score_bounds": [
+              0.0,
+              0.45
+            ]
+          }
+        },
+        "by_family": {
+          "katago_human": {
+            "counts": {
+              "D": 0,
+              "L": 110,
+              "N": 200,
+              "U": 90,
+              "W": 0,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 35,
+              "judgment_cpu_budget": 55,
+              "winner_stable_empirical_cleanup": 110
+            },
+            "resolved_score": 0.0,
+            "score_bounds": [
+              0.0,
+              0.45
+            ]
+          }
+        },
+        "by_profile": {
+          "human-sl-1k": {
+            "counts": {
+              "D": 0,
+              "L": 110,
+              "N": 200,
+              "U": 90,
+              "W": 0,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 35,
+              "judgment_cpu_budget": 55,
+              "winner_stable_empirical_cleanup": 110
+            },
+            "resolved_score": 0.0,
+            "score_bounds": [
+              0.0,
+              0.45
+            ]
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 110,
+          "N": 200,
+          "U": 90,
+          "W": 0,
+          "missing": 0
+        },
+        "interval": [
+          0,
+          0.515
+        ],
+        "interval_methods": [
+          "hoeffding",
+          "paired_block_bootstrap"
+        ],
+        "reasons": {
+          "cleanup_move_budget_exhausted": 35,
+          "judgment_cpu_budget": 55,
+          "winner_stable_empirical_cleanup": 110
+        },
+        "resolved_score": 0.0,
+        "score_bounds": [
+          0.0,
+          0.45
+        ]
+      },
+      "examples": {
+        "W": null,
+        "L": "s00000005",
+        "U": "s00000000"
+      },
+      "lengths": {
+        "min": 213,
+        "median": 312.0,
+        "max": 510
+      },
+      "latency": {
+        "candidate": {
+          "decisions": 31764,
+          "median_seconds": 0.13942171994131058,
+          "p95_seconds": 0.21834897180087864,
+          "network_calls": {
+            "known": 31764,
+            "unrecorded_decisions": 0
+          }
+        },
+        "opponent": {
+          "decisions": 31793,
+          "median_seconds": 0.380001381970942,
+          "p95_seconds": 0.47784944414161146,
+          "network_calls": {
+            "known": 0,
+            "unrecorded_decisions": 31793
+          }
+        }
+      },
+      "referee_network_calls": {
+        "known": 12008,
+        "unrecorded_games": 55
+      },
+      "outcome_kinds": {
+        "unresolved": 90,
+        "empirical_score": 110
+      },
+      "parity": {
+        "band": [
+          0.4,
+          0.6
+        ],
+        "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+        "interval95_contains_half": true,
+        "interval95_inside_band": false
+      }
+    }
+  },
+  "prepublication_costs": {
+    "scope": "Prepublication snapshot; final costs and later checks are reconciled in the versioned manifest.",
+    "snapshot": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/prepublication-resources.json",
+      "sha256": "f4ed6cbdb52d96a8188a19fd354ef12e50b8aafcf0e68b7b060bc0a2434570e7"
+    },
+    "cpu_seconds": 337789.2161105662,
+    "gpu_seconds": 27004.409885,
+    "entries": 109
+  },
+  "final_ledger_snapshot": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/final-resources-v2.json",
+    "sha256": "ea29bdc554019169b91199281738cab6644421529fa9c0a512efd7da3ccb59f9"
+  },
+  "ledger_entries": 142,
+  "costs": {
+    "cpu_seconds": 340816.3914079889,
+    "allocated_gpu_seconds": 27004.409885,
+    "budget_breached": false,
+    "reservations": {},
+    "scope": "Conservative charged costs: measured jobs plus retained shutdown supplements and setup/review/handoff bounds; not measured CPU alone."
+  },
+  "publication_cost_delta": {
+    "cpu_seconds": 3027.1752974226997,
+    "allocated_gpu_seconds": 0,
+    "entries": [
+      {
+        "run_id": "auxiliary-publication-tests-v1",
+        "cpu_seconds": 1.4504857039999999,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-publication-tests-v1-overhead",
+        "cpu_seconds": 60.203378423000004,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-publication-tests-v2",
+        "cpu_seconds": 1.4575434369999998,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-tests-v2-overhead",
+        "cpu_seconds": 60.20167774,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-export-v1",
+        "cpu_seconds": 93.057605447,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-export-v1-overhead",
+        "cpu_seconds": 61.105405374,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-browser-v1",
+        "cpu_seconds": 11.169604697791755,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-publication-browser-v1-overhead",
+        "cpu_seconds": 62.226818994999995,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-publication-browser-layout-v1",
+        "cpu_seconds": 11.868751340241326,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-publication-browser-layout-v1-overhead",
+        "cpu_seconds": 61.839645761,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-publication-export-v2",
+        "cpu_seconds": 93.110921453,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-export-v2-overhead",
+        "cpu_seconds": 61.101401297,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-browser-v2",
+        "cpu_seconds": 8.86763363,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-browser-v2-overhead",
+        "cpu_seconds": 61.595044458,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-presentation-v3",
+        "cpu_seconds": 3.12111145,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-presentation-v3-overhead",
+        "cpu_seconds": 60.063116998000005,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-inline-v1",
+        "cpu_seconds": 2.8328798069999994,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-inline-v1-overhead",
+        "cpu_seconds": 60.053473198000006,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-browser-v3",
+        "cpu_seconds": 7.787411628,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-browser-v3-overhead",
+        "cpu_seconds": 61.318813711,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-quality-v1",
+        "cpu_seconds": 7.184319129666515,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-publication-quality-v1-overhead",
+        "cpu_seconds": 62.413171643,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-publication-quality-after-stage",
+        "cpu_seconds": 8.570898197,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-quality-after-stage-overhead",
+        "cpu_seconds": 60.472648719,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-completion-evidence-v1",
+        "cpu_seconds": 0.9585378120000001,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "auxiliary-completion-evidence-v1-overhead",
+        "cpu_seconds": 60.031133333,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "completion-review-handoff-bound",
+        "cpu_seconds": 1800.0,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-completion-evidence-v2",
+        "cpu_seconds": 1.094918587,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-completion-evidence-v2-overhead",
+        "cpu_seconds": 60.034876298,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-final-check-v1",
+        "cpu_seconds": 1.00929962,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-publication-final-check-v1-overhead",
+        "cpu_seconds": 60.034885287,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-completion-review-fix-v1",
+        "cpu_seconds": 0.9072186790000001,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "auxiliary-completion-review-fix-v1-overhead",
+        "cpu_seconds": 60.030665569,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      }
+    ]
+  },
+  "completion_evidence": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/completion-evidence-v2.json",
+    "sha256": "4fc6ab5b6428158110d779ab102c7ac696d5af033b258c52679e1386e5d53689"
+  },
+  "browser_checks": {
+    "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/browser-v3/checks.json",
+    "sha256": "a028a2f24c68cf4ffb141d648e24416ee0d95441e9e21723d7d2103560c356ce"
+  },
+  "validation": {
+    "prelaunch_full_suite": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/quality-checks.json",
+      "sha256": "67fb1e946406e51b15360f1fa598068299d2d9c11cb32c29108154797e40e3c1"
+    },
+    "prelaunch_scope": "891 test executions:883 passed,8 native-reference skips;8 imported duplicate executions later removed. Selection fix separately passed17 affected tests before launch.",
+    "completion_quality": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/quality-checks.json",
+      "sha256": "120e29599dcdfd5aa454af989f77a333708a3f3cf0f7d0cdbb44c9ff6ce04eed"
+    },
+    "completion_quality_after_staging": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/after-stage/quality-checks.json",
+      "sha256": "15224544f89cb1175b4563dda84a41b7d2ff4261a25803d3ec35f6f3b7fde488"
+    },
+    "completion_scope": "46 of47 tests passed initially; provenance test required intended new source staging. That test passed afterward, completing all47 unique focused tests. Lock/sync/smoke/build/diff passed. Browser: all4 light/dark desktop/mobile views passed. New exporter regenerated every legal board and recomputed frozen scores; no new engine inference.",
+    "final_checks": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/final-check-v1.json",
+      "sha256": "b65647c3f6009c842df3f77421fcede2aa386a64d7d62ad148dfcd1dc57b6972"
+    },
+    "review_fix_check": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/review-fix-check-v1.json",
+      "sha256": "a13da79adbaa92500092b56049f5a6c3ba72f83b23c3906fd277d01da3369231"
+    }
+  },
+  "accounted_checks": [
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/completion-evidence-v1/job.json",
+      "sha256": "0aed52c5d05cc63f35f182587f55054734c6a089c58cb46da5b39250134bc4af"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/completion-evidence-v2/job.json",
+      "sha256": "ad64db9e34fe1e80e1cc914796436f8aec6978112cad542fe68be6014b36b118"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/completion-review-fix-v1/job.json",
+      "sha256": "d27e371ae6d72ada51ba565b2c377b83bcb5dd1f8d61dac5af77fdce38aadb7c"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/cuda16-readiness-v1/job.json",
+      "sha256": "badd79676de434f0f0df6397ba3ab733043501ab3d9f9392938e2b1e24f539f8"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/focused-checks-v1/job.json",
+      "sha256": "d9222dad0310e5dd25a47b805cc0968ed38b08406def1413d96ebc6a783d39b1"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261130t182600z/job.json",
+      "sha256": "0d15a093e0c71a27ec868fac327b1af5df0967739e0f1af87138b584d8a21e55"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261130t202800z/job.json",
+      "sha256": "0323bdb3ce976ba50b205ae1ca743ab202d999dff3b118917aa6d561991e4daa"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261130t222940z/job.json",
+      "sha256": "2d3be98bad7aae730825b0d3e9895d44753614bd3de8fcc5ebd2fec392bfd2d9"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261201-continuation-01/job.json",
+      "sha256": "82b46fe25a8c5712102c0fdd60e930e4589eb784d231fbcc82f3ba220901a524"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261201t003200z/job.json",
+      "sha256": "a8393d51c384600fe873006b4837b2364cd3fe4a3d5c5b80ea7dc5221cddd61e"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261201t043640z/job.json",
+      "sha256": "2dcc447630646998d89ca62899d25f8ab2daf90435dea45564c3b9f77475acf2"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261201t063900z/job.json",
+      "sha256": "c67f50702f1192d3b4ec02f805b3a4c62c1b97897381c83deed0b20b5da90f2c"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261201t084100z/job.json",
+      "sha256": "71eaa431ca4d386bbeb9fc3cac6ff5fe2f2dcd419e710f926a3ed529c1d00936"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/health-20261201t104300z/job.json",
+      "sha256": "ee9a4eed9dab7f3f6d6a4b11b3e4e1bca2bc9ac054e3e3c6681ee1b1c71b045d"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-20261130t182700z/job.json",
+      "sha256": "a0619435a7f3b8660e9e04894bd22e790a5a75b1995991bfb036cd01efc84e03"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-20261130t202900z/job.json",
+      "sha256": "efc0dcdd90c7383f273bc72aade981f05e6b0c380acd07d9d32d08b883a195ba"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-20261130t223100z/job.json",
+      "sha256": "cdd9bb3882ba9d925964239f325899d2f5853d8cbb516281a458e6b6a519129d"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-games-20261201t003500z/job.json",
+      "sha256": "11e7b996983648e8397e481206e653bc7d30f22ccb2e0c19789745d09b1f79ef"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-games-20261201t023800z/job.json",
+      "sha256": "e046740e737a197500c93e2d9f82f1c4dbda77f2d0ad64e33dd7033075672ccc"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-games-20261201t043750z/job.json",
+      "sha256": "de52182b4fd3d662719d11eea977c7cea2738a844c6ced0a97c848d181f66280"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-games-20261201t064000z/job.json",
+      "sha256": "df275cec80e2b55c0ca7531c547fbb7e48a8a26781d842a1975793e72d2fdf2a"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-games-20261201t084300z/job.json",
+      "sha256": "09a3e77b3c27398c0637606b5057f2d3ccd6d9a9b6c6785967f2cafb3b05c772"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-games-filter-fixed-20261201t003700z/job.json",
+      "sha256": "9d8409b46594ec84d454ff39cc88bdd7ee47ec73b8150149715e93a6d30c1989"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/identity-replay-20261201t104500z/job.json",
+      "sha256": "4f996d1aff9e903e751d7eec788d48b9fec49cb82ed37b82535c441e9e1fe3c6"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/launch-health-20261130t162420z/job.json",
+      "sha256": "03cb701dc33678d037d512ed75c4dd3d3a673ef597997189ad3b368d4fe1267c"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/launch-identity-20261130t162500z/job.json",
+      "sha256": "a945187fbcdf54f50adf461f5aa558ad57b4e76fc99a04682c66636d0e41359a"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/post-review-fix-checks-v1/job.json",
+      "sha256": "2221ba7052a2658313eb8128270d9da42366c09cfc6b5189c9f5fb0b1758476f"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/production-stopped-20261201t104500z/job.json",
+      "sha256": "4cc65c0b6ff66af22ca444dbff0e3360cb619dc64a9c269a7f0b56d1e1d0c008"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-browser-layout-v1/job.json",
+      "sha256": "f007394565830925b1502a17df0c15e7bedd508619c9c77b85a2402566c7db67"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-browser-v1/job.json",
+      "sha256": "7aa608da447beb22fcee699b1243b9eaed597a1d23081901f756f6a4c8636bd2"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-browser-v2/job.json",
+      "sha256": "e391db0ba72b19873680399380617cfbbd2594b3e958b185f94610cc8ac4e295"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-browser-v3/job.json",
+      "sha256": "c73c8a8e5890c95b4387f780c6387677aeac234ccee5d82009a8bd24c9031212"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-export-v1/job.json",
+      "sha256": "d647579d1e9116e4f6fb1b2ddad852efa5dd5da16b26cdb7245623d2dcb88e07"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-export-v2/job.json",
+      "sha256": "f895087edcb6fe5fb4860b2740ee28d0b285b7acba0e2fdb92cd482f79f53723"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-final-check-v1/job.json",
+      "sha256": "52b8a4971a5439c194c6e69c81ce7d85586e83cd16067e0d0b49ea92518cfe46"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-inline-v1/job.json",
+      "sha256": "fb3a0efd488b458cc920759a80512e658632ae4871d0f9ccfd77d22165a7962e"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-presentation-v3/job.json",
+      "sha256": "dc1ba9f714c04ae04df09757c21d74a0718df25a465753e9c755b15dcc5a27f8"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-quality-after-stage/job.json",
+      "sha256": "4e480e86dab86eaad2dd0a35974765208aba0361ad5ee0033ccfd8c7f8fbc5a3"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-quality-v1/job.json",
+      "sha256": "42d26f441da104fa92a3519f09759746ab9842fb59657e0a8955b4485395d26b"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-tests-v1/job.json",
+      "sha256": "6aa18e2e31edbb84a75a6fc909f80646ddb584b2043c07ceaa4d47362e9a7321"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/publication-tests-v2/job.json",
+      "sha256": "760734a02e7b2bfe2d28828712438f7d863e7e32dd1e81a7b22cdab8e0c6602a"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/required-checks-v1/job.json",
+      "sha256": "2260406e5a72b62ef8a9ab21c3f961fe9d8b766f02c558df785f34f141f907b1"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/selection-regression-green-v1/job.json",
+      "sha256": "1d236b68f7e29e0250365d83e2d068da0d357edb290d86718a3c3f7362a96753"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/selection-regression-red-v1/job.json",
+      "sha256": "4933d8ddf5211fa24bc60124b224071ebf571db5334520e1f438a1db4bbd9aa4"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/selection-zero-reproduction/job.json",
+      "sha256": "53fd0baaf995bc76b0581dd624af23136d9a60022c0663761f3eb0c527d3546c"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/auxiliary/selection-zero-reproduction-v2/job.json",
+      "sha256": "08303168c232e9468c09b659696fb94492d69c9a4460824f3a4d2e6df28f04c9"
+    }
+  ],
+  "publication_helpers": [
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/quality_checks.py",
+      "sha256": "1c9520f4b7a99fd9cd3bbef78a8bbe3415dd7c6035ae094259efcc8693cc38e8"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/quality_after_stage.py",
+      "sha256": "380a0c99b692d7e899a53186ccee9ad35c24c293e0b7e92916b6deb0066bfbbd"
+    }
+  ],
+  "failure_retention": "All original and completion failed checks remain in the same ledger. Production has no failed attempt. A health identity read raced successful worker completion; publication tests found an unrecorded call count and mobile overflow; the quality provenance check required staging; completion evidence needed a strict two-field checkpoint reference. None caused training or game retry.",
+  "prior_sealed_evidence": {
+    "e2_policy_tuning_v1": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/publication/worker/review.html",
+      "sha256": "6fe0ce18208a75bf7f44a0f84843f0d9f85f0c0dcd3888e4b31c326b36cf3318"
+    },
+    "e3_history_v1": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/publication/worker/review.html",
+      "sha256": "c4c7cc84d146cd4228bf78b78f582a651dd2db28505e4adf2275607a4264dfe5"
+    }
+  },
+  "prior_ledger": {
+    "path": "runs/e3-history-2026-11-29/resources.json",
+    "sha256": "169bc7225dd1bb336f45af9959c014c238874dd9f7f54e14ce6cee4c36b325e6"
+  },
+  "limits": {
+    "cpu_seconds": 777600,
+    "gpu_seconds": 57600,
+    "output_bytes": 51539607552,
+    "publication_seconds": 14400,
+    "wall_seconds": 259200
+  },
+  "tracking_receipts": [
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/assessment-history-16/run.json",
+      "sha256": "b6052b3c97bf7a9890fadd197c904b8973377765fe55054f4ecc412ed1141b53"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/games-probe/run.json",
+      "sha256": "91d6f72a1988b091a66e579510f7b8b2e322687e811e306b7c1bbd28f19d5724"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/games-sample/run.json",
+      "sha256": "61adde89f2ac98f54ee1e51e8a1fe79338bae5812cdb83958643ae93f881aac3"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch00/run.json",
+      "sha256": "dcb6ece4157a9581734fc506c8894f78c1b08038fc004b6c4944a87663fcb395"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch01/run.json",
+      "sha256": "34c7d93d90cb7e2f311cdb544896346513edc7c5b923bb1285c836fa0d6c54e7"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch02/run.json",
+      "sha256": "444e892039aef6b12fcea08c07b1a71b12cf2b97db65278e2337b8b353f5c4f5"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch03/run.json",
+      "sha256": "f809a98f3a2d221f78aebd9af53e19ec0d6bb10c78952f7962d5d27061a94cae"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch04/run.json",
+      "sha256": "4aaff81e1d5cc8d8893a458073c4c2ef23e30f8d2774786d8f97cf00821169c1"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch05/run.json",
+      "sha256": "bd25e98cd66dcf00a2a65cad10b312f2b28b8af84746a0f306b54840ae7498b0"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch06/run.json",
+      "sha256": "61ea79519425b81e66232ca2348595e9d23adcb4fc13dc10735664ca2f6717f9"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch07/run.json",
+      "sha256": "67f497af211fd4a18c189b37f2ee6dde397764241a0c8bfb87f856e4ecafebcc"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch08/run.json",
+      "sha256": "896e041134034127a07ad631864223cc067b3ddf25ce188238113ecfdbdbf0bf"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch09/run.json",
+      "sha256": "4110c97baf309ff9dab2514409799b9607a2d9aac46a9acd71c2874a0eb49027"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch10/run.json",
+      "sha256": "e4d9c46666b59a463a92cc8c7e1d331da15b8a5c2eb8c3184748edaf170f7138"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch11/run.json",
+      "sha256": "685615df783238582565c0ba06394e0a0dbfff5b23cf70caec3ca6cb2c1beb76"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch12/run.json",
+      "sha256": "a94f51bcd55d8ea1a6bdd4a4338d183de2730981051b84f4c11932ed834a63a3"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch13/run.json",
+      "sha256": "5c03b097e142d6c7efbf26bfcefac27f831004d21f153dae54eb8343d1c30e79"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch14/run.json",
+      "sha256": "ec8f9581fcd6bcc8c99b104aba98a6be51b4b3700c4c533faeac053b29ad2991"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch15/run.json",
+      "sha256": "9176644052e50ece2a6d9793c688c7cfe016ecf587be814913cb1f7b1b8557b7"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch16/run.json",
+      "sha256": "05ba2dc26bf4661777c59341173f58630a2304da0cc1d088273c1a779d226bf4"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/history-16-epoch17/run.json",
+      "sha256": "01fb4aa5bcd75f7e4f93da223783883efd2d28d3a77aaee8543514df2ba406d8"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/readiness/run.json",
+      "sha256": "112a6cf87d0f57c6cb8af704d4d26bffff851a8f45b52bc5612b3666e9909cda"
+    }
+  ],
+  "limitations": [
+    "One training seed and fixed engine family; no human rank, promotion or playable qualification.",
+    "Same-rank conditioning has different input contexts; protected confirmation and final targets remain closed.",
+    "Fixed assessment is reused development evidence; earlier E2/E3 results are unmatched historical context.",
+    "Every U remains in frozen N; probe games excluded from main.",
+    "Production native outcomes retained by hashes; publication generated legal frames without engine re-adjudication."
+  ],
+  "independent_review": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "max",
+    "scope": "All source and publication changes since9c42cd206170c09d3c337fa92b907b0b03460020, plus actual saved artifacts and retained failures.",
+    "verdict_record": "Beads kenggo-kv3.3, recorded after this manifest is frozen.",
+    "prior_passes": [
+      {
+        "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/publication/completion-review-pass1.json",
+        "sha256": "41070efe4c446f831a84fe984e069a81021e58933c98f472af0b97cef5493158"
+      }
+    ],
+    "review_driven_fix": "Completion pass1 P2: headline now says parity was not established, preserving inconclusive1k rather than claiming it is ruled out."
+  },
+  "report": {
+    "path": "/home/bojji/code/kenggo/reports/e3_history16_2026-12-01.md",
+    "sha256": "5cdb6b4aef203c35d54ed1c04deda8ae5a87dedecf6d16b6e5888cb550f81f9c"
+  },
+  "output_bytes_at_completion_check": 5919965096,
+  "source_pins": [
+    {
+      "path": "/home/bojji/code/kenggo/src/kenggo/history16_review.py",
+      "sha256": "b8c4eeed85defd64b4c0c5efddc742b13f80c40bc59fa227ea3a9d6d1ee16280"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/tools/history16_review.html",
+      "sha256": "8b9f613fa64bb39cebcd7ff15a9cb57b01d673c65977ae3dfaa6f93f3af34658"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/tools/check_history16_review.py",
+      "sha256": "73ab7db92e1a8334a12f2dc2e1bc157742d45b5d0b25c5d743d23f43dc16c28c"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/tools/history16_browser.cjs",
+      "sha256": "fdc1ccd492f229c81cad82331697b2d21d8b4403ec4d676b3b95320b10fdef98"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/tests/test_history16_review.py",
+      "sha256": "a49d9d740811a49e1829332785b58d04de799a68c0ecd99207739726db47d4d2"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History16: learning and same-rank Human SL games</title>
+<style>
+:root{color-scheme:light dark;font-family:var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText)}
+*{box-sizing:border-box}body{margin:0}h1{font-size:24px}h2{font-size:21px}p{line-height:1.55}a{color:var(--primary,LinkText)}
+section{margin:24px 0}button,select,input{font:inherit}button,select{padding:8px;border:1px solid var(--border,GrayText);border-radius:6px;background:var(--card,Canvas);color:inherit}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.55}label{display:grid;gap:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}svg{max-width:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.controls label{flex:1;min-width:140px}.table{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--border,GrayText);white-space:nowrap}.muted{color:var(--muted-foreground,GrayText)}
+.replay{display:grid;grid-template-columns:minmax(260px,1fr) minmax(200px,1fr);gap:20px}#board{width:100%;max-width:450px;height:420px}#rank-chart{width:100%;height:280px}#move{width:100%;margin:0}.notes{padding:16px;background:var(--secondary,ButtonFace);border-radius:var(--radius,8px)}
+body #learning-review{margin:24px 0;padding:0;border:0;border-radius:0;background:none;color:inherit;max-width:none}
+body #learning-review .lr-note,body #learning-review .lr-run,body #learning-review th{background:var(--secondary,ButtonFace);color:inherit}
+body #learning-review select{background:var(--card,Canvas);color:inherit}body #learning-review svg text{fill:var(--foreground,CanvasText)}body #learning-review summary{color:inherit}body #learning-review .lr-muted{color:var(--muted-foreground,GrayText)}
+@media(max-width:600px){.replay{grid-template-columns:1fr}#board{height:350px}h1{font-size:21px}}
+</style></head><body>
+<header><h1>16 prior moves: prediction and raw play</h1><p>One trained model, 1,000 main games and ten separate cost-probe games against pinned KataGo Human SL profiles. Training stopped on validation plateau after 17 intervals; interval 11 was selected before assessment and games.</p>
+<p class="notes">These are exploratory engine-relative results, not human ranks or release qualification. No tested rank establishes descriptive parity. At 1k, unresolved endings make the comparison inconclusive. E2 readiness remains open.</p></header>
+<main>
+<section aria-labelledby="rank-title"><h2 id="rank-title">Same-rank raw play</h2>
+<p>Both agents sample legal moves at temperature 1, without move search, resignation or pass correction. The learned model receives its own rank, unknown opponent rank and missing clocks. Human SL uses KGS, 2020-03-01, 20 minutes plus five 30-second periods, and the same-rank opponent. Games are untimed; this input-context mismatch remains.</p>
+<svg id="rank-chart" viewBox="0 0 700 280" role="img" aria-label="All-game score bounds and whole-color-pair 95 percent intervals by rank"></svg>
+<p>Thick lines: observed score bounds, treating unresolved games as losses or wins. Thin lines: 95% intervals from 10,000 whole-color-pair resamples, with a bounded Hoeffding fallback for constant endpoints. Shading: the descriptive 40–60% parity band. All scheduled games remain in N = W + L + D + U. Five exploratory intervals are not adjusted for a joint claim. Containing 50% does not establish parity.</p>
+<div id="rank-table" class="table"></div><details><summary>Colors, endings, behavior and actual costs</summary><div id="rank-details"></div></details>
+</section>
+<section aria-labelledby="replay-title"><h2 id="replay-title">Inspect every scheduled game</h2>
+<p>Examples are the first scheduled, verified W/L/U at each rank. No attractive-game selection. A missing category is explicit. Replay frames show original actions only, including passes and captures; empirical cleanup used to judge an ending does not alter these boards.</p>
+<div class="controls"><label>Sample<select id="phase"><option value="ranks">Main sample · 1,000 games</option><option value="probe">Cost probe · 10 games, excluded</option></select></label><label>Rank<select id="rank"></select></label><label>Outcome filter<select id="outcome"><option value="all">All outcomes</option><option value="W">Wins</option><option value="L">Losses</option><option value="U">Unresolved</option></select></label></div>
+<div id="examples" class="controls"></div><label>Scheduled game<select id="game"></select></label>
+<p id="coverage"></p><div class="replay"><div><svg id="board" viewBox="0 0 420 420" role="img" aria-label="Verified Go board"></svg><p id="move-label" aria-live="polite"></p><label>Recorded action<input id="move" type="range" min="0" value="0" step="1"></label><div class="controls"><button id="start">Start</button><button id="previous">Previous</button><button id="next">Next</button><button id="end">End</button><button id="next-pass">Next pass</button></div></div>
+<div><p id="game-info"></p><div id="game-links" class="controls"></div><p id="pass-info"></p><p id="ending-info"></p><p class="muted">Production checked saved games with the pinned native replay and ending contract. Publication rechecked record/SGF hashes, legal board positions and snapshot hashes. It did not rerun engine judgments.</p></div></div>
+</section>
+<section><h2>Samples, selection and limits</h2><p>Fitting: 3,999,997 moves from 18,126 whole games. Training monitor: 52 games; stopping validation: 577 games. Curves show separate frozen checkpoint measurements, plus online minibatch training losses. NLL and agreement use equal rank, then equal game-side weighting in 12k–1d; value metrics retain valid source-outcome masks. Full-sample and in-scope counts appear in the shared component.</p>
+<p>The fixed assessment reuses 539 development games / 120,450 positions, including 111,591 in 12k–1d. It is not fresh confirmation. Protected confirmation and final targets remain closed. Earlier E2/E3 pages are unchanged and appear above as unmatched historical context. This one-seed follow-up does not establish that 16 is optimal.</p>
+<p>The selected checkpoint contains 85,943 new updates (lifetime 242,195); training ran 132,821 new updates. Minimum stopping NLL includes interval zero and breaks ties toward earlier checkpoints. The selected trained interval passed the admission gate. Value-head weights stayed frozen; shared-feature changes can change the value output.</p>
+<p>Five CPU rank workers followed frozen schedules of 100 color pairs each, chosen by the costs-only rule from ten separate probe games. No sample expansion or retry followed the scores. All resolved outcomes here are empirical engine judgments, not exact proofs or human labels. CPU-limited or cleanup-limited endings stay unresolved.</p>
+<details><summary>Selection, prepublication costs and provenance</summary><pre id="provenance"></pre></details>
+</section></main>
+<script id="expanded-data" type="application/json">__HISTORY16_DATA__</script>
+<script>
+(() => {
+  const data=JSON.parse(document.getElementById('expanded-data').textContent), $=id=>document.getElementById(id);
+  const el=(tag,text,attrs={})=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n;};
+  const svg=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!=null)n.textContent=text;return n;};
+  const percent=x=>(100*x).toFixed(1)+'%', pair=a=>a.map(percent).join('–');
+  const table=(head,rows)=>{const t=el('table'),h=el('tr');head.forEach(x=>h.append(el('th',x)));const thead=el('thead');thead.append(h);t.append(thead);const b=el('tbody');rows.forEach(row=>{const tr=el('tr');row.forEach(x=>tr.append(el('td',x)));b.append(tr);});t.append(b);return t;};
+  const ranks=['12k','9k','6k','3k','1k'], chart=$('rank-chart'), x=v=>80+v*520;
+  chart.append(svg('rect',{x:x(.4),y:10,width:104,height:225,fill:'var(--secondary,ButtonFace)'}));
+  for(let i=0;i<=10;i+=2){chart.append(svg('line',{x1:x(i/10),x2:x(i/10),y1:10,y2:235,stroke:'var(--border,GrayText)','stroke-width':.5}));chart.append(svg('text',{x:x(i/10),y:265,'text-anchor':'middle',fill:'currentColor','font-size':14},i*10+'%'));}
+  const rows=[];
+  ranks.forEach((rank,i)=>{const r=data.ranks[rank],s=r.statistics,c=s.counts,y=35+i*44;chart.append(svg('text',{x:8,y:y+5,fill:'currentColor'},rank));chart.append(svg('line',{x1:x(s.interval[0]),x2:x(s.interval[1]),y1:y,y2:y,stroke:'var(--foreground,CanvasText)','stroke-width':2}));for(const v of s.interval)chart.append(svg('line',{x1:x(v),x2:x(v),y1:y-6,y2:y+6,stroke:'var(--foreground,CanvasText)'}));chart.append(svg('line',{x1:x(s.score_bounds[0]),x2:x(s.score_bounds[1]),y1:y,y2:y,stroke:'var(--chart-1,Teal)','stroke-width':9}));
+    rows.push([rank,c.N,c.W,c.L,c.D,c.U,pair(s.score_bounds),pair(s.interval),r.parity.interval95_inside_band?'Inside 40–60%':r.parity.interval95_contains_half?'Inconclusive':'Excludes 50%']);
+    const d=el('details'),summary=el('summary',rank+' · colors and diagnostics');d.append(summary);const colorRows=['B','W'].map(k=>{const z=s.by_color[k].counts;return [k,z.N,z.W,z.L,z.D,z.U,percent(s.by_color[k].resolved_score)];});const wrap=el('div',null,{class:'table'});wrap.append(table(['Learned color','N','W','L','D','U','Resolved-only score'],colorRows));d.append(wrap,el('pre',JSON.stringify({all_game_reasons:s.reasons,behavior:r.behavior.flags,candidate_passes:r.behavior.passes,lengths:r.lengths,latency:r.latency,referee_network_calls:r.referee_network_calls,outcome_kinds:r.outcome_kinds,costs:r.costs,errors:r.errors,interval_methods:s.interval_methods},null,2)));$('rank-details').append(d);
+  });
+  $('rank-table').append(table(['Rank','N','W','L','D','U','Score bounds','95% interval','Descriptive check'],rows));
+  ranks.forEach(r=>$('rank').append(el('option',r,{value:r})));
+  let selected=null, step=0;
+  const current=()=>data[$('phase').value][$('rank').value];
+  const reasons={winner_stable_empirical_cleanup:'Empirical cleanup agreed on the winner',judgment_cpu_budget:'Referee CPU limit reached',cleanup_move_budget_exhausted:'Cleanup move limit reached'};
+  if(data.inline_examples_only){$('replay-title').textContent='First scheduled verified examples';$('phase').options[0].textContent='Main sample · first examples';$('phase').options[1].textContent='Cost probe · first examples';const note=el('p','This compact selector contains the declared first W/L/U examples. ');note.append(el('a','Open every game in the full offline review',{href:data.full_review}));$('replay-title').after(note);}
+  function draw(){
+    const board=$('board');board.replaceChildren();if(!selected||!selected.verified){$('move-label').textContent='No verified replay available.';return;}
+    step=Math.max(0,Math.min(selected.moves.length,step));$('move').value=step;
+    const stones=Array(361).fill('.');for(let i=0;i<step;i++)for(const [point,stone] of selected.frames[i])stones[point]=stone;
+    board.append(svg('rect',{x:8,y:8,width:404,height:404,rx:5,fill:'#d8b77c'}));
+    for(let i=0;i<19;i++){const p=30+i*20;board.append(svg('line',{x1:30,y1:p,x2:390,y2:p,stroke:'#55442c','stroke-width':.7}),svg('line',{x1:p,y1:30,x2:p,y2:390,stroke:'#55442c','stroke-width':.7}));}
+    for(const a of [3,9,15])for(const b of [3,9,15])board.append(svg('circle',{cx:30+a*20,cy:30+b*20,r:2.5,fill:'#55442c'}));
+    stones.forEach((v,i)=>{if(v!=='.')board.append(svg('circle',{cx:30+(i%19)*20,cy:30+Math.floor(i/19)*20,r:9,fill:v==='B'?'#171717':'#fff',stroke:'#555','data-stone':i}));});
+    const move=step?selected.moves[step-1]:null,action=move?.[1];
+    if(move&&action!==361)board.append(svg('circle',{cx:30+(action%19)*20,cy:30+Math.floor(action/19)*20,r:3,fill:move[0]==='B'?'#fff':'#171717'}));
+    const coordinate=action===361?'pass':move?'ABCDEFGHJKLMNOPQRST'[action%19]+(19-Math.floor(action/19)):'';
+    $('move-label').textContent=step?step+' / '+selected.moves.length+' · '+move[0]+' '+coordinate:'Empty board · 0 / '+selected.moves.length;
+    $('pass-info').textContent=(selected.passes||[]).filter(p=>p.move_index===step-1).map(p=>'Learned pass: '+p.verdict+' ('+p.method+').').join(' ');
+  }
+  function choose(){selected=current().games.find(g=>g.id===$('game').value)||null;step=0;const enabled=!!selected?.verified;for(const id of ['move','start','previous','next','end','next-pass'])$(id).disabled=!enabled;$('move').max=selected?.moves.length||0;$('game-links').replaceChildren();$('pass-info').textContent='';$('game-info').textContent=selected?selected.rank+' · '+selected.id+' · learned '+selected.candidate_color+' · '+selected.result+' · '+(reasons[selected.reason]||selected.reason):'No games in this category.';$('ending-info').textContent=selected?.verified?'Ending: '+selected.status+'; '+(selected.outcome_kind||'no scored verdict')+'. White minus Black: '+(selected.margin_halfpoints==null?'unresolved':selected.margin_halfpoints/2+' points')+'. Flags: '+Object.entries(selected.behavior).filter(([,v])=>v===true).map(([k])=>k).join(', '):'';if(enabled){$('game-links').append(el('a','Original SGF',{href:selected.sgf}),el('a','Saved result',{href:selected.record}));}draw();}
+  function list(){const r=current();$('game').replaceChildren();r.games.filter(g=>$('outcome').value==='all'||g.result===$('outcome').value).forEach(g=>$('game').append(el('option',g.id+' · '+g.result+' · learned '+g.candidate_color,{value:g.id})));$('coverage').textContent=r.statistics.counts.N+' scheduled; '+(r.statistics.counts.N-r.statistics.counts.missing)+' replay verified. '+($('phase').value==='probe'?'Cost probe is excluded from the main sample.':'Main sample: 100 color pairs.');$('examples').replaceChildren();for(const outcome of ['W','L','U']){const id=r.examples[outcome],b=el('button',id?'First '+outcome+' · '+id:'No verified '+outcome+' example');b.disabled=!id;b.onclick=()=>{$('outcome').value='all';list();$('game').value=id;choose();};$('examples').append(b);}choose();}
+  for(const id of ['phase','rank','outcome'])$(id).onchange=list;$('game').onchange=choose;$('move').oninput=()=>{step=Number($('move').value);draw();};$('start').onclick=()=>{step=0;draw();};$('previous').onclick=()=>{step--;draw();};$('next').onclick=()=>{step++;draw();};$('end').onclick=()=>{step=selected.moves.length;draw();};$('next-pass').onclick=()=>{const i=selected.moves.findIndex((m,i)=>i>=step&&m[1]===361);if(i>=0){step=i+1;draw();}};
+  $('provenance').textContent=JSON.stringify({selected_checkpoint:data.trial.selected,selected_interval:data.trial.selected_round,new_updates_selected:data.trial.selected_sampler_step,new_updates_run:data.trial.completed_updates,costs:data.costs,summary:data.input},null,2);
+  list();
+})();
+</script></body></html>

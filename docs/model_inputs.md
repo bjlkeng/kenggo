@@ -1,8 +1,10 @@
 # How the model reads a Go position
 
 Open the [input diagram](model_inputs.html). It describes the owner-selected
-16-move model. The completed E3 study tested 0, 8, 32 and 64 moves; choosing 16
-does not mean it has already been trained or shown to be best.
+16-move model. The follow-up trained this model and selected interval 11 (85,943 new updates)
+before its development assessment and 1,000 same-rank Human SL games. The earlier
+E3 study tested 0, 8, 32 and 64 moves; this owner-selected follow-up does not show
+that 16 is optimal. See the [results](../reports/e3_history16_2026-12-01.md).
 
 Think of the board input as several sheets of tracing paper. One sheet marks
 your stones, one marks the opponent's stones, one marks the immediate ko point,
