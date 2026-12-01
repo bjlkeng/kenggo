@@ -1,0 +1,205 @@
+{
+  "arm": "target-rank-16",
+  "base_url": "https://api.wandb.ai",
+  "budget_id": "e2-own-rank-owner-followup-20261201-v1",
+  "comparison": "e2-own-rank-human-games-20261201",
+  "entity": "bjlkeng",
+  "inputs": {
+    "allowance": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/allowance.json",
+      "sha256": "67f3fc3ebf476084f9bd50d5c42ce428f52294dc0639bdaa4604d4eb45f8d6be"
+    },
+    "fitting_summary": {
+      "path": "/home/bojji/code/kenggo/runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/summary.json",
+      "sha256": "0c4a3f893f99e9153d2f12809366b027e8fe73ceb31c8c802b70c54cba0b623c"
+    },
+    "human_config": {
+      "path": "configs/katago_human_v1.cfg",
+      "sha256": "458d11b4559397e29c2e91503bbfafdcb9f15fe79a8edb11a71ad6d07ce76ecb"
+    },
+    "human_engine": {
+      "path": ".cache/katago-referee/squashfs-root/usr/bin/katago",
+      "sha256": "c0ed553a775fd9af585717ff00ddeb5007bf15d283caf148d237e0ab24f6f308"
+    },
+    "human_main_model": {
+      "path": ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz",
+      "sha256": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4"
+    },
+    "human_model": {
+      "path": ".cache/katago-human/b18c384nbt-humanv0.bin.gz",
+      "sha256": "637746e44f0efe00ad1245a50aa9bbf0716efe364c43965ead97bd6835d84ab5"
+    },
+    "human_profile": {
+      "path": "manifests/katago_human_profile_v1.json",
+      "sha256": "f78423b5ba58485a7ffeee38bb7b39fcb7c797083f69c1389112ed1e04863d5b"
+    },
+    "parent_checkpoint": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/worker/checkpoints/step-0000156252-e85bdcfebc7b4be3a0a1c8e6b2503d59/manifest.json",
+      "sha256": "ee6af6fb19366ccd612f2815c730ad5154d715aaf91e7ebdac540e923ea80a69"
+    },
+    "parent_config": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/config.json",
+      "sha256": "75a0f28d7b6269a0438e28e28349a1cdb43e8ab5a19f2d850b1b728ac5e68058"
+    },
+    "parent_provenance": {
+      "path": "/home/bojji/code/kenggo/runs/e2-policy-recovery-2026-11-26/lr-1e-3-epoch04/provenance.json",
+      "sha256": "f1dfbceda5126b264183aff883f78df33d4ac15286b6d53b737e3e3cd211209f"
+    },
+    "preparation": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/worker/summary.json",
+      "sha256": "ebad166418f5015936ececac630876f39fbc01f7d08ac6aae89e78a0fedf0987"
+    },
+    "prior_e3_summary": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-recovery-2026-11-29/summary.json",
+      "sha256": "2452ec646faa755660076c1c3fe499ce5e5c044bb77d7464eb33f59998425c73"
+    },
+    "prior_history16_summary": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/summary.json",
+      "sha256": "0523ba320e250b93f69209fc9bc5f2e1c432481b1dc47ece88bc2ae0afeab4ba"
+    },
+    "prior_resources": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/resources.json",
+      "sha256": "ea29bdc554019169b91199281738cab6644421529fa9c0a512efd7da3ccb59f9"
+    },
+    "protocol": {
+      "path": "/home/bojji/code/kenggo/plan/e2_own_rank_v1.md",
+      "sha256": "bc95fcc82be7a057539e38218b019b1db37440cbc3f61455041f865fca9494ad"
+    },
+    "referee_config": {
+      "path": "configs/katago_referee_v1.cfg",
+      "sha256": "b32ea66000fd5ab90e7a649ab17380472228c4ccee0ccd14433070cc5602d251"
+    },
+    "referee_engine": {
+      "path": ".cache/katago-referee/squashfs-root/usr/bin/katago",
+      "sha256": "c0ed553a775fd9af585717ff00ddeb5007bf15d283caf148d237e0ab24f6f308"
+    },
+    "referee_model": {
+      "path": ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz",
+      "sha256": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4"
+    },
+    "referee_native": {
+      "path": ".cache/katago-reference/katago-reference",
+      "sha256": "ba02d03b424d0c2429e4df61e17954a72d6072a8043ce0c20a70bb9acbd0bce7"
+    },
+    "referee_profile": {
+      "path": "manifests/e1_katago_referee_profile_v2.json",
+      "sha256": "2831d93dfbba8713a7e3fb00a1318bd4024ae9defd8032e39737f807ee4a1be4"
+    }
+  },
+  "parameters": {
+    "base_inputs": {
+      "canonical": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/canonical.parquet",
+        "sha256": "49d0c6fc5a725bc9e452052b4af505fbffd065d949b148d63baa672fe44e2ccb"
+      },
+      "cpu_environment": {
+        "path": "uv.lock",
+        "sha256": "967ee006a36704a3fc1f7df278127b46016be5e7e707b5efa2a01cef213e28f1"
+      },
+      "cuda_environment": {
+        "path": "environments/cuda/requirements.lock",
+        "sha256": "1bed946da2e98f08abe964b26f3953b5c0054b7c108fbd33531011ddeca8959e"
+      },
+      "data": {
+        "path": "manifests/e2_komi_study_v1.json",
+        "sha256": "cabea6a5894fb853bb29cb6805529efaa054ed2c010643467356d6bf99c69edc"
+      },
+      "examples": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/examples/manifest.json",
+        "sha256": "913ed187583778dd5f653992516f637dd6a55935ee136af347da32c0f54a4723"
+      },
+      "normalizer": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json",
+        "sha256": "d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754"
+      },
+      "profile": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/profile.json",
+        "sha256": "243dd14047e0021429d8c073ab6f89fc969e199dee09dbadd81b9a9118c34e81"
+      },
+      "rules": {
+        "path": "plan/e2_komi_study_v1.md",
+        "sha256": "50bf9416cf8405cbf51159b27a22564abb69400eecd9a07f102e1c3408e649d8"
+      },
+      "split": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/splits/manifest.json",
+        "sha256": "adcf769f1cf81c7c2a990fba5428ad577852e47e5414de40fcd12619881c82a9"
+      }
+    },
+    "cost_factor": 1.5,
+    "limits": {
+      "cpu_seconds": 777600,
+      "gpu_seconds": 57600,
+      "output_bytes": 51539607552,
+      "publication_seconds": 14400,
+      "wall_seconds": 259200
+    },
+    "match_template": {
+      "human_budget": {
+        "cpu_seconds": 3600,
+        "queries": 801,
+        "request_bytes": 16777216,
+        "response_bytes": 16777216,
+        "stderr_bytes": 1048576,
+        "trace_bytes": 33554432,
+        "wall_seconds": 3600
+      },
+      "human_paths": {
+        "config": "configs/katago_human_v1.cfg",
+        "engine": ".cache/katago-referee/squashfs-root/usr/bin/katago",
+        "human_model": ".cache/katago-human/b18c384nbt-humanv0.bin.gz",
+        "main_model": ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz",
+        "runtime_root": ".cache/katago-referee/squashfs-root"
+      },
+      "match_limits": {
+        "action_limit": 800,
+        "empirical_cpu_seconds": 120,
+        "empirical_wall_seconds": 180,
+        "exact_cpu_seconds": 2,
+        "exact_wall_seconds": 10,
+        "game_seconds": 3600,
+        "reply_grace_actions": 1,
+        "response_seconds": 60,
+        "shutdown_seconds": 0.25
+      },
+      "referee_paths": {
+        "config": "configs/katago_referee_v1.cfg",
+        "engine": ".cache/katago-referee/squashfs-root/usr/bin/katago",
+        "model": ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz",
+        "native": ".cache/katago-reference/katago-reference",
+        "runtime_root": ".cache/katago-referee/squashfs-root"
+      }
+    },
+    "max_intervals": 24,
+    "model": {
+      "blocks": 8,
+      "channels": 128,
+      "history": 16,
+      "history_input": 64,
+      "rank_conditioned": true,
+      "target_rank_only": true
+    },
+    "output": "runs/e2-own-rank-2026-12-01",
+    "probe_pairs": 1,
+    "ranks": [
+      "12k",
+      "9k",
+      "6k",
+      "3k",
+      "1k"
+    ],
+    "recipe": "e3_history_training_v1",
+    "round_updates": 7813,
+    "sample_choices": [
+      100,
+      50,
+      25,
+      20
+    ],
+    "stage_id": "own-rank-20261201",
+    "training_rows": 3999997
+  },
+  "project": "kenggo",
+  "purpose": "own-rank-study",
+  "seed": 20261129,
+  "version": "experiment_config_v1"
+}

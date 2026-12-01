@@ -18,6 +18,7 @@ class ModelConfig:
     rank_conditioned: bool = True
     history_input: int = 0
     history: int = 0
+    target_rank_only: bool = False
 
     def __post_init__(self):
         if type(self.blocks) is not int or not 1 <= self.blocks <= 16:
@@ -26,6 +27,9 @@ class ModelConfig:
             raise ValueError("Use 16 to 256 channels in multiples of eight")
         if type(self.rank_conditioned) is not bool:
             raise ValueError("Rank conditioning must be a boolean")
+        if (type(self.target_rank_only) is not bool
+                or self.target_rank_only and not self.rank_conditioned):
+            raise ValueError("Target-rank-only models require rank conditioning")
         if (type(self.history_input) is not int or self.history_input not in (0, 64)
                 or type(self.history) is not int or self.history not in (0, 8, 16, 32, 64)
                 or self.history > self.history_input):
@@ -36,7 +40,26 @@ class ModelConfig:
                   "rank_conditioned": self.rank_conditioned}
         if self.history_input:
             result.update(history_input=self.history_input, history=self.history)
+        if self.target_rank_only:
+            result["target_rank_only"] = True
         return result
+
+    def accepts_dict(self, value):
+        if value in (self.to_dict(), self.__dict__):
+            return True
+        return (not self.target_rank_only
+                and value == {key: item for key, item in self.__dict__.items()
+                              if key != "target_rank_only"})
+
+
+def model_inputs(inputs, config):
+    """Keep shared records intact while excluding opponent ranks at the model boundary."""
+    if not config.target_rank_only:
+        return inputs
+    ranks, valid = inputs["ranks"], inputs["rank_valid"]
+    if ranks.ndim != 2 or ranks.shape != valid.shape or ranks.shape[1] not in (1, 2):
+        raise ValueError("Rank inputs require one target slot or two shared-record slots")
+    return {**inputs, "ranks": ranks[:, :1], "rank_valid": valid[:, :1]}
 
 
 class ResidualBlock(nn.Module):
@@ -61,7 +84,8 @@ class PopulationModel(nn.Module):
         channels = config.channels
         # Index zero is learned, including when both players have unknown ranks.
         self.rank_embedding = nn.Embedding(len(RANKS) + 1, 16)
-        self.metadata = nn.Sequential(nn.Linear(2 * len(SCALARS) + 34, channels), nn.ReLU(),
+        rank_count = 1 if config.target_rank_only else 2
+        self.metadata = nn.Sequential(nn.Linear(2 * len(SCALARS) + 17 * rank_count, channels), nn.ReLU(),
                                       nn.Linear(channels, channels))
         self.stem = nn.Conv2d(4, channels, 3, padding=1, bias=False)
         self.stem_norm = nn.GroupNorm(8, channels)
@@ -103,7 +127,8 @@ class PopulationModel(nn.Module):
             raise ValueError("Model inputs require a nonempty batch")
         batch = board.shape[0]
         dtypes = {"bool": torch.bool, "float32": torch.float32, "int16": torch.int16, "int8": torch.int8}
-        for name, (dtype, shape) in array_schema(self.config.history_input).items():
+        rank_count = 1 if self.config.target_rank_only else 2
+        for name, (dtype, shape) in array_schema(self.config.history_input, rank_count=rank_count).items():
             tensor = inputs[name]
             if tensor.shape != (batch,) + shape or tensor.dtype != dtypes[dtype] or tensor.device != board.device:
                 raise ValueError(f"Invalid model input shape, dtype or device: {name}")

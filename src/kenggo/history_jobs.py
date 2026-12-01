@@ -15,12 +15,12 @@ from kenggo.progressive_jobs import readiness as cuda_readiness
 from kenggo.tracking import validate_config
 
 
-def history_probe(device, *, window=64):
+def history_probe(device, *, window=64, target_rank_only=False):
     import torch
     from kenggo.checkpoints import seed_all
-    from kenggo.encoding import encode
+    from kenggo.encoding import Context, encode
     from kenggo.go import Game, PASS
-    from kenggo.learner import ModelConfig, PopulationModel
+    from kenggo.learner import ModelConfig, PopulationModel, model_inputs
     seed_all(20261129)
     torch.use_deterministic_algorithms(True)
     torch.backends.cudnn.benchmark = False
@@ -30,10 +30,11 @@ def history_probe(device, *, window=64):
     game = Game.new()
     for action in (0, PASS, 20):
         game = game.play(game.position.to_play, action)
-    raw = encode(game, history=64)
+    raw = encode(game, Context("9k", "9k") if target_rank_only else Context(), history=64)
     inputs = {name: torch.from_numpy(value.copy()).unsqueeze(0).to(device) for name, value in raw.items()}
-    model = PopulationModel(ModelConfig(blocks=1, channels=16, history_input=64, history=window)).to(device)
-    logits, _ = model(inputs)
+    model = PopulationModel(ModelConfig(blocks=1, channels=16, history_input=64, history=window,
+                                       target_rank_only=target_rank_only)).to(device)
+    logits, _ = model(model_inputs(inputs, model.config))
     torch.nn.functional.cross_entropy(logits, torch.tensor([PASS], device=device)).backward()
     if device == "cuda":
         torch.cuda.synchronize()
@@ -41,7 +42,11 @@ def history_probe(device, *, window=64):
         grad = getattr(model, name).weight.grad
         if grad is None or not torch.isfinite(grad).all() or not torch.count_nonzero(grad):
             raise ValueError("History features did not receive finite nonzero policy gradients")
-    return f"deterministic synthetic history{window} forward/backward; no fitting data"
+    if target_rank_only:
+        grad = model.rank_embedding.weight.grad
+        if grad is None or not torch.isfinite(grad).all() or not torch.count_nonzero(grad):
+            raise ValueError("Target rank did not receive finite nonzero policy gradients")
+    return f"deterministic synthetic history{window} target_rank_only={target_rank_only} forward/backward; no fitting data"
 
 
 def readiness():

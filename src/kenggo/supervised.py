@@ -12,6 +12,7 @@ from kenggo.checkpoints import read_json
 from kenggo.encoding import INPUT_KEYS, apply_normalizer
 from kenggo.examples import DatasetProfile, LABEL_SCHEMA, read_shards
 from kenggo.go import PASS
+from kenggo.learner import model_inputs
 
 
 @dataclass(frozen=True)
@@ -162,7 +163,7 @@ def train_step(model, optimizer, inputs, labels, *, clock_dropout=0.1, value_wei
     inputs = hide_clocks(inputs, clock_dropout)
     model.train()
     optimizer.zero_grad(set_to_none=True)
-    logits, value = model(inputs)
+    logits, value = model(model_inputs(inputs, model.config))
     losses = supervised_loss(logits, value, labels, inputs["legal"], value_weight=value_weight)
     losses["loss"].backward()
     optimizer.step()

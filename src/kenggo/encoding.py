@@ -37,12 +37,14 @@ class Context:
                 raise ValueError("Nominal clocks must match the v1 main-time/byo-yomi family")
 
 
-def array_schema(history):
+def array_schema(history, *, rank_count=2):
     if type(history) is not int or history not in (0, 8, 16, 32, 64):
         raise ValueError("Model history must be 0, 8, 16, 32 or 64 actual moves")
+    if type(rank_count) is not int or rank_count not in (1, 2):
+        raise ValueError("Use one target rank or the legacy two-rank encoding")
     return {"board": ("bool", (3, SIZE, SIZE)), "legal": ("bool", (PASS + 1,)),
             "scalars": ("float32", (len(SCALARS),)), "scalar_valid": ("bool", (len(SCALARS),)),
-            "ranks": ("int16", (2,)), "rank_valid": ("bool", (2,)),
+            "ranks": ("int16", (rank_count,)), "rank_valid": ("bool", (rank_count,)),
             "history_actions": ("int16", (history,)), "history_colors": ("int8", (history,)),
             "history_valid": ("bool", (history,))}
 

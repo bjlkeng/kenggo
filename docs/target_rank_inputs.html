@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target-rank-only Go inputs</title>
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--foreground); font: 14px/1.5 var(--font-sans, system-ui); }
+h1 { font-size: 19px; margin: 0 0 8px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+p { margin: 8px 0; }
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin: 16px 0; }
+.node { border: 1px solid var(--border, currentColor); border-radius: var(--radius, 8px); padding: 16px; }
+.merge { text-align: center; background: var(--secondary); color: var(--secondary-foreground); border-radius: var(--radius, 8px); padding: 16px; }
+.arrow { text-align: center; font-size: 21px; margin: 8px 0; }
+.muted { color: var(--muted-foreground); font-size: 12px; }
+details { border-top: 1px solid var(--border, currentColor); padding: 14px 0; }
+summary { font-weight: 600; }
+summary:focus-visible { outline: 2px solid var(--ring, currentColor); }
+pre { overflow-x: auto; padding: 16px; border-radius: var(--radius, 8px); background: var(--code-background); font: 12px/1.55 var(--font-mono, monospace); }
+code { font-family: var(--font-mono, monospace); }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+th,td { text-align: left; padding: 6px; border-bottom: 1px solid var(--border, currentColor); }
+@media(max-width:560px) { .flow { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>One position, one target AI rank</h1>
+<p>During training, the target rank is the recorded rank of the player making the next move. During play, it is the AI rank you choose. The network receives no opponent-rank slot.</p>
+<div class="flow" aria-label="Three inputs into the network">
+ <div class="node"><h2>Current board</h2>Own stones, opponent stones, ko and legal locations<br><code>B × 4 × 19 × 19</code><div class="arrow">↓</div>3 × 3 convolution<br><code>4 → 128 channels</code></div>
+ <div class="node"><h2>16 individual moves</h2>16 signed action-location planes<br><code>B × 16 × 19 × 19</code><br>16 pass + 16 validity flags<div class="arrow">↓</div>3 × 3 convolution + linear layer<br><code>16 → 128 maps; 32 → 128 values</code></div>
+ <div class="node"><h2>Rank and game info</h2>One 16-number rank embedding<br>16 scalars + 16 scalar-valid flags<br>One rank-valid flag<div class="arrow">↓</div>Dense → ReLU → Dense<br><code>49 → 128 → 128</code></div>
+</div>
+<div class="merge">Add board maps + history maps + broadcast history flags + broadcast metadata<br><strong>128 maps, each 19 × 19 → normalization + ReLU → 8 residual blocks</strong></div>
+<div class="arrow">↓</div>
+<div class="merge">361 board scores + one pass score → legal-move softmax → sampled move<br><span class="muted">The separate frozen value head does not choose moves in this experiment.</span></div>
+<p class="muted">B means batch size. The board and history are numeric tensors with spatial axes, not one flattened vector. Expand the sections for simplified PyTorch code.</p>
+
+<details open>
+<summary>1. Current board and legal moves</summary>
+<p>Each channel is a sheet of 361 zeros and ones. A one marks a stone, the immediate ko point or a legal placement. Legality comes from the rules engine using the full game history. It says whether a move is allowed, not whether it is good.</p>
+<pre><code># stones: [B,19,19], coded 0=empty, 1=Black, 2=White
+# mover: [B], coded 1 or 2
+# ko: [B,19,19]; legal: [B,362], computed by the rules engine
+own = stones == mover[:, None, None]
+opponent = (stones != 0) &amp; ~own
+board = torch.stack([
+    own,
+    opponent,
+    ko,
+    legal[:, :361].reshape(B, 19, 19),
+], dim=1).float()                         # [B,4,19,19]</code></pre>
+<p>The final legal-vector entry is pass. It is used when masking output scores; it is not a board location.</p>
+</details>
+
+<details>
+<summary>2. History: ordered signed one-hot locations</summary>
+<p>A board move is stored as <code>row × 19 + column</code>, from 0 to 360. Pass is 361. Missing history is −1. Select the newest 16 slots from the saved 64-slot record, keeping their order.</p>
+<pre><code>import torch
+from torch import nn
+from torch.nn import functional as F
+
+# Shared records: actions, color_sign, valid each have shape [B,64].
+# color_sign is +1 for this mover's earlier move, -1 for the opponent's.
+a = actions[:, -16:].long()
+s = color_sign[:, -16:]
+v = valid[:, -16:]
+
+locations = F.one_hot(a.clamp(0, 361), num_classes=362)
+locations = locations[:, :, :361].float()  # discard the pass location
+history = locations * s[:, :, None] * v[:, :, None]
+history = history.reshape(B, 16, 19, 19)
+
+pass_flags = ((a == 361) &amp; v).float() * s
+history_flags = torch.cat([pass_flags, v.float()], dim=1)  # [B,32]</code></pre>
+<table>
+ <thead><tr><th>Earlier event</th><th>Location plane</th><th>Pass flag</th><th>Valid</th></tr></thead>
+ <tbody><tr><td>Own board move</td><td>+1 at its location</td><td>0</td><td>1</td></tr><tr><td>Opponent board move</td><td>−1 at its location</td><td>0</td><td>1</td></tr><tr><td>Opponent pass</td><td>All zero</td><td>−1</td><td>1</td></tr><tr><td>Missing earlier move</td><td>All zero</td><td>0</td><td>0</td></tr></tbody>
+</table>
+<p>Each time slot has different convolution weights. A captured stone's action marker remains. These are 16 earlier actions, including both colors and passes, rather than 16 earlier board states.</p>
+</details>
+
+<details>
+<summary>3. Target rank and game information</summary>
+<p>A rank ID selects a learned row of 16 numbers. The ID is a category, not a numerical strength scale. Unknown rank uses row zero. The single validity flag distinguishes known and masked target ranks.</p>
+<pre><code>rank_embedding = nn.Embedding(number_of_ranks + 1, 16)
+
+# target_rank_id, target_rank_valid: [B]
+ids = torch.where(target_rank_valid, target_rank_id, 0).long()
+rank_vector = rank_embedding(ids)           # [B,16]
+
+# Normalize selected scalars using training-only statistics beforehand.
+visible_scalars = torch.where(scalar_valid, scalars, 0.0)
+metadata = torch.cat([
+    visible_scalars,                        # 16 numbers
+    scalar_valid.float(),                  # 16 validity flags
+    rank_vector,                           # 16 learned numbers
+    target_rank_valid[:, None].float(),     #  1 validity flag
+], dim=1)                                  # [B,49]</code></pre>
+<p>The 16 scalars are mover color, signed komi, captures by each side, pass streak, move number, cap-pending/truncated/cleanup flags, nominal main time/period time/period count, each player's clock and each player's overtime flag. Missing values are zeroed and explicitly masked.</p>
+<p>The previous model consumed two rank embeddings and two rank-valid flags, giving 66 metadata numbers. Saved records retain both ranks, but the new model adapter removes the opponent slot before every neural-network call.</p>
+</details>
+
+<details>
+<summary>4. Combine inputs, predict a move and compute the loss</summary>
+<pre><code># Layer definitions (normally in __init__):
+board_conv = nn.Conv2d(4, 128, 3, padding=1, bias=False)
+history_conv = nn.Conv2d(16, 128, 3, padding=1, bias=False)
+history_fc = nn.Linear(32, 128, bias=False)
+metadata_fc = nn.Sequential(
+    nn.Linear(49, 128), nn.ReLU(), nn.Linear(128, 128))
+
+# Each 128-number vector is broadcast to all 361 board locations.
+x = (board_conv(board)
+     + history_conv(history)
+     + history_fc(history_flags)[:, :, None, None]
+     + metadata_fc(metadata)[:, :, None, None])   # [B,128,19,19]
+x = residual_blocks(F.relu(group_norm(x)))       # eight blocks
+
+board_scores = board_head(x).flatten(1)           # [B,361]
+pass_score = pass_head(x.mean(dim=(2, 3)))        # [B,1]
+logits = torch.cat([board_scores, pass_score], dim=1)
+logits = logits.masked_fill(~legal, -torch.inf)
+probabilities = logits.softmax(dim=1)            # [B,362]
+
+loss = F.cross_entropy(
+    logits[policy_valid], human_action[policy_valid].long())</code></pre>
+<p>The loss is the mean <code>−log(probability of the recorded human move)</code> over valid labels. Rank is an input, not a prediction target. This continuation gives value loss zero weight. Winning and an ordered strength ladder are evaluated separately; they are not imposed by this loss.</p>
+</details>
+<p class="muted">Simplified excerpts of encoding.py, learner.py and supervised.py. Boilerplate, input validation and checkpoint handling are omitted. These snippets describe the new target-rank contract; they are not a claim that retraining has finished.</p>
+</main>
+</body>
+</html>

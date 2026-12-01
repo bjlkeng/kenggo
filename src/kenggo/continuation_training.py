@@ -20,7 +20,7 @@ from kenggo.continuation_data import Diagnostic
 from kenggo.encoding import INPUT_KEYS, array_schema
 from kenggo.examples import LABEL_SCHEMA
 from kenggo.kgs_source import RANKS
-from kenggo.learner import ModelConfig, PopulationModel
+from kenggo.learner import ModelConfig, PopulationModel, model_inputs
 from kenggo import history_recipe, policy_recipe
 from kenggo.recorded_statistics import evaluate, prediction_from_logits
 from kenggo.supervised import train_step
@@ -126,7 +126,7 @@ def evaluate_epoch(model, diagnostic, *, batch_size=128, device=None, check_budg
                           for name, value in diagnostic.inputs.items()}
                 if model.config.history_input == 0:
                     inputs.update({name: inputs[name][:, :0] for name in history_keys})
-                logits, values = model(inputs)
+                logits, values = model(model_inputs(inputs, model.config))
                 logits, values = logits.cpu(), values.cpu()
                 for index, metadata in enumerate(diagnostic.rows[offset:stop], start=offset):
                     legal = diagnostic.inputs["legal"][index]
@@ -246,7 +246,7 @@ def _parameters(config, fixture_only):
             or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,95}", params["stage_id"]) is None
             or any(type(params[name]) is not int or params[name] < 1 for name in counts)
             or type(params["evaluate_only"]) is not bool
-            or params["model"] not in (model.to_dict(), model.__dict__)
+            or not model.accepts_dict(params["model"])
             or model.history_input != (64 if history else 0)
             or params["target_round"] is not None and (type(params["target_round"]) is not int
                 or not 0 <= params["target_round"] <= 1000
@@ -315,6 +315,7 @@ def _load_parent(config, params, model_config, device):
     policy = params["recipe"] in POLICY_RECIPES
     parent_policy = parent_recipe in POLICY_RECIPES
     migration = params["recipe"] == history_recipe.RECIPE and parent_recipe == policy_recipe.RECIPE
+    target_migration = migration and model_config.target_rank_only and not parent_model_config.target_rank_only
     same_backbone = all(getattr(parent_model_config, name) == getattr(model_config, name)
                         for name in ("blocks", "channels", "rank_conditioned"))
     if (provenance.get("inputs") != parent_config.get("inputs")
@@ -339,6 +340,15 @@ def _load_parent(config, params, model_config, device):
         raise ValueError("A history checkpoint must resume the same arm and frozen training stage")
     if migration:
         inherited = model.state_dict()
+        transformed = []
+        if target_migration:
+            inherited = dict(inherited)
+            weight = inherited["metadata.0.weight"]
+            # Preserve the parent's unknown-opponent function while removing that input.
+            inherited["metadata.0.bias"] = (inherited["metadata.0.bias"]
+                + weight[:, 48:64] @ inherited["rank_embedding.weight"][0])
+            inherited["metadata.0.weight"] = torch.cat((weight[:, :48], weight[:, 64:65]), dim=1)
+            transformed = ["metadata.0.bias", "metadata.0.weight"]
         modes = {name: module.training for name, module in model.named_modules()}
         random_state = rng_state()
         try:
@@ -360,8 +370,13 @@ def _load_parent(config, params, model_config, device):
         parent["history_initialization"] = {
             "version": "history_parent_migration_v1", "parent_checkpoint": bundle,
             "parent_model": parent_model_config.to_dict(), "model": model_config.to_dict(),
-            "copied_parameters": sorted(inherited), "zero_initialized_parameters": added,
+            "copied_parameters": sorted(set(inherited) - set(transformed)), "zero_initialized_parameters": added,
             "optimizer": "reset_AdamW_for_every_arm", "rng": "restored_from_common_parent"}
+        if target_migration:
+            parent["history_initialization"].update(
+                target_rank_initialization="fold_parent_unknown_opponent_then_remove_opponent_inputs_v1",
+                transformed_parameters=transformed,
+                prior_training_used_opponent_ranks=True)
     if policy:
         if not resumed:
             optimizer = _policy_optimizer(model, params)

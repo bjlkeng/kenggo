@@ -30,6 +30,9 @@ SCOPE = ("Single-checkpoint exploratory raw play against fixed KataGo Human SL p
          "Engine-relative evidence only; no human-rank or qualification claim. The learned "
          "model receives its own rank, unknown opponent rank and missing clocks. Human SL "
          "embeds its pinned KGS/date/clock/same-rank-opponent context.")
+TARGET_RANK_SCOPE = SCOPE.replace(
+    "its own rank, unknown opponent rank and missing clocks.",
+    "only its target rank and missing clocks; it has no opponent-rank input.")
 
 
 def _reference(value):
@@ -222,7 +225,9 @@ def run_one_rank(request, schedule, output, deadline_utc):
         errors.append({"stage": "finalization", "type": "BudgetExceeded", "message": "Rank worker envelope exhausted"})
     status = "failed" if errors else "completed" if len(replayed) == len(schedule["slots"]) else "incomplete"
     persist(status)
-    result = {**progress, "scope": SCOPE, "arm": arm, "errors": errors, "costs": costs,
+    model = ModelConfig(**request["learned_artifacts"]["model_config"])
+    scope = TARGET_RANK_SCOPE if model.target_rank_only else SCOPE
+    result = {**progress, "scope": scope, "arm": arm, "errors": errors, "costs": costs,
               "source": source, "runner_cost": runner_cost, "scores_sha256": scores_pin,
               "evidence_authorization_sha256": authorization_pin, "scores": scores,
               "behavior": _behavior(schedule, replayed),

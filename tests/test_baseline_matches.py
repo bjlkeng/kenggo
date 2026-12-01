@@ -405,6 +405,16 @@ class BaselineMatchTests(unittest.TestCase):
             with self.subTest(history=window), self.assertRaisesRegex(ValueError, "frozen architecture"):
                 self.validate(config)
 
+    def test_frozen_match_recipes_reject_target_rank_only(self):
+        for recipe in (None, "expanded_e2_matches_v1", "week_review_matches_v1"):
+            if recipe:
+                self.expanded_training(recipe)
+            config = copy.deepcopy(self.config)
+            config["parameters"]["learned_artifacts"]["conditioned"]["model_config"].update(
+                target_rank_only=True)
+            with self.subTest(recipe=recipe), self.assertRaisesRegex(ValueError, "frozen architecture"):
+                self.validate(config)
+
     def test_source_and_provenance_and_fixture_scope_must_match(self):
         provenance = self.provenance()
         provenance["inputs"] = {}

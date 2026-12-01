@@ -17,7 +17,7 @@ from kenggo.history_recipe import RECIPE as HISTORY_RECIPE
 from kenggo.encoding import Context, INPUT_KEYS, SCALARS, apply_normalizer, encode
 from kenggo.go import Game, PASS, RULES
 from kenggo.kgs_source import RANKS
-from kenggo.learner import ModelConfig, PopulationModel
+from kenggo.learner import ModelConfig, PopulationModel, model_inputs
 from kenggo.rules_replay import dump_game, load_game
 
 
@@ -168,7 +168,7 @@ class LearnedPolicy:
             supported |= scalars[:, 1] == (1 - 2 * scalars[:, 0]) * (halfpoints / 2)
         if not supported.all():
             raise ValueError(self._komi_error())
-        logits, value = self._model(inputs)
+        logits, value = self._model(model_inputs(inputs, self._model.config))
         legal = inputs["legal"]
         if (logits.shape != legal.shape or value.shape != legal.shape[:1]
                 or logits.dtype != torch.float32 or value.dtype != torch.float32
