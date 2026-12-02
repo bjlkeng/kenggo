@@ -33,8 +33,10 @@ label{display:block;font-weight:650;margin:1em 0 .4em}select{display:block;margi
 #decision{border-left:3px solid var(--teal);background:var(--soft);padding:.7em 1em;max-width:none}
 #game-links{display:flex;gap:1.1em;flex-wrap:wrap}
 #history-holder #learning-review{max-width:100%;margin:10px 0 0}
-.compact{background:var(--paper)}.compact main{padding:14px;width:min(880px,100%)}.compact h1{font-size:1.45rem}
-.compact .panels{margin:0;gap:8px}.compact .panel{padding:10px}.compact figcaption{font-size:.86rem}
+.compact{background:transparent;color:var(--foreground,var(--ink));font-family:var(--font-sans,system-ui,sans-serif)}
+.compact main{padding:0;width:100%}.compact h1{font-size:1.3rem}
+.compact .panels{margin:0;gap:16px}.compact .panel{padding:0;border:0;background:transparent}
+.compact .panel svg{height:170px}.compact figcaption{font-size:.86rem}
 @media(max-width:700px){.panels{grid-template-columns:1fr}header{padding-top:18px}.panel{padding:12px}th,td{padding:6px 8px}}
 @media(prefers-color-scheme:dark){:root{--bg:#131e20;--paper:#19272a;--ink:#edf5f1;--muted:#b4c9c5;--line:#3c5455;--grid:#3b5052;--teal:#73d5c2;--gold:#f3b474;--soft:#203a37}}
 </style>
