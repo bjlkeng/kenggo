@@ -1,0 +1,4007 @@
+{
+  "schema": "e2_own_rank_completion_v1",
+  "bead": "kenggo-ydo.20",
+  "review_base": "f9653ce6dc187354b58a5feb07d1d26000bfa142",
+  "status": "Production and publication completed; final validation and review recorded in Beads",
+  "production_source": {
+    "commit": "cb81c27809f7966ea02b4a631ae5458f5169b408",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "allowance": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/allowance.json",
+    "sha256": "67f3fc3ebf476084f9bd50d5c42ce428f52294dc0639bdaa4604d4eb45f8d6be"
+  },
+  "config": {
+    "path": "/home/bojji/code/kenggo/configs/e2_own_rank_v1.json",
+    "sha256": "76e87834d44d99c44cc6e59b4e80cc744ce023a09fcd82854135b4482fb7fc3e"
+  },
+  "summary": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/summary.json",
+    "sha256": "af2b5319dc3c92bf1481ef91b8013fc970f6e0e821ca3a1ea18b4e894b154b16"
+  },
+  "selection": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/selection.json",
+    "sha256": "ebc39efb04955c8aab19be84d2e4d959b2233bcb19dfc1194c0279243e097aee"
+  },
+  "publication": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/review-v1.html",
+    "sha256": "6650297c94db432a7c1d2e6c8ade92c09dd65610da81beb8b884a1b818cbfd69"
+  },
+  "publication_manifest": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/review-v1.manifest.json",
+    "sha256": "3ac3dbdc049dd77b09dabd1058a22bfa181dba0443fd38c768264970d0401d63"
+  },
+  "inline": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/inline-v1.html",
+    "sha256": "ec9a64346ac20f0b5eba634b16fd4643172b2c5d11f8a21fa548027a4426f4df"
+  },
+  "inline_document": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/inline-document-v1.html",
+    "sha256": "0167af35c122e29fac818a253f6a9d8a03b6424166708bfdff73a4d94ffda0fc"
+  },
+  "inline_manifest": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/inline-v1.manifest.json",
+    "sha256": "fa8323b0f2911df5c9cc8a711c72acad4de622c8d45a41d00e50c0aff3e56881"
+  },
+  "history_catalog": {
+    "path": "/home/bojji/code/kenggo/configs/e2_own_rank_review_history_v1.json",
+    "sha256": "46a072d0e6d71d784afad45d7a88fc22339ad19031ac84e3fb77605a5eb99408"
+  },
+  "prepublication_costs": {
+    "scope": "Prepublication snapshot. Final costs and added entries are reconciled in manifests/e2_own_rank_v1.json; charges include conservative shutdown/setup/review bounds.",
+    "snapshot": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/prepublication-resources.json",
+      "sha256": "e5405fc6549ff0f108309e403565b570c2551b94d66546201f791510f8bcc82b"
+    },
+    "cpu_seconds": 366673.2415827852,
+    "gpu_seconds": 27730.507157,
+    "entries": 132
+  },
+  "selected_trial": {
+    "id": "target-rank-16",
+    "parameters": {
+      "history": 16,
+      "target_rank_only": true
+    },
+    "status": "stopped",
+    "stop_reason": "validation_plateau",
+    "model_parameter_count": 2430867,
+    "history_parameter_count": 22528,
+    "history_window": 16,
+    "history_input": 64,
+    "worker_costs": {
+      "cpu_seconds": 11966.48152544,
+      "wall_seconds": 27606.485568738542,
+      "costed_attempts": 18,
+      "attempts": 18,
+      "scope": "training worker jobs including checkpoint measurements; tracking and final assessment costs are separate"
+    },
+    "selected": {
+      "config": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/config.json",
+        "sha256": "50d5c67d3313c8d34492343b81b5a7223dc2efc7cb7156b4e59d1200df55c83f"
+      },
+      "kind": "epoch",
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+      "provenance": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/provenance.json",
+        "sha256": "ef9a3403910c4507f7185f5a8a414069191d075e5aa71e84c7859fa1452b7b88"
+      },
+      "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1",
+      "step": 250008
+    },
+    "training_rows": 3999997,
+    "uncertain_update_attempts": 0,
+    "completed_updates": 132821,
+    "presented_examples": 17001088,
+    "committed_epochs": 17,
+    "selected_round": 12,
+    "selected_sampler_step": 93756,
+    "selected_lifetime_updates": 250008,
+    "measurement_status": "committed"
+  },
+  "assessments": {
+    "population_development_komi1": {
+      "target-rank-16": {
+        "metrics": {
+          "aggregate_ranks": [
+            "15k",
+            "14k",
+            "13k",
+            "12k",
+            "11k",
+            "10k",
+            "9k",
+            "8k",
+            "7k",
+            "6k",
+            "5k",
+            "4k",
+            "3k",
+            "2k",
+            "1k",
+            "1d"
+          ],
+          "expected_outputs": 31784,
+          "overall": {
+            "metrics": {
+              "nll": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 1.8196637668102587
+                },
+                "counts": {
+                  "accounts": 144,
+                  "game_sides": 284,
+                  "games": 142,
+                  "insufficient": false,
+                  "mover_accounts": 144,
+                  "moves": 31784
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              },
+              "top1": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 0.505215606652646
+                },
+                "counts": {
+                  "accounts": 144,
+                  "game_sides": 284,
+                  "games": 142,
+                  "insufficient": false,
+                  "mover_accounts": 144,
+                  "moves": 31784
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              },
+              "value_mse": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 1.2929106502479106
+                },
+                "counts": {
+                  "accounts": 136,
+                  "game_sides": 270,
+                  "games": 135,
+                  "insufficient": false,
+                  "mover_accounts": 136,
+                  "moves": 30234
+                },
+                "masked_moves": 1550,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              }
+            }
+          },
+          "review_scope": {
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "expected_outputs": 27558,
+            "overall": {
+              "metrics": {
+                "nll": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.8212514264115705
+                  },
+                  "counts": {
+                    "accounts": 138,
+                    "game_sides": 248,
+                    "games": 131,
+                    "insufficient": false,
+                    "mover_accounts": 137,
+                    "moves": 27558
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.749255830736297,
+                      1.8932470220868438
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "top1": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 0.5032998652876393
+                  },
+                  "counts": {
+                    "accounts": 138,
+                    "game_sides": 248,
+                    "games": 131,
+                    "insufficient": false,
+                    "mover_accounts": 137,
+                    "moves": 27558
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      0.49209472727838527,
+                      0.5145050032968933
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "value_mse": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.2898918244400521
+                  },
+                  "counts": {
+                    "accounts": 131,
+                    "game_sides": 236,
+                    "games": 125,
+                    "insufficient": false,
+                    "mover_accounts": 130,
+                    "moves": 26292
+                  },
+                  "masked_moves": 1266,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.1691919692090635,
+                      1.4105916796710407
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                }
+              }
+            },
+            "excluded_rows": 4226
+          }
+        },
+        "rows": 31784,
+        "evidence": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/assessment-target-rank-16/worker/population_development_komi1.json",
+          "sha256": "1d5e4341a04f4ec74d17421e8a84bf4591f90737a48bd7917eccd48665faae9d"
+        }
+      }
+    },
+    "population_development_komi13": {
+      "target-rank-16": {
+        "metrics": {
+          "aggregate_ranks": [
+            "15k",
+            "14k",
+            "13k",
+            "12k",
+            "11k",
+            "10k",
+            "9k",
+            "8k",
+            "7k",
+            "6k",
+            "5k",
+            "4k",
+            "3k",
+            "2k",
+            "1k",
+            "1d"
+          ],
+          "expected_outputs": 31233,
+          "overall": {
+            "metrics": {
+              "nll": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 168,
+                  "game_sides": 272,
+                  "games": 136,
+                  "insufficient": false,
+                  "mover_accounts": 168,
+                  "moves": 31233
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              },
+              "top1": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 168,
+                  "game_sides": 272,
+                  "games": 136,
+                  "insufficient": false,
+                  "mover_accounts": 168,
+                  "moves": 31233
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              },
+              "value_mse": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 162,
+                  "game_sides": 260,
+                  "games": 130,
+                  "insufficient": false,
+                  "mover_accounts": 162,
+                  "moves": 30081
+                },
+                "masked_moves": 1152,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              }
+            }
+          },
+          "review_scope": {
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "expected_outputs": 29119,
+            "overall": {
+              "metrics": {
+                "nll": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.815229950097169
+                  },
+                  "counts": {
+                    "accounts": 162,
+                    "game_sides": 255,
+                    "games": 130,
+                    "insufficient": false,
+                    "mover_accounts": 160,
+                    "moves": 29119
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.760384152672829,
+                      1.8700757475215088
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "top1": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 0.5031350294926203
+                  },
+                  "counts": {
+                    "accounts": 162,
+                    "game_sides": 255,
+                    "games": 130,
+                    "insufficient": false,
+                    "mover_accounts": 160,
+                    "moves": 29119
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      0.48991114923101436,
+                      0.5163589097542263
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "value_mse": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.163534162683589
+                  },
+                  "counts": {
+                    "accounts": 156,
+                    "game_sides": 244,
+                    "games": 124,
+                    "insufficient": false,
+                    "mover_accounts": 154,
+                    "moves": 28089
+                  },
+                  "masked_moves": 1030,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.05484851039463,
+                      1.2722198149725479
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                }
+              }
+            },
+            "excluded_rows": 2114
+          }
+        },
+        "rows": 31233,
+        "evidence": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/assessment-target-rank-16/worker/population_development_komi13.json",
+          "sha256": "e585c336bc082dad3c499822697a6cce5a7917bc264b0efbbcbb19cb871052b1"
+        }
+      }
+    },
+    "validation_development_komi1": {
+      "target-rank-16": {
+        "metrics": {
+          "aggregate_ranks": [
+            "15k",
+            "14k",
+            "13k",
+            "12k",
+            "11k",
+            "10k",
+            "9k",
+            "8k",
+            "7k",
+            "6k",
+            "5k",
+            "4k",
+            "3k",
+            "2k",
+            "1k",
+            "1d"
+          ],
+          "expected_outputs": 29484,
+          "overall": {
+            "metrics": {
+              "nll": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 167,
+                  "game_sides": 268,
+                  "games": 134,
+                  "insufficient": false,
+                  "mover_accounts": 167,
+                  "moves": 29484
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              },
+              "top1": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 167,
+                  "game_sides": 268,
+                  "games": 134,
+                  "insufficient": false,
+                  "mover_accounts": 167,
+                  "moves": 29484
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              },
+              "value_mse": {
+                "status": "unavailable",
+                "estimate": {
+                  "status": "undefined",
+                  "value": null
+                },
+                "counts": {
+                  "accounts": 158,
+                  "game_sides": 248,
+                  "games": 124,
+                  "insufficient": false,
+                  "mover_accounts": 158,
+                  "moves": 28225
+                },
+                "masked_moves": 1259,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [
+                  "15k"
+                ],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "missing_aggregate_ranks"
+                  ]
+                }
+              }
+            }
+          },
+          "review_scope": {
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "expected_outputs": 27646,
+            "overall": {
+              "metrics": {
+                "nll": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.8174218123088548
+                  },
+                  "counts": {
+                    "accounts": 167,
+                    "game_sides": 252,
+                    "games": 134,
+                    "insufficient": false,
+                    "mover_accounts": 162,
+                    "moves": 27646
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.7619393175537377,
+                      1.872904307063972
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "top1": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 0.5011866719926393
+                  },
+                  "counts": {
+                    "accounts": 167,
+                    "game_sides": 252,
+                    "games": 134,
+                    "insufficient": false,
+                    "mover_accounts": 162,
+                    "moves": 27646
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      0.4896995374968326,
+                      0.5126738064884461
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "value_mse": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.1914166818608634
+                  },
+                  "counts": {
+                    "accounts": 158,
+                    "game_sides": 232,
+                    "games": 124,
+                    "insufficient": false,
+                    "mover_accounts": 153,
+                    "moves": 26387
+                  },
+                  "masked_moves": 1259,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.0828727289954692,
+                      1.2999606347262576
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                }
+              }
+            },
+            "excluded_rows": 1838
+          }
+        },
+        "rows": 29484,
+        "evidence": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/assessment-target-rank-16/worker/validation_development_komi1.json",
+          "sha256": "b07070f6417ec2883727c1f9ce2faf937a30230fb0267ba7d3d8f8b0011f4f26"
+        }
+      }
+    },
+    "validation_development_komi13": {
+      "target-rank-16": {
+        "metrics": {
+          "aggregate_ranks": [
+            "15k",
+            "14k",
+            "13k",
+            "12k",
+            "11k",
+            "10k",
+            "9k",
+            "8k",
+            "7k",
+            "6k",
+            "5k",
+            "4k",
+            "3k",
+            "2k",
+            "1k",
+            "1d"
+          ],
+          "expected_outputs": 27949,
+          "overall": {
+            "metrics": {
+              "nll": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 1.851705003499092
+                },
+                "counts": {
+                  "accounts": 162,
+                  "game_sides": 254,
+                  "games": 127,
+                  "insufficient": false,
+                  "mover_accounts": 162,
+                  "moves": 27949
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              },
+              "top1": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 0.49927800981246356
+                },
+                "counts": {
+                  "accounts": 162,
+                  "game_sides": 254,
+                  "games": 127,
+                  "insufficient": false,
+                  "mover_accounts": 162,
+                  "moves": 27949
+                },
+                "masked_moves": 0,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              },
+              "value_mse": {
+                "status": "available",
+                "estimate": {
+                  "status": "finite",
+                  "value": 1.1205251760916122
+                },
+                "counts": {
+                  "accounts": 158,
+                  "game_sides": 240,
+                  "games": 120,
+                  "insufficient": false,
+                  "mover_accounts": 158,
+                  "moves": 26831
+                },
+                "masked_moves": 1118,
+                "aggregate_ranks": [
+                  "15k",
+                  "14k",
+                  "13k",
+                  "12k",
+                  "11k",
+                  "10k",
+                  "9k",
+                  "8k",
+                  "7k",
+                  "6k",
+                  "5k",
+                  "4k",
+                  "3k",
+                  "2k",
+                  "1k",
+                  "1d"
+                ],
+                "missing_ranks": [],
+                "uncertainty": {
+                  "status": "inconclusive",
+                  "interval95": null,
+                  "method": "weighted_intercept_dyadic_cr0_v1",
+                  "reasons": [
+                    "incident_account_weight_over_10_percent"
+                  ]
+                }
+              }
+            }
+          },
+          "review_scope": {
+            "aggregate_ranks": [
+              "12k",
+              "11k",
+              "10k",
+              "9k",
+              "8k",
+              "7k",
+              "6k",
+              "5k",
+              "4k",
+              "3k",
+              "2k",
+              "1k",
+              "1d"
+            ],
+            "expected_outputs": 27268,
+            "overall": {
+              "metrics": {
+                "nll": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.810781819540873
+                  },
+                  "counts": {
+                    "accounts": 161,
+                    "game_sides": 248,
+                    "games": 125,
+                    "insufficient": false,
+                    "mover_accounts": 159,
+                    "moves": 27268
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.7584476579517607,
+                      1.863115981129985
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "top1": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 0.5081916519884409
+                  },
+                  "counts": {
+                    "accounts": 161,
+                    "game_sides": 248,
+                    "games": 125,
+                    "insufficient": false,
+                    "mover_accounts": 159,
+                    "moves": 27268
+                  },
+                  "masked_moves": 0,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      0.4982756345864869,
+                      0.5181076693903949
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                },
+                "value_mse": {
+                  "status": "available",
+                  "estimate": {
+                    "status": "finite",
+                    "value": 1.2328290590309727
+                  },
+                  "counts": {
+                    "accounts": 157,
+                    "game_sides": 234,
+                    "games": 118,
+                    "insufficient": false,
+                    "mover_accounts": 155,
+                    "moves": 26150
+                  },
+                  "masked_moves": 1118,
+                  "aggregate_ranks": [
+                    "12k",
+                    "11k",
+                    "10k",
+                    "9k",
+                    "8k",
+                    "7k",
+                    "6k",
+                    "5k",
+                    "4k",
+                    "3k",
+                    "2k",
+                    "1k",
+                    "1d"
+                  ],
+                  "missing_ranks": [],
+                  "uncertainty": {
+                    "status": "available",
+                    "interval95": [
+                      1.1268345935749013,
+                      1.3388235244870441
+                    ],
+                    "method": "weighted_intercept_dyadic_cr0_v1",
+                    "reasons": []
+                  }
+                }
+              }
+            },
+            "excluded_rows": 681
+          }
+        },
+        "rows": 27949,
+        "evidence": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/assessment-target-rank-16/worker/validation_development_komi13.json",
+          "sha256": "2e845ad03d91bbddbc24359ca001806f280c5b6833a925d707fdd2226d098703"
+        }
+      }
+    }
+  },
+  "sample_decision": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/sample-decision.json",
+    "sha256": "9e36bc72073490c7826eb4948f3142f6455666a54327eec648d58b6b7ed84092"
+  },
+  "game_batches": {
+    "games_probe": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/summary.json",
+      "sha256": "b4f99e3a14feb90672ba3d2dd326aae9a12510cc0b8705c70ee3e6eb74eed95a"
+    },
+    "games_sample": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/summary.json",
+      "sha256": "c13b7761d580e1b887a5c3e313583934e5e2f63d2b02353fbc3074f2d2933cf9"
+    }
+  },
+  "samples": {
+    "ranks": {
+      "12k": {
+        "rank": "12k",
+        "phase": "sample",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/12k/summary.json",
+          "sha256": "d8aa18c3bc5063a216b45d631dd9f9660b273b5bffd067639d5d4e8d062c593b"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/12k/schedule.json",
+          "sha256": "d6d485848ea6a3e571334feceff242f10151e35bb75d69b22b0cfa258789af7b"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/12k/evidence_authorization.json",
+          "sha256": "2b7ac065884b962ae3cd5dba6b8a505417c9956d902f73aed724d56ef13448c3"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/12k/scores.json",
+          "sha256": "558dd0bd11180eefeca6e5eecff6ec3beb88c67ae4868b803f775080d2cef887"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 71,
+                "N": 100,
+                "U": 7,
+                "W": 22,
+                "missing": 0
+              },
+              "reasons": {
+                "judgment_cpu_budget": 7,
+                "winner_stable_empirical_cleanup": 93
+              },
+              "resolved_score": 0.23655913978494622,
+              "score_bounds": [
+                0.22,
+                0.29000000000000004
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 76,
+                "N": 100,
+                "U": 2,
+                "W": 22,
+                "missing": 0
+              },
+              "reasons": {
+                "judgment_cpu_budget": 2,
+                "winner_stable_empirical_cleanup": 98
+              },
+              "resolved_score": 0.22448979591836735,
+              "score_bounds": [
+                0.22,
+                0.24
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 147,
+                "N": 200,
+                "U": 9,
+                "W": 44,
+                "missing": 0
+              },
+              "reasons": {
+                "judgment_cpu_budget": 9,
+                "winner_stable_empirical_cleanup": 191
+              },
+              "resolved_score": 0.23036649214659688,
+              "score_bounds": [
+                0.22,
+                0.265
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-12k": {
+              "counts": {
+                "D": 0,
+                "L": 147,
+                "N": 200,
+                "U": 9,
+                "W": 44,
+                "missing": 0
+              },
+              "reasons": {
+                "judgment_cpu_budget": 9,
+                "winner_stable_empirical_cleanup": 191
+              },
+              "resolved_score": 0.23036649214659688,
+              "score_bounds": [
+                0.22,
+                0.265
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 147,
+            "N": 200,
+            "U": 9,
+            "W": 44,
+            "missing": 0
+          },
+          "interval": [
+            0.165,
+            0.33
+          ],
+          "interval_methods": [
+            "paired_block_bootstrap",
+            "paired_block_bootstrap"
+          ],
+          "reasons": {
+            "judgment_cpu_budget": 9,
+            "winner_stable_empirical_cleanup": 191
+          },
+          "resolved_score": 0.23036649214659688,
+          "score_bounds": [
+            0.22,
+            0.265
+          ]
+        },
+        "bootstrap_seed": 2026120300,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": false,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 19299.07587661826,
+          "cpu_seconds": 37428.79936886726,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 18129.723492249,
+          "wall_seconds": 30422.37155193393
+        },
+        "errors": [],
+        "examples": {
+          "W": "s00000001",
+          "L": "s00000000",
+          "U": "s00000029"
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 28256,
+            "median_seconds": 0.14023749192710966,
+            "p95_seconds": 0.22037767199799418,
+            "network_calls": {
+              "known": 28256,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 28272,
+            "median_seconds": 0.39561513846274465,
+            "p95_seconds": 0.5049414818640798,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 28272
+            }
+          }
+        },
+        "lengths": {
+          "min": 141,
+          "median": 282.0,
+          "max": 534
+        },
+        "outcome_kinds": {
+          "empirical_score": 191,
+          "unresolved": 9
+        },
+        "referee_network_calls": {
+          "known": 10668,
+          "unrecorded_games": 9
+        }
+      },
+      "9k": {
+        "rank": "9k",
+        "phase": "sample",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/9k/summary.json",
+          "sha256": "f537a21db89958e341c460900a620b1334ab7b57f219047e5aff428cf10f5ae5"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/9k/schedule.json",
+          "sha256": "d17394739922608fa37684ef1d1c0b1619bd0268c91237386035b4a61cba7ad7"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/9k/evidence_authorization.json",
+          "sha256": "cbc6fdd9126b40ca9b1dc63a263b726361c91addce2bc94b477f84e403f1944f"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/9k/scores.json",
+          "sha256": "46abe3656e68ada1999c927a382511346c09c17bbbe048d84b0f4112b9ac054d"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 82,
+                "N": 100,
+                "U": 6,
+                "W": 12,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 1,
+                "judgment_cpu_budget": 5,
+                "winner_stable_empirical_cleanup": 94
+              },
+              "resolved_score": 0.1276595744680851,
+              "score_bounds": [
+                0.12,
+                0.18
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 85,
+                "N": 100,
+                "U": 5,
+                "W": 10,
+                "missing": 0
+              },
+              "reasons": {
+                "judgment_cpu_budget": 5,
+                "winner_stable_empirical_cleanup": 95
+              },
+              "resolved_score": 0.10526315789473685,
+              "score_bounds": [
+                0.1,
+                0.15000000000000002
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 167,
+                "N": 200,
+                "U": 11,
+                "W": 22,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 1,
+                "judgment_cpu_budget": 10,
+                "winner_stable_empirical_cleanup": 189
+              },
+              "resolved_score": 0.11640211640211641,
+              "score_bounds": [
+                0.11,
+                0.165
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-9k": {
+              "counts": {
+                "D": 0,
+                "L": 167,
+                "N": 200,
+                "U": 11,
+                "W": 22,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 1,
+                "judgment_cpu_budget": 10,
+                "winner_stable_empirical_cleanup": 189
+              },
+              "resolved_score": 0.11640211640211641,
+              "score_bounds": [
+                0.11,
+                0.165
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 167,
+            "N": 200,
+            "U": 11,
+            "W": 22,
+            "missing": 0
+          },
+          "interval": [
+            0.07,
+            0.215
+          ],
+          "interval_methods": [
+            "paired_block_bootstrap",
+            "paired_block_bootstrap"
+          ],
+          "reasons": {
+            "cleanup_move_budget_exhausted": 1,
+            "judgment_cpu_budget": 10,
+            "winner_stable_empirical_cleanup": 189
+          },
+          "resolved_score": 0.11640211640211641,
+          "score_bounds": [
+            0.11,
+            0.165
+          ]
+        },
+        "bootstrap_seed": 2026120301,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": false,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 20222.19099365989,
+          "cpu_seconds": 39300.37455028789,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 19078.183556628,
+          "wall_seconds": 31864.51077796612
+        },
+        "errors": [],
+        "examples": {
+          "W": "s00000004",
+          "L": "s00000000",
+          "U": "s00000024"
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 29159,
+            "median_seconds": 0.14264600491151214,
+            "p95_seconds": 0.22278217505663633,
+            "network_calls": {
+              "known": 29159,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 29175,
+            "median_seconds": 0.39687799382954836,
+            "p95_seconds": 0.5084098340012133,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 29175
+            }
+          }
+        },
+        "lengths": {
+          "min": 178,
+          "median": 290.5,
+          "max": 537
+        },
+        "outcome_kinds": {
+          "empirical_score": 189,
+          "unresolved": 11
+        },
+        "referee_network_calls": {
+          "known": 10829,
+          "unrecorded_games": 10
+        }
+      },
+      "6k": {
+        "rank": "6k",
+        "phase": "sample",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/6k/summary.json",
+          "sha256": "26f5cf3088f28d0a2a1bfec0353900e3cc8ae38de862d89209b6df3190c2f61e"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/6k/schedule.json",
+          "sha256": "23b3dc932dc9870bc8d5bec15244185bc8e832948aea6893e93ff96313b22553"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/6k/evidence_authorization.json",
+          "sha256": "9f8726f3fc798e678f0702d6dd31bb6463c1dcc29ea4f9f398d8d084623a75af"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/6k/scores.json",
+          "sha256": "5dd7661177022d15425518bbef84f96e27674661b79aea46fbb46385d651d2c6"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 85,
+                "N": 100,
+                "U": 13,
+                "W": 2,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 4,
+                "judgment_cpu_budget": 9,
+                "winner_stable_empirical_cleanup": 87
+              },
+              "resolved_score": 0.022988505747126436,
+              "score_bounds": [
+                0.02,
+                0.15
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 85,
+                "N": 100,
+                "U": 11,
+                "W": 4,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 1,
+                "judgment_cpu_budget": 10,
+                "winner_stable_empirical_cleanup": 89
+              },
+              "resolved_score": 0.0449438202247191,
+              "score_bounds": [
+                0.04,
+                0.15
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 170,
+                "N": 200,
+                "U": 24,
+                "W": 6,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 5,
+                "judgment_cpu_budget": 19,
+                "winner_stable_empirical_cleanup": 176
+              },
+              "resolved_score": 0.03409090909090909,
+              "score_bounds": [
+                0.03,
+                0.15
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-6k": {
+              "counts": {
+                "D": 0,
+                "L": 170,
+                "N": 200,
+                "U": 24,
+                "W": 6,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 5,
+                "judgment_cpu_budget": 19,
+                "winner_stable_empirical_cleanup": 176
+              },
+              "resolved_score": 0.03409090909090909,
+              "score_bounds": [
+                0.03,
+                0.15
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 170,
+            "N": 200,
+            "U": 24,
+            "W": 6,
+            "missing": 0
+          },
+          "interval": [
+            0.01,
+            0.2
+          ],
+          "interval_methods": [
+            "paired_block_bootstrap",
+            "paired_block_bootstrap"
+          ],
+          "reasons": {
+            "cleanup_move_budget_exhausted": 5,
+            "judgment_cpu_budget": 19,
+            "winner_stable_empirical_cleanup": 176
+          },
+          "resolved_score": 0.03409090909090909,
+          "score_bounds": [
+            0.03,
+            0.15
+          ]
+        },
+        "bootstrap_seed": 2026120302,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": false,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 22402.19003339236,
+          "cpu_seconds": 43340.139255912356,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 20937.949222519997,
+          "wall_seconds": 34890.12717810203
+        },
+        "errors": [],
+        "examples": {
+          "W": "s00000082",
+          "L": "s00000000",
+          "U": "s00000024"
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 30314,
+            "median_seconds": 0.14301783498376608,
+            "p95_seconds": 0.22535589896142483,
+            "network_calls": {
+              "known": 30314,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 30326,
+            "median_seconds": 0.39344887051265687,
+            "p95_seconds": 0.510546704987064,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 30326
+            }
+          }
+        },
+        "lengths": {
+          "min": 183,
+          "median": 303.0,
+          "max": 560
+        },
+        "outcome_kinds": {
+          "empirical_score": 176,
+          "unresolved": 24
+        },
+        "referee_network_calls": {
+          "known": 11906,
+          "unrecorded_games": 19
+        }
+      },
+      "3k": {
+        "rank": "3k",
+        "phase": "sample",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/3k/summary.json",
+          "sha256": "38d8514fd7885a8b059b86b4bf648ce7725031830c4da018d7fb900b0c73b6cd"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/3k/schedule.json",
+          "sha256": "f1f24e51f800a94c0dfdc33dde60e8dbe8238b28e95be73642765b5ed73627be"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/3k/evidence_authorization.json",
+          "sha256": "1744aa821033a39bf13c1d4e0cf9b093cafa35c8893d3898a2b2d637a6b72a37"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/3k/scores.json",
+          "sha256": "1a8c611f052d89be760e551ea687a1e9aff4f7a1a1ac6ddcb85a06402af2fbc7"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 79,
+                "N": 100,
+                "U": 21,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 5,
+                "judgment_cpu_budget": 16,
+                "winner_stable_empirical_cleanup": 79
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.21
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 71,
+                "N": 100,
+                "U": 28,
+                "W": 1,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 5,
+                "judgment_cpu_budget": 23,
+                "winner_stable_empirical_cleanup": 72
+              },
+              "resolved_score": 0.01388888888888889,
+              "score_bounds": [
+                0.01,
+                0.29000000000000004
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 150,
+                "N": 200,
+                "U": 49,
+                "W": 1,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 10,
+                "judgment_cpu_budget": 39,
+                "winner_stable_empirical_cleanup": 151
+              },
+              "resolved_score": 0.006622516556291391,
+              "score_bounds": [
+                0.005,
+                0.25
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-3k": {
+              "counts": {
+                "D": 0,
+                "L": 150,
+                "N": 200,
+                "U": 49,
+                "W": 1,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 10,
+                "judgment_cpu_budget": 39,
+                "winner_stable_empirical_cleanup": 151
+              },
+              "resolved_score": 0.006622516556291391,
+              "score_bounds": [
+                0.005,
+                0.25
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 150,
+            "N": 200,
+            "U": 49,
+            "W": 1,
+            "missing": 0
+          },
+          "interval": [
+            0,
+            0.31
+          ],
+          "interval_methods": [
+            "paired_block_bootstrap",
+            "paired_block_bootstrap"
+          ],
+          "reasons": {
+            "cleanup_move_budget_exhausted": 10,
+            "judgment_cpu_budget": 39,
+            "winner_stable_empirical_cleanup": 151
+          },
+          "resolved_score": 0.006622516556291391,
+          "score_bounds": [
+            0.005,
+            0.25
+          ]
+        },
+        "bootstrap_seed": 2026120303,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": false,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 24886.489241241474,
+          "cpu_seconds": 47548.267902432475,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 22661.778661191,
+          "wall_seconds": 38293.512398171006
+        },
+        "errors": [],
+        "examples": {
+          "W": "s00000033",
+          "L": "s00000000",
+          "U": "s00000004"
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 31659,
+            "median_seconds": 0.143601237796247,
+            "p95_seconds": 0.23842084989883006,
+            "network_calls": {
+              "known": 31659,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 31669,
+            "median_seconds": 0.39109114510938525,
+            "p95_seconds": 0.5162242020014673,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 31669
+            }
+          }
+        },
+        "lengths": {
+          "min": 215,
+          "median": 303.5,
+          "max": 580
+        },
+        "outcome_kinds": {
+          "empirical_score": 151,
+          "unresolved": 49
+        },
+        "referee_network_calls": {
+          "known": 12055,
+          "unrecorded_games": 39
+        }
+      },
+      "1k": {
+        "rank": "1k",
+        "phase": "sample",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/1k/summary.json",
+          "sha256": "15ca399d2b4b5530c348404d75c3dc20061f6860642da8c7210f0b6596a0b8ab"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/1k/schedule.json",
+          "sha256": "744fd9a7b4b0276bdfdd9ecbf79f923dc638b6dfa2723fa95bdb29fc76ef5fad"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/1k/evidence_authorization.json",
+          "sha256": "357afbe6b7906917691262091448dfbfa643f6513e50fc58059a22d9001dc591"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/worker/1k/scores.json",
+          "sha256": "696511f52fd4e78ca4465719ce177331394148c357113dc99e6a0d16646e4eaf"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 47,
+                "N": 100,
+                "U": 53,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 22,
+                "judgment_cpu_budget": 31,
+                "winner_stable_empirical_cleanup": 47
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.53
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 51,
+                "N": 100,
+                "U": 49,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 9,
+                "judgment_cpu_budget": 40,
+                "winner_stable_empirical_cleanup": 51
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.49
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 98,
+                "N": 200,
+                "U": 102,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 31,
+                "judgment_cpu_budget": 71,
+                "winner_stable_empirical_cleanup": 98
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.51
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-1k": {
+              "counts": {
+                "D": 0,
+                "L": 98,
+                "N": 200,
+                "U": 102,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "cleanup_move_budget_exhausted": 31,
+                "judgment_cpu_budget": 71,
+                "winner_stable_empirical_cleanup": 98
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.51
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 98,
+            "N": 200,
+            "U": 102,
+            "W": 0,
+            "missing": 0
+          },
+          "interval": [
+            0,
+            0.58
+          ],
+          "interval_methods": [
+            "hoeffding",
+            "paired_block_bootstrap"
+          ],
+          "reasons": {
+            "cleanup_move_budget_exhausted": 31,
+            "judgment_cpu_budget": 71,
+            "winner_stable_empirical_cleanup": 98
+          },
+          "resolved_score": 0.0,
+          "score_bounds": [
+            0.0,
+            0.51
+          ]
+        },
+        "bootstrap_seed": 2026120304,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": true,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 25864.748313766988,
+          "cpu_seconds": 49004.81787837799,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 23140.069564611,
+          "wall_seconds": 39523.66841783584
+        },
+        "errors": [],
+        "examples": {
+          "W": null,
+          "L": "s00000001",
+          "U": "s00000000"
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 31697,
+            "median_seconds": 0.14190808404237032,
+            "p95_seconds": 0.22995833400636911,
+            "network_calls": {
+              "known": 31697,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 31724,
+            "median_seconds": 0.3864768975181505,
+            "p95_seconds": 0.510691509116441,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 31724
+            }
+          }
+        },
+        "lengths": {
+          "min": 221,
+          "median": 313.0,
+          "max": 587
+        },
+        "outcome_kinds": {
+          "unresolved": 102,
+          "empirical_score": 98
+        },
+        "referee_network_calls": {
+          "known": 10817,
+          "unrecorded_games": 71
+        }
+      }
+    },
+    "probe": {
+      "12k": {
+        "rank": "12k",
+        "phase": "probe",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/12k/summary.json",
+          "sha256": "fc571d8fda130921a7df48205edfac1e371a055cad3e59796e1221780b90bed5"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/12k/schedule.json",
+          "sha256": "83317a04818214baa90e856a42e46d2aff3ec4a401da2bd61f325b4c63bcf53b"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/12k/evidence_authorization.json",
+          "sha256": "77c1fb9708656fcfd75543861dbf770afa0f1edd43866a5c60554f9f0e1e1439"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/12k/scores.json",
+          "sha256": "ebbab5a12414a689648bbb0b9647ca53a7f2187c8aac22c88c9cadd66b58eae9"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-12k": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 2,
+            "N": 2,
+            "U": 0,
+            "W": 0,
+            "missing": 0
+          },
+          "interval": [
+            0,
+            1
+          ],
+          "interval_methods": [
+            "hoeffding",
+            "hoeffding"
+          ],
+          "reasons": {
+            "winner_stable_empirical_cleanup": 2
+          },
+          "resolved_score": 0.0,
+          "score_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "bootstrap_seed": 2026120300,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": true,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 195.64051690761752,
+          "cpu_seconds": 369.3097525746175,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 173.66923566699998,
+          "wall_seconds": 310.84008977003396
+        },
+        "errors": [],
+        "examples": {
+          "W": null,
+          "L": "s00000000",
+          "U": null
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 302,
+            "median_seconds": 0.13105688791256398,
+            "p95_seconds": 0.18647028412669897,
+            "network_calls": {
+              "known": 302,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 302,
+            "median_seconds": 0.37176609644666314,
+            "p95_seconds": 0.44876541988924146,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 302
+            }
+          }
+        },
+        "lengths": {
+          "min": 293,
+          "median": 302.0,
+          "max": 311
+        },
+        "outcome_kinds": {
+          "empirical_score": 2
+        },
+        "referee_network_calls": {
+          "known": 122,
+          "unrecorded_games": 0
+        }
+      },
+      "9k": {
+        "rank": "9k",
+        "phase": "probe",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/9k/summary.json",
+          "sha256": "ca012446f40b122730f174b67b3e020a34a10b190e6739c6456c9a8ca4437a8d"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/9k/schedule.json",
+          "sha256": "3024fa2dcbd78093298420e155ab661a202155bff092bfcfe5697aa3133a14a5"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/9k/evidence_authorization.json",
+          "sha256": "43cf56b686f74927dd6f2df538ca0ae5e81137071121b0f1e7affe77e2e34976"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/9k/scores.json",
+          "sha256": "c94f0f099879d446059a8eff260b448f401c776c5af3f501c4d306853208a70b"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-9k": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 2,
+            "N": 2,
+            "U": 0,
+            "W": 0,
+            "missing": 0
+          },
+          "interval": [
+            0,
+            1
+          ],
+          "interval_methods": [
+            "hoeffding",
+            "hoeffding"
+          ],
+          "reasons": {
+            "winner_stable_empirical_cleanup": 2
+          },
+          "resolved_score": 0.0,
+          "score_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "bootstrap_seed": 2026120301,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": true,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 232.90651137387854,
+          "cpu_seconds": 400.03771931887854,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 167.131207945,
+          "wall_seconds": 335.845481086988
+        },
+        "errors": [],
+        "examples": {
+          "W": null,
+          "L": "s00000000",
+          "U": null
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 293,
+            "median_seconds": 0.12483834801241755,
+            "p95_seconds": 0.18975875806063414,
+            "network_calls": {
+              "known": 293,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 293,
+            "median_seconds": 0.3659384970087558,
+            "p95_seconds": 0.44176991004496813,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 293
+            }
+          }
+        },
+        "lengths": {
+          "min": 271,
+          "median": 293.0,
+          "max": 315
+        },
+        "outcome_kinds": {
+          "empirical_score": 2
+        },
+        "referee_network_calls": {
+          "known": 168,
+          "unrecorded_games": 0
+        }
+      },
+      "6k": {
+        "rank": "6k",
+        "phase": "probe",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/6k/summary.json",
+          "sha256": "259b88dd162a33f5bff4b91bf1259b429ecb89a44117feff1661b08ccadfca74"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/6k/schedule.json",
+          "sha256": "c9abd15892e55fb9c4d62fa8bc9d2205837e2d94f7005dfb30d1c0e9672a46de"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/6k/evidence_authorization.json",
+          "sha256": "4e2eba06b8c22e81e2e708660117c18f9284afcb76b016fb9f47459a9b874c9a"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/6k/scores.json",
+          "sha256": "f316a22767dd99206b903e67151d7bd6436c1217b4d16b7d736b71a56c02b52f"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-6k": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 2,
+            "N": 2,
+            "U": 0,
+            "W": 0,
+            "missing": 0
+          },
+          "interval": [
+            0,
+            1
+          ],
+          "interval_methods": [
+            "hoeffding",
+            "hoeffding"
+          ],
+          "reasons": {
+            "winner_stable_empirical_cleanup": 2
+          },
+          "resolved_score": 0.0,
+          "score_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "bootstrap_seed": 2026120302,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": true,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 184.6756198570915,
+          "cpu_seconds": 326.06176829209153,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 141.38614843500002,
+          "wall_seconds": 273.72574301995337
+        },
+        "errors": [],
+        "examples": {
+          "W": null,
+          "L": "s00000000",
+          "U": null
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 256,
+            "median_seconds": 0.12025000562425703,
+            "p95_seconds": 0.1753322440199554,
+            "network_calls": {
+              "known": 256,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 256,
+            "median_seconds": 0.3642382739344612,
+            "p95_seconds": 0.43193440791219473,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 256
+            }
+          }
+        },
+        "lengths": {
+          "min": 229,
+          "median": 256.0,
+          "max": 283
+        },
+        "outcome_kinds": {
+          "empirical_score": 2
+        },
+        "referee_network_calls": {
+          "known": 128,
+          "unrecorded_games": 0
+        }
+      },
+      "3k": {
+        "rank": "3k",
+        "phase": "probe",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/3k/summary.json",
+          "sha256": "39367cc6d71e3fd3bad21e8b7494afea0fb320cfd34835c3beb29cd54ed45bbf"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/3k/schedule.json",
+          "sha256": "e80ff8bef41de41267c68289bbc8f7e82ea3c44010b54ff238771a5ac0667bed"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/3k/evidence_authorization.json",
+          "sha256": "242d349306700779f6fba871f1f9f86411a4e8192c71bd13c904101fa24d4504"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/3k/scores.json",
+          "sha256": "22004f51dd425940339a08eb301fcff670051d72a075829ee39f7761db40213a"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-3k": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 2,
+            "N": 2,
+            "U": 0,
+            "W": 0,
+            "missing": 0
+          },
+          "interval": [
+            0,
+            1
+          ],
+          "interval_methods": [
+            "hoeffding",
+            "hoeffding"
+          ],
+          "reasons": {
+            "winner_stable_empirical_cleanup": 2
+          },
+          "resolved_score": 0.0,
+          "score_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "bootstrap_seed": 2026120303,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": true,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 168.70031137872138,
+          "cpu_seconds": 307.15260861572136,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 138.45229723699998,
+          "wall_seconds": 257.9271415360272
+        },
+        "errors": [],
+        "examples": {
+          "W": null,
+          "L": "s00000000",
+          "U": null
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 243,
+            "median_seconds": 0.12208248791284859,
+            "p95_seconds": 0.1683633760549128,
+            "network_calls": {
+              "known": 243,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 244,
+            "median_seconds": 0.35937971237581223,
+            "p95_seconds": 0.42667746008373797,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 244
+            }
+          }
+        },
+        "lengths": {
+          "min": 216,
+          "median": 243.5,
+          "max": 271
+        },
+        "outcome_kinds": {
+          "empirical_score": 2
+        },
+        "referee_network_calls": {
+          "known": 114,
+          "unrecorded_games": 0
+        }
+      },
+      "1k": {
+        "rank": "1k",
+        "phase": "probe",
+        "summary": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/1k/summary.json",
+          "sha256": "ca5f41af04e6628ef2d53361a931af6f78733a428ec24e726c74a6d457cd8df9"
+        },
+        "schedule": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/1k/schedule.json",
+          "sha256": "ec40086f81109598c50fc32b2d6aa5f09330aaae0a3c8a3993180d3e4d1544d2"
+        },
+        "authorization": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/1k/evidence_authorization.json",
+          "sha256": "008708481bd1908405dd60fa09fcfc4490ffd7e45282a7bdcf6e275f26154164"
+        },
+        "scores_reference": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/worker/1k/scores.json",
+          "sha256": "8c9b52870747b7e5acc08181d8a88c120300614da333ac6590332017902a033a"
+        },
+        "checkpoint": {
+          "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+          "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+        },
+        "statistics": {
+          "by_color": {
+            "B": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            },
+            "W": {
+              "counts": {
+                "D": 0,
+                "L": 1,
+                "N": 1,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 1
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_family": {
+            "katago_human": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "by_profile": {
+            "human-sl-1k": {
+              "counts": {
+                "D": 0,
+                "L": 2,
+                "N": 2,
+                "U": 0,
+                "W": 0,
+                "missing": 0
+              },
+              "reasons": {
+                "winner_stable_empirical_cleanup": 2
+              },
+              "resolved_score": 0.0,
+              "score_bounds": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "counts": {
+            "D": 0,
+            "L": 2,
+            "N": 2,
+            "U": 0,
+            "W": 0,
+            "missing": 0
+          },
+          "interval": [
+            0,
+            1
+          ],
+          "interval_methods": [
+            "hoeffding",
+            "hoeffding"
+          ],
+          "reasons": {
+            "winner_stable_empirical_cleanup": 2
+          },
+          "resolved_score": 0.0,
+          "score_bounds": [
+            0.0,
+            0.0
+          ]
+        },
+        "bootstrap_seed": 2026120304,
+        "parity": {
+          "band": [
+            0.4,
+            0.6
+          ],
+          "claim": "Conditional fixed-engine comparison only; no rank calibration.",
+          "interval95_contains_half": true,
+          "interval95_inside_band": false
+        },
+        "costs": {
+          "conservative_cpu_supplement": 250.44118767676457,
+          "cpu_seconds": 557.4571382867646,
+          "gpu_seconds": 0,
+          "measured_cpu_seconds": 307.01595061,
+          "wall_seconds": 477.35305498493835
+        },
+        "errors": [],
+        "examples": {
+          "W": null,
+          "L": "s00000000",
+          "U": null
+        },
+        "latency": {
+          "candidate": {
+            "decisions": 439,
+            "median_seconds": 0.1532095221336931,
+            "p95_seconds": 0.29621956613846123,
+            "network_calls": {
+              "known": 439,
+              "unrecorded_decisions": 0
+            }
+          },
+          "opponent": {
+            "decisions": 440,
+            "median_seconds": 0.3806710559874773,
+            "p95_seconds": 0.5532962998840958,
+            "network_calls": {
+              "known": 0,
+              "unrecorded_decisions": 440
+            }
+          }
+        },
+        "lengths": {
+          "min": 323,
+          "median": 439.5,
+          "max": 556
+        },
+        "outcome_kinds": {
+          "empirical_score": 2
+        },
+        "referee_network_calls": {
+          "known": 143,
+          "unrecorded_games": 0
+        }
+      }
+    }
+  },
+  "behavior": {
+    "12k": {
+      "flags": {
+        "cap": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "dispute": {
+          "false": 189,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 11
+        },
+        "length_tail": {
+          "false": 191,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 9
+        },
+        "premature_pass": {
+          "false": 96,
+          "scheduled": 200,
+          "true": 51,
+          "unknown_or_missing": 53
+        },
+        "runtime_failure": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "unresolved": {
+          "false": 191,
+          "scheduled": 200,
+          "true": 9,
+          "unknown_or_missing": 0
+        }
+      },
+      "passes": {
+        "acceptable": 642,
+        "premature": 82,
+        "unjudgeable": 156
+      }
+    },
+    "9k": {
+      "flags": {
+        "cap": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "dispute": {
+          "false": 175,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 25
+        },
+        "length_tail": {
+          "false": 189,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 11
+        },
+        "premature_pass": {
+          "false": 77,
+          "scheduled": 200,
+          "true": 44,
+          "unknown_or_missing": 79
+        },
+        "runtime_failure": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "unresolved": {
+          "false": 189,
+          "scheduled": 200,
+          "true": 11,
+          "unknown_or_missing": 0
+        }
+      },
+      "passes": {
+        "acceptable": 631,
+        "premature": 72,
+        "unjudgeable": 229
+      }
+    },
+    "6k": {
+      "flags": {
+        "cap": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "dispute": {
+          "false": 167,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 33
+        },
+        "length_tail": {
+          "false": 176,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 24
+        },
+        "premature_pass": {
+          "false": 71,
+          "scheduled": 200,
+          "true": 52,
+          "unknown_or_missing": 77
+        },
+        "runtime_failure": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "unresolved": {
+          "false": 176,
+          "scheduled": 200,
+          "true": 24,
+          "unknown_or_missing": 0
+        }
+      },
+      "passes": {
+        "acceptable": 700,
+        "premature": 105,
+        "unjudgeable": 280
+      }
+    },
+    "3k": {
+      "flags": {
+        "cap": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "dispute": {
+          "false": 164,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 36
+        },
+        "length_tail": {
+          "false": 151,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 49
+        },
+        "premature_pass": {
+          "false": 60,
+          "scheduled": 200,
+          "true": 61,
+          "unknown_or_missing": 79
+        },
+        "runtime_failure": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "unresolved": {
+          "false": 151,
+          "scheduled": 200,
+          "true": 49,
+          "unknown_or_missing": 0
+        }
+      },
+      "passes": {
+        "acceptable": 709,
+        "premature": 129,
+        "unjudgeable": 354
+      }
+    },
+    "1k": {
+      "flags": {
+        "cap": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "dispute": {
+          "false": 166,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 34
+        },
+        "length_tail": {
+          "false": 98,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 102
+        },
+        "premature_pass": {
+          "false": 39,
+          "scheduled": 200,
+          "true": 83,
+          "unknown_or_missing": 78
+        },
+        "runtime_failure": {
+          "false": 200,
+          "scheduled": 200,
+          "true": 0,
+          "unknown_or_missing": 0
+        },
+        "unresolved": {
+          "false": 98,
+          "scheduled": 200,
+          "true": 102,
+          "unknown_or_missing": 0
+        }
+      },
+      "passes": {
+        "acceptable": 498,
+        "premature": 182,
+        "unjudgeable": 383
+      }
+    }
+  },
+  "prelaunch_review": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/review-pass2.json",
+    "sha256": "e2bf3b44caa09c985e4dd06d4e2cc89610d6a18e6ae920063ee716c7d84f9d4d"
+  },
+  "browser_checks": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/browser-v1/checks.json",
+    "sha256": "921e6d9e81fcd1fe4115b6c0ce95574ff9d458e101be9dd9bbddc3e69bd51879"
+  },
+  "unchanged_prior_ledgers": [
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history16-2026-11-30/resources.json",
+      "sha256": "ea29bdc554019169b91199281738cab6644421529fa9c0a512efd7da3ccb59f9"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/resources.json",
+      "sha256": "169bc7225dd1bb336f45af9959c014c238874dd9f7f54e14ce6cee4c36b325e6"
+    }
+  ],
+  "limitations": [
+    "Earlier both-rank training lineage retained; target-only contract applies to new fitting, validation, assessment and play.",
+    "Reused fixed development assessment; confirmation and final targets remain closed.",
+    "Historical runs are unmatched evidence, not gains.",
+    "Human SL context differs; raw temperature-1 games establish no human rank, promotion or own-profile ordering.",
+    "All scheduled games remain in N=W+L+D+U; empirical endings are not exact proofs."
+  ],
+  "completion_review": {
+    "model": "gpt-6-astra",
+    "reasoning": "max",
+    "scope": "All changes since the recorded base plus saved evidence; final verdict and pass count recorded in Beads."
+  },
+  "tracking_receipts": [
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/assessment-target-rank-16/run.json",
+        "sha256": "631297e5d842a4ea0d59e4dbb93687b6b75b00610bc3038980ba01655ffa0e9d"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "b67e0081cb6e4df38039f738c98a29b0",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/b67e0081cb6e4df38039f738c98a29b0"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-probe/run.json",
+        "sha256": "47b2302133b01d59f7246828476558f85ced15d677a233d9e33c0dcdaf1dfa30"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "2ca3d6cd3eaf4c0e9f972dcda7cfda64",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/2ca3d6cd3eaf4c0e9f972dcda7cfda64"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/games-sample/run.json",
+        "sha256": "c735c4758a7635a3d69660cbb4829037e37d57dc29c14d0874a240f48866e138"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "76d358e1e6204424b73086b6d002ad1b",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/76d358e1e6204424b73086b6d002ad1b"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/readiness/run.json",
+        "sha256": "666d48c428ac6f8f53f5dcfcefe6153420e4e37d49cc3b8691f80598eb679135"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "b6913854acd84001b6cc6526eba1b7c0",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/b6913854acd84001b6cc6526eba1b7c0"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch00/run.json",
+        "sha256": "1ea7fb77946da71bc2741f7cc8c7c78f97672515667b827098162f4887202e9a"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "c72e15ab9d35453a9391b0888a1c8989",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/c72e15ab9d35453a9391b0888a1c8989"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch01/run.json",
+        "sha256": "536fadfd007151ce840803611d9bfec442a133ef6b446b106796b6828c69f456"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "e8df0e4a052b416083cf04a4265ab707",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/e8df0e4a052b416083cf04a4265ab707"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch02/run.json",
+        "sha256": "72ca58f21b6a86c6699d1e2e2d10dff229efd7737433fb53c692e3a5964a2194"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "fd6f5df07dcd4d7fa022cb7ab44f748b",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/fd6f5df07dcd4d7fa022cb7ab44f748b"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch03/run.json",
+        "sha256": "09f3b89c69ba09ad7c5f0bcdd517f56b92e25efa671fa0db0a0fd76e05b40f5b"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "d7d8e6f1c6cc45d7871f8789b59378d8",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/d7d8e6f1c6cc45d7871f8789b59378d8"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch04/run.json",
+        "sha256": "b0707f019e0798c3e7c79fc585a70249e9356f5762ce0964501d298ca82de390"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "c0cb6a4a1e174d2bac11e1602670b53f",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/c0cb6a4a1e174d2bac11e1602670b53f"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch05/run.json",
+        "sha256": "0e5045b26bf93d7b90fa6fee97167dcc8208a094385847f663dbd63899dcd7a1"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "5295cd0d083841a783e48ea616a49289",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/5295cd0d083841a783e48ea616a49289"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch06/run.json",
+        "sha256": "c4053da442292d811cccac737e18c7fd36592feb4778751810890780a94c178b"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "d919049783e245b680d947f1709f2ce3",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/d919049783e245b680d947f1709f2ce3"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch07/run.json",
+        "sha256": "eedd5c3be94028b5051f4dcb017dd25a2bfab9a58de6551a1be4f9efe2de0839"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "f22784ff7f2e40ce8b452b6735eff396",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/f22784ff7f2e40ce8b452b6735eff396"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch08/run.json",
+        "sha256": "0bcdae67f40f4fb0fdb401a07a1d2801319c25d4ce6435185b85374d66803633"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "3686d4403319442f952a9b1b3bcb4e82",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/3686d4403319442f952a9b1b3bcb4e82"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch09/run.json",
+        "sha256": "bff2feef8e3ce1981d0de1eb3db7ff9ec6df039789888861246823b3e1ea4f15"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "12bb6d12f90a4dccb5cf4b7217bae953",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/12bb6d12f90a4dccb5cf4b7217bae953"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch10/run.json",
+        "sha256": "839b5a5055f1308f1fad0576c5db9ddbf5c43f090fcd4a559f1f0e6ebbb6d1d9"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "171f59257d5b4ade9f76bb7112c569e7",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/171f59257d5b4ade9f76bb7112c569e7"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch11/run.json",
+        "sha256": "7130239a829b6f4e40684f27a2446280bf1e3ef72dcaed6082f8c333bf7d94fa"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "050398e76c904b9db7cd2c752ddeee38",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/050398e76c904b9db7cd2c752ddeee38"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/run.json",
+        "sha256": "653aa08a1eef997a6fd8d6abd47f8f77849ca3de681e6fa77af1510cd62c4b31"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "95db0fb8a1214fdcba522758f740bd69",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/95db0fb8a1214fdcba522758f740bd69"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch13/run.json",
+        "sha256": "adec4225a95396365d9dda71204b9e96759683df5a0360b6b5c25e23d3545e5c"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "8568626846224896aeb70b5d592966f3",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/8568626846224896aeb70b5d592966f3"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch14/run.json",
+        "sha256": "3792e7254e84a79a5daf47635626959d12188cc468e20a110c3ab58c818959df"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "33182a0f37d14821b6587c3c3337a53e",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/33182a0f37d14821b6587c3c3337a53e"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch15/run.json",
+        "sha256": "6f7591bfb3a81725c1f70fa1ac83aaa4ecc4ba067c65a6ff2dd120c4dc726261"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "3cfaf0ef147d4b33b2d213717309e998",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/3cfaf0ef147d4b33b2d213717309e998"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch16/run.json",
+        "sha256": "ebe258c2648e5905799aaf5301c64da6fd1beb5459c3222e6cdb31824631ee43"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "b25942acf156494fac404af8ed28d9d4",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/b25942acf156494fac404af8ed28d9d4"
+      }
+    },
+    {
+      "receipt": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch17/run.json",
+        "sha256": "cbaf2b5e1a9765dd020cd3ed88b03b643c887fc3135d87f2991e8bdef75abac8"
+      },
+      "status": "completed",
+      "wandb": {
+        "entity": "bjlkeng",
+        "id": "c5e29ce157da49f99a1b476ed8ef8b61",
+        "mode": "online",
+        "project": "kenggo",
+        "url": "https://forge.coreweave.com/wandb/bjlkeng/kenggo/runs/c5e29ce157da49f99a1b476ed8ef8b61"
+      }
+    }
+  ],
+  "validation": {
+    "review_tests": {
+      "command": ".venv/bin/python -m unittest discover -s tests -p test_*review.py -v",
+      "tests": 74,
+      "passed": 74,
+      "log": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-tests-v1/stderr.log",
+        "sha256": "0931ad228e863baa3b0132d54b9f6806c0c81a69bb6ff85c0d0db56379cbc064"
+      },
+      "job": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-tests-v1/job.json",
+        "sha256": "63d8d2e3894149fd2d54bd00951ec7f65f98a195cb26105fe525bb751bd661df"
+      }
+    },
+    "quality": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/quality-v1.json",
+      "sha256": "583e393a5ef24dadceb598a0efc9415d144f2391f7f87f47e314911beae4b898"
+    },
+    "browser": {
+      "views": 4,
+      "checks": 808,
+      "results": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/browser-v1/checks.json",
+        "sha256": "921e6d9e81fcd1fe4115b6c0ce95574ff9d458e101be9dd9bbddc3e69bd51879"
+      }
+    },
+    "production_native_replay": {
+      "main": 1000,
+      "probe": 10
+    },
+    "inline_display": "Fragment path rejected; document preview timed out; html_render succeeded. Independent local Chromium checks passed.",
+    "final_checks": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/final-check-v1.json",
+      "sha256": "5712f1e5621a2b96f83f6f946c817da1b0608b5e7aaeb2eafaa8c91d16e4b967"
+    }
+  },
+  "failure_retention": "Prelaunch legacy-config failures and health/bookkeeping attempts remain charged. Production has no failed attempt and no retries. Completion review tests/export/quality/browser checks passed. Inline preview failures are covered by the publication overhead bound.",
+  "launch_evidence": {
+    "launch-command.json": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/launch-command.json",
+      "sha256": "67753474fb986cdacc90c3dadceb0c1f3ab8aaeaba44538607d0b669f70adcf4"
+    },
+    "session.json": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/session.json",
+      "sha256": "1b7af061a8ddc89cb3f52e08c3c7f898407231b1db0c3552cb1e4f42bdef11ca"
+    },
+    "launch-request.json": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/launch-request.json",
+      "sha256": "8f2846e8da9e2a60e1e0c08e9f0b0592c6accfdda785daaa1de87d546c111226"
+    },
+    "launch-reviewed-own-rank.py": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/launch-reviewed-own-rank.py",
+      "sha256": "249cbdb69c15e89030d48268f140d09b74e156364a1e18316c9918066b240249"
+    }
+  },
+  "publication_jobs": [
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-tests-v1/job.json",
+      "sha256": "63d8d2e3894149fd2d54bd00951ec7f65f98a195cb26105fe525bb751bd661df"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-export-v1/job.json",
+      "sha256": "256bf68cef03b037e9ef82518d3e400f3e94013b190bb6704810aff89e345642"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-metrics-v1/job.json",
+      "sha256": "3be87ef4ad55149558aebb745dffa8cf50ed00707f8bbb3d6b48edee84ac1311"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-inline-v1/job.json",
+      "sha256": "c7c6cfb67248d91b308e05d468f020df6659a22fc6bdbe665e89a76f48f357b3"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-browser-v1/job.json",
+      "sha256": "a5bca3cecc9c97b5123b16be54de8363da42916c667dea3adc50d8f2f314bc5e"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-quality-v1/job.json",
+      "sha256": "bc9077b9e11ccec87007b968505c823d539c8dfd3e24e78f05ef5d80de1be21d"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/auxiliary/publication-final-check-v1/job.json",
+      "sha256": "b781d59b286a0af86ccfdd76130228d6f2eada499ee2ba678e66da8e082b7dd8"
+    }
+  ],
+  "final_ledger_snapshot": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/publication/final-resources-v1.json",
+    "sha256": "dcee1dfbb428fe0e99e298776e5fcec1a4957b88c90339d583975cb9fcce744b"
+  },
+  "ledger_entries": 146,
+  "costs": {
+    "cpu_seconds": 367250.6034632122,
+    "allocated_gpu_seconds": 27730.507157,
+    "budget_breached": false,
+    "reservations": {},
+    "scope": "Conservative charges: measured jobs, retained shutdown supplements and prepaid setup/review/delivery bounds; not measured CPU alone."
+  },
+  "publication_cost_delta": {
+    "cpu_seconds": 577.361880427,
+    "allocated_gpu_seconds": 0.0,
+    "entries": [
+      {
+        "run_id": "auxiliary-publication-metrics-v1",
+        "cpu_seconds": 2.007713544,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-metrics-v1-overhead",
+        "cpu_seconds": 60.040812711,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-export-v1",
+        "cpu_seconds": 97.774589864,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-export-v1-overhead",
+        "cpu_seconds": 61.173234542,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-inline-v1",
+        "cpu_seconds": 3.302431844,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-inline-v1-overhead",
+        "cpu_seconds": 60.065880265000004,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-browser-v1",
+        "cpu_seconds": 7.720295751,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-browser-v1-overhead",
+        "cpu_seconds": 61.32165334,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-quality-v1",
+        "cpu_seconds": 1.73654915,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-quality-v1-overhead",
+        "cpu_seconds": 60.146732843,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-tests-v1",
+        "cpu_seconds": 28.614535828999998,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-tests-v1-overhead",
+        "cpu_seconds": 71.530795549,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-final-check-v1",
+        "cpu_seconds": 1.881276751,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      },
+      {
+        "run_id": "auxiliary-publication-final-check-v1-overhead",
+        "cpu_seconds": 60.045378444,
+        "gpu_seconds": 0.0,
+        "outcome": "completed"
+      }
+    ]
+  },
+  "output_bytes_at_settlement": 5759817507
+}

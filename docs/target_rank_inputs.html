@@ -131,7 +131,7 @@ loss = F.cross_entropy(
     logits[policy_valid], human_action[policy_valid].long())</code></pre>
 <p>The loss is the mean <code>−log(probability of the recorded human move)</code> over valid labels. Rank is an input, not a prediction target. This continuation gives value loss zero weight. Winning and an ordered strength ladder are evaluated separately; they are not imposed by this loss.</p>
 </details>
-<p class="muted">Simplified excerpts of encoding.py, learner.py and supervised.py. Boilerplate, input validation and checkpoint handling are omitted. These snippets describe the new target-rank contract; they are not a claim that retraining has finished.</p>
+<p class="muted">Simplified excerpts of encoding.py, learner.py and supervised.py. Boilerplate, input validation and checkpoint handling are omitted. Retraining and all 1,000 main games completed on 2 December 2026. Interval 12 was selected (93,756 new updates). The new review reports prediction, unresolved endings and engine-relative results; no human rank is claimed.</p>
 </main>
 </body>
 </html>
