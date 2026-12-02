@@ -1,0 +1,5633 @@
+{
+  "schema": "e2_rank_diagnostic_inputs_v1",
+  "review_base": "fac1609b55548db070f7c6c89b8e3b0a470ce6e3",
+  "checkpoint": {
+    "config": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/config.json",
+      "sha256": "50d5c67d3313c8d34492343b81b5a7223dc2efc7cb7156b4e59d1200df55c83f"
+    },
+    "kind": "epoch",
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+    "provenance": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/provenance.json",
+      "sha256": "ef9a3403910c4507f7185f5a8a414069191d075e5aa71e84c7859fa1452b7b88"
+    },
+    "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1",
+    "step": 250008
+  },
+  "source_manifest": {
+    "path": "manifests/e2_own_rank_v1.json",
+    "sha256": "5809bff0d69b8b3130ca69492765f7dfbb57b741167e2865b62b232dc64c0dd4"
+  },
+  "audit": [
+    {
+      "rank": "12k",
+      "slot": "s00000063",
+      "color": "B",
+      "result": "W",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000063.json",
+        "sha256": "c1a435458799595c4c11a300a5cf5e61861b8fcdd2cd614d00479d43d47c7a81"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000063.sgf",
+        "sha256": "00defb7c8f3e56ace9a7b7cd76a95c986c627442948ff5e5b7529e1ad7107dd7"
+      },
+      "first_learned_pass_ply": 212,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        212
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000159",
+      "color": "B",
+      "result": "W",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000159.json",
+        "sha256": "2b3524a4ce8156b5dd1bc194e0a3e50cdbe5d17fb9396667e408af5321817f48"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000159.sgf",
+        "sha256": "1f35392c460cab257fcafa5aaf10c39b38ea5d7836381f4dc65db99339576ae6"
+      },
+      "first_learned_pass_ply": 248,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        248
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000140",
+      "color": "B",
+      "result": "W",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000140.json",
+        "sha256": "75ac9a6805c6589802c1372a47b5e6e00bf37c84b75ddd215839ed2159e1b467"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000140.sgf",
+        "sha256": "983985724e655eb5f12ec07b6a548ad342d695f042d013f6bbae2576d3b62290"
+      },
+      "first_learned_pass_ply": 218,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        218,
+        220,
+        240
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000163",
+      "color": "B",
+      "result": "W",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000163.json",
+        "sha256": "32cc18b1a404ed0862db3792e9cbe7ecb07e1ba0e47837dace13615eb01f9d5b"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000163.sgf",
+        "sha256": "2379805c3abdc002720540f863474491676128840508f673257ceff41350d911"
+      },
+      "first_learned_pass_ply": 286,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        286,
+        300
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000045",
+      "color": "W",
+      "result": "W",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000045.json",
+        "sha256": "1602bf6643718300e8d5909762cc576fad0124024d6b1ccd1e9e99c4598890b0"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000045.sgf",
+        "sha256": "4dd0611444c0d0e8ee284b5deb3491f18458d3c5842e25e08dd1c403033c88df"
+      },
+      "first_learned_pass_ply": 229,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        229,
+        240
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000070",
+      "color": "W",
+      "result": "W",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000070.json",
+        "sha256": "481508aa269947c2c5d62420e7dc3468d2fca3f134670042f16e36a71e2cbca8"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000070.sgf",
+        "sha256": "2ba070860aa25bb36aee6f5e23dfbb2aac366d8a8fcc8141f95c24bddef8956e"
+      },
+      "first_learned_pass_ply": 139,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        139,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000090",
+      "color": "W",
+      "result": "W",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000090.json",
+        "sha256": "c36143582e418e16157c5ba73d608e5f2dbce11b605a5eed2e21e383402c08d7"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000090.sgf",
+        "sha256": "4cdfc1bf5d53e335c3c005696de56c20e4d23e5ff664dddb7ccb952fb94c1993"
+      },
+      "first_learned_pass_ply": 179,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        179,
+        180
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000154",
+      "color": "W",
+      "result": "W",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000154.json",
+        "sha256": "0badad3914001035610bf078ca6ca6c9a350d1b13420f3e82ed684e6008a76c1"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000154.sgf",
+        "sha256": "0a878e46f2c5c3a4db08ec0a1820abf673ac06074e1774c9b3028908c8afe56c"
+      },
+      "first_learned_pass_ply": 249,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        249
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000019",
+      "color": "B",
+      "result": "L",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000019.json",
+        "sha256": "7a1d0bd370ada24ef6811f0b07c0cd4b908b821623179c7227b1a50d39315104"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000019.sgf",
+        "sha256": "b2783a8d9792cf939feb5ec489aacfeec71cf9c94e3fed9a339b855434386c9b"
+      },
+      "first_learned_pass_ply": 304,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        304
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000132",
+      "color": "B",
+      "result": "L",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000132.json",
+        "sha256": "38f1be28f228bffc6ac7bf491ffb6742b6b1a8c9c793a70196609ce1767932fe"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000132.sgf",
+        "sha256": "5fd52cd05f29f74a32811bf873bcab5f04e43d5c33214dd7375c0602d4dfb986"
+      },
+      "first_learned_pass_ply": 308,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        308
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000003",
+      "color": "B",
+      "result": "L",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000003.json",
+        "sha256": "b37f413c2acbcedf6ba980b38156f93daca5f4cddf08f3b55eef2db93ce23210"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000003.sgf",
+        "sha256": "da26dc7541a20dd93622abc48d52442da97b276c914eccfc6256b132f073ee70"
+      },
+      "first_learned_pass_ply": 250,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        250,
+        260,
+        280
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000084",
+      "color": "B",
+      "result": "L",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000084.json",
+        "sha256": "a047444b32e6a42234fd3629f86b296c0accc7e823299090c6d127441382b9ac"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000084.sgf",
+        "sha256": "cb3af5f87040496b9ca087efce545b9317e3505eea6c2d670bb88b62589b1630"
+      },
+      "first_learned_pass_ply": 242,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        242
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000017",
+      "color": "W",
+      "result": "L",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000017.json",
+        "sha256": "b77fe907f9b7123ef3c2561e7063053315cfa821b4e4b47f3b1c376642f9fd44"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000017.sgf",
+        "sha256": "473434d446dec65dfec2da41a2b5dce6cc34d1909063dc2572d5f5572d924084"
+      },
+      "first_learned_pass_ply": 333,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        320,
+        333,
+        340,
+        360
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000022",
+      "color": "W",
+      "result": "L",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000022.json",
+        "sha256": "00a6aec4f879fd1007d4dc8520a29cbe57a0f27ff5a9282ec16374ee68c05a75"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000022.sgf",
+        "sha256": "3abdf0fcdd2fa78c982ea487307a06941a57b6ba46588679b365a2a7cf2f3a30"
+      },
+      "first_learned_pass_ply": 241,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        241,
+        260,
+        280,
+        300
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000193",
+      "color": "W",
+      "result": "L",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000193.json",
+        "sha256": "175f23946adfe8322550b7b9cab2b9f4ac0000618eeea8ef75f0568f55bd38eb"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000193.sgf",
+        "sha256": "6f6dda154bd5d17959f4af11a8b1eed45830a898fdb690288388b6bb3909f979"
+      },
+      "first_learned_pass_ply": 297,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        297,
+        300
+      ]
+    },
+    {
+      "rank": "12k",
+      "slot": "s00000069",
+      "color": "W",
+      "result": "L",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000069.json",
+        "sha256": "ba623b13c888b315319dfa0fba3e025bf87bc39b4fafc61dbfe177c232e82993"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/12k/matches/s00000069.sgf",
+        "sha256": "d1c102a6984710c759b51a3b86393fc9da29ae8347af48d97a961bb0c0947000"
+      },
+      "first_learned_pass_ply": 295,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        295,
+        300,
+        320
+      ]
+    },
+    {
+      "rank": "1k",
+      "slot": "s00000071",
+      "color": "B",
+      "result": "U",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000071.json",
+        "sha256": "5b3b30ccd59296d6ac1bbaf4d056b5b106fc8a352d207257cf7d86ebb4566935"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000071.sgf",
+        "sha256": "fa8052508b195bb3e6ab60252e9a85310d549cd1405c5b93d5a0dba64ec90b84"
+      },
+      "first_learned_pass_ply": 318,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        318,
+        320
+      ]
+    },
+    {
+      "rank": "1k",
+      "slot": "s00000068",
+      "color": "B",
+      "result": "U",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000068.json",
+        "sha256": "70d3f2acc5c1a3f9f67d85bf173a461fb9436ec19c694b0947c13fea3ae7142f"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000068.sgf",
+        "sha256": "40098278850afb7fd83ac5d29fc81ca73a90be8fbbffb895abf0a750a53c522e"
+      },
+      "first_learned_pass_ply": 310,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        310
+      ]
+    },
+    {
+      "rank": "1k",
+      "slot": "s00000084",
+      "color": "B",
+      "result": "U",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000084.json",
+        "sha256": "dc77eab4cd3a5db8a57d2eeee01b3ff7267ca9a3a47aebeb2321d2d8368cb3be"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000084.sgf",
+        "sha256": "321c1c46203fa95b48f4416cbe133776b88de0729a78f1e8a38fd56d51caa625"
+      },
+      "first_learned_pass_ply": 264,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        264,
+        280
+      ]
+    },
+    {
+      "rank": "1k",
+      "slot": "s00000024",
+      "color": "B",
+      "result": "U",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000024.json",
+        "sha256": "5ded50f6748ea5456464026aac8c335cbbf1c5fc6ea723f854643655140f105a"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000024.sgf",
+        "sha256": "2eda0e11e0cdc883d9e6f5ba9edd77c2af781a0cb684b11a86372d01097685ce"
+      },
+      "first_learned_pass_ply": 342,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        320,
+        340,
+        342
+      ]
+    },
+    {
+      "rank": "1k",
+      "slot": "s00000121",
+      "color": "W",
+      "result": "U",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000121.json",
+        "sha256": "4ec986b6f95c223635c1214ccb02b251a3284ea8f20bb4997b503071c3d501a1"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000121.sgf",
+        "sha256": "31000a3748253d1f7c0e0f8f1df487ce585082540562ba99fddcc99f55fbe505"
+      },
+      "first_learned_pass_ply": 325,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        320,
+        325
+      ]
+    },
+    {
+      "rank": "1k",
+      "slot": "s00000009",
+      "color": "W",
+      "result": "U",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000009.json",
+        "sha256": "b1a505dfa3eace01c021276b813f551ca0066a0fbf55d7c208eab13638d69256"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000009.sgf",
+        "sha256": "573c545899650be19fa9c434a50fd93a6909d83bbc9fe373acaf454bc486754f"
+      },
+      "first_learned_pass_ply": 299,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        299
+      ]
+    },
+    {
+      "rank": "1k",
+      "slot": "s00000169",
+      "color": "W",
+      "result": "U",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000169.json",
+        "sha256": "710de09fa91923f9eb2b18cd4fbd003ef239b46cf71da767ae061b63d98e1404"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000169.sgf",
+        "sha256": "ff4642220ca922cc27363de700dd3002e4a1b653759a40f4da452559db712e53"
+      },
+      "first_learned_pass_ply": 319,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        319,
+        320
+      ]
+    },
+    {
+      "rank": "1k",
+      "slot": "s00000134",
+      "color": "W",
+      "result": "U",
+      "record": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000134.json",
+        "sha256": "fe1c290261a5dc0f1641f09ed04539e1f46be0ff359f795b1dfe376f2ccb108a"
+      },
+      "sgf": {
+        "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/1k/matches/s00000134.sgf",
+        "sha256": "3fc601c30abdc592c7b5ca1ed57ad1273b84dd6dddeefdc7c146c16667a9324a"
+      },
+      "first_learned_pass_ply": 343,
+      "analysis_turns": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300,
+        320,
+        340,
+        343
+      ]
+    }
+  ],
+  "dev": [
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 8553,
+      "row_key": "2e53effa91678b6bfcdf520b6a4d1d882a11a198a7b5ea49d0e42a0529e6e893",
+      "game": "173e08a161d201f50d0e61ef87ef45cd8a9091bf2eef5c48d483fd80e89dad6e",
+      "ply": 167
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 10201,
+      "row_key": "20d75bf6ab5d47dbed009c7db2bafef393e427f8c371c0d673216eb84521fdad",
+      "game": "e064c3b4b4eb6f17a45837bb3813b08cd4df2352d39433b591846021145e949d",
+      "ply": 70
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 850,
+      "row_key": "29affd19010957b0cdc0eedb11b5537b5b81d59149b4ca690d992485d2abba42",
+      "game": "6ccc62b07efb78d836f5fb4838ce7546d26a4e3f2c7af1aa69316c392ae13432",
+      "ply": 65
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 5878,
+      "row_key": "b7b16f524e9e8bc11f83ab989485395b6820dbb143aae0c12db9030e5ae76b9a",
+      "game": "364bab7220ca5bfcc92ff9405e5ce4fcb3cac885c59a017d9594c108cae57822",
+      "ply": 43
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9613,
+      "row_key": "5fb81d5f76f0744d5b1ff4d4af2a751d7fad0e520abc1434913a455210b0bce1",
+      "game": "f8a20e2c5c0b5a0f02b9fc865551ba27c408cf3890c3472a68c5402a9afb75e3",
+      "ply": 194
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 12841,
+      "row_key": "881abec67aca0aa0b4314166a50baaaccceafad41f09c3b9be3267bad8052159",
+      "game": "0590433b1e0206f0271051371a58cf4b3f512e8431ef43e36876355b438ea3bf",
+      "ply": 185
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1526,
+      "row_key": "9b947514f80e877e003727e975410bd786fc9999cb6708997c30d4fd7061f986",
+      "game": "c262a8f4722927ff2f3a49cd2d1169d8a73d4be87c7755b85696a20706ac8ce3",
+      "ply": 188
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1586,
+      "row_key": "a47e86b33e6c678955bb4e2b1b923cdcad04d7ed0be52f7869a093eb57b17713",
+      "game": "e460cc73bd3d78d41079688d0c597743c660764a64c7475170afdffa987ea6a6",
+      "ply": 5
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 14704,
+      "row_key": "00fec113c589bc798148ea18e000cf86c0cfa580b9e935902c3f791c3b8f4fcb",
+      "game": "d711fec4943b76e7951de8757b46ffc730742dc15912729b26558c9cbd2a63bb",
+      "ply": 219
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9379,
+      "row_key": "0f123b50118a387ad9e0fae550876272f9fff56462175c107dcc6ce39602d82c",
+      "game": "5bb00e80c97b701f337b75e62ec9262ec94fe27e8600cf1db5bdbfb9d7220d92",
+      "ply": 69
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 2087,
+      "row_key": "9d8ca37d9a10763cf775874dee60a4dd5b8755e46e1dd4054d3e2755434806e3",
+      "game": "3a9425e2a571851dc6d3da8efecf698552dd758dbc7ccfdbab7a693cffadf467",
+      "ply": 45
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 13415,
+      "row_key": "236b248a37dd6512c167722e2f52e9596bbcd7db6256b6ba2a03396a83eaa922",
+      "game": "d7edeae491f7ed64b0d85e1347c33572fd78828a138ef295dc0daf321677e454",
+      "ply": 194
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 7820,
+      "row_key": "970b26a044bee33d78378039360711b7e3d4f35d31d31d1a09780689103e6c0d",
+      "game": "3aa08ef79f9f3c2ae584d19bc592e254ca57e1ecf82d9dc10bfbf34ca2f29302",
+      "ply": 54
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 8539,
+      "row_key": "b8dbc741a46ff3c4f878510a56043954981cf9365ebd935c7a4db4ecf79ef315",
+      "game": "173e08a161d201f50d0e61ef87ef45cd8a9091bf2eef5c48d483fd80e89dad6e",
+      "ply": 153
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 10136,
+      "row_key": "51594403a8b2ef186c3125beaa73d95c809a2653da43590d0355ec3d0086b1af",
+      "game": "e064c3b4b4eb6f17a45837bb3813b08cd4df2352d39433b591846021145e949d",
+      "ply": 5
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 848,
+      "row_key": "ef36e5c7c2694918389bc995ddf448187d9502ffd2ce9a18cb45e068d499ade7",
+      "game": "6ccc62b07efb78d836f5fb4838ce7546d26a4e3f2c7af1aa69316c392ae13432",
+      "ply": 63
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 5880,
+      "row_key": "4ead9a87812035e664ce4a4c2b8839c5d483658e4975a1e1d40a52a09ef5379a",
+      "game": "364bab7220ca5bfcc92ff9405e5ce4fcb3cac885c59a017d9594c108cae57822",
+      "ply": 45
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9469,
+      "row_key": "4231feeea35af7420531f40ea9a9e88d0c00d7e0797c5b750a04afed9a928724",
+      "game": "f8a20e2c5c0b5a0f02b9fc865551ba27c408cf3890c3472a68c5402a9afb75e3",
+      "ply": 50
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 12741,
+      "row_key": "2ad677ffb5db56c945b6a633077a4d83f21fac9e733401188ad00d44a21e0c8d",
+      "game": "0590433b1e0206f0271051371a58cf4b3f512e8431ef43e36876355b438ea3bf",
+      "ply": 85
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1458,
+      "row_key": "51b94c53d3caef05ebe557187ae9331aa1c16944811d099a41ee22051e64990c",
+      "game": "c262a8f4722927ff2f3a49cd2d1169d8a73d4be87c7755b85696a20706ac8ce3",
+      "ply": 120
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1590,
+      "row_key": "d7357aab22deb1e6fdccddb150b50baa6988d8c9deb95731165d9fbe7e965363",
+      "game": "e460cc73bd3d78d41079688d0c597743c660764a64c7475170afdffa987ea6a6",
+      "ply": 9
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 14550,
+      "row_key": "dc2e7323945e044307845819a271d212db0ccaf8d0b19fd7fbff9dc0e55c8ffb",
+      "game": "d711fec4943b76e7951de8757b46ffc730742dc15912729b26558c9cbd2a63bb",
+      "ply": 65
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9403,
+      "row_key": "8fbe2dd04432275ec8b034f808faaee6194b396b4d29df740468728557d18386",
+      "game": "5bb00e80c97b701f337b75e62ec9262ec94fe27e8600cf1db5bdbfb9d7220d92",
+      "ply": 93
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 2061,
+      "row_key": "bf790cfc459ad6dc89bcc30d089f4817d30920fd615563ab95cfe1950e79b172",
+      "game": "3a9425e2a571851dc6d3da8efecf698552dd758dbc7ccfdbab7a693cffadf467",
+      "ply": 19
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 13453,
+      "row_key": "2cf1b3f52c955ae14170cb44474a96d55a47c90057f8bfb3f4641664030966ec",
+      "game": "d7edeae491f7ed64b0d85e1347c33572fd78828a138ef295dc0daf321677e454",
+      "ply": 232
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 7768,
+      "row_key": "aa84bebfb08f13fefdbefa8c65e038a126b1fa8ff6d54bc48a560f801c4b5eb7",
+      "game": "3aa08ef79f9f3c2ae584d19bc592e254ca57e1ecf82d9dc10bfbf34ca2f29302",
+      "ply": 2
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 8425,
+      "row_key": "f34bc71dd1707ea9d0f9bbd7083aea771fa959dacf790ab3c18f5f8aa9dede39",
+      "game": "173e08a161d201f50d0e61ef87ef45cd8a9091bf2eef5c48d483fd80e89dad6e",
+      "ply": 39
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 10232,
+      "row_key": "95c65b3d47d3353b447ace2cd4fab3668a738fee613e9297313160dd882f1454",
+      "game": "e064c3b4b4eb6f17a45837bb3813b08cd4df2352d39433b591846021145e949d",
+      "ply": 101
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 920,
+      "row_key": "b9d8f73caa8b8b668f3856e1f93579f13d5b7113473e05dc261f2f71dacea61d",
+      "game": "6ccc62b07efb78d836f5fb4838ce7546d26a4e3f2c7af1aa69316c392ae13432",
+      "ply": 135
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 5896,
+      "row_key": "0e16d2e67918bde342a9abb6f3228c4c572e91b5a6eb7321c95e40843a1e886c",
+      "game": "364bab7220ca5bfcc92ff9405e5ce4fcb3cac885c59a017d9594c108cae57822",
+      "ply": 61
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9663,
+      "row_key": "967420d0c62c90f14f2851c809687ec222391a7c603dbc94ec98886ece651f6b",
+      "game": "f8a20e2c5c0b5a0f02b9fc865551ba27c408cf3890c3472a68c5402a9afb75e3",
+      "ply": 244
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 12825,
+      "row_key": "f553af161a1d994c978837b4931a2349ad9be57cc562818f7d4b2034292750fb",
+      "game": "0590433b1e0206f0271051371a58cf4b3f512e8431ef43e36876355b438ea3bf",
+      "ply": 169
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1508,
+      "row_key": "778b8968fdf1458be06628a1a5ba37477883c188af3288047d175712d9d232ed",
+      "game": "c262a8f4722927ff2f3a49cd2d1169d8a73d4be87c7755b85696a20706ac8ce3",
+      "ply": 170
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1638,
+      "row_key": "058edb51fa25fdf904be02bd775e599b2ce8b98f33b0be51076a68a02346ee12",
+      "game": "e460cc73bd3d78d41079688d0c597743c660764a64c7475170afdffa987ea6a6",
+      "ply": 57
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 14554,
+      "row_key": "f0ef682ecd7e03ca23f88b4685fe76572a1a0df689581916abac8fd9c13f5af9",
+      "game": "d711fec4943b76e7951de8757b46ffc730742dc15912729b26558c9cbd2a63bb",
+      "ply": 69
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9374,
+      "row_key": "8ecb1c204dc7074440e1ca5e7517e14ec0c0d288b4aa1b7b5a267e71924380a3",
+      "game": "5bb00e80c97b701f337b75e62ec9262ec94fe27e8600cf1db5bdbfb9d7220d92",
+      "ply": 64
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 2090,
+      "row_key": "346d257e02b9added59556384e7c2a0900b271ea6aea2e500e35ca78f95406f8",
+      "game": "3a9425e2a571851dc6d3da8efecf698552dd758dbc7ccfdbab7a693cffadf467",
+      "ply": 48
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 13353,
+      "row_key": "b96ebf74e7b8fd838b76ec7223b3b032270cb64238940be310666c455d2e315b",
+      "game": "d7edeae491f7ed64b0d85e1347c33572fd78828a138ef295dc0daf321677e454",
+      "ply": 132
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 7811,
+      "row_key": "de0a77c2ee33dfc19bc9a37430ba83454d243e120369c275b08c2d6dbef02908",
+      "game": "3aa08ef79f9f3c2ae584d19bc592e254ca57e1ecf82d9dc10bfbf34ca2f29302",
+      "ply": 45
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 8565,
+      "row_key": "6035643e9fa51cc6a2570584f29025f4e5ae32372123521aa4ef9ee194af155e",
+      "game": "173e08a161d201f50d0e61ef87ef45cd8a9091bf2eef5c48d483fd80e89dad6e",
+      "ply": 179
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 10184,
+      "row_key": "da59fd6a143c3a69d3a3a88abca19b16e9d81226772dc5669e5a18c69a3048bc",
+      "game": "e064c3b4b4eb6f17a45837bb3813b08cd4df2352d39433b591846021145e949d",
+      "ply": 53
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 802,
+      "row_key": "c1b91d06cac29e08b67678c17b814d8db9f82d5a894c44caea3f58086b541303",
+      "game": "6ccc62b07efb78d836f5fb4838ce7546d26a4e3f2c7af1aa69316c392ae13432",
+      "ply": 17
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 5926,
+      "row_key": "61349e73632ba11c08013fe187fae81382b0c7a51053ddfef4e349047f39d2e2",
+      "game": "364bab7220ca5bfcc92ff9405e5ce4fcb3cac885c59a017d9594c108cae57822",
+      "ply": 91
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9439,
+      "row_key": "805f45aebfba473bb9bf7d1e8b50a808cfe302fef1209580f0ac6f9c7ce5c5ed",
+      "game": "f8a20e2c5c0b5a0f02b9fc865551ba27c408cf3890c3472a68c5402a9afb75e3",
+      "ply": 20
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 12745,
+      "row_key": "5286acb8ed86bd417326b66d0db009b00144ff09df8ce0c9ec224a6b22e71d68",
+      "game": "0590433b1e0206f0271051371a58cf4b3f512e8431ef43e36876355b438ea3bf",
+      "ply": 89
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1496,
+      "row_key": "d9c44d8433b4cf81a604722f0f7d976696284fd5c140d2ba2bb40299635d7acc",
+      "game": "c262a8f4722927ff2f3a49cd2d1169d8a73d4be87c7755b85696a20706ac8ce3",
+      "ply": 158
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1594,
+      "row_key": "9a1f4f606067b1acbe32962098d006ab98c41c45c04b188923240df66acb5424",
+      "game": "e460cc73bd3d78d41079688d0c597743c660764a64c7475170afdffa987ea6a6",
+      "ply": 13
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 14658,
+      "row_key": "f811a5cb86bb03113db0f7232fe2c5f84b871ce19519feb65200483000c79761",
+      "game": "d711fec4943b76e7951de8757b46ffc730742dc15912729b26558c9cbd2a63bb",
+      "ply": 173
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9333,
+      "row_key": "54231a0f92d6963068e013ef09108b13dd6dc39760f5ec627389b6ed98ef55c4",
+      "game": "5bb00e80c97b701f337b75e62ec9262ec94fe27e8600cf1db5bdbfb9d7220d92",
+      "ply": 23
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 2220,
+      "row_key": "b309871b1c512c0ff759b96506796d77b64f72400e6b0a7248d165c9bc66e792",
+      "game": "3a9425e2a571851dc6d3da8efecf698552dd758dbc7ccfdbab7a693cffadf467",
+      "ply": 178
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 13241,
+      "row_key": "7160e23c5ceb8d2b1272597dca9084f45641cc71aa6431c0dd90f43db9f1be65",
+      "game": "d7edeae491f7ed64b0d85e1347c33572fd78828a138ef295dc0daf321677e454",
+      "ply": 20
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 7787,
+      "row_key": "a27b7e4f8df5d8817d6e271125af3677048928a7cb6743ecac87ee354118b82c",
+      "game": "3aa08ef79f9f3c2ae584d19bc592e254ca57e1ecf82d9dc10bfbf34ca2f29302",
+      "ply": 21
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 8449,
+      "row_key": "83b2f42564a60b6d50ffe4f10b690e5369ed03b315c6ac08b6e4345d0533b1b0",
+      "game": "173e08a161d201f50d0e61ef87ef45cd8a9091bf2eef5c48d483fd80e89dad6e",
+      "ply": 63
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 10224,
+      "row_key": "609eaf0240fa34d5cdb6927936ca8d410ec0ccfb8932bdd43230ce036eb0900a",
+      "game": "e064c3b4b4eb6f17a45837bb3813b08cd4df2352d39433b591846021145e949d",
+      "ply": 93
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 808,
+      "row_key": "9d45c3a9923ca3b0546157b5473ea2fe83ba7738ffdece58c61d281c8a901444",
+      "game": "6ccc62b07efb78d836f5fb4838ce7546d26a4e3f2c7af1aa69316c392ae13432",
+      "ply": 23
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 6110,
+      "row_key": "4e9b3a7d5faaea90d1242012fd1f0b500a53514cee51403d3de9b5e225ce70ae",
+      "game": "364bab7220ca5bfcc92ff9405e5ce4fcb3cac885c59a017d9594c108cae57822",
+      "ply": 275
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9665,
+      "row_key": "540d4a169134404ec54acf4757737f74031d1fd991d4a55b0bbe8d7cebf7b2f0",
+      "game": "f8a20e2c5c0b5a0f02b9fc865551ba27c408cf3890c3472a68c5402a9afb75e3",
+      "ply": 246
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 12791,
+      "row_key": "d79092e4b67868040dea8e008a262257aa27895ba11dad1443e62332c9576f7a",
+      "game": "0590433b1e0206f0271051371a58cf4b3f512e8431ef43e36876355b438ea3bf",
+      "ply": 135
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1495,
+      "row_key": "3a71656a6e3198fcb81cf6796041fd14787ad4647288eb3a2469b8b931cc97fe",
+      "game": "c262a8f4722927ff2f3a49cd2d1169d8a73d4be87c7755b85696a20706ac8ce3",
+      "ply": 157
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1654,
+      "row_key": "a54d2aec239bdc398be2df237ef02baf3a34a9fa86a300d6ae853861b3cb3755",
+      "game": "e460cc73bd3d78d41079688d0c597743c660764a64c7475170afdffa987ea6a6",
+      "ply": 73
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 14678,
+      "row_key": "5d5d13230083f63f1f15e7fb81ccc1564e5cf8c0cb7cec4cede5baaea24fa34c",
+      "game": "d711fec4943b76e7951de8757b46ffc730742dc15912729b26558c9cbd2a63bb",
+      "ply": 193
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9404,
+      "row_key": "aa246481bb1404b9d4d69f7e80dc065a0a4baa6e9b52602225bbd7d436c3087d",
+      "game": "5bb00e80c97b701f337b75e62ec9262ec94fe27e8600cf1db5bdbfb9d7220d92",
+      "ply": 94
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 2250,
+      "row_key": "c5920d73aab5799bf273518e4ca52096066d2aee90f4c18aceb350ac2ba22950",
+      "game": "3a9425e2a571851dc6d3da8efecf698552dd758dbc7ccfdbab7a693cffadf467",
+      "ply": 208
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 13423,
+      "row_key": "bce2f968ad071e8129aae9115a5dbe8e1e32440925ae33b408de327c3f335a82",
+      "game": "d7edeae491f7ed64b0d85e1347c33572fd78828a138ef295dc0daf321677e454",
+      "ply": 202
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 7842,
+      "row_key": "20a2bae77b6bc730b447a67792504e644d246619e728498e017e5af15918bad7",
+      "game": "3aa08ef79f9f3c2ae584d19bc592e254ca57e1ecf82d9dc10bfbf34ca2f29302",
+      "ply": 76
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 8399,
+      "row_key": "06f4a38ca52a024644add2467c41ede8d3ba57c22bc91cb25e8f08a69075b2a8",
+      "game": "173e08a161d201f50d0e61ef87ef45cd8a9091bf2eef5c48d483fd80e89dad6e",
+      "ply": 13
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 10165,
+      "row_key": "e3565a02528c7dc618e50df865fc5b451ff0d7f6e401e240587d3fd90d5a3d87",
+      "game": "e064c3b4b4eb6f17a45837bb3813b08cd4df2352d39433b591846021145e949d",
+      "ply": 34
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 849,
+      "row_key": "c415908203c10c681f7fdba7dcfa8a0a25c77466f9fbce751814e051eea4ee1f",
+      "game": "6ccc62b07efb78d836f5fb4838ce7546d26a4e3f2c7af1aa69316c392ae13432",
+      "ply": 64
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 5948,
+      "row_key": "d52d60d0f50319bd37a30792bc98755baad8099533a53e4fcd269856d7199437",
+      "game": "364bab7220ca5bfcc92ff9405e5ce4fcb3cac885c59a017d9594c108cae57822",
+      "ply": 113
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9655,
+      "row_key": "c5985b905c64c8b87a6b33f0ff2d752324c5a94da03c1d6dbc7cdcb6eaeaff59",
+      "game": "f8a20e2c5c0b5a0f02b9fc865551ba27c408cf3890c3472a68c5402a9afb75e3",
+      "ply": 236
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 12815,
+      "row_key": "e5a9632c675a99d45388d58ec0a35519073e50b080acadf42f1569c71ca640ca",
+      "game": "0590433b1e0206f0271051371a58cf4b3f512e8431ef43e36876355b438ea3bf",
+      "ply": 159
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1534,
+      "row_key": "58a9958adb11ef6e41c109d05e75ae4e2de2bcc5d87c74dd97288c12fe692bbf",
+      "game": "c262a8f4722927ff2f3a49cd2d1169d8a73d4be87c7755b85696a20706ac8ce3",
+      "ply": 196
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1692,
+      "row_key": "db2ac7ab81549c98f6f682d35da7cf323601f8614afebd60a675adc381e5ea00",
+      "game": "e460cc73bd3d78d41079688d0c597743c660764a64c7475170afdffa987ea6a6",
+      "ply": 111
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 14672,
+      "row_key": "97207ca17445b68f755b4fdea76a913ba99e7062a5d48ad99ea666b018ee4402",
+      "game": "d711fec4943b76e7951de8757b46ffc730742dc15912729b26558c9cbd2a63bb",
+      "ply": 187
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9380,
+      "row_key": "d6bf9879e355aea8f650e82ac9c6218ddb7deaa389f7407b835cfca06120ba34",
+      "game": "5bb00e80c97b701f337b75e62ec9262ec94fe27e8600cf1db5bdbfb9d7220d92",
+      "ply": 70
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 2092,
+      "row_key": "2d3428e9c8f2ee0a2f776602464bd229c4b866c935f1e284642b54dc5fba401b",
+      "game": "3a9425e2a571851dc6d3da8efecf698552dd758dbc7ccfdbab7a693cffadf467",
+      "ply": 50
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 13379,
+      "row_key": "fbbe8cf5b8aeedfcf84ee746ff97b532a3af2cf67872469c98498c56fb2efdb3",
+      "game": "d7edeae491f7ed64b0d85e1347c33572fd78828a138ef295dc0daf321677e454",
+      "ply": 158
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 7816,
+      "row_key": "0ac7fc4b197dc23427c277e471a9bbcc5937f07f3013544aabc29e8743f8a072",
+      "game": "3aa08ef79f9f3c2ae584d19bc592e254ca57e1ecf82d9dc10bfbf34ca2f29302",
+      "ply": 50
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 8489,
+      "row_key": "beb02d9d994eb5dd872a149a9518db1f06adee4a45788d67fab78d50a15747c6",
+      "game": "173e08a161d201f50d0e61ef87ef45cd8a9091bf2eef5c48d483fd80e89dad6e",
+      "ply": 103
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 10145,
+      "row_key": "452583b225bff8cc957ceddc4ed6af6cc07a8ad48c8194f74ce56b368c7f3578",
+      "game": "e064c3b4b4eb6f17a45837bb3813b08cd4df2352d39433b591846021145e949d",
+      "ply": 14
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 904,
+      "row_key": "d8962ab5eff5c1c591ac8b14f4349d8906932d563667865a080ae7502f16b98b",
+      "game": "6ccc62b07efb78d836f5fb4838ce7546d26a4e3f2c7af1aa69316c392ae13432",
+      "ply": 119
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 5884,
+      "row_key": "4202828a90936dd0b04e71a84f77e35e03937daa6803221adcbf1f1f0f7a296c",
+      "game": "364bab7220ca5bfcc92ff9405e5ce4fcb3cac885c59a017d9594c108cae57822",
+      "ply": 49
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9675,
+      "row_key": "721b3de04a154fd7b964a75ef9c7f8407be69508213b0284e6b97b7747d3c855",
+      "game": "f8a20e2c5c0b5a0f02b9fc865551ba27c408cf3890c3472a68c5402a9afb75e3",
+      "ply": 256
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 12819,
+      "row_key": "8b26c83c2ebe751f6f26eb5bf275ebd0980737706d09397301194f28d3eaced1",
+      "game": "0590433b1e0206f0271051371a58cf4b3f512e8431ef43e36876355b438ea3bf",
+      "ply": 163
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1544,
+      "row_key": "f21c44c3e16c1c08dfca0cb1b0cf7ca5f24296f7041ed2b83238cc249a3df1f7",
+      "game": "c262a8f4722927ff2f3a49cd2d1169d8a73d4be87c7755b85696a20706ac8ce3",
+      "ply": 206
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1622,
+      "row_key": "33615a7df8bdab3bc0a010569733bc201e9cd5b5078335a2d63ddbd20b64d0d4",
+      "game": "e460cc73bd3d78d41079688d0c597743c660764a64c7475170afdffa987ea6a6",
+      "ply": 41
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 14646,
+      "row_key": "c05b5c881ca589ce4b65eabcde08cae11d9feecef808688a0546af40ae33922d",
+      "game": "d711fec4943b76e7951de8757b46ffc730742dc15912729b26558c9cbd2a63bb",
+      "ply": 161
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9324,
+      "row_key": "293823381ea67dcc55442208de7a22addc1402248dfa29b347111a375eb5138f",
+      "game": "5bb00e80c97b701f337b75e62ec9262ec94fe27e8600cf1db5bdbfb9d7220d92",
+      "ply": 14
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 2067,
+      "row_key": "eeb0ab138187f8c1c2ad231522385740e1f935a3235ca6f002d4fe6fc59c6082",
+      "game": "3a9425e2a571851dc6d3da8efecf698552dd758dbc7ccfdbab7a693cffadf467",
+      "ply": 25
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 13389,
+      "row_key": "e33f3448ff70365c13c925e786ca2b80c90f0846f9a710874380b3c8614fb153",
+      "game": "d7edeae491f7ed64b0d85e1347c33572fd78828a138ef295dc0daf321677e454",
+      "ply": 168
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 7965,
+      "row_key": "d2e560dc523156212a50c3501c1f69fe8bc5a300604ed0d547d5fa4649168caf",
+      "game": "3aa08ef79f9f3c2ae584d19bc592e254ca57e1ecf82d9dc10bfbf34ca2f29302",
+      "ply": 199
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 8533,
+      "row_key": "b88caf9a5153fd81e4e4ff8ff95008679db76b4b66b4395174d723deb8927079",
+      "game": "173e08a161d201f50d0e61ef87ef45cd8a9091bf2eef5c48d483fd80e89dad6e",
+      "ply": 147
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 10203,
+      "row_key": "8f355ef38992048ed7f600d9c000e58802f124f3bfceee2755a40b0fa458a92b",
+      "game": "e064c3b4b4eb6f17a45837bb3813b08cd4df2352d39433b591846021145e949d",
+      "ply": 72
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 1029,
+      "row_key": "af39e4476a7d09d56e0a0addd904840d3d9e6fd0ee54fc546056ad6ef11927fb",
+      "game": "6ccc62b07efb78d836f5fb4838ce7546d26a4e3f2c7af1aa69316c392ae13432",
+      "ply": 244
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 6002,
+      "row_key": "a9782cca648cb88008599f5edc636bdb109bc7de3c2f7badf4d30635f9c547d6",
+      "game": "364bab7220ca5bfcc92ff9405e5ce4fcb3cac885c59a017d9594c108cae57822",
+      "ply": 167
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "12k",
+      "row": 9577,
+      "row_key": "82638e82d5ce7c67bd7fe4070252eb141831ef9fa78be848b7e2f5a5f3b61ba2",
+      "game": "f8a20e2c5c0b5a0f02b9fc865551ba27c408cf3890c3472a68c5402a9afb75e3",
+      "ply": 158
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22473,
+      "row_key": "0d04880936c25debe9ffc3ef36ead366e83ed539ed00fe3d05ce72a0f7d501ef",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 4
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17490,
+      "row_key": "5c88850b4894b539610841b7116dd3863aa5f6b4a3fe2fa9c21e144a3bf5f525",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 106
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28528,
+      "row_key": "bbf35dbcbcdfb677fdb2a154d495417fe0304df2caca6d054570ba701efc448a",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 126
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28358,
+      "row_key": "666ab6ac7e9bb254b76d415d5af7d0d5750cf08714ed85a48e420c90bc7c0933",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 165
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29594,
+      "row_key": "db10313420790efa59a44b888758d8ed18a3ccde0fa9c5d0d0d940ea5e501b34",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 49
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16729,
+      "row_key": "98419db719f63577e920dfe37aa873d75a118aa1266340fbe9b79cb23a4b6cbd",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 3
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27173,
+      "row_key": "b55fca9a776079445bbf70ade6f89f41672186e7af5d460a560de6a9a2a95c5e",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 110
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11055,
+      "row_key": "20ea7e763d59251899529121e04720463475790bb30d8b0fc5e39997c2cd1345",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 59
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30674,
+      "row_key": "52b9280bed8392e63babe94b66fbfd4e1c0c4fc4b69b269c8b034a4deb44ae25",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 76
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22889,
+      "row_key": "a754520ea1fc246901216e069d052a1431616844825adebcf803074924f924b7",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 24
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22490,
+      "row_key": "1740c2d0ec77244d0986f71a6c9051688a5e06f829c844826beeed122a9adf38",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 21
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17426,
+      "row_key": "73f581f595b6bee357aece7bf912fd2b23f7ae8627120bddd5f1f27bf1678437",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 42
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28491,
+      "row_key": "7226ff9073659595b640a6bf14a82f3c7a8978f21975f7e8c47b4064583227e8",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 89
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28299,
+      "row_key": "3de0dd482f552473cba83e5e6090589f6fd2877a64688d5af9adc1f6add5a5f5",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 106
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29622,
+      "row_key": "1e4fe86daa080cca062c300ded4cab1f818330ae26458a718aaccb7ad52c6ce4",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 77
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16780,
+      "row_key": "7da0d8f07675efa15f0127ab622a6b594e11f3fad2c9d597631ab491eb748d65",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 54
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27123,
+      "row_key": "c26ef823d2ffe181739d4024c5a56ac13fbf4965bf98b935c405e5c2f153e877",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 60
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11082,
+      "row_key": "ce7586be4acdd3f7100410f240e8f28043baf09dc8543904e14ed1a6ca3ecae5",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 86
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30619,
+      "row_key": "88ec7f54955dc1870cda7884be85aa9bb363900391024a161865cc2c6da044bd",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 21
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22953,
+      "row_key": "a803d95a86dffdb6a67ae642b167d8aa166b4f1c3ab1dc268820f128c6aea78b",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 88
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22528,
+      "row_key": "cbee22ff5d85fc4285433c846559e3901be2f166f2a4ecb03fe68370f5b7eff5",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 59
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17397,
+      "row_key": "344d6a534e2337fb87b8b75acf3037a9658f074c468afb4d23280cbcb08a9f7d",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 13
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28645,
+      "row_key": "78a9e538ee7c2f1cf04c2cb86332e03bc9ecb8a75267d9726768c7dd7a13e18c",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 243
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28273,
+      "row_key": "dd230c21d94c64d2edcd022634f94d35a97af69316a1ed60dc0d7a98bc7c9e09",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 80
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29611,
+      "row_key": "eea842c69716d639a0e37865073339100162f8f8f98e3a165f95b736fac6a2ee",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 66
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16730,
+      "row_key": "69edc09910eef8c98fa02645c2ebaef1b4d0d29098a250dac5f669c32584cd85",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 4
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27088,
+      "row_key": "2f97e06f0c92c34dbae3d8a704c69b33ae20aa9d9ef518d1827caf4a9a982d43",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 25
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11191,
+      "row_key": "1274cc2bfe959ad38263524a71ef0c2250047b8a91bb5911875d255e87bfae9d",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 195
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30795,
+      "row_key": "7dfae60d89ad1a116ac7cb8a242eebb4009b343e6cc4bf459fd541eaf34ab143",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 197
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22870,
+      "row_key": "8ba6f4332062266cbc0c38355af148bfa0c2cb37ee2afeae7fffa4e95ae470b8",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 5
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22544,
+      "row_key": "5e56bfb8d03387225a7e05f5f4afc85c4eb88d8b0b63f7b8cbcfbcb45688fd8d",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 75
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17502,
+      "row_key": "0c6de88df8322c4fafeee069c01aa388faee00c525ea0ed0a2ff89fbefb831c5",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 118
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28440,
+      "row_key": "eacaa81c98cc047fbf11e87459c1e2a2c88197b4d092c0bd1473a32c3e62322f",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 38
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28377,
+      "row_key": "8b6cd775ed4d8faba2f57eb9f3a928365ff276b9904330113d4acf3221103033",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 184
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29763,
+      "row_key": "0dc93113c1c7090ff2d5791955153606f70f2791debd5b8eb2809c2ab6a9bd5a",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 218
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16884,
+      "row_key": "ed06567847c476d335933ced073037eb796ebbcb86f2d9e239bb0b1362215f2a",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 158
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27080,
+      "row_key": "e6737e2e9e609842b3709c21cf88b790d39af07187750a72b3a18b3c73aba99e",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 17
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11037,
+      "row_key": "36eef49eabcc159ca60c37239bfbd74fe60caae87ef8edfc97161d64f3d24ab9",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 41
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30857,
+      "row_key": "42ee34a44aa2380edf1b545e31df2f00120b6a10bcf8200d0bbf14640ccfa686",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 259
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 23073,
+      "row_key": "adf36eaa9453aa00953069a0f0803c659c3924e808f473ba16ba032264ce5dde",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 208
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22616,
+      "row_key": "90ce259bc44f1f8477c5eb2336f36925340f4333f0af24282124dc195dff4b7f",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 147
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17400,
+      "row_key": "8227261babf9d0e9f62d4a5a78e09d637708e611069c860e354ed1c910c0fd6d",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 16
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28567,
+      "row_key": "4a0331345bb1f9feac5a11be4425beca2570005e49a0e1a15a058a56c39e31c0",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 165
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28344,
+      "row_key": "c71224f75ad798f105b693a9def2deb6749bfd3fcf3f5a7c78324e8a5f621127",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 151
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29721,
+      "row_key": "86757da0fbed4c1cf00b0e5b31a54320a0f42df0a39d1c7e2858983d50bcb901",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 176
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16887,
+      "row_key": "92646a54a2ad591a85ebe9df7d58e092d96d00caab31697a51342d66a855b87c",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 161
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27156,
+      "row_key": "f6b1512f3bee1c7a157412eae1fa466a1da5db796a132d63a039b7586e81b2b3",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 93
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11095,
+      "row_key": "4986fe388c4a1800050d07abe7c5d5a69cd10c02f49165ecdacbb5ba15587aa5",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 99
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30608,
+      "row_key": "0f44a1523e534408e8213638dd79581f50880ef812ce592e3679c41f3effe97d",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 10
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22912,
+      "row_key": "5e4204a9b417831175809cfc7b8ddc5e67505c10a839986a1c868333fba6acf4",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 47
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22475,
+      "row_key": "28698fdfdde399b709e16f3c8574f3984628bc3b6836b4217fc15dd2c211c922",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 6
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17446,
+      "row_key": "c03704ab3c4c82c38945207ed294017eaa4cda6fd073d49fb3332033c00b5b3a",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 62
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28450,
+      "row_key": "25d85289508dcd46974db4467b059596bf7cadcfc77d7eec95bc1b26a1756057",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 48
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28311,
+      "row_key": "030ae6d56d0b141c3542097cc525d997bc724581eeb63b6892675bfe7a7b6fd4",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 118
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29666,
+      "row_key": "5cf4bfd32d4a4e80773f5584e3c347f69e50a52a21a1df4dd5711887e3550b20",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 121
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16934,
+      "row_key": "22e75763f349c032a05790c629df88a96f16ba11dd8f48fcd8bdaff3283df01d",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 208
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27195,
+      "row_key": "9d973f96c3493cc37a382e9e00e9f84cbc4e17b04acb89e93743d8b3bf35cef3",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 132
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11122,
+      "row_key": "36fa90dc704e730226845ce1aec0f4255070da4cdce17b2ea5475eda41bc53bf",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 126
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30729,
+      "row_key": "cfcb3058c9b9c99def5231d31eba0a4e99d1fd76fac70d7c367a1dc137db910f",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 131
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 23109,
+      "row_key": "e6f991f34a10510a62bf662ce0c73907caed621fb9fd2e3fec4ba26e67392ea1",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 244
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22486,
+      "row_key": "4f8289682984df0633fecba0647e871b2db507068eded4b98b55be89635a2564",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 17
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17436,
+      "row_key": "1efa797739637d03aff80497c9030af086001abb19ff433f22ce75682d687a98",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 52
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28668,
+      "row_key": "56de805989daf56e4d9f52f92116aa19f57ada5f1c8549fe12397983058e6b47",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 266
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28326,
+      "row_key": "c287cffb3137016627c0da969a72383c274391e2469bd73b68ba1c0c718ba90c",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 133
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29679,
+      "row_key": "a2c8d5b7b6cd2eb8ffc5b9c4487ad2eba11c9238a6a2f19aab64902759ffcfeb",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 134
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16764,
+      "row_key": "c942e65d7e6a974312f36252386979b25d4635a8336818cb348c08c5113aa943",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 38
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27107,
+      "row_key": "87f184253a3583782af8f7c1b41d3a8b0b287af98149ee523a6bf37a8a247215",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 44
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11129,
+      "row_key": "927b4badb5cd6ac251fca07969bc80d0a1274db17504fe8409629dab0a6f13ac",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 133
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30762,
+      "row_key": "dcb959da78c1156c2714ac249dc26ab7d68a6d9856a243e1c45c457212e329e2",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 164
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 23004,
+      "row_key": "f9f80e43c13d3a2eccd862995ece322d3b9b47a59dd463baa341d5e07ca9bd11",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 139
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22476,
+      "row_key": "3f1903f67f44ecc8cf01f3947bab27c797e589ec1d4bd3a60d240453373c2c8b",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 7
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17463,
+      "row_key": "1b948685205c543125a6b5c2ea19a5939fda06b280aad3c00e00acfcce970f93",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 79
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28579,
+      "row_key": "10a02366331cf1e2450d18ebff324f93801f4deff24ba0633897e2fd6a5fa81b",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 177
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28296,
+      "row_key": "59ba245a3a5bc301d8ccdb618d147396ade6cf26d54645d53305a94255d71da1",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 103
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29707,
+      "row_key": "017c3d76e2b90d418c895734b1118b9fe96d9bb61ba0ec1675be84758ef1973e",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 162
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16953,
+      "row_key": "b8d22bce0edf315f102e3a0ec8629bd63aaf79cb3f07659876fa111e37c2304a",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 227
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27100,
+      "row_key": "b8cd7dd916ec5da482a762cabe7079f44c9371b0b1f427aa23c317e7acac047f",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 37
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11102,
+      "row_key": "15eb6bfc10a01ec8a2b37f8ce567c84ff5793aa406901fbb4074f460b1e79b60",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 106
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30832,
+      "row_key": "494f563f2cc3ed6bd21c8330ba2c56422f01eaac7c3271f42a2f47224790a578",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 234
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22993,
+      "row_key": "dcf8365209d7912837b7e3d65a281e8901cd2f0f248cfe0ee31a003ab22ee29a",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 128
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22552,
+      "row_key": "961c5bf1d24eede743672f6b09fa56a73bd50562c5d3c5d55ab734acd9b8120c",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 83
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17421,
+      "row_key": "f0bf3e87608dcc68e8f43abab9680616fa6730d36ca49f1c54fa970a3a734693",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 37
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28540,
+      "row_key": "8b8ba9bc61e06ad01b54008322744779946165761ccccaf841c95295154a0a25",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 138
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28285,
+      "row_key": "6a9e42e19963d6cfcbef2382ae7ed6c321639171418aeea4474bb6786ffaef09",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 92
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29636,
+      "row_key": "a6e6edc18a3f910bc2ab8219b6cbea1a3b1e011790a8591f4fa3d275eb095738",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 91
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16857,
+      "row_key": "4d5e245f0bb4c9e027aeb5d40a0eb79412ba9a9e86d237b07a81252554ebc57b",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 131
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 27241,
+      "row_key": "e451801352fe70702c1d850d39f998a9199851741470ed00f5e62371f03c4859",
+      "game": "917f1ed3c33a3323aff1a21ee48e4804f0374b6856635e7cce1dd9b47204f954",
+      "ply": 178
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 11068,
+      "row_key": "0f76a9e100fbfb0093cd7eab177aec4de4f42344c1c0832d42753a5765fbf041",
+      "game": "4530a9d8f1870d689341e25c073be7d8396cda2f18b85553f27d4067845d7fe0",
+      "ply": 72
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 30752,
+      "row_key": "2c0d212fbacb6b0b7155c62ec5a406b9161bb063f1e38433208c8e52b3fbfd47",
+      "game": "d7d52880e86f1d5ce1cabd46c82618a8d017c5131b27f24e3a95d167629eb6dd",
+      "ply": 154
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22894,
+      "row_key": "dd419b2c7b45acdbadf29fdfbe3419325a69f102eca3d3694a31fe6fef65faef",
+      "game": "d036ba6a094d3f35acb0bbb97a03c5b410169a04845beb0dfd02b7ca6e5d1db2",
+      "ply": 29
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 22500,
+      "row_key": "3e3b5a2a93cf63e8b22a7434251ebf4eeb633a95e7f40aef4099bfaa006c1fdd",
+      "game": "20bf64aa1cd5979e4b13b41b049980c2d511c4f9dfbd87c35c0dd9216661c34e",
+      "ply": 31
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 17441,
+      "row_key": "f79ff50f2e243390710b4b2c45590ea147a6d94888ccf2fe870947053c7b8ddb",
+      "game": "b50b40e2fa215dadc26d2226176699cc3de85300f0c5f191b4194c7f01926bb8",
+      "ply": 57
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28644,
+      "row_key": "e480170f0d2fb0df7c89886f3367d0e856b7b79eaeaf0d885464f3b36a91e2fb",
+      "game": "43349574eb01ec1c07573d9331da50dbbd3ac7806fd4c27787f3a9d242a8f894",
+      "ply": 242
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 28275,
+      "row_key": "fafdbc7ab07337849f3b92757ff5dd42d70a196029f98aa183e2c26eafda32b0",
+      "game": "c1247e261a9163158cdd6d496511b97118e8c58266500b54a2e9d57ff33d4e37",
+      "ply": 82
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 29671,
+      "row_key": "5218fd13643d5644f141b5c8ee393a8958b62eb755fa6a09a61e094fdef51e3b",
+      "game": "ee8c15342860ed437bae1db402b4375c65360c5376300532d2c7d356ba80ab34",
+      "ply": 126
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "6k",
+      "row": 16731,
+      "row_key": "4c5871563b12acefd96dbf60393644d7a91f3d24bd316447acdd927d7c74f3c1",
+      "game": "6dbd490ae06a8d9eac22322bf8ed238f4339d142b4906d418c260cd558287fb2",
+      "ply": 5
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20105,
+      "row_key": "59930a588d24bb9bcf1a77e95e2c3828532b1e4775331ffa0e9084cfa9d8f347",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 14
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23986,
+      "row_key": "1c7d47d5cbe1da451cf8d75d39a258a66bf760e54fa6f102236886be4ade08f9",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 63
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19184,
+      "row_key": "c1f6a57a908dc062ad444d08e8acfda216d4bf49c8c44902617ac88869f84cd6",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 140
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23828,
+      "row_key": "8e131cf8601e288b7a14092ac588135123443fc86891a854a180b0fbf4d39673",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 181
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25501,
+      "row_key": "8ed45d2631890a5756399232ed1867cdc2d9fb5b2fac41c354503909fa289b46",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 266
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13144,
+      "row_key": "81d33aca0cc2ee19b52c8fa369e2996d351b93c5cfa4a2c620be23543b464bb1",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 27
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21308,
+      "row_key": "421185411a1af5db79923c150cbf2904d9af372426c29208d8ab6440417b6467",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 86
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9102,
+      "row_key": "052962310ae4a1cad7c5be0bc5f358c8f77dd9dfe167460c3a74ad39743c6f4f",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 75
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14317,
+      "row_key": "f98e8ece807e674b0a02293d096b346568f9b007aeb2627fee5375f96ad5de84",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 128
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18679,
+      "row_key": "7ba3235561944e4a3482f4c92e9ae94ac2dfd41f73861e59a77d2eea589518c7",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 256
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20100,
+      "row_key": "a73acd7e9ad6b84c6253582170f7d1e1cfc6ec56ad8131dd80cbf3d5fb77180d",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 9
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23941,
+      "row_key": "83844b391478a3df34c0b8dcc47b9f90a03700d76021572c9e38a81ab1cb7523",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 18
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19260,
+      "row_key": "78515b6a4deecdbab86402bc508a6dea23e4753620a83dea449ee8e4531f2b89",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 216
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23858,
+      "row_key": "6ade78aa16290f248cf794d54032c27ae4e050d0dc3c6f74d3cb10196a6d910b",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 211
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25402,
+      "row_key": "c9a4b2bafd9ffa659eba14e86c1807a9a3fbde1876e5743669daf8bd8877dc05",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 167
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13155,
+      "row_key": "71796c4f30c4793de9dcfe6c0725d4fa4862d2dcdb5f273465dd4100afacdf5f",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 38
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21245,
+      "row_key": "fbdb7514e081465c33f7aecc53eb4a5a6830f8a6d21ca053db5d1ec56e300744",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 23
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9085,
+      "row_key": "acbd5cc6f0a274fecc627dea18532bd1bc1713e448e03c88b58916f827bfe480",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 58
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14312,
+      "row_key": "c75fe3579c7de124bb1739b3d5c0da2aa5cdc383a2e3080b726a9aa6ffd9d11f",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 123
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18636,
+      "row_key": "23e92ce0454598038a9ace1f9f8a8c794658019e9e7277c332f5a17c825cae58",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 213
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20374,
+      "row_key": "51f34d43ea785fb938f2c2f9b50a129cbfa741f9fd6dcce6e8e4c211806733fc",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 283
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 24030,
+      "row_key": "d786004143c9addcb941a86495dde1a8d40adc378dc96f3b9dec4562cf3726c7",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 107
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19272,
+      "row_key": "99b419d81b735404a2c92efebac8ac311a94cd745582c443a1e933ae4bf647e6",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 228
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23792,
+      "row_key": "d9ba8388eeb8c7b8c58a7afe6c562a330729568c526e7b354707e6ddf19b4b55",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 145
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25250,
+      "row_key": "fc13bdc1ccc3ce2161eb9b3abadcb7620c924c10b497e3f146b280fbbc0d4bb6",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 15
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13147,
+      "row_key": "a0c90315ec24f9e5e58d5975aab039afa7273d3cd5fcc7d311712e7d45bc7681",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 30
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21230,
+      "row_key": "7a8635eadb5794b648ab971164a8e544804813c035f2402b81c8c10b45a2aa3c",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 8
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9115,
+      "row_key": "f67c18537d0c8908dc0d82513c686633897170c0cd78cbd2bd0475f2e888b608",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 88
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14444,
+      "row_key": "bc7e4c5e66a2f423e5f3922534dd5d955f99f5d554e78d3a6a0583f80e1dbfb4",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 255
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18727,
+      "row_key": "0de201bac29ecd9b8fea05240613dd439204c5efde046e15d8a09bc5cc9c7a27",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 304
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20315,
+      "row_key": "99050ec4184f5cf50f9d571a45a1a6f6b5a8ea2fb2c8e4f1094ee02be6ace09f",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 224
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 24055,
+      "row_key": "c1ff73b25898c5728ba7821edb4c787af6cde08514b7ded9271a936f28875196",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 132
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19069,
+      "row_key": "2bd92aa4bed02443c54d51fa184807917fe64b2655a85da79c8c8f72799fff08",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 25
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23658,
+      "row_key": "d684fa0a9f448d677a725a331f106b915d3780be1b4ff817c53615da1934abe0",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 11
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25336,
+      "row_key": "0b6af1dcdc7e2b72f0b48e8d8322f13e42fe838712514a4f038577198a9ebe3c",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 101
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13150,
+      "row_key": "c3637d9d905433fca423ffd1f871e7dbedc0e606bce5dd29dab87a7fbad0177a",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 33
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21252,
+      "row_key": "f8ffa9f5404bf87ebf34e304d7a976f07c0e5f166802cd2903c5e28bd62b880e",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 30
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9176,
+      "row_key": "17d925ee05a9f911968c1bbdd341b23171a5fd62314c7a586d22b2b4705fad03",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 149
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14216,
+      "row_key": "b1402ede0e79161186683a5fa0bf412023f85a13734e9387cbbc94361b462e00",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 27
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18729,
+      "row_key": "54c991ebf860cd1afadf67b6cecdc0616526e5327ac088295585dfe195ac420c",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 306
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20252,
+      "row_key": "e97ee8592ddd66212dba5b30c9deaa0b5ede91b50c3ece93ab85fb004b484a31",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 161
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23963,
+      "row_key": "7c275b08b5912eb6a5d88641a0135eb451138220c4c342fb494939bc1f3e2375",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 40
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19249,
+      "row_key": "c56c9c620b2608b66a84800b26a11565c2423b5bc9f5cda1089d195f45497f6e",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 205
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23892,
+      "row_key": "f9e7f3d242dc57872c9ea8f8d8b93ae478146651409e5b5d7aae70c3774a3529",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 245
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25452,
+      "row_key": "d2dee9283f6e6ce22dabf6d56884ed80af41a459100d199a7ed475de016bb7b6",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 217
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13203,
+      "row_key": "d2d2dafd37f4dc723647bd0c1dd4363b13cfdcd7d4c4471bb2d6453a754aa2a9",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 86
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21330,
+      "row_key": "581a5a2f5dc6c2b9f74a1cd4f7bedab1feeed443c89142b81279f0587c0e7140",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 108
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9137,
+      "row_key": "511c771aec2d1d63e54d2cbc626e452d56ed9f6a26e6012beb7331367697f08d",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 110
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14297,
+      "row_key": "94f78a7ad0ef408f93d50134992b0f28565f3a9c18008d6b2e5b09e17e0948f3",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 108
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18667,
+      "row_key": "3a15cad0bbc853c31ba430d0fad113afa3a4a22eb2df5e671802264a1f41c16b",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 244
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20254,
+      "row_key": "21a722a5dc4e3d465676b423a1d9cc5d7314ffbd501f452003e6592c994bc39a",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 163
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 24189,
+      "row_key": "ea201f01ef15d1f8647ff7879c44e33783dfc7a222941deee0d93d21b54ba2af",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 266
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19212,
+      "row_key": "70fc9347c08723238c2077b56839de0df8201c025e6fdbe6e5e56e437243feda",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 168
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23824,
+      "row_key": "d12a9d0effb1e555d288318848b6a1444c15b225018b43b396afa68219546736",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 177
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25465,
+      "row_key": "562fd4684a245c2c14640b99ba93656a98c95dea0bb96f747f30b0f001f1d4ae",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 230
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13199,
+      "row_key": "69e988bac8ae9ab72930a9d3962a01bcf75bf34d04b1be3106c596d0734e9e0c",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 82
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21301,
+      "row_key": "47c88a0b9a93430bb5b0ccb474694f45b0851835b31e3bf1181d172282587d66",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 79
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9070,
+      "row_key": "b22cacfe39f23f04fe9be96031483b634d1719f52c0053a9aa7368eabc10046d",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 43
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14339,
+      "row_key": "084c7c0b60c6670012a8869bd22931e39486e28997a12e6062663683e988a17c",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 150
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18511,
+      "row_key": "509d9f7111aa7afba8d33d4ba08ed71951478adc5fe4fd51f752e1d8130204de",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 88
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20342,
+      "row_key": "ea292275291035d884dbe59fa816383f3bcaf3f51bec0bbadcda353aeecd59aa",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 251
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 24021,
+      "row_key": "bfa039c46e49c75911fa244a61d81bc779670517c089e1566a429b44340087fe",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 98
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19112,
+      "row_key": "ef77f425358e62b6bb740ecd65efd4f964cfa8a4d11e200d47c10fae3f927299",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 68
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23896,
+      "row_key": "c1b0738116050da29763062c00a05429443c6d0f738fed63677ea8ff5da505ba",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 249
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25496,
+      "row_key": "70044a5628155dbb73e474bae3dfbc0ed1d9b8be5447b8b20a7d83ae189f9f4a",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 261
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13202,
+      "row_key": "68543f4ee6eca8b661474bb31ce8a38bd79fc48bd2e583c0bbea0158d06e45eb",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 85
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21275,
+      "row_key": "159b6e58655c9711c7177ce498fec209d034daba1ed52762e9e155ddc5768dc2",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 53
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9154,
+      "row_key": "1700ae37de35c117be0741aa5cfa433b0549edb1b42bdcd781791ee0c1b9affa",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 127
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14354,
+      "row_key": "bcc6721c8864558c7021f1890750bea50d71a10ee73d3973266516f2846fe6de",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 165
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18434,
+      "row_key": "026ddc29cda5d98f373df970d5102e5ad84d558e455ec24be5f563aab74894c3",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 11
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20226,
+      "row_key": "4ca5cd51e04a391eeccc46f6ed48fafc3fa53461dd23ed84137d5a0cfd5a6d8c",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 135
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23944,
+      "row_key": "ea7746979324a5542a2887628ec058ee8742fe14f7797a61b5547d262e700fd6",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 21
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19099,
+      "row_key": "85f49e122841a01850017426b8e3ab742def3db61f16e209c1de8320a08c143d",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 55
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23657,
+      "row_key": "33f80601c942c2795ec78d8d5e91b8002968ffaa5501ed2b52aea40aef7cf5a5",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 10
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25319,
+      "row_key": "e561c2dbd92e7f0b11c1005c265d67d003fbf0c525ad0a2f3c86b77eafb204f5",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 84
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13207,
+      "row_key": "8bcb8cfeb7aa66d8efccd5ed48cba26fd144381226085beb3d665069f606a82c",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 90
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21224,
+      "row_key": "f4ed477b14ab9cc8da82c5801fa2f0b423fba11f8c10bb0dab36aa6d1c2d4f03",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 2
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9090,
+      "row_key": "7927451395870de5e3ad69a27e977567827f5ec69ce5b1f66ec281b0a54c22e2",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 63
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14241,
+      "row_key": "072c4dcd1ba1e2989830115fe722c841003bd6193a11cc56405cc10e477563a3",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 52
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18472,
+      "row_key": "89e1922f4223cd1d52ded6198036efa1c207280ca0fb36e5fcbe28a44a70010e",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 49
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20147,
+      "row_key": "44d344668734084a27459b9a043e6bc8875bff13e5410153c4bb0eaf46a497bf",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 56
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 24139,
+      "row_key": "5d78b8e9fddaeb5733a24e8b9a459105bba3f1efd8fcec2c82fa883e0c6f79df",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 216
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19281,
+      "row_key": "d24f4cbff86b89dfa2d94808dcdffc5cd9d979b9fc5a1c044eb2adfc093f1248",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 237
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23870,
+      "row_key": "223a99e4f13a1aae2ac7e29a40e69070dea4aac31a38ecdc40a91fc53cebb4cc",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 223
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25498,
+      "row_key": "388c0016922b17ff2fc1e1cdcaf0b65b8f59ea6c93caf408a6483301c98bd569",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 263
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13179,
+      "row_key": "7609c16aa3e918db9d515d72d87075e9cdae6af10a4d601499407ad719dd4d7f",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 62
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 21294,
+      "row_key": "d06b53d987dab0c4010cb8412fc8e8ca65cc5a45de3080bc6529665d0374e4e4",
+      "game": "e9f3df4c252227f317004b4d5765c94ff0ec0b149ef24a863d4d5f17ee3040c0",
+      "ply": 72
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 9058,
+      "row_key": "765a55814fc9e611d8a059a1adcc2e0942ad5f2d53eec7c049edcf439e93ab56",
+      "game": "692bd19d77821da7db2eefefe71a1e835b1e459e85c571bf9e1e09ec3dece3d9",
+      "ply": 31
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 14447,
+      "row_key": "6384dc6de8ca63dbe8b71ae8c7465ae8647c81c1c02775f14a0bd87d1289674a",
+      "game": "0e2677fa60bf11522374a3e9da1a5be60cb93d45068f7713fb0c3d1426a56472",
+      "ply": 258
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 18701,
+      "row_key": "05faee68aa9c1dc6f3c3bffddd763aeed89ee51ed825810246069c02d4bcc076",
+      "game": "fc05ae2dca77cc7efb65d42f081fa0eece382359bff7ae6d9c6f7cc3e0fb5416",
+      "ply": 278
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 20310,
+      "row_key": "3382848cd184c8c512fb7001562544241b524bec12ac5b1e06a70221ad0bf2a7",
+      "game": "467c9ea99048767ad1e1ad26f629e7be06df784e0f708dc447bee4ec9d2caef3",
+      "ply": 219
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 24074,
+      "row_key": "7cc731f295c7d2e300764f45c4455bd90d632599d6bd6fbd4bde3cef1d9eebbd",
+      "game": "a2a7f4093cefa1203c8b8b5325f877422a19703664be2f0d50e2b32cd8f26efc",
+      "ply": 151
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 19164,
+      "row_key": "462f500f2f9a1931ff7c562355296ab3881f07aa4fca0d9c97b68ab1dd6b4e6f",
+      "game": "b63796802bf061642c38acc2626689ad72a44ef55779b69aa2530f710b4f7de1",
+      "ply": 120
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 23786,
+      "row_key": "7e310d89bdf038df2bc3f36340722edf71c90f3e49541c150100b59c4f7d5aba",
+      "game": "3ce50e1255175b8c874376c3b853d0dfc7cf95c7b6e4c5ab1ab04745c83b0407",
+      "ply": 139
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 25438,
+      "row_key": "c37c086275d21fe01518da8d4bf0becf321abf4f4943c9a086420dfa877dbe59",
+      "game": "1dadc0b611abf74aa009970ffdcc977b378c03c3d4388bae3918e4e8d7ff5288",
+      "ply": 203
+    },
+    {
+      "scope": "population_development_komi13",
+      "rank": "1k",
+      "row": 13128,
+      "row_key": "339c444aa3366999b0e0fdbb1f1e5df34270f91e0485147e9dcd048120bb1889",
+      "game": "b127c9fe9bc3e0806e078ba06d76eec2c34a8f366eb608dd2af7d17a8cb89ff5",
+      "ply": 11
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 14,
+      "row_key": "5db5489bd49fc2d0401630531eaafabe05b528beeeaf37396b5fa96ed2cc7a6b",
+      "game": "31f8beb0f1b6360b5af2583b7c6f1a9ebbe50de714332bffd0afb938655f552f",
+      "ply": 14
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6506,
+      "row_key": "8150b36eca8460c2f0fb96177d75812deadda17a31415718bf038fada8f076ef",
+      "game": "a817d42b1056ac6579e448f00714a68b6bbb744ae9a13322c8ba1f624ef3b939",
+      "ply": 13
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 1589,
+      "row_key": "d3a09a7cac93a99ad2367d9497f9bdcbd97ebc9b4d3fc9d70911a88a306e3aea",
+      "game": "73f72f351555026cf27f807fdfac876881440ad16a9d9b23d58916d6ae68ea53",
+      "ply": 132
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 27876,
+      "row_key": "2264656c7618b1efa97130e4432786fe758f0a2bbc79a2a04dbeda14231aec5c",
+      "game": "3558e7ab9c147f8d7f139edeb2a9e1eaf057dd6b0325b423c5356cdd39730daa",
+      "ply": 136
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 18269,
+      "row_key": "dfc1dd60ae93d017803e0b3ac6029fe141cc262da287fdf92dabc52a5370484f",
+      "game": "b9cc0e4009089870f44c288e546b9e0d1f2605d1d4327f0bb5465eab336f1107",
+      "ply": 244
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 2195,
+      "row_key": "94a5541c2c11c6e1959dbc581154f74de6ac969b2ed17f8035aee5b195320204",
+      "game": "2a1d1e68f20f7414e7495a5197f593f2ece2ef919b723dd8cda9d855d7a418de",
+      "ply": 71
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 15398,
+      "row_key": "3e085cd8a0720a4a5e150f9b383be7e42f974501bd0a7aa5fdb907a32678874f",
+      "game": "574324eb86d11c0ffc3d0794d9db74b7867a152011e71c97dfce70258ec461a1",
+      "ply": 278
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 23729,
+      "row_key": "2886982575caa854b1fcca8397dd8e4fd41b3512ef99f5d8ad41ff3413dbcca3",
+      "game": "e58a0233f2a2a01954c6a8cf7417d2735e3128ab0ef6dd37709319b7534d7b14",
+      "ply": 162
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 21769,
+      "row_key": "bc8dbc430d316fac885d2cfae4f5fab28caf98aea2281b8a7c55ebb95851ef2c",
+      "game": "bc1d126c9396ec1abc8bdb701d908008dc6f6f80f13d6c95007cddbbc356dd66",
+      "ply": 6
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 17563,
+      "row_key": "92a37ab0e1bf9b2db6afc817b989a059660a758ea8afc190370771808de935d6",
+      "game": "44cf9a9ba00e134dd5dfb52c469e70373135658453a18df23e4f715da5f3b146",
+      "ply": 54
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 20071,
+      "row_key": "d42cd01169d3b3eccbb270568f77fc51973977d2f83373b481b4e155c08c7561",
+      "game": "1391d33cc97340b611c3c78c45f2fb859c02d9e6edd96bbea4b87020a05b3e09",
+      "ply": 136
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6975,
+      "row_key": "9bad014a505c515409062ffd30165af06fdafd3731a981e591eb112d19cb9193",
+      "game": "4313ea3772a623662705a8519ffb0a7ef0b8ccb2c5ca13ce3b2bd13106ad5047",
+      "ply": 192
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 43,
+      "row_key": "50718e4aeb7a83a0e082d3cca0a23afcc9a386564b1e987029f386c244a6c1c1",
+      "game": "31f8beb0f1b6360b5af2583b7c6f1a9ebbe50de714332bffd0afb938655f552f",
+      "ply": 43
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6556,
+      "row_key": "69cbe888681b2157925baa43d642003aca36b553d8ba30831c2a0edb4cc7f640",
+      "game": "a817d42b1056ac6579e448f00714a68b6bbb744ae9a13322c8ba1f624ef3b939",
+      "ply": 63
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 1643,
+      "row_key": "cd1997f51eede1dfcbec91bd4339254f595660095ee34f96d197bc9909a25610",
+      "game": "73f72f351555026cf27f807fdfac876881440ad16a9d9b23d58916d6ae68ea53",
+      "ply": 186
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 27774,
+      "row_key": "fd77fb202c80d9390a908583daaf146f33934e92b1cd224729ff1d25f1565527",
+      "game": "3558e7ab9c147f8d7f139edeb2a9e1eaf057dd6b0325b423c5356cdd39730daa",
+      "ply": 34
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 18286,
+      "row_key": "56201b613c874e641168d2dfe46558b7a67be3b608adbc554ac3a21ed5fd160d",
+      "game": "b9cc0e4009089870f44c288e546b9e0d1f2605d1d4327f0bb5465eab336f1107",
+      "ply": 261
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 2253,
+      "row_key": "118dd3b982d1bdcab1f28d2028311b3a7f6bb48c0928d7a3f5e90e4410aa9fed",
+      "game": "2a1d1e68f20f7414e7495a5197f593f2ece2ef919b723dd8cda9d855d7a418de",
+      "ply": 129
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 15246,
+      "row_key": "9734a38ff2272e187f110564815f6242e3f6b37aef766c11ce01e55d6d013c54",
+      "game": "574324eb86d11c0ffc3d0794d9db74b7867a152011e71c97dfce70258ec461a1",
+      "ply": 126
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 23718,
+      "row_key": "7e79595aa7b61ed2409cd5e5dc915087a418c99b5ca799fe51657c2afe8c482a",
+      "game": "e58a0233f2a2a01954c6a8cf7417d2735e3128ab0ef6dd37709319b7534d7b14",
+      "ply": 151
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 21797,
+      "row_key": "1a8e32077d46f335257707eaf3bdbf197bf0798d6bad412186a0163d5b64f534",
+      "game": "bc1d126c9396ec1abc8bdb701d908008dc6f6f80f13d6c95007cddbbc356dd66",
+      "ply": 34
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 17544,
+      "row_key": "1e2ee2bada31d734eafe99a8bb26a22a4b2648687549bbac915aa77c619dbf7a",
+      "game": "44cf9a9ba00e134dd5dfb52c469e70373135658453a18df23e4f715da5f3b146",
+      "ply": 35
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 20012,
+      "row_key": "ff73a8d4652b571dbe949eae087d350ea3db623f771472bbe7de194e3a46f4c5",
+      "game": "1391d33cc97340b611c3c78c45f2fb859c02d9e6edd96bbea4b87020a05b3e09",
+      "ply": 77
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6933,
+      "row_key": "09e344ccab92b008ab431a20e7e6df4a2df0f99b9cd61df823533fc20bf0072e",
+      "game": "4313ea3772a623662705a8519ffb0a7ef0b8ccb2c5ca13ce3b2bd13106ad5047",
+      "ply": 150
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 76,
+      "row_key": "08dfd958f74386fbc1693b2790bc53691dedb0bb9382cc65680ddbc951d9f688",
+      "game": "31f8beb0f1b6360b5af2583b7c6f1a9ebbe50de714332bffd0afb938655f552f",
+      "ply": 76
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6534,
+      "row_key": "f3c932958095d6c453db6acfb11dd0ebbf2580f6bc70007d209fa291075f50b8",
+      "game": "a817d42b1056ac6579e448f00714a68b6bbb744ae9a13322c8ba1f624ef3b939",
+      "ply": 41
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 1489,
+      "row_key": "7096b6870a737b23b630ec8eca5308f0902a9d65b39f79767a6c6dc0ef4ce1d4",
+      "game": "73f72f351555026cf27f807fdfac876881440ad16a9d9b23d58916d6ae68ea53",
+      "ply": 32
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 27795,
+      "row_key": "c8a69277e94abc3cc97025af0c0c46c76fa3b5a5f37d96577de55ea006b42912",
+      "game": "3558e7ab9c147f8d7f139edeb2a9e1eaf057dd6b0325b423c5356cdd39730daa",
+      "ply": 55
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 18192,
+      "row_key": "c10cf3ba0766bab5ee5fca2df4d92e9ace72eb01ebafe76e48fb05a135dbe332",
+      "game": "b9cc0e4009089870f44c288e546b9e0d1f2605d1d4327f0bb5465eab336f1107",
+      "ply": 167
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 2281,
+      "row_key": "ae867abcfe67979a9ebe7baf8a59e323717162b9e63eb4eaaec075af43a239ed",
+      "game": "2a1d1e68f20f7414e7495a5197f593f2ece2ef919b723dd8cda9d855d7a418de",
+      "ply": 157
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 15272,
+      "row_key": "a1719822145955b9cd0b80d2dbc8a376c191497a56dfb3da9df33ee6d17fc2a2",
+      "game": "574324eb86d11c0ffc3d0794d9db74b7867a152011e71c97dfce70258ec461a1",
+      "ply": 152
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 23711,
+      "row_key": "2debd96c9d551f8dbe9642313f7d05853e064136e103c36588dfb3615db252d2",
+      "game": "e58a0233f2a2a01954c6a8cf7417d2735e3128ab0ef6dd37709319b7534d7b14",
+      "ply": 144
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 21813,
+      "row_key": "a9d903a5acc491a015d4216b2b6d8bdb70bb149c9bb2706825ef680aabff3a16",
+      "game": "bc1d126c9396ec1abc8bdb701d908008dc6f6f80f13d6c95007cddbbc356dd66",
+      "ply": 50
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 17543,
+      "row_key": "dc7d8785827b0723833cdd6c1be24db05bb7f813680b1c68bffa9f019c08697d",
+      "game": "44cf9a9ba00e134dd5dfb52c469e70373135658453a18df23e4f715da5f3b146",
+      "ply": 34
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 20189,
+      "row_key": "813db71136407069b7a1e383675ca8e118ee827e30bca23af280e687e584ec7d",
+      "game": "1391d33cc97340b611c3c78c45f2fb859c02d9e6edd96bbea4b87020a05b3e09",
+      "ply": 254
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6966,
+      "row_key": "a345144e5d55d851a83c19eb13b8ae91d270a7f1cd42ec7565bb4e423ac4147b",
+      "game": "4313ea3772a623662705a8519ffb0a7ef0b8ccb2c5ca13ce3b2bd13106ad5047",
+      "ply": 183
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 120,
+      "row_key": "711c4f9c45f2cd90115bd92bfdda5e551a781ee26c77b1500c541a1c95b94685",
+      "game": "31f8beb0f1b6360b5af2583b7c6f1a9ebbe50de714332bffd0afb938655f552f",
+      "ply": 120
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6558,
+      "row_key": "18637117fe0fca25301a1e679269ee7b84768374debb8d4933315cd1e17cac89",
+      "game": "a817d42b1056ac6579e448f00714a68b6bbb744ae9a13322c8ba1f624ef3b939",
+      "ply": 65
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 1611,
+      "row_key": "e9c24852c9eb4bf3dd5193849412383275208945e519c6b1b42d5807fe8de510",
+      "game": "73f72f351555026cf27f807fdfac876881440ad16a9d9b23d58916d6ae68ea53",
+      "ply": 154
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 27763,
+      "row_key": "a9dd7908c5dcb9085078f65169f8c4b32768462579bfbd37dee2651df5e30002",
+      "game": "3558e7ab9c147f8d7f139edeb2a9e1eaf057dd6b0325b423c5356cdd39730daa",
+      "ply": 23
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 18073,
+      "row_key": "5c789b8339f1c89ce968897b1400f6c189487e9a4e469b4db60366f6b7780b74",
+      "game": "b9cc0e4009089870f44c288e546b9e0d1f2605d1d4327f0bb5465eab336f1107",
+      "ply": 48
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 2135,
+      "row_key": "895108297a627fd30179cf55e1de084581d78c62365aa47203e34e9e7a479286",
+      "game": "2a1d1e68f20f7414e7495a5197f593f2ece2ef919b723dd8cda9d855d7a418de",
+      "ply": 11
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 15338,
+      "row_key": "113eedb6644dadf288d3e8551e3f5cf80d33f7f3d7a6d5e9d82a8897fbfa86e3",
+      "game": "574324eb86d11c0ffc3d0794d9db74b7867a152011e71c97dfce70258ec461a1",
+      "ply": 218
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 23680,
+      "row_key": "1f90ad95d2b0b7c51d372788249e3e7ec984dcee10881e67ad7ec5009da39d74",
+      "game": "e58a0233f2a2a01954c6a8cf7417d2735e3128ab0ef6dd37709319b7534d7b14",
+      "ply": 113
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 21787,
+      "row_key": "cd2061c4ee846f548dc2a700056eedb34b40bbb7f9aa6833788b13f50ce12d1e",
+      "game": "bc1d126c9396ec1abc8bdb701d908008dc6f6f80f13d6c95007cddbbc356dd66",
+      "ply": 24
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 17626,
+      "row_key": "87fc7804ce2d7ad5b2c732921e80fea0a3d07113bd47f2ad11d059d3ccc3fda0",
+      "game": "44cf9a9ba00e134dd5dfb52c469e70373135658453a18df23e4f715da5f3b146",
+      "ply": 117
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 20078,
+      "row_key": "e813b6378a698df4087c9d1bb63a691e03a2e458e0bbdcbe700ab1741c84ea5a",
+      "game": "1391d33cc97340b611c3c78c45f2fb859c02d9e6edd96bbea4b87020a05b3e09",
+      "ply": 143
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6962,
+      "row_key": "27afe93438c00f882161b9294706d6b9df2a9df340fea85a771414a6feef9ecb",
+      "game": "4313ea3772a623662705a8519ffb0a7ef0b8ccb2c5ca13ce3b2bd13106ad5047",
+      "ply": 179
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 95,
+      "row_key": "f897359df8e4419da2cca1b9df1ae7a8d3fa9a737b778ff849813403e9340a11",
+      "game": "31f8beb0f1b6360b5af2583b7c6f1a9ebbe50de714332bffd0afb938655f552f",
+      "ply": 95
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6520,
+      "row_key": "9b9b793c3ef8f28cc7594c3923635ee080de82a4427b926e6d25f6e2106adcb0",
+      "game": "a817d42b1056ac6579e448f00714a68b6bbb744ae9a13322c8ba1f624ef3b939",
+      "ply": 27
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 1485,
+      "row_key": "576ab3cba156b78bceae0809263589edbe75001f2515c10ee39ddd95235c1114",
+      "game": "73f72f351555026cf27f807fdfac876881440ad16a9d9b23d58916d6ae68ea53",
+      "ply": 28
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 27818,
+      "row_key": "d19bbb1d9bf45e44d1011027d1773ed87cbee1371737cd4c3b09d63208d98298",
+      "game": "3558e7ab9c147f8d7f139edeb2a9e1eaf057dd6b0325b423c5356cdd39730daa",
+      "ply": 78
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 18165,
+      "row_key": "d7cf0979f66c2526f8f318d6bb9fc690e0faa492e01b7e52cadcec4d162b879e",
+      "game": "b9cc0e4009089870f44c288e546b9e0d1f2605d1d4327f0bb5465eab336f1107",
+      "ply": 140
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 2291,
+      "row_key": "8eaec5203ac1b47e6ff196e6814c3a53deec0b0346c444d5652342df4ab9873c",
+      "game": "2a1d1e68f20f7414e7495a5197f593f2ece2ef919b723dd8cda9d855d7a418de",
+      "ply": 167
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 15156,
+      "row_key": "cda2d5a8ca5bdb59c30c8241e753b3b65a90b18924ed742af8ef6f07caeb28b8",
+      "game": "574324eb86d11c0ffc3d0794d9db74b7867a152011e71c97dfce70258ec461a1",
+      "ply": 36
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 23568,
+      "row_key": "cf373df7d40d5681219e08db2d572a3faea7946b0417e8456f155ef5d4bbe1c7",
+      "game": "e58a0233f2a2a01954c6a8cf7417d2735e3128ab0ef6dd37709319b7534d7b14",
+      "ply": 1
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 21801,
+      "row_key": "e38fdff5f9b6d69cd54376689f7e51658845635773fc30ffaac5794b6a4a7f04",
+      "game": "bc1d126c9396ec1abc8bdb701d908008dc6f6f80f13d6c95007cddbbc356dd66",
+      "ply": 38
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 17514,
+      "row_key": "c9e063cc52b8be42ca8472698b83b3609061616d9ebf460554ba9457bee79f18",
+      "game": "44cf9a9ba00e134dd5dfb52c469e70373135658453a18df23e4f715da5f3b146",
+      "ply": 5
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 20145,
+      "row_key": "00c6c90b09f91cfe17e8399e4ccc8eea1e404f9b8f807127c07297a6075d2313",
+      "game": "1391d33cc97340b611c3c78c45f2fb859c02d9e6edd96bbea4b87020a05b3e09",
+      "ply": 210
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6846,
+      "row_key": "36df2bdb8bd2b13b9fc26051c8bbba9ab9f854d6480e7a6a835a0cfd54e1a685",
+      "game": "4313ea3772a623662705a8519ffb0a7ef0b8ccb2c5ca13ce3b2bd13106ad5047",
+      "ply": 63
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 66,
+      "row_key": "1d8586af340d0c02f520ded071f0409fe4fa0982aa608dafdf8c5686a39f393a",
+      "game": "31f8beb0f1b6360b5af2583b7c6f1a9ebbe50de714332bffd0afb938655f552f",
+      "ply": 66
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6579,
+      "row_key": "190caae731b49957342cd86db30d206136fe7df5cbba669346db10dadd8a18bc",
+      "game": "a817d42b1056ac6579e448f00714a68b6bbb744ae9a13322c8ba1f624ef3b939",
+      "ply": 86
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 1469,
+      "row_key": "5b91627949cb09383cf76e1a37757254a39744f9d484a29743bbbe4218090760",
+      "game": "73f72f351555026cf27f807fdfac876881440ad16a9d9b23d58916d6ae68ea53",
+      "ply": 12
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 27883,
+      "row_key": "d40222d4f971bdc2ff8f8fa6bb494ff85ce812e5b66b163684c6076bd9030071",
+      "game": "3558e7ab9c147f8d7f139edeb2a9e1eaf057dd6b0325b423c5356cdd39730daa",
+      "ply": 143
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 18190,
+      "row_key": "297c03224129e10b407b44c1dd2e49756d316fb864ab479e956a16928c9f0eb1",
+      "game": "b9cc0e4009089870f44c288e546b9e0d1f2605d1d4327f0bb5465eab336f1107",
+      "ply": 165
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 2197,
+      "row_key": "1e99f71924d3943692b04971adb276dbda9436e13c5e01d900b1c54bd357d6fe",
+      "game": "2a1d1e68f20f7414e7495a5197f593f2ece2ef919b723dd8cda9d855d7a418de",
+      "ply": 73
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 15198,
+      "row_key": "9934eca9b75db2631620a6117770edd70919888bf4c5dfe3f7f8126b03b1c51b",
+      "game": "574324eb86d11c0ffc3d0794d9db74b7867a152011e71c97dfce70258ec461a1",
+      "ply": 78
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 23721,
+      "row_key": "f888d02704c70cc6cf140606e4db2b412091bd431317a4bcac308c6a24f809d9",
+      "game": "e58a0233f2a2a01954c6a8cf7417d2735e3128ab0ef6dd37709319b7534d7b14",
+      "ply": 154
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 21781,
+      "row_key": "592ab12778d524ca5b2d39320f1b1076c3b5d60cd8a85b4d904a0a9b1dfc016b",
+      "game": "bc1d126c9396ec1abc8bdb701d908008dc6f6f80f13d6c95007cddbbc356dd66",
+      "ply": 18
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 17550,
+      "row_key": "d98e1f460780e7cecb2f8d837d2d8e38d87337a66b2a2a74d960992f474974e7",
+      "game": "44cf9a9ba00e134dd5dfb52c469e70373135658453a18df23e4f715da5f3b146",
+      "ply": 41
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 20104,
+      "row_key": "bb0ed479321105283d07082db1a1ce5c2572952d24c52bc34c2274bca35ea874",
+      "game": "1391d33cc97340b611c3c78c45f2fb859c02d9e6edd96bbea4b87020a05b3e09",
+      "ply": 169
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6907,
+      "row_key": "9433c3a968872274dc9cc36ae61ac763b864a7bb4947782b0bc4315c17b1cf6d",
+      "game": "4313ea3772a623662705a8519ffb0a7ef0b8ccb2c5ca13ce3b2bd13106ad5047",
+      "ply": 124
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 100,
+      "row_key": "2581237fc89e35b411ae9119fc19176cbc65186bbb2e40c460c52777677ceb7d",
+      "game": "31f8beb0f1b6360b5af2583b7c6f1a9ebbe50de714332bffd0afb938655f552f",
+      "ply": 100
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6530,
+      "row_key": "6ce2c7f444f1e52af897b4aeb2e7051c1d748a30c6de0a4136a44bfa88afef28",
+      "game": "a817d42b1056ac6579e448f00714a68b6bbb744ae9a13322c8ba1f624ef3b939",
+      "ply": 37
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 1649,
+      "row_key": "75e33339f922f623ea4526bb48c5569778480728f846bc28bd5ab939b11e0401",
+      "game": "73f72f351555026cf27f807fdfac876881440ad16a9d9b23d58916d6ae68ea53",
+      "ply": 192
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 27903,
+      "row_key": "6d18dfadc7ad1d3d7e3bcaac73811887ca41f1d9b13303c38c10ade83fa197e4",
+      "game": "3558e7ab9c147f8d7f139edeb2a9e1eaf057dd6b0325b423c5356cdd39730daa",
+      "ply": 163
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 18057,
+      "row_key": "74528d2d5a2f475a37c044e9dbbc05e6b1ebfb2b3d6ee27ecbacbab8a425e3ce",
+      "game": "b9cc0e4009089870f44c288e546b9e0d1f2605d1d4327f0bb5465eab336f1107",
+      "ply": 32
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 2277,
+      "row_key": "77d1c0647c1c165a97aedbcfc99eb7a5d730b6544c2f27143ba9b6459d58d3af",
+      "game": "2a1d1e68f20f7414e7495a5197f593f2ece2ef919b723dd8cda9d855d7a418de",
+      "ply": 153
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 15230,
+      "row_key": "2ad03e8ab024857dc3db7e5e5910c01fdf2f46845a66414a7bdeb09a78af650c",
+      "game": "574324eb86d11c0ffc3d0794d9db74b7867a152011e71c97dfce70258ec461a1",
+      "ply": 110
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 23635,
+      "row_key": "3c365b0d32e25b7ab6ace49f8f39897872cffc0301c04def08e1cf49e61700c4",
+      "game": "e58a0233f2a2a01954c6a8cf7417d2735e3128ab0ef6dd37709319b7534d7b14",
+      "ply": 68
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 21773,
+      "row_key": "ab71acf561b4c2b1697b3dfe945992ca945b378ba3f8f37ab548666ca99910b5",
+      "game": "bc1d126c9396ec1abc8bdb701d908008dc6f6f80f13d6c95007cddbbc356dd66",
+      "ply": 10
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 17627,
+      "row_key": "9498ba923a124cfb969a9b2c6419a16cf75038639d61d72127bf16b623fb379b",
+      "game": "44cf9a9ba00e134dd5dfb52c469e70373135658453a18df23e4f715da5f3b146",
+      "ply": 118
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 20035,
+      "row_key": "090df622b3d7d5fb47db26cdcea6ca4955628a10b8e7b4612120975d33f5ca86",
+      "game": "1391d33cc97340b611c3c78c45f2fb859c02d9e6edd96bbea4b87020a05b3e09",
+      "ply": 100
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6913,
+      "row_key": "80d527e7d5388e8951219b67c04d8e16bc9760ff5d3a22647a03a4bb3c7a2021",
+      "game": "4313ea3772a623662705a8519ffb0a7ef0b8ccb2c5ca13ce3b2bd13106ad5047",
+      "ply": 130
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 79,
+      "row_key": "93c20f0136fd567924c3ad9f99b5ee38798cd33756f8964b5de58f35ea310e38",
+      "game": "31f8beb0f1b6360b5af2583b7c6f1a9ebbe50de714332bffd0afb938655f552f",
+      "ply": 79
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6582,
+      "row_key": "67ce7b916851358b75863813a8e1bc7b12f69a38c698941bd4142e82781be999",
+      "game": "a817d42b1056ac6579e448f00714a68b6bbb744ae9a13322c8ba1f624ef3b939",
+      "ply": 89
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 1595,
+      "row_key": "8c256dfc614d9b3cceb62fe6105632caad4f4e202c579601452a2f32118b5b93",
+      "game": "73f72f351555026cf27f807fdfac876881440ad16a9d9b23d58916d6ae68ea53",
+      "ply": 138
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 27857,
+      "row_key": "0aac6c6d5cfedb0b3f9da2bd8540500d4da9cb2da4bf2700b41f3904eeb00bca",
+      "game": "3558e7ab9c147f8d7f139edeb2a9e1eaf057dd6b0325b423c5356cdd39730daa",
+      "ply": 117
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 18139,
+      "row_key": "d08e15ec79542ba51385850b116bf009d567b1216ecc7ad08291700eb1b697bb",
+      "game": "b9cc0e4009089870f44c288e546b9e0d1f2605d1d4327f0bb5465eab336f1107",
+      "ply": 114
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 2299,
+      "row_key": "e571516d7aacb8117ebbbfefacfac65a173c8f0d8146657ffa18b502eca7da02",
+      "game": "2a1d1e68f20f7414e7495a5197f593f2ece2ef919b723dd8cda9d855d7a418de",
+      "ply": 175
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 15127,
+      "row_key": "1c7af17e95e4a1da2d6fb9e35d22235c453acdab9affdafc4448400a66cfe8fd",
+      "game": "574324eb86d11c0ffc3d0794d9db74b7867a152011e71c97dfce70258ec461a1",
+      "ply": 7
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 23581,
+      "row_key": "c22394e0c04c4e49e2a4819aae24726e5ade22de33e7ed076d33ed2b35e63407",
+      "game": "e58a0233f2a2a01954c6a8cf7417d2735e3128ab0ef6dd37709319b7534d7b14",
+      "ply": 14
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 21793,
+      "row_key": "ad8d6aa4116d3a0cc3c658f9de76a8d3bcb31b488fbd1e3d26ddd86eb674ea18",
+      "game": "bc1d126c9396ec1abc8bdb701d908008dc6f6f80f13d6c95007cddbbc356dd66",
+      "ply": 30
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 17564,
+      "row_key": "9d27f2f924d91130fd13443e30e4eea9ed9d159abaf953a683b1478cc6890296",
+      "game": "44cf9a9ba00e134dd5dfb52c469e70373135658453a18df23e4f715da5f3b146",
+      "ply": 55
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 20199,
+      "row_key": "8c0c41bf63ff033e4a3f42fb0a7a187e423f012298f03883dafa181b817bb351",
+      "game": "1391d33cc97340b611c3c78c45f2fb859c02d9e6edd96bbea4b87020a05b3e09",
+      "ply": 264
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "12k",
+      "row": 6914,
+      "row_key": "7c64aa2b6329fb7a85724be0fc647fefc13b1ff2f4439eb96e3074e426c8f1a4",
+      "game": "4313ea3772a623662705a8519ffb0a7ef0b8ccb2c5ca13ce3b2bd13106ad5047",
+      "ply": 131
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21736,
+      "row_key": "74435780c8e3bd5b32611abe706677faef78f951c6113a599d92b61f058a3e0d",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 246
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25149,
+      "row_key": "22c419a30e85f0e30b6c205269569827496236f5b47e46c946866a1cb49ae83f",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 166
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26179,
+      "row_key": "f7de59617059b72d4fdfee6ad79145da85d23f71ccbfd60253deed0cf461d070",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 41
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22431,
+      "row_key": "1468baf871591ac6d36c20860f465eeb0a3aa9c8757428e859eac06ea94ca4e3",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 118
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4268,
+      "row_key": "c672af0859048603af5d936c1352d4d7cd8d54f203a09bbfba2ce89ac012368d",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 172
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10758,
+      "row_key": "a2b2d6cdd851935fcc88bddaead0ef30dd5bd7341b4d051d2cfabec4db1b8b88",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 237
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 15040,
+      "row_key": "2d0c0cdb2af3fd49b51473c266171ac49984e35fbed7c584f396bb8504852798",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 52
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24226,
+      "row_key": "baa8bde623d92a200b84b4eeeb58eea102a4373bfdae38791d4d96d4f1023b8d",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 36
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2684,
+      "row_key": "0c338a1a899dc639345496dc95ef78595856b0341f8c35d79187090f9fe54fc1",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 72
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21039,
+      "row_key": "3ef90f18c454b820a7c82c498f011937186e900fc9f7d21727c313a3497c741b",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 44
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21639,
+      "row_key": "ca847c60f54b1dcfd8955a570b7bc13d0d29a9807ba8751099dc6caae1f756bd",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 149
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25216,
+      "row_key": "bf311be0be45c26e1ad408dda2e35d542277b64af0983d180d80f3ab3cf0d327",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 233
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26230,
+      "row_key": "d43567328a2b7ec9d77a65ada1298adee0be45629dc890391ecb1e4f02805c44",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 92
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22385,
+      "row_key": "25492b32a09b8ea261a2022b644d389a126d10e7bbb7526a3bd454812fa553ff",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 72
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4171,
+      "row_key": "1c4ccb89b5da681c69a01a6fdd7fdb561a0fa5319b8370f30aab1abc62792181",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 75
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10645,
+      "row_key": "91736841c86160023d8ea02a5cafb3a39eec9d27afa39e8b0b501671e2af5f11",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 124
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 15044,
+      "row_key": "201aabcc9b94aa8af56f9302946c93f14ce6f4a0682a59696bf9996c98739ad8",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 56
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24237,
+      "row_key": "a90cf21a88923feb56e37a54c4d8593357f7c5dde19d4c6d91c97200a4634912",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 47
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2755,
+      "row_key": "61cceb374e856787885a1d7d8f27a90cdb65eb23a06aa472c46cc0bf29f027a7",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 143
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21100,
+      "row_key": "b550a6cb86df705a669b1f95816c8c456e8caedfa368769ca3508fcb2b438f33",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 105
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21545,
+      "row_key": "cee4314f8eb62b298265190abed1e64e859eed548dc8e7fa73f5adbcfd9ea1f7",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 55
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25081,
+      "row_key": "1ef41c5c07b70ee48abee2f26a7daef8fe61457e38310e9b3e5af2b9c10fd23b",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 98
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26177,
+      "row_key": "3e28a89c9d47f759d85fce2b7776d369d6852476292a44407d2cac96c6a240fe",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 39
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22373,
+      "row_key": "09541b5ba95534d1db8b769771db273fae4ab7a99d7511307661c6905b12802e",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 60
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4321,
+      "row_key": "a00ab7236354f968df7eb7535bf30f1c97c7d5bedfbeaa6a700e60280bd20662",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 225
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10522,
+      "row_key": "8bf5e156306ead36fe4b3769aaf9c8123fdca1b6e812cb6e83cfc351995b8544",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 1
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 15033,
+      "row_key": "35fa9c7c5a9c3caeeb9b3695c9ac32b91c8a8f54ff45db3de1c13f5cb9a2933b",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 45
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24292,
+      "row_key": "c05f3ed5f9a904f2d11948592ccba7ca3d260828b65e7b62d0ffed85c6933b3c",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 102
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2762,
+      "row_key": "f3782a029e8fd9b8e47d904435126217beedffd8bbda143272c953373f390ed8",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 150
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21018,
+      "row_key": "3d4bd9e3225e0ef46478c3ec3bbc3f1ce3599d0a9c1ca6bb92890834d763f7cc",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 23
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21710,
+      "row_key": "ff36b4c5b70722c7c985c2b17624d511dd123478d3dfea252821a6a592096c97",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 220
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25138,
+      "row_key": "1207b487ed125ff823afb3ee44ef7ee6b918a1bc4facc315762e03bbb98f680c",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 155
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26212,
+      "row_key": "8382377fd1d481e60910b9ecf9c018e2fa271101864543fcbca1c1039d5c0957",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 74
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22473,
+      "row_key": "8eddd9f8a8a49bfd9d667bef5cf7ce8f5f70062ee8e8751031756006735609e9",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 160
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4208,
+      "row_key": "21138c905528503a13151687dc91950065d0744bcff70ee98b358ea6c4e4b6a1",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 112
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10679,
+      "row_key": "f1997e77e552344dbeb58598cb0198970e31b14b3cf7df7a095fe0e4b24f53f5",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 158
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 15054,
+      "row_key": "87d7f3953632f33157633ca5ed4c651b86ac2445d902edaf57b8de59ea4820df",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 66
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24290,
+      "row_key": "558b12ea2a92e7ee5416bd4d6258d83a2af466aaf96c3c393b2f5d9db0c43ca7",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 100
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2860,
+      "row_key": "1ed8aaea12f3e98845856b0cb4592675f8e718d317052754df5bcf3d2d65df09",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 248
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21017,
+      "row_key": "5902d58262fd1292a527e2e6dd99b8eda3eb65cee7477195943eaa4ee0eacea4",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 22
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21606,
+      "row_key": "ed8158f4d87ea3dadbe9747d99077d6e1d0d71a352185bc8bd2098d25ded2731",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 116
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25089,
+      "row_key": "64e9cc4393196fd86bf443b9c17ecc419da16e1d4190ada81c50bf87b9de75a7",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 106
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26207,
+      "row_key": "e09d759376dada795224bf8ae93e4d0bd97641677709d9aa62eef6d50f439f17",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 69
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22366,
+      "row_key": "ecff516e066c5ffd3243c2b5769c17ae8adc6902726cad390a8198d7aa0e98f0",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 53
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4250,
+      "row_key": "1cd7b17569ac23ccb8b3dd628b21d8bac8009c04e6145240e3add296645dc27c",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 154
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10686,
+      "row_key": "e76596a325f436d229c9bfdeab2e20406fcc6a19b174cdaf508fd2eb4f7c7726",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 165
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 15107,
+      "row_key": "a59b31da0ccfc9a9a70012a407992912d06f85fd4db96bd50d22956fe63353b3",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 119
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24406,
+      "row_key": "d7262d80b5cfbcde77953c1e96b44426d5cb949c8d8b67e8204b3e58463333a4",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 216
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2834,
+      "row_key": "4e32dedcc1d92221b1790a24f4001a8877e88c82c59b6e93a43b09aef24b735b",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 222
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21006,
+      "row_key": "fc123211b61ec2973f3efc44b620a4ad6ed98ef31dfae3ab49bc0e8876a54890",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 11
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21629,
+      "row_key": "03582dc542405dca161db4ff7c432f888787b51fb48aaf91131b846bf7fe1fe6",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 139
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25173,
+      "row_key": "ccc8dd4cec2207e39aaf6951885ea42152a00e8633e409f0bc1c7ff253fa9fcf",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 190
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26164,
+      "row_key": "e964a3c553f2081ace9c4ab703a81c536a78ca431523dd1132898a556e3824fd",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 26
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22577,
+      "row_key": "3869fa20a63e4d46df82c6ae61ec250d43bc12de745a005210cbb96e12c70eeb",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 264
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4312,
+      "row_key": "4e391125e10f625b31800586b54aceb708cfaaeea61461c1a3a84a5b8ea84aa5",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 216
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10592,
+      "row_key": "16aa957bbb675f68a262c4d7c9713c135f7db0c50556a13b890b3b32f41690c6",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 71
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 14994,
+      "row_key": "65198d29058c5813a046e0d947f6929683ca1e54c33732ccaceb6ff5caa2cabe",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 6
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24259,
+      "row_key": "0a044867cce1242e6423d05a783605d21ea81b6064131edc023ce77ea347c846",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 69
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2747,
+      "row_key": "484eec66c5ad384c69358668a5519ae070e161cc0aaf52c019b8fc91839c9963",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 135
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21031,
+      "row_key": "7524017583cf531c1635ff8c008881cf0a8b522573996532e50e733d03132090",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 36
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21708,
+      "row_key": "d1ecf30957cad25bb6dc75bef7bbd323a1629a4373630e8f0a5d3e7ea7ea00b2",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 218
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25209,
+      "row_key": "849ab8a60c609a5d08ccd34212f973b7b81383a06cc040225026e6db62df3030",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 226
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26204,
+      "row_key": "0b5ed9500c15b0ec3005c9d69be870252b0b33224a5cd8ed86ffce0ffcdaf9ef",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 66
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22321,
+      "row_key": "fd0070c042433f156f7752f5e68ce9b3fcbd598f8de9fe68d6a18e0eb2a79e1f",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 8
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4133,
+      "row_key": "083be7122401527e735b25b9d8058b830a83cc3a5c5cc6ac4a371f1b85169c6b",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 37
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10759,
+      "row_key": "b411b232760dd1b41b01ca50ecf8715201536c04311402ea7eddd057c07d89a2",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 238
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 15109,
+      "row_key": "68bba0b53030bb365a28a33b5c9d44c90d25f477cbbf65a0f37450c0ae0b861b",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 121
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24260,
+      "row_key": "6ba13618515bdb0184802c13f6fd193919bc65779379f6ad72126ed76c199e70",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 70
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2814,
+      "row_key": "ef87554930c8b15be2e5961e5ba26db8a3cc7ce06ca05287b81b3770cddee353",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 202
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21057,
+      "row_key": "7c02c26c7e49a57f1c455501cc0e61c8cbf41e580c2bfcf1ffbd5047e020c6c5",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 62
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21664,
+      "row_key": "27f07fa9714e28e4b66c372236f659500f2cfc83179fdd30a8eedf050b76c3f5",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 174
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25028,
+      "row_key": "0c3e8bff5ac2b8a0ca642da70a3a8bdca4b52c2830376a0658cbc87d40bcc1e1",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 45
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26139,
+      "row_key": "f30a4a64502e05916ec49f19b297c84322483609ab23ee170f4db05325510431",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 1
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22469,
+      "row_key": "be56ebc9f855023256e0d319374b04bb0fd6ab74e1ca706401faef7980b8cfa2",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 156
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4132,
+      "row_key": "5c91bf9bcedea6ddd322a7b8326d41dfdf277f74cd1046730a87279c29552677",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 36
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10713,
+      "row_key": "c4c6e865134f15b22d7d99b595a94605f1bcdb9a612ca544376e32d468ff9a40",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 192
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 14997,
+      "row_key": "dd5a04ae19bc79ba5a697f8b4d7ae307d405916a159193903c812525c3988c47",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 9
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24343,
+      "row_key": "43e1fc80cda69f852ced95965cb53f550aeaafd284b5620b4ca562f9281e02da",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 153
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2858,
+      "row_key": "2cf613645c7f3f532eb5edfe7f286b3a9905e826dc184d583f905219937137c8",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 246
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21096,
+      "row_key": "3e790b95da4567585a4f3a2f7cbad434858836590d2e4674f63db84193f70643",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 101
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21515,
+      "row_key": "22688a98bd63de109b063d92cc9060d2559c9e84b7cb8cbf05675ccf790af00b",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 25
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25049,
+      "row_key": "91caddfef24f9e37805069da5daaf09724b9cb7d9cacb2194d018cabe09a7397",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 66
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26145,
+      "row_key": "7f8ad19f6988acc630b36e474f9e9e9ff666716ccdaa04ed0b47ba4e66a36915",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 7
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22532,
+      "row_key": "828ef16e050cf354f0ba74581ecb129f57259d04afb633cf787caed56f5057b1",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 219
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4291,
+      "row_key": "52d2d297699d9b54d31da64b2eff51fd3a8e44b6398ac18afdfa507895b3eb0e",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 195
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10636,
+      "row_key": "eb7ef5108bbaff3bbfc5733d5fc046e025b7474eca06410f7d0d24aae0383db1",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 115
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 15014,
+      "row_key": "befefacf0a897c60f14c5d831b8060fc1022a02e6eb4272b991eac463ace7e63",
+      "game": "c54d8a3c9a68ac803dba0440cf826c78ac9b06ff7eb9f2fc3a07a0e5946dc937",
+      "ply": 26
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 24286,
+      "row_key": "0ac3b5150ab4467b2e4f2eae483ef840a79e0fa9fa717b2207b91dd8b4039a0a",
+      "game": "caed5050f65e73be4e0f11865a01c89c93419140cf6853d9b000a7bce102dcfb",
+      "ply": 96
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 2712,
+      "row_key": "955b90c261aa842d71f16dc2a00a42c2ad1c2d7b215190f91274014662e32d13",
+      "game": "d6aa5e022e135ee45858beb15dbdc553cc269fb8f237ea283b36e12159d0292a",
+      "ply": 100
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21019,
+      "row_key": "bfb71776accf82616f6ca92e55e37162217127539c6207cb80a66be484d5fdc8",
+      "game": "a0f7861de0d376e502edc0133850681fd9794bdb5cd846f6d0b7c9e77462a5ec",
+      "ply": 24
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 21579,
+      "row_key": "c5af09e0886c1680500dc5144f0b9e22f615decf513ef4fa8063c02dfa321046",
+      "game": "d913ae2c85051ed2dae93bba4bbcf19ea9475f7ef3464ccf8f91c577fe703ca9",
+      "ply": 89
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 25252,
+      "row_key": "6a29cf2ffd75453287cdef6fe2bd9089bb9241826d80baf85c602468f622a3dc",
+      "game": "4cc1468dadbe85c380c4f012ef19d91f96313a9e42bc2fa46aea5cb000303acb",
+      "ply": 269
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 26171,
+      "row_key": "504ca7ee2e77f7a4f88c3e6296da68dd6408c63957863d38069576946a4b34cb",
+      "game": "22746b80c9440197869095ca1c8f096f030bc5d54291abb173e08d95ae81778c",
+      "ply": 33
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 22423,
+      "row_key": "2e8f213ee98b0f4ab21aead0a19ba4d9c0056f1e95bdd11630daf9be7c4259c5",
+      "game": "06888a11676d0ba05e2507bc63b1d1a3502cb60181ac1f7dece3a81fdf22a880",
+      "ply": 110
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 4240,
+      "row_key": "f79c07d544d67d7ecafe456ed7f5ce8e0df97b8f21e9c4e890afa01f64fa80ef",
+      "game": "272b97f74749ee74e6670c9f3a1c6f1e5e8fa7d93d7f162e2a97796dc2c50e18",
+      "ply": 144
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "6k",
+      "row": 10549,
+      "row_key": "9a52a9bac6ba57bfdea3487e0117b1c134760c8f962a32ed67c3623061b10e41",
+      "game": "95f8ef3c614b0c57a2d8158a54c43acc16bcb58ceb3f855f99345f34bf872ac1",
+      "ply": 28
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17992,
+      "row_key": "5486958a8acf9ae4784fb2c48136f9c76a18676a03584b00c8e8953c96b07e23",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 243
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16757,
+      "row_key": "1be3e3daeaf13a5d9c906eb90901b9049af083c8bcb65452c8a9fc2b13411007",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 266
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19566,
+      "row_key": "77cef2df672b776876fdd01fb9b6ff7a6bfc54676ec00db5c052d5f8c814915a",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 43
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18841,
+      "row_key": "10318a934633f71c315db382243cf4bf5e2031dfa6f113e23acb800b460f7495",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 89
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 10810,
+      "row_key": "6ffb230f86cda2d5a52aa391704a1f166c3e8fc545275c6e94201372dda08abf",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 49
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24096,
+      "row_key": "9c45782f8da4a5170a4f4e14071fe0538d0b5aee441d96988e407b759259c172",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 123
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6111,
+      "row_key": "b4a85e4f8c48c47841d9ee7cf6b2ccdc8728b3b065e5f6f49a98bc3c15185c8d",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 121
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11169,
+      "row_key": "6d7b84be6f6fca7ad53b5562828f3d98457b095b49c63b0ab7e920ea9802d5bf",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 93
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14658,
+      "row_key": "ff8e49f1a19f5cdb82c91ce33f68f20e7ece027951638b20daf1f02af5a2844f",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 120
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27606,
+      "row_key": "58558fdc83f1d7d54629c29dcbf2e6c1abfba92ab89230de3c06eeaa672bef5b",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 131
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17768,
+      "row_key": "273689b793f36cd2c9b367472e83f4ff7aede4c8f60261187b84fab9b53ca2f7",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 19
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16706,
+      "row_key": "d4952591f2da7c7be07870e3ba4f6dbf4cc44ee5ead397805e8808a116d4c0c3",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 215
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19607,
+      "row_key": "26d086cf2fa8d87cba3ee20217a4e8b974e783f81e3ec9722e9d53757bd2cbb5",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 84
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18853,
+      "row_key": "8e991958dac4bc3994e464f8299499f2adc3f0c1593d3765a435159fede1b8ad",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 101
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11032,
+      "row_key": "57574aabbb8f0ccda422cb65101fc90f3c24f8e3650d3c5ad7f24e18cbd0017f",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 271
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24095,
+      "row_key": "925de74e329a4bbbb0e348bfc25faa65a610f7130ecc1f03a19ddd561a7d916c",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 122
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6170,
+      "row_key": "295f1e42bb5ef4876766aaba6200d7bb35a4572e07d6fd8eff17fe8e5483a875",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 180
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11270,
+      "row_key": "48ba8c2f4051f3a90fe10eb475cde26527bdaa4a20dc77cdb4156b2760c36664",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 194
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14714,
+      "row_key": "f40afc6771ddcea707430aa513bae000e2bf73c3429c1815b56472a63321a593",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 176
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27732,
+      "row_key": "ee41f576c507acb999afccc3883e716c450508f72de59a8157b940ec2e67e5b8",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 257
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18007,
+      "row_key": "b663a7a8ba5b27e4b9c93aa03ec20aad53218f0e5c2f118a6fe8292b8588fe3a",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 258
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16740,
+      "row_key": "84f8ea375e131c31ac9cd28d65f70a1596d85f400e55ef4d5fb7fc9aa9f1e1cf",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 249
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19625,
+      "row_key": "9e75c2425c2258dffa1093277d58a90495f2ca6308dbea2c5186a74a5b283609",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 102
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18885,
+      "row_key": "e76ea964a758cf9190e0168d5453d807c66508678aabb5c856567defe7655706",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 133
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 10788,
+      "row_key": "9646e750e8dd9b5183dc899ceaddc312bd98cada5e3c02f8ed252e4c56c2e0f0",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 27
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24179,
+      "row_key": "8d7ba54bf8e5ccb60bf02926094977a43d2e9bec668000dea366ac8c7cef03bf",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 206
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6193,
+      "row_key": "c1310379ffd7f994c9451d329c5f046f81b0e283b4d6d64d4822f77cbd5b67ae",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 203
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11309,
+      "row_key": "2fc0a7c24813c5d0f40acd7a36d79032e016a762e38e932b2c4c49a7a121589e",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 233
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14627,
+      "row_key": "c72c242ab17bd935d1e7fb166ea41fcf5d1a7824ee02706e78557048c9054c27",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 89
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27618,
+      "row_key": "583bb5d9cf04cdf49efba8cca22da0e72eb7635597a11339450d5b070e1f495e",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 143
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17809,
+      "row_key": "d108735e597737470f09ce4749176ae54ac68e10f1c9aa345d09d2bf89f5860d",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 60
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16761,
+      "row_key": "58257677b4e5c2df9c58342ced817bbb77bad859753b8926058ee84056fe2e83",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 270
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19630,
+      "row_key": "e2c399b81c52808a4de9458ff40ae77e1f4355e5c8ad3655e2e9cca85737fb09",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 107
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18876,
+      "row_key": "db38eb6987945eac5739901962021758b2222fbb0cfd58bd770dcae19353f73a",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 124
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 10860,
+      "row_key": "312e2b8870e7c85164dc8eacb4694808009f264e0ccb214606e99f4ffb9a43ab",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 99
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24081,
+      "row_key": "26b35df9cd5e5644534c23051e10ecd05f64cf9b0df597717bd7e3a3c5d8fdc3",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 108
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6121,
+      "row_key": "1a3c7e284c56ab82307ee51d5e653f20385816e40904fcf8e3813e89580b24eb",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 131
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11090,
+      "row_key": "062e249e46e1ffe5722bb0f2f68c2d3b8b27b67d8237971857c08cd363fd04da",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 14
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14594,
+      "row_key": "b1416e6d83cdf6d2c289364b3377004c7d47fcb604b0978e58653fc593974c4d",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 56
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27546,
+      "row_key": "453211d764410bed366d06113defc09906994ee089193b82da9bcc35ca76e4f4",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 71
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17860,
+      "row_key": "6fd7f9a3fe2900c1216274df72ac8dfe83f51f9f9acce79a055b15c699790c1d",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 111
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16547,
+      "row_key": "ea902bebf5e4e9f52d297eeecc25733ba1fe54d79f643b5f102e9f43c59a9dd7",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 56
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19606,
+      "row_key": "5cc71a06695472b6163844bee834d4b11611da0c0f33695ca49183c1c201d334",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 83
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18801,
+      "row_key": "3187c9dae867dd7219b1b105123fc76a17a226180b147d1146b274c30e699e49",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 49
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 10972,
+      "row_key": "b4b97f5a3dde1625c4567c1d5060154590ea48657b879cbe9012008f208bcaa0",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 211
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24170,
+      "row_key": "d6cc7a8c664a00bf35bbb28efbc0b61c1191c1795b25b018683c061ee5f30172",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 197
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6168,
+      "row_key": "4a46718094ed414c85d10911d772d5ba1eb7fb109dd828541926ceb8004fc2f2",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 178
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11266,
+      "row_key": "053d0b765696d4c65fad7229edecd01edea9d0ca9abc7db292bdc13c8a9bfc6f",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 190
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14665,
+      "row_key": "7e7e19a8981fac0c86cf00c01018c22cb9629a36b79822a7cdb95213a4f55df4",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 127
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27589,
+      "row_key": "634e5eb054a2a35e1329306864b96667aa4c61d743a9968f11841d4c29602a48",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 114
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17917,
+      "row_key": "e637f2fccd7954f695cb91ab6dc6e4396b1bbb20621ba4b2018b1c86706032fe",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 168
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16671,
+      "row_key": "5b3b93f3dc2715c11332aa1218cfbb00efe4000c08f1669bcf0948c8d13df56f",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 180
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19548,
+      "row_key": "fde1b2a5870e1996c2a9de3cd1a346bdfb8fe04eefae084229bf4fbcae88db95",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 25
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18887,
+      "row_key": "e919ae1850b98be23ead9eef3836a1e24f1a901227625486b9afa2ece9c02d58",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 135
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 10838,
+      "row_key": "1f40e43af45e01ed9ff07e032a77f255934056653246ee24af4ba7bcae6c58ed",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 77
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24092,
+      "row_key": "78606401b5ef82278149072b90cdc644e7ddba1c06760e59a4a88f80a81feed7",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 119
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6021,
+      "row_key": "0fdd338f021adec2ab69bf65136b88b73effd3f99f7f0a4827664ac472314c1f",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 31
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11222,
+      "row_key": "435a21f38c6a5a8e0d2edd9f8216f906ffc4c39223fd0f7469864e1b018850e5",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 146
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14589,
+      "row_key": "2bc58b4e02f5af78de037c54200d3b6920d04ea8e5a7c84ec2f62e22a3be1adf",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 51
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27714,
+      "row_key": "4f6e428e0ed7d97c75c90bdca55f8eedc174dfeaba7efdfd005b8edb37b65032",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 239
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17963,
+      "row_key": "ef8d24e3152ba63d903ad53777e39025ccb2d4d05a7dfed83912c7c3341a16b8",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 214
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16665,
+      "row_key": "66e07b556e219e2b4c11b8f1e34d5636ccbb1a392951cde98abb8596c6e8951c",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 174
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19537,
+      "row_key": "a44c5151be3a25fbfa07190336d303c01147813052496bdd374b00d628971c44",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 14
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18881,
+      "row_key": "d3f384ee93eb389254f675ae1344c4e75bb52e05a90451c6ef8a968d8253fe20",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 129
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 10774,
+      "row_key": "4bcbfaab3386793e44d35dc8b12376ed877d4e8c0938181dae109c452cf96c41",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 13
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24067,
+      "row_key": "cdf36689c611c97aa2d17e73987ad28fb2c20e6e144e8ea0019abbc5dc06d436",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 94
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6052,
+      "row_key": "09b4a5c68fbeb68dafa8e40b2a0239ea4411552c8571eaa73e82bf71e76ceef6",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 62
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11254,
+      "row_key": "c67e0975f69011cc69aa6f45e9fc08fd8e9c8c4a41b20e162097f36556b4afb4",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 178
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14739,
+      "row_key": "48eaa812220b78a084616a54edbe917e480150accd830916e13916354822c8cf",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 201
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27586,
+      "row_key": "7fe0f4ce850ae5e66b5cfc2812c49a60c116aa6201e1cb949de24f779c3e6dce",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 111
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17947,
+      "row_key": "ce2cd54e35fe858eda4859e789066bf85330bca0b2b41f811dddedc28bc60f45",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 198
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16668,
+      "row_key": "5cc884496735629140d05352fd86c02756a5ac5ff4ccb7b9ba44348a29a08173",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 177
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19559,
+      "row_key": "bab27bc31dffb200a611a5a5b76fdfa631a7c6bc314861fde8e497b589535755",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 36
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18845,
+      "row_key": "fa730f441194671a690fec46e21956a4162946733179f4a8edfee674ff682191",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 93
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 10862,
+      "row_key": "f20ff4f5bee2c8b268a717239f46ebfb204e7a508d02fd9d69a0bafbdb24c224",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 101
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24079,
+      "row_key": "9072c706aa5c00586d07407d5e47c2db34bc91bf83de37566e6a3693f588a072",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 106
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6071,
+      "row_key": "21c111e74c91297766cfbb3a32c6a38b329113a15c5e0d4b8239231454383d69",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 81
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11291,
+      "row_key": "7c40bd9c1b4764f8fafd98ce2330c0261f7b49e55abd2804917e2e331d1f300d",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 215
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14570,
+      "row_key": "94a71dd74f2ef78a283e7f1715c0cdfd2142de0e0e64669fbd7cd295e0c8ea11",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 32
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27706,
+      "row_key": "6dec187e567e378207f8a7f29d6962ac6814d02d4e52e1bf63da1ec0a82801c9",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 231
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17808,
+      "row_key": "99e2b65260762270562b6f870bf129ac46976063fc9a76f7d9a9b6e567bb8d34",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 59
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16535,
+      "row_key": "9d8f05f38d8038f1d4c90895030d8351e7e92fb7da7c4f9e4e69cf6ae942ca01",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 44
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19677,
+      "row_key": "41606720cb8980b85ed857813d17de0fd2db75decfb9043725b86b8e0ed3f727",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 154
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18792,
+      "row_key": "289c18ba55c21dd1c504aecd6a3bec7953ceb30e1fb7384e8bfd9894e9a62a93",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 40
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 10850,
+      "row_key": "456ba2be08349375629597f31b77b005d3fa37f7d40590264122d6c3ca451725",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 89
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 23988,
+      "row_key": "71a83d772dd34bd81932d747d10e902f4f96b09377a8d387cf9bf9e7f81cb3d3",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 15
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 6186,
+      "row_key": "43e33bfe210acf1b0c5c806b7bf9b461f851aaa3fbd73597229b5dfc968b543a",
+      "game": "a60c6b7db342c2e29077c40df8aa40eff7014981bf3f99f4c412a7842a7af83f",
+      "ply": 196
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11096,
+      "row_key": "392028d4bf0bf4f445ed31fc28d34974f8523e89bdd10ed8ef0d7d185d3ee86a",
+      "game": "df412ad50f50566dd87f06edc75ef5ce6d4fc679bcc13afd08de91ce55ff677c",
+      "ply": 20
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 14632,
+      "row_key": "ac7239d3853206a9a0342ba2f873f9270a190b2ce10209ffbfc6e73d2765ea64",
+      "game": "fcde042d5fb5a8c89aabe90609ca064529164ad614d8213d48df60957998f6de",
+      "ply": 94
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 27551,
+      "row_key": "8c6d5f9ae19a4f26d5dca9428551ee9805ecf110fe569235117c18832f799322",
+      "game": "26911fb513ff9762a6960a44ebe74749544e2905db5840d695257f8d92595819",
+      "ply": 76
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 17956,
+      "row_key": "0ac649925b35d4b1efa5df463fc84f125f626dc7dbc0cdcb4ad93b4881b520e1",
+      "game": "544785d10807c275f16dd88dd661ed88c0ceedf57bf35c7d6c43efd84bce6672",
+      "ply": 207
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 16510,
+      "row_key": "23bf8be50efcd363bc0cf7cd75f2b97375ba1e95291a0c58504e56eae2cb33e5",
+      "game": "9ca20e3385c1bbbd93e3fd31d0217f1476a06b560793850df17bdd3df9dce938",
+      "ply": 19
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 19555,
+      "row_key": "aa5f0e46de8825dd55022fdd3ccbd5269d90663f21d57b6b4bd35c4c1079f4d2",
+      "game": "31cec17a59d43f9871c536fd0785f9e95d2735e6e7bce5b7f46485291a078738",
+      "ply": 32
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 18854,
+      "row_key": "08ebc5a940071b4b5107e191be0faf9a8810e2b4f21cd59936a3a19b2c36825a",
+      "game": "de4380f0a37097308ee4e053bf04ac514d32774803cb1c36110c3a5bdafc6d75",
+      "ply": 102
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 11005,
+      "row_key": "a6818518ebaaeb664f4ad8f76bd392f2636bda83c23a1192b72339b57db62afa",
+      "game": "d6181946d4bfbc170e00991db8be2c3b504dc3cd850cd7fbd7bd4f1fc6f2e221",
+      "ply": 244
+    },
+    {
+      "scope": "validation_development_komi13",
+      "rank": "1k",
+      "row": 24147,
+      "row_key": "b98060f11a91089b5bc34ea9541eeb103e4accc84c7a02216255f1a9e4a8f7fb",
+      "game": "cbe563355576e875aa053037601645b7680cad30b726dd06f8f94801053f502b",
+      "ply": 174
+    }
+  ],
+  "assessment_manifests": {
+    "population_development_komi13": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/worker/assessments/population_development_komi13/manifest.json",
+      "sha256": "dfb8fdd28568cec8de6c0011c6a7bae0b7959d688f0854da28479b3aa421f305"
+    },
+    "validation_development_komi13": {
+      "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/worker/assessments/validation_development_komi13/manifest.json",
+      "sha256": "ff7146b770c85a2926a490ed8e3a145eb647d1aea8d03250d80afe41856ccd16"
+    }
+  },
+  "paired_blocks": [
+    {
+      "block": 0,
+      "candidate_seed": 10114269263053534,
+      "opponent_seed": 7755736110922270770,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 1,
+      "candidate_seed": 8392719640981959779,
+      "opponent_seed": 7335631739119695274,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 2,
+      "candidate_seed": 6409385978387536049,
+      "opponent_seed": 6217400128569606131,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 3,
+      "candidate_seed": 6453736504875065490,
+      "opponent_seed": 7436551380312231731,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 4,
+      "candidate_seed": 5236807200881260650,
+      "opponent_seed": 4318642940330429636,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 5,
+      "candidate_seed": 9059096827729146922,
+      "opponent_seed": 7823425493888713980,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 6,
+      "candidate_seed": 7264021195761356898,
+      "opponent_seed": 3851498574876593880,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 7,
+      "candidate_seed": 3468267495301139617,
+      "opponent_seed": 6328862011686589279,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 8,
+      "candidate_seed": 7601327374211642400,
+      "opponent_seed": 8879558685297394224,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 9,
+      "candidate_seed": 810805567669635161,
+      "opponent_seed": 6247210206061209781,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 10,
+      "candidate_seed": 2284041860647468184,
+      "opponent_seed": 7065730223491127865,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 11,
+      "candidate_seed": 8142441701904875912,
+      "opponent_seed": 5317628175423334293,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 12,
+      "candidate_seed": 8248232561763161795,
+      "opponent_seed": 7356883800798647016,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 13,
+      "candidate_seed": 331557571253118171,
+      "opponent_seed": 3959317829411536320,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 14,
+      "candidate_seed": 5422916332090779926,
+      "opponent_seed": 2387321388583601533,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 15,
+      "candidate_seed": 7748603770555992066,
+      "opponent_seed": 1376598079836976037,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 16,
+      "candidate_seed": 5440911084531934850,
+      "opponent_seed": 9160904974561886865,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 17,
+      "candidate_seed": 696777576426343852,
+      "opponent_seed": 6940168231530193951,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    },
+    {
+      "block": 18,
+      "candidate_seed": 1420594464836204264,
+      "opponent_seed": 330848954937375976,
+      "color_order": [
+        "B",
+        "W"
+      ]
+    },
+    {
+      "block": 19,
+      "candidate_seed": 3548957726472084701,
+      "opponent_seed": 7358907668421349233,
+      "color_order": [
+        "W",
+        "B"
+      ]
+    }
+  ],
+  "learned_ranks": [
+    "12k",
+    "6k",
+    "1k"
+  ],
+  "fixed_human_sl_rank": "12k",
+  "fixed_human_sl_opponent_context": "12k",
+  "temperature": 1,
+  "match_schedule_seed": 2026120411,
+  "bootstrap_seed": 2026120412,
+  "analysis_visits": 32
+}

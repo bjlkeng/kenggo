@@ -221,11 +221,14 @@ def validate_schedule(schedule, *, for_execution=False, release_sha256=None):
             raise ValueError("Human-rank exploration requires one candidate and one validation Human SL profile")
         candidate, opponent = candidates[0].data, opponents[0].data
         if schedule["scope"] == "fixed_human_12k":
+            from kenggo.katago_human import ENGINE_CONTEXT
+
             if (opponent.get("conditioning_rank") != "12k"
+                    or opponent.get("engine_context") != ENGINE_CONTEXT
                     or candidate.get("conditioning_rank") not in ("12k", "6k", "1k")
                     or not isinstance(candidate.get("model"), dict)
                     or candidate["model"].get("target_rank_only") is not True):
-                raise ValueError("The fixed panel needs a target-only candidate and the 12k reference")
+                raise ValueError("The fixed panel needs a target-only candidate and the pinned 12k reference context")
         elif candidate.get("conditioning_rank") != opponent.get("conditioning_rank"):
             raise ValueError("Human-rank exploration requires matching kyu inputs")
         if (candidate["family"] != "learned_population" or candidate.get("history") != 16
@@ -242,7 +245,7 @@ def validate_schedule(schedule, *, for_execution=False, release_sha256=None):
                 or opponent.get("sampling") != "humanPolicy_temperature_1"
                 or candidate.get("pass") != "raw_policy" or opponent.get("pass") != "raw_humanPolicy"
                 or any(p.get("resignation") != "never" for p in (candidate, opponent))):
-            raise ValueError("Human-rank exploration requires matching kyu inputs and raw history-16 play")
+            raise ValueError("Human-rank exploration requires raw history-16 and Human SL profiles")
     for profile in profiles.values():
         weight = profile.get("weight")
         expected_weight = 1 / len(families) / sum(p["family"] == profile["family"] for p in profiles.values())

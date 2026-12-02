@@ -64,7 +64,7 @@ def _components(request):
             or request["phase"] not in ("probe", "sample")
             or request["rank"] not in tuple(f"{r}k" for r in range(12, 0, -1))
             or type(request["bootstrap_seed"]) is not int or request["bootstrap_seed"] < 0):
-        raise ValueError("Use an explicit exploratory same-rank kyu request")
+        raise ValueError("Use an explicit exploratory kyu match request")
     raw = dict(request["learned_artifacts"])
     raw["model_config"] = ModelConfig(**raw["model_config"])
     artifacts = LearnedArtifacts(**raw)

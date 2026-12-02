@@ -25,15 +25,7 @@ class HumanRankMatchesTests(unittest.TestCase):
         self.addCleanup(fixture.doCleanups)
         fixture.setUp()
         self.fixture, self.root = fixture, fixture.root
-        model = ModelConfig(1, 16, True, 64, 16)
-        config = json.loads(Path(fixture.refs["conditioned_config"]["path"]).read_text())
-        config["parameters"]["model"] = model.to_dict()
-        fixture.save_ref("conditioned_config", config)
-        artifact = fixture.artifacts["conditioned"]
-        artifact.update(model_config=model.to_dict(), config_sha256=fixture.refs["conditioned_config"]["sha256"])
-        fixture.save_ref("conditioned_checkpoint", {"config_sha256": artifact["config_sha256"],
-                         "provenance_sha256": artifact["provenance_sha256"]})
-        artifact["checkpoint_sha256"] = fixture.refs["conditioned_checkpoint"]["sha256"]
+        artifact = self.bind_model(ModelConfig(1, 16, True, 64, 16))
         self.request = {"schema": worker.SCHEMA, "phase": "sample", "rank": "6k", "pairs": 2,
                        "seed": 202611301, "bootstrap_seed": 202611302, "source_revision": fixtures.SOURCE["commit"],
                        "learned_artifacts": artifact, "human_profile": fixture.refs["human_profile"],
@@ -46,6 +38,18 @@ class HumanRankMatchesTests(unittest.TestCase):
         source = patch.object(worker, "_source_identity", return_value=self.source)
         source.start()
         self.addCleanup(source.stop)
+
+    def bind_model(self, model):
+        fixture = self.fixture
+        config = json.loads(Path(fixture.refs["conditioned_config"]["path"]).read_text())
+        config["parameters"]["model"] = model.to_dict()
+        fixture.save_ref("conditioned_config", config)
+        artifact = fixture.artifacts["conditioned"]
+        artifact.update(model_config=model.to_dict(), config_sha256=fixture.refs["conditioned_config"]["sha256"])
+        fixture.save_ref("conditioned_checkpoint", {"config_sha256": artifact["config_sha256"],
+                         "provenance_sha256": artifact["provenance_sha256"]})
+        artifact["checkpoint_sha256"] = fixture.refs["conditioned_checkpoint"]["sha256"]
+        return artifact
 
     def schedule(self):
         return worker.prepare_schedule(self.request)
@@ -81,6 +85,25 @@ class HumanRankMatchesTests(unittest.TestCase):
         _, factories, referee, _ = worker._components(self.request)
         self.assertEqual(pickle.loads(pickle.dumps(factories)), factories)
         self.assertEqual(pickle.loads(pickle.dumps(referee)), referee)
+
+    def test_fixed_panel_keeps_the_opponent_profile_and_context_across_ranks(self):
+        self.request["schema"] = worker.FIXED_12K_SCHEMA
+        with self.assertRaisesRegex(ValueError, "target-only"):
+            self.schedule()
+        self.bind_model(ModelConfig(1, 16, True, 64, 16, target_rank_only=True))
+        schedules = [worker.prepare_schedule(dict(self.request, rank=r)) for r in ("12k", "6k", "1k")]
+        for rank, schedule in zip(("12k", "6k", "1k"), schedules, strict=True):
+            self.assertEqual(schedule["arm_profiles"][0]["conditioning_rank"], rank)
+            self.assertEqual(schedule["profiles"], schedules[0]["profiles"])
+            self.assertEqual(schedule["profiles"][0]["conditioning_rank"], "12k")
+            self.assertEqual(schedule["profiles"][0]["engine_context"]["opponent_rank"], "same_as_profile")
+        for field, wrong in (("opponent_rank", "unknown"), ("main_time_seconds", 30)):
+            altered = copy.deepcopy(schedules[1])
+            altered["profiles"][0]["engine_context"][field] = wrong
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "reference context"):
+                validate_schedule(altered)
+            with self.assertRaisesRegex(ValueError, "reference context"):
+                summarize(altered, {}, bootstrap_seed=1)
 
     def test_wrong_scope_rank_history_and_nonraw_play_are_rejected_by_execution_and_statistics(self):
         schedule = self.schedule()

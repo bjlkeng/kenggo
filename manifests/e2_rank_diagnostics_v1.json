@@ -1,0 +1,1441 @@
+{
+  "schema": "e2_rank_diagnostics_v1",
+  "bead": "kenggo-ydo.21",
+  "purpose": "Raw Go policy diagnostics for one frozen checkpoint",
+  "status": "evaluations_and_validation_complete",
+  "review_base": "fac1609b55548db070f7c6c89b8e3b0a470ce6e3",
+  "completion_review": "Fresh separate GPT-6-Astra/max review scope, findings and verdict recorded in Beads.",
+  "production_source": {
+    "commit": "cea82bd24ff6fd6f09973bcdc532d88db137d2cf",
+    "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tree": "76a474c88c3e1455e1ea17e3bd50f019d9c5e80e",
+    "service": "kenggo-e2-rank-diagnostics-20261202.service",
+    "launcher": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/launch_stages.py",
+      "sha256": "fb03abc5bb125813e267c8540140db5d3485d9e3f7b9e4d4ee3b653a964de14b"
+    }
+  },
+  "allowance": {
+    "record": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/allowance.json",
+      "sha256": "6d2c533b1a9c35dd5b7259bacb383c1a6d8d94d9ab94cccb4c6de2ea79de97ef"
+    },
+    "start": "2026-12-02T15:00:00Z",
+    "deadline": "2026-12-03T15:00:00+00:00",
+    "cpu_cap_seconds": 172800,
+    "elapsed_cap_seconds": 86400,
+    "output_cap_bytes": 8589934592,
+    "gpu": "authorized if needed; the study used CPU"
+  },
+  "inputs": {
+    "frozen": {
+      "path": "manifests/e2_rank_diagnostic_inputs_v1.json",
+      "sha256": "7baaed9af6df2436b80908be002397a94cf57fdeb2ad91b09d0e2a524e3b9516"
+    },
+    "raw_frozen": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/frozen-inputs-v1.json",
+      "sha256": "7baaed9af6df2436b80908be002397a94cf57fdeb2ad91b09d0e2a524e3b9516"
+    },
+    "parent_study": {
+      "path": "manifests/e2_own_rank_v1.json",
+      "sha256": "5809bff0d69b8b3130ca69492765f7dfbb57b741167e2865b62b232dc64c0dd4"
+    },
+    "checkpoint": {
+      "config": {
+        "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/config.json",
+        "sha256": "50d5c67d3313c8d34492343b81b5a7223dc2efc7cb7156b4e59d1200df55c83f"
+      },
+      "kind": "epoch",
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+      "provenance": {
+        "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/provenance.json",
+        "sha256": "ef9a3403910c4507f7185f5a8a414069191d075e5aa71e84c7859fa1452b7b88"
+      },
+      "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1",
+      "step": 250008
+    },
+    "checkpoint_round": 12,
+    "new_training_updates": 0,
+    "source_training_selected_update": 93756,
+    "source_training_lifetime_update": 250008,
+    "protected_targets_opened": false
+  },
+  "score_audit": {
+    "original_games": 24,
+    "selection_hash_prefix": "kenggo-ydo.21:v1:",
+    "original_game_source": "Earlier five-rank same-rank panel",
+    "selection": "Four preselected games per outcome/learned-color cell at 12k W/L and 1k U.",
+    "scheduled_regular_and_prepass_prefixes": 388,
+    "score_queries": 826,
+    "visits_per_query": 32,
+    "total_visits": 26432,
+    "referee_model": {
+      "path": "manifests/e1_katago_referee_profile_v2.json",
+      "sha256": "2831d93dfbba8713a7e3fb00a1318bd4024ae9defd8032e39737f807ee4a1be4"
+    },
+    "score_receiver": "White lead converted to learned color",
+    "groups": [
+      {
+        "rank": "12k",
+        "outcome": "W",
+        "color": "both",
+        "games": 8,
+        "drops": 6,
+        "by_100": 3,
+        "pre_pass": 15.182017900000002,
+        "pre_pass_count": 8,
+        "behind": 0,
+        "pass_change": -0.15362905000000016,
+        "after_pass_count": 8,
+        "worst": {
+          "learned": 10.29896836,
+          "human_sl": 6.216356585
+        }
+      },
+      {
+        "rank": "12k",
+        "outcome": "W",
+        "color": "B",
+        "games": 4,
+        "drops": 3,
+        "by_100": 1,
+        "pre_pass": 15.69836455,
+        "pre_pass_count": 4,
+        "behind": 0,
+        "pass_change": 0.08675795649999973,
+        "after_pass_count": 4,
+        "worst": {
+          "learned": 12.048200000000001,
+          "human_sl": 7.2071970400000005
+        }
+      },
+      {
+        "rank": "12k",
+        "outcome": "W",
+        "color": "W",
+        "games": 4,
+        "drops": 3,
+        "by_100": 2,
+        "pre_pass": 12.958632245,
+        "pre_pass_count": 4,
+        "behind": 0,
+        "pass_change": -0.5238675750000006,
+        "after_pass_count": 4,
+        "worst": {
+          "learned": 8.549736719999999,
+          "human_sl": 5.22551613
+        }
+      },
+      {
+        "rank": "12k",
+        "outcome": "L",
+        "color": "both",
+        "games": 8,
+        "drops": 8,
+        "by_100": 6,
+        "pre_pass": -29.91446705,
+        "pre_pass_count": 8,
+        "behind": 7,
+        "pass_change": 0.06302289999999999,
+        "after_pass_count": 8,
+        "worst": {
+          "learned": 17.1432306805,
+          "human_sl": 8.29463647
+        }
+      },
+      {
+        "rank": "12k",
+        "outcome": "L",
+        "color": "B",
+        "games": 4,
+        "drops": 4,
+        "by_100": 4,
+        "pre_pass": -42.5330604,
+        "pre_pass_count": 4,
+        "behind": 4,
+        "pass_change": 0.38966639999999586,
+        "after_pass_count": 4,
+        "worst": {
+          "learned": 10.911733408,
+          "human_sl": 5.299763035
+        }
+      },
+      {
+        "rank": "12k",
+        "outcome": "L",
+        "color": "W",
+        "games": 4,
+        "drops": 4,
+        "by_100": 2,
+        "pre_pass": -13.174846265,
+        "pre_pass_count": 4,
+        "behind": 3,
+        "pass_change": -0.8295556900000012,
+        "after_pass_count": 4,
+        "worst": {
+          "learned": 24.40161765,
+          "human_sl": 13.1576851845
+        }
+      },
+      {
+        "rank": "1k",
+        "outcome": "U",
+        "color": "both",
+        "games": 8,
+        "drops": 8,
+        "by_100": 8,
+        "pre_pass": -75.22897144999999,
+        "pre_pass_count": 8,
+        "behind": 8,
+        "pass_change": -0.946594900000008,
+        "after_pass_count": 7,
+        "worst": {
+          "learned": 6.341350215,
+          "human_sl": 2.8845420494000003
+        }
+      },
+      {
+        "rank": "1k",
+        "outcome": "U",
+        "color": "B",
+        "games": 4,
+        "drops": 4,
+        "by_100": 4,
+        "pre_pass": -91.32170715000001,
+        "pre_pass_count": 4,
+        "behind": 4,
+        "pass_change": -1.8269308000000066,
+        "after_pass_count": 4,
+        "worst": {
+          "learned": 6.215463945,
+          "human_sl": 4.1295045284
+        }
+      },
+      {
+        "rank": "1k",
+        "outcome": "U",
+        "color": "W",
+        "games": 4,
+        "drops": 4,
+        "by_100": 4,
+        "pre_pass": -68.39578610000001,
+        "pre_pass_count": 4,
+        "behind": 4,
+        "pass_change": -0.2174452999999943,
+        "after_pass_count": 3,
+        "worst": {
+          "learned": 9.349832404999999,
+          "human_sl": 2.1209973410000003
+        }
+      }
+    ],
+    "rows": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/audit/rows.jsonl",
+      "sha256": "89c4dd62cca65c3a3afdd776f1d2293c5d08fd5393bd0427665a67dc062fcb26"
+    },
+    "summary": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/audit_summary_v1.json",
+      "sha256": "bc02f9895d0ae50122951520f828e771e84b9a8c2af64bfde807d745a9a86396"
+    }
+  },
+  "rank_swaps": {
+    "recorded_positions": 576,
+    "recorded_games": 65,
+    "sampled_match_positions": 388,
+    "ranks": [
+      "12k",
+      "6k",
+      "1k"
+    ],
+    "phases_zero_based_ply": [
+      [
+        0,
+        59
+      ],
+      [
+        60,
+        179
+      ],
+      [
+        180,
+        null
+      ]
+    ],
+    "preserved": "Board, legality mask, history, clock and normalized features",
+    "weighting": "Equal position weights within game, equal game weights within each rank/cohort, equal six cell weights overall.",
+    "uncertainty": "Point and 2.5th/97.5th percentiles from 10000 whole-game resamples within cell using the same draws for all model settings.",
+    "bootstrap_seed": 2026120412,
+    "overall_development": {
+      "nll_12k": [
+        2.119673513474434,
+        1.9808077901421206,
+        2.2619678577638247
+      ],
+      "nll_1k": [
+        2.1999718122670555,
+        2.01480516403195,
+        2.395354395857824
+      ],
+      "nll_6k": [
+        2.081153456219268,
+        1.927090117064482,
+        2.238774814656942
+      ],
+      "nll_change_12k/1k": [
+        0.08029829879262235,
+        -0.00285609183809459,
+        0.1706878587640565
+      ],
+      "nll_change_12k/6k": [
+        -0.038520057255165475,
+        -0.07832733934709815,
+        0.003795084988027263
+      ],
+      "nll_change_6k/1k": [
+        0.11881835604778783,
+        0.06561466924462217,
+        0.1750345921282029
+      ],
+      "pass_12k": [
+        0.00366479887755341,
+        0.0011418631176157604,
+        0.006842027060846587
+      ],
+      "pass_1k": [
+        0.007424437303786128,
+        0.0025586224992599563,
+        0.013325780060305896
+      ],
+      "pass_6k": [
+        0.005287820196943391,
+        0.0017224321274764902,
+        0.009700342546526287
+      ],
+      "pass_change_12k/1k": [
+        0.003759638426232717,
+        0.0012447308736478436,
+        0.00674593680821557
+      ],
+      "pass_change_12k/6k": [
+        0.0016230213193899788,
+        0.00043184032105856706,
+        0.0030464521745309637
+      ],
+      "pass_change_6k/1k": [
+        0.0021366171068427386,
+        0.0007274342088040359,
+        0.003801557967968538
+      ],
+      "top_12k/1k": [
+        0.35770706145706144,
+        0.3181793854293854,
+        0.39707999465811955
+      ],
+      "top_12k/6k": [
+        0.20467032967032964,
+        0.17599294744607244,
+        0.23337954695767188
+      ],
+      "top_6k/1k": [
+        0.2012273606023606,
+        0.17363562652625156,
+        0.22823277243589743
+      ],
+      "true_rank_advantage": [
+        0.21756425087656642,
+        0.17342624733440112,
+        0.2610709297186077
+      ],
+      "tv_12k/1k": [
+        0.2963018288561028,
+        0.28406625449161965,
+        0.308498892026489
+      ],
+      "tv_12k/6k": [
+        0.16347533950486917,
+        0.1545750428263501,
+        0.1724075218462603
+      ],
+      "tv_6k/1k": [
+        0.17508923482216396,
+        0.16742645427281033,
+        0.1827449364240207
+      ]
+    },
+    "rows": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/swaps/rows.jsonl",
+      "sha256": "9305edeca14fc19c9505d6d5b2ba92d9e1f278cdbe2e440bab8e04af8f162a27"
+    },
+    "summary": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/swap_summary_v1.json",
+      "sha256": "96dfde5e5761a393d62ee886274ce98fda63122d50dd50fab8d956e6715e04e7"
+    }
+  },
+  "common_opponent": {
+    "learned_settings": [
+      "12k",
+      "6k",
+      "1k"
+    ],
+    "opponent": "Human SL 12k",
+    "human_sl_engine_context": {
+      "byoyomi_period_seconds": 30,
+      "byoyomi_periods": 5,
+      "main_time_seconds": 1200,
+      "opponent_rank": "same_as_profile",
+      "profile_date": "2020-03-01",
+      "source": "KGS"
+    },
+    "learned_context": {
+      "clock_inputs": "missing",
+      "opponent_rank": "unknown",
+      "timed": false
+    },
+    "temperature": 1,
+    "search": false,
+    "resignation": false,
+    "pass_correction": false,
+    "scheduled_games": 120,
+    "native_verified_games": 120,
+    "blocks": 20,
+    "games_per_setting": 40,
+    "match_seed": 2026120411,
+    "bootstrap_seed": 2026120412,
+    "resamples": 10000,
+    "outcome_rule": "All scheduled games; U ranges from loss to win. Both colors and all settings resampled together for differences.",
+    "arms": {
+      "12k": {
+        "counts": {
+          "D": 0,
+          "L": 35,
+          "N": 40,
+          "U": 1,
+          "W": 4,
+          "missing": 0
+        },
+        "score_bounds": [
+          0.1,
+          0.125
+        ],
+        "interval": [
+          0.025,
+          0.25
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "by_color": {
+          "B": {
+            "counts": {
+              "D": 0,
+              "L": 16,
+              "N": 20,
+              "U": 0,
+              "W": 4,
+              "missing": 0
+            },
+            "reasons": {
+              "winner_stable_empirical_cleanup": 20
+            },
+            "resolved_score": 0.2,
+            "score_bounds": [
+              0.2,
+              0.2
+            ]
+          },
+          "W": {
+            "counts": {
+              "D": 0,
+              "L": 19,
+              "N": 20,
+              "U": 1,
+              "W": 0,
+              "missing": 0
+            },
+            "reasons": {
+              "cleanup_move_budget_exhausted": 1,
+              "winner_stable_empirical_cleanup": 19
+            },
+            "resolved_score": 0.0,
+            "score_bounds": [
+              0.0,
+              0.05
+            ]
+          }
+        },
+        "reasons": {
+          "cleanup_move_budget_exhausted": 1,
+          "winner_stable_empirical_cleanup": 39
+        }
+      },
+      "6k": {
+        "counts": {
+          "D": 0,
+          "L": 19,
+          "N": 40,
+          "U": 3,
+          "W": 18,
+          "missing": 0
+        },
+        "score_bounds": [
+          0.45,
+          0.525
+        ],
+        "interval": [
+          0.325,
+          0.675
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "by_color": {
+          "B": {
+            "counts": {
+              "D": 0,
+              "L": 9,
+              "N": 20,
+              "U": 1,
+              "W": 10,
+              "missing": 0
+            },
+            "reasons": {
+              "judgment_cpu_budget": 1,
+              "winner_stable_empirical_cleanup": 19
+            },
+            "resolved_score": 0.5263157894736842,
+            "score_bounds": [
+              0.5,
+              0.55
+            ]
+          },
+          "W": {
+            "counts": {
+              "D": 0,
+              "L": 10,
+              "N": 20,
+              "U": 2,
+              "W": 8,
+              "missing": 0
+            },
+            "reasons": {
+              "judgment_cpu_budget": 2,
+              "winner_stable_empirical_cleanup": 18
+            },
+            "resolved_score": 0.4444444444444445,
+            "score_bounds": [
+              0.4,
+              0.5
+            ]
+          }
+        },
+        "reasons": {
+          "judgment_cpu_budget": 3,
+          "winner_stable_empirical_cleanup": 37
+        }
+      },
+      "1k": {
+        "counts": {
+          "D": 0,
+          "L": 27,
+          "N": 40,
+          "U": 0,
+          "W": 13,
+          "missing": 0
+        },
+        "score_bounds": [
+          0.325,
+          0.325
+        ],
+        "interval": [
+          0.175,
+          0.5
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "by_color": {
+          "B": {
+            "counts": {
+              "D": 0,
+              "L": 15,
+              "N": 20,
+              "U": 0,
+              "W": 5,
+              "missing": 0
+            },
+            "reasons": {
+              "winner_stable_empirical_cleanup": 20
+            },
+            "resolved_score": 0.25,
+            "score_bounds": [
+              0.25,
+              0.25
+            ]
+          },
+          "W": {
+            "counts": {
+              "D": 0,
+              "L": 12,
+              "N": 20,
+              "U": 0,
+              "W": 8,
+              "missing": 0
+            },
+            "reasons": {
+              "winner_stable_empirical_cleanup": 20
+            },
+            "resolved_score": 0.4,
+            "score_bounds": [
+              0.4,
+              0.4
+            ]
+          }
+        },
+        "reasons": {
+          "winner_stable_empirical_cleanup": 40
+        }
+      }
+    },
+    "contrasts": {
+      "1k-12k": {
+        "bounds": [
+          0.2,
+          0.225
+        ],
+        "interval": [
+          0.0,
+          0.4
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "1k-6k": {
+        "bounds": [
+          -0.2,
+          -0.125
+        ],
+        "interval": [
+          -0.44999999999999996,
+          0.125
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "6k-12k": {
+        "bounds": [
+          0.325,
+          0.425
+        ],
+        "interval": [
+          0.125,
+          0.6
+        ],
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      }
+    },
+    "all_slots": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/common_summary_v1.json",
+      "sha256": "e9bd6d975037aeb44583c4defc96f986f990e7e2b4401b54525d39e434626a26"
+    },
+    "artifacts": {
+      "12k": {
+        "authorization": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/12k/worker/evidence_authorization.json",
+          "sha256": "fffe15ce616230ed3fc3a64efaeb559e8fd695eb7f6a1137d4dd93bb0c6f4b84"
+        },
+        "errors": [],
+        "schedule": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/12k/worker/schedule.json",
+          "sha256": "bf364481f176a86f1c549c9ba9050fc3eb8b25652cf5e80e9321dacd85b831a3"
+        },
+        "scores_reference": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/12k/worker/scores.json",
+          "sha256": "273631824d902f4de5a15ea88727fb3cdaf7946958bc34c25a5eea0f656d1147"
+        },
+        "summary": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/12k/worker/summary.json",
+          "sha256": "918e0b657eb4eedf0c183a998a342e8d1f3968650b53bc12e908c1bb4461d978"
+        },
+        "frozen_slots": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/12k-frozen-slots.json",
+          "sha256": "f8765c2db46444bd6e2e929fceb0f2142bcf536c731e4ccc3446a91d3781d296"
+        },
+        "frozen_schedule": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/12k-schedule.json",
+          "sha256": "bf364481f176a86f1c549c9ba9050fc3eb8b25652cf5e80e9321dacd85b831a3"
+        },
+        "request": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/12k-request.json",
+          "sha256": "2feede6ba745ed9244a839ac29614cd1176d5df08bb7b1addc59228d4f4d7e01"
+        }
+      },
+      "6k": {
+        "authorization": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/6k/worker/evidence_authorization.json",
+          "sha256": "901efa594e17b763aa5e25ff7f241a812e72ae30c0fbdc0995cb747ed0b67da8"
+        },
+        "errors": [],
+        "schedule": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/6k/worker/schedule.json",
+          "sha256": "f0e093e252b1640634edf4f7aa102561744944dffa0158119c5f8f66b2587564"
+        },
+        "scores_reference": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/6k/worker/scores.json",
+          "sha256": "76752796ace4a7dcc9203c937df5f960c9dceadebb14393547298504e88cf34f"
+        },
+        "summary": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/6k/worker/summary.json",
+          "sha256": "c6b9162c34a9644ebb19a7d5099d3dd72d45f4ac35769b2733922a79bfca9209"
+        },
+        "frozen_slots": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/6k-frozen-slots.json",
+          "sha256": "77a2d960311ccb5fea27554c8cf5df1b9cb1a2cbcf921d6c049f0dd92c4205c4"
+        },
+        "frozen_schedule": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/6k-schedule.json",
+          "sha256": "f0e093e252b1640634edf4f7aa102561744944dffa0158119c5f8f66b2587564"
+        },
+        "request": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/6k-request.json",
+          "sha256": "0174a0aa493e860a8c2b753c3039972599dd0310f5ef2fcb4ec05bccebe32590"
+        }
+      },
+      "1k": {
+        "authorization": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/1k/worker/evidence_authorization.json",
+          "sha256": "4147dfe40ccd208181e528b19ce6800ad943552c5a88cf7f37a1ab95468a84c2"
+        },
+        "errors": [],
+        "schedule": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/1k/worker/schedule.json",
+          "sha256": "29fd2c8c4c7002bd3ede0a7d6d92682fe631b32b4a90ace89780fa18c1f4f002"
+        },
+        "scores_reference": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/1k/worker/scores.json",
+          "sha256": "2a3521f209cb026ba01afb92639594fda6d1b5b08dbd3bc2b57d9eeca284f54b"
+        },
+        "summary": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/1k/worker/summary.json",
+          "sha256": "bd69035495c3705a5ea74cbfff9ea299cd7697492e7b3f7cdf3dcbb088b1e747"
+        },
+        "frozen_slots": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/1k-frozen-slots.json",
+          "sha256": "26468244251dc465768537929ef26b784505a8078fafb6b9ffa3328d7df50968"
+        },
+        "frozen_schedule": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/1k-schedule.json",
+          "sha256": "29fd2c8c4c7002bd3ede0a7d6d92682fe631b32b4a90ace89780fa18c1f4f002"
+        },
+        "request": {
+          "path": "runs/e2-rank-diagnostics-2026-12-02/1k-request.json",
+          "sha256": "aaad3bff0484b7e66eb8a287f4fbc8bf5f7afd28183967d7931f3af4058e1802"
+        }
+      }
+    }
+  },
+  "historical_context": {
+    "parent_training": {
+      "path": "runs/e2-own-rank-2026-12-01/summary.json",
+      "sha256": "af2b5319dc3c92bf1481ef91b8013fc970f6e0e821ca3a1ea18b4e894b154b16"
+    },
+    "parent_selected": {
+      "path": "runs/e2-own-rank-2026-12-01/selection.json",
+      "sha256": "ebc39efb04955c8aab19be84d2e4d959b2233bcb19dfc1194c0279243e097aee"
+    },
+    "parent_review": {
+      "path": "runs/e2-own-rank-2026-12-01/publication/review-v1.html",
+      "sha256": "6650297c94db432a7c1d2e6c8ade92c09dd65610da81beb8b884a1b818cbfd69"
+    },
+    "same_rank_games": {
+      "path": "runs/e2-own-rank-2026-12-01/games-sample/worker/summary.json",
+      "sha256": "c13b7761d580e1b887a5c3e313583934e5e2f63d2b02353fbc3074f2d2933cf9"
+    },
+    "history_catalog": {
+      "path": "configs/e2_own_rank_review_history_v1.json",
+      "sha256": "46a072d0e6d71d784afad45d7a88fc22339ad19031ac84e3fb77605a5eb99408"
+    },
+    "independent_prior_results": {
+      "12k": {
+        "counts": {
+          "D": 0,
+          "L": 147,
+          "N": 200,
+          "U": 9,
+          "W": 44,
+          "missing": 0
+        },
+        "interval": [
+          0.165,
+          0.33
+        ],
+        "score_bounds": [
+          0.22,
+          0.265
+        ]
+      },
+      "6k": {
+        "counts": {
+          "D": 0,
+          "L": 170,
+          "N": 200,
+          "U": 24,
+          "W": 6,
+          "missing": 0
+        },
+        "interval": [
+          0.01,
+          0.2
+        ],
+        "score_bounds": [
+          0.03,
+          0.15
+        ]
+      },
+      "1k": {
+        "counts": {
+          "D": 0,
+          "L": 98,
+          "N": 200,
+          "U": 102,
+          "W": 0,
+          "missing": 0
+        },
+        "interval": [
+          0,
+          0.58
+        ],
+        "score_bounds": [
+          0.0,
+          0.51
+        ]
+      }
+    },
+    "scope": "Unmatched earlier E2/E3/history16 runs. Same-rank comparison used five changing opponent profiles and different seeds."
+  },
+  "publication": {
+    "review": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/publication/review-v2.html",
+      "sha256": "364c0ebb8409418d90175750c5b37c6d343d1fda8f8bb6eba88dd9d3bcd4169a"
+    },
+    "review_manifest": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/publication/review-v2.manifest.json",
+      "sha256": "1b84759fcfad3189598063cb4431abcbfb40b510e3f6621a542b71db51bfb85d"
+    },
+    "compact_html": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/publication/summary-v2.html",
+      "sha256": "2a5545eee0921b83befdc5e4c631f1e1a24aca5143797209e876b3a405f925cc"
+    },
+    "figure": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/publication/summary-v2.svg",
+      "sha256": "f1ae2620ae7119becd274963c0d31ce3df693d2f197339d0b7e632821997e9b3"
+    },
+    "code": [
+      {
+        "path": "src/kenggo/rank_diagnostics.py",
+        "sha256": "4f43deeb60d81a4df52e51a26049497d3c917e46dd6bbf9be35692c964e20c0d"
+      },
+      {
+        "path": "src/kenggo/rank_diagnostic_results.py",
+        "sha256": "5d7934a8f39a56879342519a0e5878d5dc92682d327a2c46b779bc41cecc2928"
+      },
+      {
+        "path": "src/kenggo/human_rank_matches.py",
+        "sha256": "0ae417c4c5846a97ec088d91307b1be79c78570d012ff44084e4502261f7ecb8"
+      },
+      {
+        "path": "src/kenggo/matches.py",
+        "sha256": "615502470053daa88d028e0fe01c521e67aa8dd8881e66db28fd5c7b8a49a12a"
+      },
+      {
+        "path": "src/kenggo/match_statistics.py",
+        "sha256": "75202ccbc530039c4767c0e6bbd306e4195734e2b7fdc0580604ef1147bcbd7e"
+      },
+      {
+        "path": "src/kenggo/learning_review.py",
+        "sha256": "7751d169f31cfd14b0b5f177aa725e2411a7af930d52ddf159586ccda1d23739"
+      },
+      {
+        "path": "tools/learning_review.html",
+        "sha256": "53f0d3436ab965f2bf4a1ad3cacda2aa7c3df6ce2da5ccec9700f340eee768a1"
+      },
+      {
+        "path": "tools/review_rank_diagnostics.py",
+        "sha256": "64d67003a66702ec0e77e3b79391adbbb367b063813d3d476530f147cd64b3db"
+      },
+      {
+        "path": "tools/rank_diagnostics_review.html",
+        "sha256": "e00f59df12b122e1422391e46b1c1811ac7d00e44ab60f525c14c00192da13e2"
+      },
+      {
+        "path": "tools/plot_rank_diagnostics.py",
+        "sha256": "57755ea47b7c4d2d407dc80768e6291fcc6647eac5d0b48be5c3c5125c7bfe8e"
+      },
+      {
+        "path": "tests/test_human_rank_matches.py",
+        "sha256": "a7a15424b91023352766b05267c178579c8a251027659d46cd9fe8db5b8a9140"
+      },
+      {
+        "path": "tests/test_rank_diagnostics.py",
+        "sha256": "100f1904f76c8cdcb4b3e4eff58ba40c71e81c02e9dcb3997230ed71756cbfd8"
+      },
+      {
+        "path": "tests/test_rank_diagnostic_results.py",
+        "sha256": "254bcbfef2c9f50a1ebdd8e7cc861027d7f67bbc10bdd4674eec1a7ff3e72912"
+      },
+      {
+        "path": "plan/e2_rank_diagnostics_v1.md",
+        "sha256": "1cfd90c2924276c2c2ef49649a36a6bcb51cc19414c2a43a5ab45da892b6c703"
+      }
+    ],
+    "plotting_environment": {
+      "python": "3.12.13",
+      "matplotlib": "3.11.1",
+      "numpy": "2.5.1",
+      "purpose": "Figure only"
+    },
+    "inline_display": {
+      "html_preview": "Timed out after 20 seconds.",
+      "html_render": "Displayed the same saved chart.",
+      "native_chromium": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/check-summary-chart-v2/checks.json",
+        "sha256": "8ffe3aa0e8f26c6eba99b4cd8a93e09ec1eb8afaa3dac4bde52cd318d4ff77fc"
+      }
+    }
+  },
+  "validation": {
+    "initial_repository": {
+      "tests": 920,
+      "skipped": 0,
+      "suite_wall_seconds": 1326.745,
+      "job": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/repository-checks-v1/job.json",
+        "sha256": "2f16d22f51d697ee18459f22c50e44c8141a556b81b25115f22d872954275a31"
+      },
+      "stdout": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/repository-checks-v1/stdout.log",
+        "sha256": "f579317aea61f1c75fb16a41265489a35389dc3ef7439e947da6c3bd7f63a26f"
+      },
+      "stderr": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/repository-checks-v1/stderr.log",
+        "sha256": "07145ab777659e73403ecba06085fb51bbf39f7d4cd1c3f604ee0c1b1dcc0c7f"
+      }
+    },
+    "final_lock_sync_smoke_build_whitespace": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/final-package-v1/job.json",
+      "sha256": "216355e43fb462337d54ed7435b53135daf9af7448c08dc7825d97d604cdb166"
+    },
+    "final_package_check_source": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/final_package_checks.py",
+      "sha256": "85fdcb03218278185194b17a7059828804b148f4835451ae9b0540d187d213b7"
+    },
+    "native_enabled_repository": {
+      "tests": 921,
+      "skipped": 0,
+      "suite_wall_seconds": 1232.856,
+      "job": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/native-final-v1/job.json",
+        "sha256": "b97bcfa0fe13181ff5e2b41a1f6fe49eb1bcf931a3ff1ad9e26b996ba7ff0a6c"
+      },
+      "stdout": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/native-final-v1/stdout.log",
+        "sha256": "0f7fe7b01c759eb34f5086b3c479c451dbcf04c50cd98bc38854de46468a241f"
+      },
+      "stderr": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/native-final-v1/stderr.log",
+        "sha256": "2cc142f8e28b170c3d6a6ab3f503ae3141bbf6bee2d707c34a83449f9e572092"
+      }
+    },
+    "focused_post_guard": {
+      "tests": 39,
+      "skipped": 0,
+      "suite_wall_seconds": 24.672,
+      "job": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/context-guard-green/job.json",
+        "sha256": "209228af6d7b41c655a14b75c5824d4bbeeaa4aae66e5c185d1993a54664a071"
+      },
+      "stdout": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/context-guard-green/stdout.log",
+        "sha256": "b0e1ecb052287839a544e25519adf4b2ce5357b9fb72c4ff3ffb926d24656f66"
+      },
+      "stderr": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/context-guard-green/stderr.log",
+        "sha256": "ee68b89466d3b236d321dad327143282d896d637494902fa7300d8422770033d"
+      }
+    },
+    "historical_reader": {
+      "tests": 15,
+      "skipped": 0,
+      "suite_wall_seconds": 0.056,
+      "job": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/history-reader-green/job.json",
+        "sha256": "496f2b6242d4c13bc2468b83756b0336fd2029b3b78719f7a4646a8747aeec94"
+      },
+      "stdout": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/history-reader-green/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/history-reader-green/stderr.log",
+        "sha256": "6e7509d80e3ad1cc18411ef2d27faa7ec6e3b5722ad9f1c36eed921bc5e69b03"
+      }
+    },
+    "full_suite_scope": "The first run included lock, sync, smoke, native tests and build. The second full native suite includes the new context regression. The focused history tests also exercised the final HTML template.",
+    "browser_results": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/browser-verify-v2/inspection/checks.json",
+      "sha256": "5f56cc4786a6325bc4ea183bb8c906e5299064129c14dd5fa4041cfd2419550c"
+    },
+    "browser_assertions": 518,
+    "compact_viewports": [
+      {
+        "status": "passed",
+        "height": 639,
+        "width": 728,
+        "sections": 3,
+        "overflow": false,
+        "console_errors": []
+      },
+      {
+        "status": "passed",
+        "height": 488,
+        "width": 390,
+        "sections": 3,
+        "overflow": false,
+        "console_errors": []
+      }
+    ],
+    "changed_context_negative_check": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/context-guard-red/job.json",
+      "sha256": "68c58791d8622342681552c07c3c3f8993102fc968038a4abac9e4af3a5d62c4"
+    },
+    "changed_context_check_source": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/check_context_guard.py",
+      "sha256": "2c1549a9ef95d576692904ddf38492e842e200f117f1598e6ae5bf3765a320e8"
+    },
+    "repository_check_source": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/validate_repository.py",
+      "sha256": "90930e39676f9dac8b9ed85e43bdf15cf2ea3e7b8f82e79bb0a1a953d376b4bf"
+    },
+    "browser_check_source": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/check_final_page.py",
+      "sha256": "1bf231bdf9ab026c2e2e7365082d3ee6544d79eeb9a6ffc0b9b9d9eadaa1e069"
+    },
+    "evidence_check_source": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/verify_evidence_v2.py",
+      "sha256": "94c8c30e5e06c7890f8bf27e987eb8624f02f1342920128ba36aef33041fee7e"
+    },
+    "sealed_parent_ledger": {
+      "path": "runs/e2-own-rank-2026-12-01/publication/final-resources-v1.json",
+      "sha256": "dcee1dfbb428fe0e99e298776e5fcec1a4957b88c90339d583975cb9fcce744b"
+    },
+    "evidence_checks": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/verify-final-v2/receipt.json",
+      "sha256": "909f6a0ba3b17610400b19237f363ed85926e2930f06ac6ae1dff4c5029b81b3"
+    },
+    "evidence_counts": {
+      "verified_distinct_files": 380,
+      "verified_native_records": 120,
+      "verified_native_sgfs": 120,
+      "audited_original_sgfs": 24,
+      "score_queries": 826,
+      "same_board_positions": 964,
+      "reconstructed_sample_membership": true,
+      "matched_block_draws": 10000,
+      "paired_contrasts": 3,
+      "markdown_links": 8,
+      "browser_checks": 518,
+      "summary_chart_viewports": 2,
+      "prior_resource_ledgers_intact": true,
+      "status": "passed"
+    },
+    "publication_pins": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/verify-publication-pins-v1/receipt.json",
+      "sha256": "2a8d455b7ad1fadb96e6a5d9c1ca9467cc2f0a347360cc81eebcdb2ce0ffebdd"
+    },
+    "pin_check_source": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/check_final_pins.py",
+      "sha256": "1534a116adca124511e3e4ae2e15c573afbcb9636943a54fba0e5a86fdb27af4"
+    }
+  },
+  "costs": {
+    "snapshot_at_utc": "2026-12-02T18:42:20.100446+00:00",
+    "snapshot_stage": "final",
+    "ledger": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/publication/final-resources-v1.json",
+      "sha256": "c6127e9f3edc59374bebb6d44d7f143f2fcf63a6293345208e0e7407ea5934a3"
+    },
+    "entries": 32,
+    "reservations": {},
+    "budget_breached": false,
+    "cpu_seconds": 27158.17897811999,
+    "cpu_seconds_decimal": "27158.178978119990609136",
+    "gpu_seconds": 0.0,
+    "elapsed_seconds_at_snapshot": 13340.100446,
+    "output_regular_file_bytes_at_snapshot": 72083385,
+    "prepublication_ledger": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/prepublication-resources-v1.json",
+      "sha256": "72cf50872423e07800a9e5b4a990931a357bf81d76264fc9060b2a4ae12f55d4"
+    },
+    "additional_cpu_seconds_after_paired_analysis": 762.1989642740002,
+    "measure_wrapper": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/measure.py",
+      "sha256": "1395a1dce72dfedfa679bdc6e351d5408bb534bcd3b955b6e0909de8876f4cf7"
+    },
+    "job_records": {
+      "12k": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/12k/job.json",
+        "sha256": "61acdd5788857827b4599c2214e8cd06ca3f2d6a4c34c5d6121e9a4a20852e75"
+      },
+      "1k": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/1k/job.json",
+        "sha256": "3d175fe32fe2c0802d8a499741aceed4d02b31461b6e1d4c3521c0015d26b354"
+      },
+      "6k": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/6k/job.json",
+        "sha256": "3ca1a27c81730e618234b3e915a36ffd72ae33a7662d8cd7a4d4aa88ae9f5fd5"
+      },
+      "audit": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/audit/job.json",
+        "sha256": "225286fb94cbdbca47460f28c0f5a8de858be8c0712f62164fc4344955fe62c7"
+      },
+      "browser-verify-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/browser-verify-v1/job.json",
+        "sha256": "1db36f1cffaf8a4a82df3728bd7f3e3a62495855372114bce48db59908d0e20c"
+      },
+      "browser-verify-v2": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/browser-verify-v2/job.json",
+        "sha256": "0153f2b8f69e06860fd65b9737fd2d6af2f3daf7504b7a034f36918c4b320783"
+      },
+      "check-analysis-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/check-analysis-v1/job.json",
+        "sha256": "256ecf06b7b8282b4e3709e6926c116e893da55fa11559931749520119445b35"
+      },
+      "check-plot-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/check-plot-v1/job.json",
+        "sha256": "2e45cfdb81bf0b29c88bea681ef449220c7b7804995cf720ace01ffb2a958f72"
+      },
+      "check-summary-chart-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/check-summary-chart-v1/job.json",
+        "sha256": "7cd2bcac516da2c553c4a7cb98d0f70852517c23dc2c21872c2506bc49627982"
+      },
+      "check-summary-chart-v2": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/check-summary-chart-v2/job.json",
+        "sha256": "136dd9fa99519d453c97b33976743b2c2179c2bb191631388978a9ae398d3074"
+      },
+      "compare-matches-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/compare-matches-v1/job.json",
+        "sha256": "18dfbcab1aac111d5ca3976acbd269d1388fa07d1174fbce20ebc3e7a4564bad"
+      },
+      "context-guard-green": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/context-guard-green/job.json",
+        "sha256": "209228af6d7b41c655a14b75c5824d4bbeeaa4aae66e5c185d1993a54664a071"
+      },
+      "context-guard-red": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/context-guard-red/job.json",
+        "sha256": "68c58791d8622342681552c07c3c3f8993102fc968038a4abac9e4af3a5d62c4"
+      },
+      "derive-first-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/derive-first-v1/job.json",
+        "sha256": "8449962a026a838171c5a76e9df865e84d15687132bb5f5cce13f0f83e29cacc"
+      },
+      "final-package-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/final-package-v1/job.json",
+        "sha256": "216355e43fb462337d54ed7435b53135daf9af7448c08dc7825d97d604cdb166"
+      },
+      "history-reader-green": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/history-reader-green/job.json",
+        "sha256": "496f2b6242d4c13bc2468b83756b0336fd2029b3b78719f7a4646a8747aeec94"
+      },
+      "native-final-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/native-final-v1/job.json",
+        "sha256": "b97bcfa0fe13181ff5e2b41a1f6fe49eb1bcf931a3ff1ad9e26b996ba7ff0a6c"
+      },
+      "plot-first-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/plot-first-v1/job.json",
+        "sha256": "4e25c79d0613145316205c331b108e89f424544c3f5e4db32a87935610c647e1"
+      },
+      "publish-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/publish-v1/job.json",
+        "sha256": "6423d6c73ccde72bbf1a4556fe29f2f596bc5c98b1986a8e8f40a1a217b83899"
+      },
+      "publish-v2": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/publish-v2/job.json",
+        "sha256": "568cd1260d7db8e4fac4cc1974e83821f2f2f6cc41ecd9d6ab8cdb76ae0a6f7f"
+      },
+      "repository-checks-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/repository-checks-v1/job.json",
+        "sha256": "2f16d22f51d697ee18459f22c50e44c8141a556b81b25115f22d872954275a31"
+      },
+      "summary-chart-local-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/summary-chart-local-v1/job.json",
+        "sha256": "967baf4ae7c937e3bdc4032e026ebf984d0a9da1f233a7670787e698cdf6eee9"
+      },
+      "summary-chart-local-v2": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/summary-chart-local-v2/job.json",
+        "sha256": "2cc8d18903b32ee415c0b868b3aee2b89d647e0e4175ba38077e07b90f437b6b"
+      },
+      "summary-chart-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/summary-chart-v1/job.json",
+        "sha256": "4a01c0cbefe392438b34cb843cbf71a066775a2464823b0aa275c03ae2dff4c3"
+      },
+      "swaps": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/swaps/job.json",
+        "sha256": "6e6a3e8cb95d30e9686f751c9aa97a93cf2b5be5721b01117cffd438d2de4951"
+      },
+      "verify-final-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/verify-final-v1/job.json",
+        "sha256": "ba78c3414ea994421855d547378dcdd5157d6ba8a154d46f7196155b643d1669"
+      },
+      "verify-final-v2": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/verify-final-v2/job.json",
+        "sha256": "b00cd37f48fa4d22170b97fbacf5bcc66a4d324796917a53f8215e7998870ffd"
+      },
+      "verify-publication-pins-v1": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/verify-publication-pins-v1/job.json",
+        "sha256": "33b2ad4e2694997b8e04c70aed008f92eac33b56318bcf50e0baa50a1785b599"
+      }
+    },
+    "entries_by_job": [
+      {
+        "run_id": "setup",
+        "cpu_seconds": 3600.0,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "swaps",
+        "cpu_seconds": 72.782259981,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "audit",
+        "cpu_seconds": 401.76712238500005,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "derive-first-v1",
+        "cpu_seconds": 4.223802805,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "plot-first-v1",
+        "cpu_seconds": 0.025543896000000076,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "check-analysis-v1",
+        "cpu_seconds": 4.5459703629999995,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "check-plot-v1",
+        "cpu_seconds": 0.986427916,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "12k",
+        "cpu_seconds": 6437.010824513009,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "12k-conservative-supplement",
+        "cpu_seconds": 104.50394676947144,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "6k",
+        "cpu_seconds": 7307.898282494022,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "6k-conservative-supplement",
+        "cpu_seconds": 160.58719474719237,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "1k",
+        "cpu_seconds": 8010.846338309035,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "1k-conservative-supplement",
+        "cpu_seconds": 214.46707130626055,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "compare-matches-v1",
+        "cpu_seconds": 76.335228361,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "publish-v1",
+        "cpu_seconds": 16.968725121,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "browser-verify-v1",
+        "cpu_seconds": 2.4336028780000003,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "summary-chart-v1",
+        "cpu_seconds": 0.02341501099999992,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "summary-chart-local-v1",
+        "cpu_seconds": 2.3514595839999997,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "check-summary-chart-v1",
+        "cpu_seconds": 1.5403931010000003,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "context-guard-red",
+        "cpu_seconds": 0.09407030100000002,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "context-guard-green",
+        "cpu_seconds": 3.4361224019999996,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "repository-checks-v1",
+        "cpu_seconds": 360.1782480830001,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "verify-final-v1",
+        "cpu_seconds": 0.9417263549999999,
+        "gpu_seconds": 0.0,
+        "outcome": "failed",
+        "reason": "process_exit"
+      },
+      {
+        "run_id": "history-reader-green",
+        "cpu_seconds": 1.073112103,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "publish-v2",
+        "cpu_seconds": 17.103466298,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "summary-chart-local-v2",
+        "cpu_seconds": 1.1627162670000002,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "browser-verify-v2",
+        "cpu_seconds": 2.5139084190000003,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "check-summary-chart-v2",
+        "cpu_seconds": 1.590607413,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "verify-final-v2",
+        "cpu_seconds": 2.0889237749999996,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "final-package-v1",
+        "cpu_seconds": 1.4749411579999998,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "native-final-v1",
+        "cpu_seconds": 347.1856776850001,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      },
+      {
+        "run_id": "verify-publication-pins-v1",
+        "cpu_seconds": 0.03784831999999992,
+        "gpu_seconds": 0.0,
+        "outcome": "completed",
+        "reason": null
+      }
+    ],
+    "accounting": "Existing 3600 CPU-second setup/coordination/review/delivery charge plus bounded jobs and conservative match supplements. Parallel wall times overlap."
+  },
+  "limitations": [
+    "Outcome-stratified score audit with 32-visit estimates on played lines.",
+    "One checkpoint, reused development cohorts and one Human SL opponent family.",
+    "Only 20 color-pair blocks. Intervals are per contrast, with no joint correction.",
+    "No human-rank calibration, protected-data result or promotion."
+  ]
+}

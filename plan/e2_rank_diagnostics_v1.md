@@ -6,7 +6,7 @@ evaluations use the same weights. The original games keep their recorded
 outcomes. E2 readiness and protected confirmation/final data stay closed to
 this investigation.
 
-The pre-outcome [input manifest](../runs/e2-rank-diagnostics-2026-12-02/frozen-inputs-v1.json)
+The pre-outcome [input manifest](../manifests/e2_rank_diagnostic_inputs_v1.json)
 has SHA-256 `7baaed9af6df2436b80908be002397a94cf57fdeb2ad91b09d0e2a524e3b9516`.
 It contains the selected record and SGF hashes, query positions, development
 row keys, checkpoint manifest and shared match seeds.
@@ -15,7 +15,8 @@ row keys, checkpoint manifest and shared match seeds.
 
 Sample four 12k games in each of the win/Black, win/White, loss/Black and
 loss/White cells, and four unresolved 1k games per learned color. Order slots
-within cells by SHA-256 of the fixed study salt plus rank and slot ID.
+within cells by SHA-256 of the UTF-8 string `kenggo-ydo.21:v1:` followed
+by the rank and slot ID, with no extra separator.
 Outcome stratification permits within-cell descriptions only.
 
 Evaluate the original action prefixes at move zero, every 20 played actions,
@@ -37,8 +38,9 @@ Keep game IDs with every interpretation.
 ## What changes when only the target rank changes
 
 Use the two reused 6.5-komi development cohorts. In each cohort take 96
-positions per recorded mover rank at 12k, 6k and 1k. Order games and rows by
-salted hash and cycle across games before selecting the next row from a game.
+positions per recorded mover rank at 12k, 6k and 1k. Apply the same hash
+prefix to the source URL for game order and to the row key for order
+within a game. Cycle through the ordered games one row at a time.
 This gives 576 positions from 65 distinct games. Evaluate the same three
 rank settings at each position, preserving every other model input, legality
 mask and normalized scalar. Repeat the swaps at preselected audit positions

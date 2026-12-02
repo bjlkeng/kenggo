@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rank diagnostics for raw Go play</title><style>
+:root{color-scheme:light dark;--ink:#192f34;--faint:#485c60;--rule:#c3cecc;--sheet:#fff;--teal:#006d64;--gold:#a1530f;--violet:#705298;--wood:#e4c18a}
+@media(prefers-color-scheme:dark){:root{--ink:#e9f2f0;--faint:#afc2be;--rule:#51615e;--sheet:#14211f;--teal:#79dbcc;--gold:#ffbb7d;--violet:#c4a7eb}}
+*{box-sizing:border-box}body{max-width:1000px;margin:0 auto;padding:18px clamp(10px,3vw,28px) 40px;background:var(--sheet);color:var(--ink);font:16px/1.5 system-ui,sans-serif}h1,h2,h3{line-height:1.16}h1{font-size:clamp(1.7rem,4vw,2.65rem);margin:10px 0}h2{font-size:1.55rem;margin:30px 0 8px}h3{font-size:1.09rem;margin:21px 0 5px}p{margin:7px 0;max-width:84ch}a{color:var(--teal)}nav,.controls{display:flex;align-items:end;gap:10px 17px;flex-wrap:wrap;margin:15px 0}select,button{font:inherit;border:1px solid var(--rule);color:var(--ink);background:var(--sheet);padding:5px 8px;border-radius:5px;max-width:100%}label{font-weight:600;display:grid;gap:3px}select{font-weight:400}small,.note{color:var(--faint);font-size:.9rem}details{margin:15px 0}summary{cursor:pointer;font-weight:600}.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.91rem}td,th{padding:6px 8px 6px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{font-weight:650}figure{margin:12px 0}figcaption{font-size:.91rem;color:var(--faint)}.graph{display:block;width:100%;height:auto}.graph text{fill:var(--ink);font:12px system-ui,sans-serif}.graph .axis{stroke:var(--rule)}.graph .zero{stroke:var(--faint);stroke-dasharray:3 3}.graph .series{stroke:var(--teal);fill:none;stroke-width:2.3}.swatch{color:var(--teal);font-weight:650}.auditgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(170px,1fr);gap:18px}.board{display:block;margin:6px 0;width:100%;max-width:300px;aspect-ratio:1}.board text{font:9px system-ui,sans-serif;fill:#28312c}section{scroll-margin-top:10px}.scope{font-size:.9rem;color:var(--faint)}#lr-run{max-width:100%}#prior{margin:0}.learning-holder{margin-top:32px}.learning-holder>summary{font-size:1.25rem}@media(max-width:620px){.auditgrid{grid-template-columns:1fr}.graph text{font-size:14px}.board{max-width:265px}}
+</style></head><body>
+<header><h1>How rank settings change raw Go play</h1><p>One frozen model played with different rank settings. These three checks distinguish move prediction, mistakes during play and strength against a common opponent.</p>
+<nav aria-label="Study sections"><a href="#opponent">Common opponent</a><a href="#swaps">Same-board rank swaps</a><a href="#audit">Where games turned</a><a href="#history">Training history</a></nav></header>
+<article><section id="opponent"><h2>Playing one opponent</h2><p id="common-head"></p>
+<figure><svg id="match-chart" class="graph" role="img" aria-label="Scheduled win bounds and 95 percent intervals"></svg><figcaption>A dot shows confirmed wins divided by all scheduled games. The thick segment extends to the rate if every unresolved game were won. The thin line shows the 95% interval.</figcaption></figure>
+<div class="tablewrap" id="common-table"></div>
+<h3>Difference between learned settings</h3><p id="paired-finding"></p><div class="tablewrap" id="contrast-table"></div><p class="note">Both colors from each of 20 blocks stay together across all three settings in 10,000 paired bootstrap draws. The lower difference assigns unresolved games against the first setting and in favor of the second. The upper difference reverses those assignments. A constant endpoint uses a conservative Hoeffding bound. Intervals are per contrast.</p>
+<details><summary>All scheduled games and ending reasons</summary><div class="tablewrap" id="game-table"></div></details>
+<p class="scope">All three settings face the same KataGo Human SL 12k network, including its 12k opponent context, KGS, date and clock settings. Our model receives only its selected rank and missing clocks. The players sample legal moves at temperature 1, without search, resignation or pass correction. Native replay verifies the original records and their ending evidence. Human rank calibration requires games with humans.</p></section>
+<section id="swaps"><h2>Changing only the rank on the same board</h2><p id="swap-head"></p>
+<figure><svg id="swap-chart" class="graph" role="img" aria-label="Change in the top prediction between rank settings"></svg><figcaption>Fraction of sampled human positions where the most likely move changed, with whole-game 95% intervals. All six cohort and mover-rank cells receive equal weight.</figcaption></figure>
+<div class="controls"><label>Positions<select id="swap-source"><option value="development">Recorded human games</option><option value="match">Sampled engine games</option></select></label>
+<label>Move numbers<select id="move-phase"><option value="all">All moves</option><option>1-60</option><option>61-180</option><option>181+</option></select></label>
+<label>Metric<select id="swap-metric"></select></label></div>
+<div class="tablewrap" id="swap-table"></div><p class="note" id="swap-note"></p>
+<details><summary>Sampling and metric definitions</summary><p>Both human cohorts reuse fixed 6.5-komi development games. Each of six cells has 96 legal human actions. Game averages are weighted equally within a cell. Whole games are resampled inside each cell, keeping all three predictions together. Phase estimates use the games represented in that phase. Intervals cover the sampled games conditional on these cohorts.</p>
+<p>The legal mask, full board, history and clock features stay fixed on every swap. Total variation is the fraction of probability mass that must move to change one legal move distribution into the other. A lower human-move loss gives the recorded action higher probability. The true-rank advantage subtracts the loss at the recorded rank from the mean loss at the other two ranks.</p>
+<p>Match positions come from outcome-selected games. Regular 20-ply samples have Black to move. Extra pre-pass positions follow the learned agent. The agent, color mix and phase affect these summaries.</p></details></section>
+<section id="audit"><h2>Where games turned</h2><p>We sampled four 12k wins and four 12k losses per learned color, plus four unresolved 1k games per learned color, from the earlier same-rank panel. Ordinary KataGo estimated the score at 32 visits. A positive lead favors our model.</p>
+<div class="tablewrap" id="audit-table"></div><details><summary>Breakdown by learned color</summary><div class="tablewrap" id="color-table"></div></details>
+<div class="controls"><label>Game<select id="audit-game"></select></label></div>
+<div class="auditgrid"><div><figure><svg id="trajectory" class="graph" role="img" aria-label="Estimated learned score lead across the game"></svg><figcaption id="trajectory-note"></figcaption></figure>
+<p id="audit-pass"></p><p id="audit-window"></p><div class="tablewrap" id="worst-table"></div><p id="audit-links"></p></div>
+<div id="board-box"><div class="controls"><label>Move to inspect<select id="board-side"><option value="learned">Our largest loss</option><option value="human_sl">Human SL's largest loss</option></select></label>
+<label>Position<select id="board-step"><option value="0">Before the move</option><option value="1">After the move</option><option value="2">After the reply</option></select></label></div><svg id="board" class="board" role="img" aria-label="Position from the selected original game"></svg><small id="board-caption"></small></div></div>
+<p class="note">A sustained drop starts with a fall of at least five estimated points over 20 moves, still at least five points below the starting lead 20 moves later. We scored each ply in the first qualifying window for both players. A game can recover from such a drop. The final two regular checkpoints lack sufficient follow-up to start this test. These outcome-selected games describe the sampled cases. A score estimate does not change an official unresolved result.</p></section></article>
+<section id="next"><h2>What to investigate next</h2>
+<ol><li>Score the played move and plausible alternatives on a fresh sample of positions. Include local replies that save threatened groups. Sample wins and losses independently of the score change so the frequency of these errors can be estimated.</li>
+<li>Have a separate referee inspect ambiguous endings with a frozen cleanup budget. Keep those judgments alongside the original unresolved results.</li>
+<li>To distinguish 6k from 1k, size a new color-balanced comparison for a stated minimum win-rate difference. Test against another opponent family before using either setting as a general difficulty level.</li></ol></section>
+<details id="history" class="learning-holder"><summary>Source checkpoint, training curves and earlier runs</summary><p>This diagnostic trained zero updates. The source model used the 12th selected interval of the target-rank experiment. Its training monitor, stopping validation and reused fixed assessment have different roles. Earlier E2, E3 and history16 results use their original samples.</p><main id="prior"></main></details>
+<p class="note" id="pins"></p><script id="expanded-data" type="application/json">__RANK_DIAGNOSTICS__</script>
+<script>
+(() => {
+const d=JSON.parse(document.getElementById('expanded-data').textContent),ranks=['12k','6k','1k'],pairs=['12k/6k','6k/1k','12k/1k'];
+const $=id=>document.getElementById(id), el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n;};
+const pct=(n,digits=1)=>(100*n).toFixed(digits)+'%', num=(v,n=1)=>v==null?'Unavailable':v.toFixed(n),band=(v,f)=>v.map(x=>f(x)).join(' to ');
+const range=(v,f)=>v ? f(v[0])+' ('+band(v.slice(1),f)+')':'Unavailable';
+const link=(text,url)=>{const a=el('a',text);a.href=url;return a;};
+function table(id,heads,rows){const t=el('table'),h=t.createTHead().insertRow();for(const x of heads){const c=el('th',x);c.scope='col';h.append(c);}const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const x of row){const td=tr.insertCell();if(x instanceof Node)td.append(x);else td.textContent=x;}}$(id).replaceChildren(t);}
+function options(select,items){select.replaceChildren(...items.map(([v,t])=>{const o=el('option',t);o.value=v;return o;}));}
+const svg=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;return n;};
+function forest(id,rows){const out=$(id),w=640,h=rows.length*34+45,l=100,right=25,x=v=>l+(w-l-right)*v;out.setAttribute('viewBox','0 0 '+w+' '+h);out.replaceChildren();
+ for(const t of [0,.25,.5,.75,1])out.append(svg('line',{x1:x(t),x2:x(t),y1:5,y2:h-22,class:'axis'}),svg('text',{x:x(t),y:h-5,'text-anchor':'middle'},pct(t,0)));
+ rows.forEach((r,i)=>{const y=20+i*34;out.append(svg('text',{x:0,y:y+4},r.label),svg('line',{x1:x(r.ci[0]),x2:x(r.ci[1]),y1:y,y2:y,stroke:'var(--faint)','stroke-width':2}),...r.ci.map(v=>svg('line',{x1:x(v),x2:x(v),y1:y-5,y2:y+5,stroke:'var(--faint)'})));
+ if(r.bounds)out.append(svg('line',{x1:x(r.bounds[0]),x2:x(r.bounds[1]),y1:y,y2:y,stroke:'var(--teal)','stroke-width':7}));out.append(svg('circle',{cx:x(r.estimate),cy:y,r:5,fill:'var(--teal)'}));});}
+const arms=d.common.arms, contrasts=d.common.contrasts;
+$('common-head').textContent='Each learned setting played '+arms['12k'].counts.N+' scheduled games against Human SL 12k. The two agents used the same pair of random seeds at each learned setting for a given block.';
+forest('match-chart',ranks.map(r=>({label:'Learned '+r,ci:arms[r].interval,bounds:arms[r].score_bounds,estimate:arms[r].score_bounds[0]})));
+table('common-table',['Setting','W','L','D','U','Scheduled win bounds','95% interval'],ranks.map(r=>{const a=arms[r],c=a.counts;return [r,c.W,c.L,c.D,c.U,band(a.score_bounds,pct),band(a.interval,pct)];}));
+const pp=v=>(100*v).toFixed(1)+' pp';
+const gap=contrasts['6k-12k'].interval, stronger=contrasts['1k-6k'].interval;
+const finding=gap[0]>0?'Learned 6k won more often than learned 12k against this reference. ':'';
+$('paired-finding').textContent=finding+'The 95% paired interval for 6k minus 12k is '+band(gap,pp)+'. '+(stronger[0]<=0&&stronger[1]>=0?'The 1k versus 6k interval includes zero. This panel leaves their order open.':'');
+table('contrast-table',['First minus second','Observed difference bounds','95% interval'],Object.entries(contrasts).map(([p,x])=>[p.replace('-',' minus '),band(x.bounds,pp),band(x.interval,pp)]));
+table('game-table',['Block','Learned color',...ranks.map(r=>r+' result and reason')],d.common.games.map(g=>[Number(g.block.slice(-6))+1,g.color,...ranks.map(r=>{const v=g.results[r],t=v.result+' · '+v.reason;return v.sgf?link(t,v.sgf):t;})]));
+const overall=d.swaps.development.all.overall;
+$('swap-head').textContent='Switching between 12k and 1k changed the top move on '+pct(overall['top_12k/1k'][0])+' of 576 human positions from 65 games. Using the recorded mover rank reduced the human-move loss by '+range(overall.true_rank_advantage,v=>num(v,3))+' nats versus the mean of the two alternatives.';
+forest('swap-chart',pairs.map(p=>({label:p.replace('/',' to '),ci:overall['top_'+p].slice(1),estimate:overall['top_'+p][0]})));
+function setMetrics(){const items=[['top','Top move changes'],['tv','Total variation'],['pass','Pass probability'],['pass_change','Change in pass probability']];if($('swap-source').value==='development')items.push(['nll','Human-move loss'],['nll_change','Change in human-move loss'],['adv','Recorded-rank advantage']);options($('swap-metric'),items);swaps();}
+function swaps(){const source=$('swap-source').value,selected=d.swaps[source][$('move-phase').value],m=$('swap-metric').value;
+ const groups=m==='adv'?['true_rank_advantage']:(['pass','nll'].includes(m)?ranks:pairs),keys=groups.map(k=>m==='adv'?k:m+'_'+k);
+ const fmt=m.startsWith('nll')||m==='adv'?v=>num(v,3):m==='pass_change'?pp:pct;
+ const heads=groups.map(k=>m==='adv'?'Mean advantage (nats)':k.replace('/',' → '));
+ const rows=selected.cells.map(c=>[c.cell[0].replace('population_development_komi13','Population').replace('validation_development_komi13','Unseen accounts')+' · '+c.cell[1].replace('human_sl','Human SL'),c.boards,c.games,...keys.map(k=>range(c.metrics[k],fmt))]);
+ if(selected.overall)rows.push(['Equal-cell mean',selected.cells.reduce((n,c)=>n+c.boards,0),selected.cells.reduce((n,c)=>n+c.games,0),...keys.map(k=>range(selected.overall[k],fmt))]);table('swap-table',['Cohort or match / mover','Boards','Games',...heads],rows);
+ $('swap-note').textContent='Parentheses give 95% whole-game bootstrap intervals. A change is the second setting minus the first. '+(source==='match'?'These are model predictions on the original agent’s board. The moves were generated by engines.':'The legal human move, clocks, history and all other board features were held fixed.');}
+$('swap-source').addEventListener('change',setMetrics);$('move-phase').addEventListener('change',swaps);$('swap-metric').addEventListener('change',swaps);setMetrics();
+const auditHead=['Sample','Games','Sustained drop','By move 100','Behind at first pass','Median pre-pass lead','Median pass change'];
+const auditRow=g=>[g.rank+' '+g.outcome+(g.color==='both'?'':' · '+g.color),g.games,g.drops,g.by_100,g.behind+' / '+g.pre_pass_count,num(g.pre_pass)+' pts',num(g.pass_change)+' pts ('+g.after_pass_count+' pairs)'];
+table('audit-table',auditHead,d.audit_groups.filter(g=>g.color==='both').map(auditRow));table('color-table',auditHead,d.audit_groups.filter(g=>g.color!=='both').map(auditRow));
+options($('audit-game'),d.audit.map((g,i)=>[String(i),g.rank+' · '+g.outcome+' · '+g.color+' · '+g.slot]));
+const example=d.audit.findIndex(g=>g.outcome==='L'&&g.worst.learned?.already_in_atari_taken_by_reply>0);
+if(example>=0)$('audit-game').value=String(example);
+const chosen=()=>d.audit[Number($('audit-game').value)], letters='ABCDEFGHJKLMNOPQRST';
+function board(){const g=chosen(),detail=g.worst[$('board-side').value];$('board-box').hidden=!detail;if(!detail)return;
+ const step=Number($('board-step').value),cells=detail.boards[step],out=$('board');out.setAttribute('viewBox','0 0 220 220');out.replaceChildren();if(!cells){$('board-caption').textContent='No later board was recorded.';return;}
+ const pos=i=>16+i*10.5;out.append(svg('rect',{x:0,y:0,width:220,height:220,fill:'var(--wood)'}));
+ for(let i=0;i<19;i++)out.append(svg('line',{x1:pos(0),x2:pos(18),y1:pos(i),y2:pos(i),stroke:'#705735','stroke-width':.6}),svg('line',{x1:pos(i),x2:pos(i),y1:pos(0),y2:pos(18),stroke:'#705735','stroke-width':.6}),svg('text',{x:pos(i),y:10,'text-anchor':'middle'},letters[i]),svg('text',{x:9,y:pos(i)+3,'text-anchor':'middle'},19-i));
+ for(let i=0;i<361;i++)if(cells[i]!=='.')out.append(svg('circle',{cx:pos(i%19),cy:pos(Math.floor(i/19)),r:4.85,fill:cells[i]==='B'?'#161a19':'#faf9f2',stroke:'#343a37','stroke-width':.65}));
+ if(detail.action<361)out.append(svg('circle',{cx:pos(detail.action%19),cy:pos(Math.floor(detail.action/19)),r:3.4,stroke:'#de581f','stroke-width':1.6,fill:'none'}));$('board-caption').textContent='Move '+detail.move+' at '+detail.coordinate+'. The ring marks its intersection.';}
+function audit(){const g=chosen(),out=$('trajectory'),w=580,h=218,l=44,b=30,last=g.regular.at(-1)[0];
+ const points=[...g.regular,...g.window_leads];if(g.pre_pass_lead!=null)points.push([g.first_pass,g.pre_pass_lead]);if(g.post_pass_lead!=null)points.push([g.first_pass+1,g.post_pass_lead]);
+ const min=Math.min(-5,...points.map(p=>p[1])),max=Math.max(5,...points.map(p=>p[1])),end=Math.max(last,...points.map(p=>p[0])),x=p=>l+p/end*(w-l-12),y=v=>10+(max-v)/(max-min)*(h-b-14);
+ out.setAttribute('viewBox','0 0 '+w+' '+h);out.replaceChildren();
+ for(const v of [min,0,max])out.append(svg('line',{x1:l,x2:w-12,y1:y(v),y2:y(v),class:v===0?'zero':'axis'}),svg('text',{x:l-5,y:y(v)+4,'text-anchor':'end'},num(v,0)));
+ for(const p of [0,Math.round(end/2),end])out.append(svg('text',{x:x(p),y:h-7,'text-anchor':'middle'},p));
+ if(g.first_drop)out.append(svg('rect',{x:x(g.first_drop[0]),width:x(g.first_drop[1])-x(g.first_drop[0]),y:10,height:h-b-14,fill:'var(--gold)',opacity:.16}));
+ const line=arr=>arr.map(([p,v])=>x(p)+','+y(v)).join(' ');out.append(svg('polyline',{points:line(g.regular),class:'series'}));
+ if(g.window_leads.length)out.append(svg('polyline',{points:line(g.window_leads),fill:'none',stroke:'var(--gold)','stroke-width':1.8}));
+ if(g.pre_pass_lead!=null)out.append(svg('circle',{cx:x(g.first_pass),cy:y(g.pre_pass_lead),r:4.5,fill:'var(--violet)'}));
+ $('trajectory-note').textContent='Horizontal axis shows moves played. Vertical axis shows our estimated lead in points. Green connects 20-move checks. Gold shows the first sustained drop in single moves. Purple marks the position before our first pass.';
+ $('audit-pass').textContent=(g.first_pass==null?'No learned pass recorded.':'First learned pass on move '+(g.first_pass+1)+'. Lead before '+num(g.pre_pass_lead)+' pts. '+(g.post_pass_lead==null?'The game ended on this pass. A follow-up estimate is unavailable.':'Lead after '+num(g.post_pass_lead)+' pts.'))+' The original ending was '+g.outcome+' · '+g.reason+'.';
+ $('audit-window').textContent=g.first_drop?'First sustained drop between '+g.first_drop[0]+' and '+g.first_drop[1]+' moves. Largest one-move estimated loss in that window for each agent follows.':'No sustained drop met the three-checkpoint rule.';
+ const items=Object.entries(g.worst);$('worst-table').hidden=!items.length;if(items.length)table('worst-table',['Agent','Move','Est. loss','Captured on move','Stones taken by reply'],items.map(([name,v])=>[name==='learned'?'Ours':'Human SL',v.move+' · '+v.coordinate,num(v.mover_loss)+' pts',v.captured,v.reply?v.taken_by_reply+' at '+v.reply+' ('+v.already_in_atari_taken_by_reply+' already in atari)':'No reply']));
+ $('audit-links').replaceChildren(link('Original SGF',g.sgf_uri),document.createTextNode(' · '),link('Original game record',g.record_uri));board();}
+$('audit-game').addEventListener('change',audit);$('board-side').addEventListener('change',board);$('board-step').addEventListener('change',board);audit();
+const lr=$('lr-run');lr.value=d.parent_learning_id;lr.dispatchEvent(new Event('change'));$('history').addEventListener('toggle',()=>{if($('history').open)window.dispatchEvent(new Event('resize'));});
+$('pins').textContent='Source checkpoint '+d.evidence.checkpoint.sha256.slice(0,16)+'… · '+d.visits+' visits per score estimate · bootstrap seed '+d.seed+'. CPU charged through match analysis '+(d.prepublication_cpu_seconds/3600).toFixed(3)+' h. ';
+$('pins').append(link('Report',d.report_uri),document.createTextNode(' · '),link('Reproducibility manifest and final costs',d.manifest_uri));
+})();
+</script></body></html>
