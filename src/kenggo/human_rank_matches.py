@@ -25,6 +25,7 @@ from kenggo.match_statistics import summarize
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = "human_rank_matches_v1"
+FIXED_12K_SCHEMA = "fixed_human_12k_matches_v1"
 FINALIZATION_SECONDS = 120
 SCOPE = ("Single-checkpoint exploratory raw play against fixed KataGo Human SL profiles. "
          "Engine-relative evidence only; no human-rank or qualification claim. The learned "
@@ -59,7 +60,7 @@ def _components(request):
     fields = {"schema", "phase", "rank", "pairs", "seed", "bootstrap_seed", "source_revision",
               "learned_artifacts", "human_profile", "referee_profile", "human_paths", "referee_paths",
               "human_budget", "match_limits", "runner_budget"}
-    if (not isinstance(request, dict) or set(request) != fields or request["schema"] != SCHEMA
+    if (not isinstance(request, dict) or set(request) != fields or request["schema"] not in (SCHEMA, FIXED_12K_SCHEMA)
             or request["phase"] not in ("probe", "sample")
             or request["rank"] not in tuple(f"{r}k" for r in range(12, 0, -1))
             or type(request["bootstrap_seed"]) is not int or request["bootstrap_seed"] < 0):
@@ -97,7 +98,9 @@ def _components(request):
     revision, rank = request["source_revision"], request["rank"]
     candidate = learned_agent_profile(f"history16-{rank}", artifacts, rank,
                                       source_revision=revision, panel="candidate")
-    opponent = human_agent_profile(f"human-sl-{rank}", human, rank,
+    fixed_opponent = request["schema"] == FIXED_12K_SCHEMA
+    opponent_rank = "12k" if fixed_opponent else rank
+    opponent = human_agent_profile(f"human-sl-{opponent_rank}", human, opponent_rank,
                                    source_revision=revision, budget=human_budget)
     provenance = {"source": {"commit": revision, "patch_sha256": sha256(b"").hexdigest()},
                   "phase": request["phase"], "request_sha256": json_hash(request),
@@ -108,7 +111,7 @@ def _components(request):
                                             "sha256": artifacts.normalizer_sha256},
                              "human_profile": human_ref, "referee_profile": referee_ref}}
     schedule = make_schedule(arms=[candidate], profiles=[opponent], pairs=request["pairs"],
-        seed=request["seed"], purpose="validation", scope="human_rank", limits=limits,
+        seed=request["seed"], purpose="validation", scope="fixed_human_12k" if fixed_opponent else "human_rank", limits=limits,
         referee_profile={"sha256": referee.sha256, "device": "cpu"}, provenance=provenance)
     factories = {LEARNED_POLICY: LearnedMatchFactory(artifacts, revision),
                  HUMAN_POLICY: HumanMatchFactory(human, **human_paths, budget=human_budget,
@@ -159,7 +162,7 @@ def run_one_rank(request, schedule, output, deadline_utc):
     runner_cost = authorization_pin = None
     before_runner = after_runner = None
     source = schedule["provenance"]["source"]
-    progress = {"schema": SCHEMA, "phase": request["phase"], "rank": request["rank"],
+    progress = {"schema": request["schema"], "phase": request["phase"], "rank": request["rank"],
                 "status": "preparing", "scheduled_games": len(schedule["slots"]),
                 "request_sha256": request_pin, "schedule_sha256": schedule_pin,
                 "deadline_utc": deadline.isoformat()}
@@ -227,6 +230,9 @@ def run_one_rank(request, schedule, output, deadline_utc):
     persist(status)
     model = ModelConfig(**request["learned_artifacts"]["model_config"])
     scope = TARGET_RANK_SCOPE if model.target_rank_only else SCOPE
+    if request["schema"] == FIXED_12K_SCHEMA:
+        scope = ("Raw target-rank play against fixed Human SL 12k with its 12k opponent context. "
+                 "Learned clocks are missing. Single-checkpoint engine-relative comparison.")
     result = {**progress, "scope": scope, "arm": arm, "errors": errors, "costs": costs,
               "source": source, "runner_cost": runner_cost, "scores_sha256": scores_pin,
               "evidence_authorization_sha256": authorization_pin, "scores": scores,
