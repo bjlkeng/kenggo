@@ -196,7 +196,7 @@ def make_schedule(*, arms, profiles, pairs, seed, purpose="validation", scope="s
 def validate_schedule(schedule, *, for_execution=False, release_sha256=None):
     if (not isinstance(schedule, dict) or schedule.get("version") != "match_schedule_v1"
             or schedule.get("purpose") not in ("validation", "confirmation", "final")
-            or schedule.get("scope") not in ("setup", "full", "human_rank", "fixed_human_12k")
+            or schedule.get("scope") not in ("setup", "full", "human_rank", "fixed_human_12k", "rollout_pilot")
             or schedule.get("rules") != RULES or schedule.get("komi_halfpoints") != 13):
         raise ValueError("Invalid match schedule")
     MatchLimits(**schedule["limits"])
@@ -215,6 +215,9 @@ def validate_schedule(schedule, *, for_execution=False, release_sha256=None):
         raise ValueError("A full panel needs all three frozen opponent families")
     if schedule["scope"] == "setup" and families != {"weak"}:
         raise ValueError("Setup scope supports only the explicitly narrower weak panel")
+    if schedule["scope"] == "rollout_pilot":
+        from kenggo.rollout_panel import validate_panel
+        validate_panel(schedule)
     if schedule["scope"] in ("human_rank", "fixed_human_12k"):
         if (purpose != "validation" or families != {"katago_human"}
                 or len(candidates) != 1 or len(opponents) != 1 or schedule["control_arm"] is not None):
@@ -317,6 +320,7 @@ class Decision:
     action: int | str
     network_calls: int | None = None
     gpu_seconds: float | None = None
+    search: dict | None = None
 
 
 class InfrastructureError(RuntimeError):
@@ -860,6 +864,8 @@ def run_game(slot, candidate_profile, opponent_profile, *, budget, limits=MatchL
                         "network_calls": value.network_calls if valid else None,
                         "gpu_seconds": value.gpu_seconds if valid else None,
                         "cost": cost}
+            if valid and value.search is not None:
+                decision["search"] = value.search
             decisions.append(decision)
             if isinstance(value, _Failure):
                 runtime_failure = True if value.responsible and side == color else None
@@ -1064,6 +1070,10 @@ def _validate_observations(game, record, authorized_hashes):
         if (decision["move_index"] != index or decision["snapshot"] != current.snapshot
                 or decision["color"] != current.position.to_play):
             raise ValueError("Saved decision differs from its pre-action state")
+        profile = record["candidate_profile"] if decision["color"] == game.candidate_color else record["opponent_profile"]
+        if "search" in decision or profile["policy"] == "learned_score_rollout_v1" and decision["action"] is not None:
+            from kenggo.rollout_panel import verify_trace
+            verify_trace(current, decision, profile)
         if (decision["action"] is None and (decision["network_calls"] is not None or decision["gpu_seconds"] is not None)
                 or decision["action"] is not None and not _decision_valid(
                     Decision(decision["action"], decision["network_calls"], decision["gpu_seconds"]))):
@@ -1134,7 +1144,7 @@ def _validate_observations(game, record, authorized_hashes):
         raise ValueError("Saved behavior flags differ from the replay and judgment evidence")
 
 
-def read_records(output_dir, *, authorized_hashes=frozenset(), empirical_referee=None):
+def read_records(output_dir, *, authorized_hashes=frozenset(), empirical_referee=None, slot_ids=None):
     """Read completed records once; an interrupted or unfilled slot stays absent/U."""
     from kenggo.match_sgf import replay_match_sgf
 
@@ -1145,12 +1155,17 @@ def read_records(output_dir, *, authorized_hashes=frozenset(), empirical_referee
             or empirical_referee.profile.sha256 != schedule["referee_profile"]["sha256"]):
         raise ValueError("Replay referee differs from the frozen schedule")
     slots = {slot["id"]: slot for slot in schedule["slots"]}
+    selected = slots.keys() if slot_ids is None else set(slot_ids)
+    if not set(selected) <= slots.keys():
+        raise ValueError("Replay selection contains an unscheduled slot")
     records = {}
     for path in root.glob("*.json"):
         if path.name in ("schedule.json", "budget.json", "run.json"):
             continue
         if path.stem not in slots:
             raise ValueError("Result file has no scheduled slot")
+        if path.stem not in selected:
+            continue
         record = json.loads(path.read_text())
         canonical(record)
         if record["slot"] != slots[path.stem] or record["sgf_file"] != f"{path.stem}.sgf":

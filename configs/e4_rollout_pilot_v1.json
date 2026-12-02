@@ -1,0 +1,23 @@
+{
+  "schema": "rollout_pilot_v1",
+  "base_request": {"path": "runs/e2-rank-diagnostics-2026-12-02/12k-request.json", "sha256": "2feede6ba745ed9244a839ac29614cd1176d5df08bb7b1addc59228d4f4d7e01"},
+  "development_inputs": {"path": "manifests/e2_rank_diagnostic_inputs_v1.json", "sha256": "7baaed9af6df2436b80908be002397a94cf57fdeb2ad91b09d0e2a524e3b9516"},
+  "previous_diagnostics": {"path": "manifests/e2_rank_diagnostics_v1.json", "sha256": "7711c139e4d3263121383ba31309e70d4ad866067375adc7fb5af65e28c011df"},
+  "match_seed": 2026120501,
+  "bootstrap_seed": 2026120502,
+  "imitation_seed": 2026120503,
+  "color_pairs": 6,
+  "positions_per_game": 4,
+  "width": 3,
+  "depth": 3,
+  "exploration_points": 12.0,
+  "simulation_budgets": [3, 6, 12],
+  "cpu_seconds": 43200,
+  "wall_seconds": 18000,
+  "output_bytes": 2147483648,
+  "coordination_cpu_seconds": 3600,
+  "block_limits": {"cpu_seconds": 4800, "wall_seconds": 7800, "output_bytes": 201326592},
+  "imitation_limits": {"cpu_seconds": 900, "wall_seconds": 1200, "output_bytes": 33554432},
+  "minimum_match_gain": 0.05,
+  "maximum_agreement_loss": 0.05
+}

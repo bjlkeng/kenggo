@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short search against KataGo Human SL 12k</title>
+<style id="pilot-style">
+:root{
+  color-scheme:light dark;--bg:#f8faf8;--paper:#fff;--ink:#182f36;--muted:#455f65;
+  --line:#cfdbd8;--grid:#d6dedb;--teal:#056b61;--gold:#a3540a;--soft:#e9f4f0;
+  font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.52
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}
+header,main{width:min(1120px,100%);margin:auto;padding:18px clamp(14px,3vw,36px)}
+header{padding-top:30px}h1,h2,h3{line-height:1.2;margin:0 0 .45em}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:-.03em}
+h2{font-size:clamp(1.35rem,2.8vw,1.8rem)}h3{font-size:1.04rem}
+p{margin:.55em 0;max-width:84ch}a{color:var(--teal);text-underline-offset:.17em}
+nav{display:flex;gap:.5em 1.4em;flex-wrap:wrap;margin-top:1em}
+section{margin:0 0 30px;scroll-margin:14px}section>h2{border-top:1px solid var(--line);padding-top:18px}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--paper);margin:0;padding:15px;min-width:0}
+.panel svg{display:block;width:100%;max-width:520px;height:auto}.panel svg text{font:11px system-ui,sans-serif;fill:var(--ink)}
+.panel svg .value{font-variant-numeric:tabular-nums;font-weight:600}
+.panel svg path{fill:none}.gridline{stroke:var(--grid);stroke-width:1}.whisker{stroke:var(--teal);stroke-width:1.4}
+.pending{stroke:var(--gold);stroke-width:6}.estimate{fill:var(--teal);stroke:var(--paper);stroke-width:1}
+figcaption,.muted{color:var(--muted);font-size:.91rem}figcaption{margin-top:.35em}
+.table-scroll{overflow:auto;max-width:100%;margin:.7em 0 1.25em}table{border-collapse:collapse;min-width:min(100%,700px);font-size:.94rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+thead th{font-size:.83rem;color:var(--muted);vertical-align:bottom}tbody th{font-weight:600}
+details{margin:1em 0}summary{cursor:pointer;font-weight:650;color:var(--teal)}
+label{display:block;font-weight:650;margin:1em 0 .4em}select{display:block;margin-top:.3em;max-width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:6px 8px;font:inherit}
+#decision{border-left:3px solid var(--teal);background:var(--soft);padding:.7em 1em;max-width:none}
+#game-links{display:flex;gap:1.1em;flex-wrap:wrap}
+#history-holder #learning-review{max-width:100%;margin:10px 0 0}
+.compact{background:var(--paper)}.compact main{padding:14px;width:min(880px,100%)}.compact h1{font-size:1.45rem}
+.compact .panels{margin:0;gap:8px}.compact .panel{padding:10px}.compact figcaption{font-size:.86rem}
+@media(max-width:700px){.panels{grid-template-columns:1fr}header{padding-top:18px}.panel{padding:12px}th,td{padding:6px 8px}}
+@media(prefers-color-scheme:dark){:root{--bg:#131e20;--paper:#19272a;--ink:#edf5f1;--muted:#b4c9c5;--line:#3c5455;--grid:#3b5052;--teal:#73d5c2;--gold:#f3b474;--soft:#203a37}}
+</style>
+</head>
+<body>
+<header>
+<h1>Short search against KataGo Human SL 12k</h1>
+<p>One frozen network played at its 12k setting. A pilot with __BLOCKS__ paired blocks compared raw sampling, the network’s top move, and three search budgets.</p>
+<nav aria-label="Review sections"><a href="#games">Match scores</a><a href="#imitation">Human moves</a><a href="#work">Compute</a><a href="#slots">Game records</a><a href="#history">Learning history</a></nav>
+</header>
+<main>
+<section aria-label="Comparison">
+<p id="decision">__DECISION__</p>
+__CHART__
+<p><a href="__CHART_URL__">Open the standalone chart</a></p>
+</section>
+<section id="games">
+<h2>Games against a fixed opponent</h2>
+<p>The learned player and Human SL each saw the same rank settings across arms. Human SL sampled its legal human policy with its pinned KGS, date, clock and 12k opponent context. Our network used 12k and missing clocks. Each matched block shared both random seeds and both colors across the five settings.</p>
+__OUTCOMES__
+<details><summary>Results by learned color and ending reason</summary>__COLORS__</details>
+<h3>Paired differences in win rate</h3>
+<p>Differences are in percentage points. The lower bound gives each unresolved game the least favorable outcome for the comparison. The upper bound gives it the most favorable outcome. The 95% intervals resample entire color-pair blocks across settings together. A constant endpoint uses the bounded Hoeffding interval.</p>
+__DIFFERENCES__
+<p>This comparison measures strength against one fixed engine profile. Calibrating a human rank would require opponents from the corresponding human cohort.</p>
+<p id="previous">__HISTORICAL__ <a href="__PRIOR_URL__">Earlier diagnostic results</a></p>
+</section>
+<section id="imitation">
+<h2>Matching recorded human moves</h2>
+<p>Each setting saw the same reused 6.5-komi development positions. The recorded mover was 12k. The raw row samples one legal move at temperature one. Each searched row uses one fixed random stream for its continuations. A difference here measures how often each setting selected the human’s actual move.</p>
+<label>Human positions<select id="cohort">__COHORT_OPTIONS__</select></label>
+__COHORT_TABLES__
+<p class="muted">Each game has equal weight within its cohort. The overall estimate weights both cohorts equally. The 95% intervals keep positions and settings from the same game together in 10,000 bootstrap draws. The raw policy probability also gives the expected agreement over repeated raw draws on the same positions.</p>
+</section>
+<section id="work">
+<h2>Search and decision cost</h2>
+<p>Each search examines the three most probable legal root moves and plays up to three plies, including that root move. Short continuations use the learned network for both colors at 12k. The tree allocates more trials using both the prior probability and the mover’s estimated score. The played move has the best average score from the root mover’s perspective, with prior probability breaking ties.</p>
+<p>One score query asks ordinary KataGo for an estimated White lead at one visit. The scorer and the opponent share the KataGo binary and main model. The opponent chooses moves from its separate human-policy network. An exact ending certificate supplies a score directly when available. An uncertified imagined two-pass ending uses the estimate before its second pass. Actual game outcomes use the original adjudication and replay protocol.</p>
+__WORK__
+<p>Policy calls count learned-network forwards. Score queries count requests to the separate scorer. Decision times include the worker call. Through match and position analysis the ledger charged __CPU_HOURS__ CPU-hours and __GPU_HOURS__ GPU-hours. The final ledger also covers publication and verification. <a href="__MANIFEST_URL__">Final costs and artifact hashes</a></p>
+</section>
+<section id="slots">
+<h2>Game records</h2>
+<p>All __SCHEDULED__ scheduled slots appear below. __REPLAYED__ have verified records. Wins and losses refer to the learned player. Faults, missing games and unverified games all count as unresolved.</p>
+<label>Scheduled game<select id="game"></select></label>
+<p id="game-facts" aria-live="polite"></p><div id="game-links"></div>
+<h3>First move that search changed</h3><p id="move-facts"></p>
+<div class="table-scroll" id="move-table"></div>
+<details id="line-details" hidden><summary>Inspect the simulated continuations for this move</summary>
+<p>Each row follows one simulation. Tree plies count moves chosen in the search tree. The remaining moves came from sampling the policy. The score in this table is White’s estimated lead in points.</p>
+<div class="table-scroll" id="line-table"></div></details>
+</section>
+<section id="history">
+<h2>Checkpoint and earlier runs</h2>
+<p>This pilot trained zero updates. The source checkpoint was selected during earlier target-rank training. Its training monitor and stopping validation measured different sets of games. The shared history view retains the samples, masks and available measurements for each earlier experiment.</p>
+<details id="history-details"><summary>Open source checkpoint curves and earlier metrics</summary><div id="history-holder"></div></details>
+<p><a href="__REPORT_URL__">Versioned report</a> · <a href="__CONFIG_URL__">Frozen configuration</a> · <a href="__SUMMARY_URL__">Saved pilot results</a> · <a href="__MANIFEST_URL__">Reproducibility manifest</a></p>
+</section>
+</main>
+<script id="expanded-data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const data = JSON.parse(byId("expanded-data").textContent);
+  const arms = data.arms;
+  function link(label, url) {
+    const a = document.createElement("a");
+    a.textContent = label;
+    a.href = url;
+    return a;
+  }
+  function showRows(id, labels, values) {
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    for (const label of labels) {
+      const cell = document.createElement("th");
+      cell.scope = "col";
+      cell.textContent = label;
+      head.append(cell);
+    }
+    const body = table.createTBody();
+    for (const cells of values) {
+      const row = body.insertRow();
+      for (const value of cells) row.insertCell().textContent = value;
+    }
+    byId(id).replaceChildren(table);
+  }
+  function drawGame() {
+    const g = data.games[byId("game").selectedIndex];
+    const s = g.slot;
+    const color = s.candidate_color === "B" ? "Black" : "White";
+    const status = g.verified ? g.moves + " actions" : "Missing or unverified";
+    const native = g.verified && g.native_result !== g.result ? " The original record has outcome " + g.native_result + "." : "";
+    byId("game-facts").textContent = arms[s.arm] + " as " + color + " · " + g.result + " · " + status + ". " + g.reason + native;
+    byId("game-links").replaceChildren();
+    if (g.verified) byId("game-links").append(link("Original SGF",g.sgf),link("Full game record",g.record));
+    byId("move-table").replaceChildren();
+    const move = g.changed_move;
+    byId("line-details").hidden = !move;
+    byId("line-details").open = false;
+    byId("line-table").replaceChildren();
+    if (!move) {
+      byId("move-facts").textContent = !g.verified ? "No verified move trace is available." :
+        !s.arm.startsWith("mcts") ? "This control selected directly from the policy." :
+        "Search selected its highest-prior candidate on every recorded decision.";
+      return;
+    }
+    byId("move-facts").textContent = "On move " + move.number + ", " + color + " played " + move.picked +
+      ". The highest-prior candidate was " + move.candidates[0].coordinate + ". Estimated scores are in points from " + color + "’s perspective.";
+    showRows("move-table", ["Root candidate","Prior probability","Visits","Mean estimated score"],
+      move.candidates.map(c => [c.coordinate,(c.prior*100).toFixed(1)+"%",c.visits,c.mean_score == null ? "Unavailable" : c.mean_score.toFixed(2)]));
+    showRows("line-table", ["Simulation","Moves from root","Tree plies","White lead","Score source"],
+      move.lines.map((line,i) => [i+1,line.moves.join(" → "),line.tree_plies,line.white_score.toFixed(2),line.kind.replaceAll("_"," ")]));
+  }
+  const select = byId("game");
+  for (const g of data.games) {
+    const s = g.slot;
+    const label = s.id + " · " + arms[s.arm] + " · " + s.candidate_color + " · " + g.result + " · " + s.block_id;
+    select.add(new Option(label,s.id));
+  }
+  select.addEventListener("change",drawGame);
+  drawGame();
+  byId("cohort").addEventListener("change", e => {
+    for (const section of document.querySelectorAll("[data-cohort]")) section.hidden = section.dataset.cohort !== e.target.value;
+  });
+  byId("history-holder").append(byId("learning-review"));
+  const learningRun = byId("lr-run");
+  learningRun.value = data.parent_learning_id;
+  learningRun.dispatchEvent(new Event("change"));
+  byId("history-details").addEventListener("toggle", e => {
+    if (e.target.open) window.dispatchEvent(new Event("resize"));
+  });
+})();
+</script>
+</body>
+</html>
