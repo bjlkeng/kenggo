@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy search calibration against KataGo Human SL</title>
+<style id="calibration-style">
+:root{color-scheme:light dark;--paper:#fafbf8;--ink:#1d3033;--quiet:#516366;--line:#c8d3cd;--strong:#00665d;--band:#d8ebe3;--cool:#dcebf6;--warm:#fde2c4;--mixed:#ece9db;--track:#e9efeb;--range:#b25b17;font:16px/1.52 "Source Sans 3",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--paper:#151f20;--ink:#eef4f0;--quiet:#b4c6c3;--line:#435453;--strong:#77dccc;--band:#294c42;--cool:#284452;--warm:#5e422a;--mixed:#474739;--track:#283638;--range:#ffb577}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}header,main{width:min(1190px,100%);margin:auto;padding:1.2rem clamp(.9rem,3vw,2.5rem)}
+h1,h2,h3{line-height:1.18;font-weight:650;margin:0 0 .55em;letter-spacing:-.015em}h1{font-size:clamp(2rem,4vw,3.1rem);max-width:27ch}h2{font-size:clamp(1.45rem,3vw,2rem)}h3{font-size:1.08rem;margin-top:1.2em}
+p{margin:.5rem 0;max-width:83ch}a,.text-button{color:var(--strong);text-underline-offset:3px}nav,.links,.controls,.legend{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem}
+nav,.links,.controls{margin:1rem 0}header p{font-size:1.08rem}section{margin-bottom:2rem;scroll-margin:1rem}section>h2{padding-top:1rem;border-top:1px solid var(--line)}
+small,.quiet,figcaption{display:block;font-size:.87rem;line-height:1.42;color:var(--quiet)}figure{margin:1.2rem 0}figcaption{margin-top:.6rem}
+.controls{align-items:end}.controls label{font-weight:600}.controls select{display:block;max-width:100%;min-width:6rem;margin-top:.2rem;padding:.36rem .6rem;background:var(--paper);color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:4px}
+.scroll{max-width:100%;overflow-x:auto;margin:.65rem 0 1.1rem}table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.93rem;text-align:left}th,td{padding:.43rem .65rem;vertical-align:top;border-bottom:1px solid var(--line)}thead th{font-size:.82rem;color:var(--quiet);vertical-align:bottom}tbody th{font-weight:650}table small{margin-top:.16rem}#recommendations td{min-width:6.2em}#recommendations td:nth-last-child(2){min-width:12em}#screen-grid td{white-space:nowrap}
+.heat table{border-collapse:separate;border-spacing:3px}.heat td,.heat th{padding:0;border:0}.heat thead th{min-width:4.4em;padding:0 .2em;text-align:center;line-height:1.25}.heat tbody th{position:sticky;left:0;background:var(--paper);padding-right:.4rem;z-index:1}
+button{font:inherit}.heat-cell{width:100%;padding:.35rem .2rem;border:0;border-radius:3px;text-align:center;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;font-size:.84rem;white-space:nowrap}
+.under{background:var(--cool)}.target{background:var(--band)}.over{background:var(--warm)}.cross{background:var(--mixed)}.empty{background:var(--track)}
+.legend{font-size:.85rem;color:var(--quiet)}.legend span::before{content:"";display:inline-block;vertical-align:middle;width:.9em;height:.9em;margin-right:.3em;background:var(--swatch)}.legend .lo{--swatch:var(--cool)}.legend .in{--swatch:var(--band)}.legend .hi{--swatch:var(--warm)}.legend .crosses{--swatch:var(--mixed)}
+.text-button{background:none;text-decoration:underline;cursor:pointer;border:0;padding:0;text-align:left}.heat-cell:hover,.heat-cell:focus-visible{outline:2px solid var(--strong);outline-offset:-2px}
+#confirmation-plot{max-width:810px}.forest-head,.forest-row{display:grid;grid-template-columns:minmax(8rem,12rem) minmax(6rem,1fr) minmax(4.6rem,6.7rem);align-items:center;gap:.75rem;font-variant-numeric:tabular-nums}.forest-head{font-size:.8rem;color:var(--quiet);margin-bottom:.32em}.forest-row{font-size:.9rem;min-height:24px}.forest-row>span:last-child,.forest-head>span:last-child{text-align:right}.ticks{display:grid;grid-template-columns:repeat(3,1fr)}.ticks span:nth-child(2){text-align:center}.ticks span:last-child{text-align:right}.plot-track{position:relative;height:20px;display:block;background:linear-gradient(to right,transparent 0 40%,var(--band) 40% 60%,transparent 60%)}
+.plot-track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--track)}.plot-track::after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px dashed var(--quiet);opacity:.55}.plot-track i{position:absolute;z-index:1}.whisker{top:9px;height:2px;background:var(--strong)}.whisker::before,.whisker::after{content:"";position:absolute;top:-3px;height:8px;border-left:1px solid var(--strong)}.whisker::after{right:0}.unknown{height:5px;background:var(--range);top:7.5px}.point{background:var(--strong);width:8px;height:8px;top:6px;border-radius:50%;transform:translateX(-50%)}.empty-plot{font-size:.85em;color:var(--quiet)}
+.details-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.3rem 1.6rem}.details-grid>div{min-width:0}.details-grid table{min-width:100%}.details-grid tr>*:first-child{padding-left:0}
+details{margin:1rem 0}summary{font-weight:650;color:var(--strong);cursor:pointer}#history-holder #learning-review{max-width:100%;margin:.6rem 0}
+.compact{background:transparent;color:var(--foreground,var(--ink));font-family:var(--font-sans,"Source Sans 3",system-ui,sans-serif)}.compact main{margin:0;width:100%;padding:0}.compact h1{font-size:1.28rem;max-width:none}.compact figure{margin:.7rem 0 0}.compact .forest-row{min-height:24px}
+[hidden]{display:none!important}
+@media(max-width:640px){.forest-head,.forest-row{grid-template-columns:30% minmax(0,1fr) 21%;gap:.35rem}.forest-row{font-size:.82rem}.forest-head{font-size:.73rem}th,td{padding:.4rem .48rem}.controls{gap:.5rem}.controls label{font-size:.9rem}h1{max-width:19ch}.heat thead th{min-width:4.8em}}
+.forest-row{padding:.3rem 0;border-bottom:1px solid var(--line)}
+.forest-row small{display:block;font-size:.76rem;color:var(--quiet);line-height:1.22;white-space:normal}
+</style>
+</head>
+<body>
+<header><h1>Policy search calibration against same-rank Human SL</h1>
+<p>__LEAD__</p>
+<nav aria-label="Review sections"><a href="#fresh">Fresh recommendations</a><a href="#screen">Screening grid</a><a href="#cell">Inspect a setting</a><a href="#methods">Method and cost</a><a href="#history">Checkpoint history</a></nav>
+</header>
+<main>
+<section id="fresh"><h2>Fresh games at each rank</h2>
+<p>The score gives the learned player one point for a win and half for a draw. Each rank faced its own matching raw KataGo Human SL setting. W/L/D/U means wins, losses, draws and unresolved games.</p>
+__FOREST__
+__RECOMMENDATIONS__
+<p>Use a supported setting for that engine matchup. Below-band or above-band results give the direction for further calibration. Inconclusive results need greater precision. Nearest alternatives have screening evidence only. At equal screening distance their order follows the frozen cost order.</p>
+<div class="links"><a href="__CHART_URL__">Standalone chart</a><a href="__REPORT_URL__">Markdown report</a><a href="__CSV_URL__">Full numeric table (CSV)</a></div>
+</section>
+<section id="screen"><h2>All __CELLS__ screening configurations</h2>
+<h3>One setting across ranks</h3>
+<p>__GLOBAL_NOTE__ Each mean gives all __RANKS__ ranks equal weight and measures the farther observed score bound from 50%. Fresh games assessed the setting chosen separately at each rank.</p>
+__GLOBAL__
+<h3>Screen score by rank and setting</h3>
+<p>Select a cell to inspect its colors, comparisons, decision cost, human-move evidence and original game records. Colors describe the observed score bounds. The separate fresh-game intervals determine recommendations.</p>
+<div class="legend" aria-label="Screening score legend"><span class="lo">Below 40%</span><span class="in">Within 40–60%</span><span class="hi">Above 60%</span><span class="crosses">Unresolved range crosses a boundary</span></div>
+__HEATMAP__
+<div class="controls"><label>Filter rank<select id="screen-rank"></select></label><label>Filter setting<select id="screen-arm"></select></label></div>
+<p class="quiet" id="screen-count" aria-live="polite"></p>
+__ALL_CELLS__
+</section>
+<section id="cell"><h2>Inspect a setting</h2>
+<div class="controls"><label>Game stage<select id="stage"><option value="screen">Screening</option><option value="confirmation">Fresh confirmation</option></select></label><label>Rank<select id="rank"></select></label><label>Setting<select id="arm"></select></label></div>
+<h3 id="detail-title"></h3><p id="detail-description" aria-live="polite"></p>
+<div class="details-grid"><div><h3>Scores by color</h3><div class="scroll" id="colors"></div></div><div><h3>Decision cost</h3><div class="scroll" id="work"></div></div></div>
+<h3>Paired comparisons</h3><p id="contrast-note" class="quiet"></p><div class="scroll" id="contrasts"></div>
+<h3>Recorded human moves</h3><p id="human-description"></p><div class="scroll" id="cohorts"></div>
+<h3>Original game evidence</h3><p id="coverage"></p><div class="controls"><label>Scheduled game<select id="game"></select></label></div>
+<p id="game-facts" aria-live="polite"></p><div id="game-links" class="links"></div>
+</section>
+<section id="methods"><h2>Method and cost</h2>
+<p>The candidate uses the frozen target-rank network for both simulated movers. Each real turn starts a fresh tree. Every shortlisted root move gets one visit. Additional visits favor high-probability moves, estimated lead for the player to move and less-visited branches. The policy samples the rest of each simulated line up to the configured depth, counting the root move as the first ply. A line can end sooner. Ordinary KataGo estimates a leaf’s score with one visit. The candidate plays the root move with the highest mean score for its own color. A margin keeps the network’s top move unless another move improves that mean by at least the specified number of points.</p>
+<p>Raw samples from the legal policy at temperature one. Top move takes its highest-probability legal action. Both controls use a single prediction with zero lookahead.</p>
+__SETTINGS__
+<p>Every screening wave supplied both colors and identical seeds to all settings at each rank. After screening, only the selected setting played fresh seeds at that rank. Every scheduled slot counts. Missing, unverified or faulty games stay unresolved. Lower and upper scores count unresolved games as losses or wins. The 95% intervals resample whole color pairs 10,000 times. Constant endpoints use the bounded Hoeffding interval. All intervals are pointwise across the many rank and configuration comparisons.</p>
+<p>Screening required complete verified coverage, zero runtime faults and at most 10% unresolved. It minimized the worst-case distance from 50%. Settings within five percentage points of the smallest distance were tied. Recorded-move agreement broke ties when every tied setting had an estimate, then the frozen cost order applied. A diagnostic top-move fallback was predeclared for any rank with no eligible configuration. Fresh support requires the same coverage and unresolved limits, at least 20 fresh pairs, and the entire 95% interval within 40–60%.</p>
+<p>Human agreement uses previously exposed 6.5-komi development moves at the recorded mover’s rank. All settings saw the same legal prefixes and missing clocks. Within each cohort, games receive equal weight, and positions receive equal weight within a game. The overall comparison gives each of the two cohorts equal weight. A missing cohort makes the overall agreement unavailable. The human intervals resample whole games within cohort. Different movers from a game may enter separate rank summaries.</p>
+<p>Human SL uses KGS, date, clock and same-rank opponent metadata. Its human-policy network chooses real opponent moves. The search scorer and opponent share the ordinary KataGo model and binary. Real games retain the exact-first endgame judge and native replay. Human-rank claims need games against human opponents. A common opponent would be needed to order learned settings by strength across ranks.</p>
+<p>__COSTS__</p>
+<div class="links"><a href="__CONFIG_URL__">Frozen settings</a><a href="__SUMMARY_URL__">Machine-readable results</a><a href="__INDEX_URL__">Publication hashes</a><a href="__MANIFEST_URL__">Final reproducibility manifest</a></div>
+</section>
+<section id="history"><h2>Checkpoint and earlier experiments</h2>
+<p>This calibration trained zero updates. Its target-rank checkpoint came from the earlier own-rank study after __TRAINED__. The curves below show that training run’s saved training-monitor and stopping-validation measurements. Each earlier matchup used independent seeds and its own denominator.</p>
+__HISTORY__
+<details id="history-details"><summary>Explore the source checkpoint curves and earlier runs</summary><div id="history-holder"></div></details>
+<div class="links"><a href="__CHECKPOINT_URL__">Selected checkpoint manifest</a><a href="__MODEL_URL__">Own-rank study manifest</a></div>
+</section>
+</main>
+<script id="expanded-data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const data = JSON.parse(byId("expanded-data").textContent);
+  const pct = v => Number.isFinite(v) ? (100*v).toFixed(1)+"%" : "Unavailable";
+  const fmt = (v,n=2) => Number.isFinite(v) ? v.toLocaleString("en-US",{minimumFractionDigits:n,maximumFractionDigits:n}) : "Unavailable";
+  const limits = (v,pp=false) => {
+    if(!v)return "Unavailable";
+    const f = x => (pp && x>0 ? "+" : "")+(100*x).toFixed(1);
+    return (v[0]===v[1] ? f(v[0]) : f(v[0])+" to "+f(v[1]))+(pp ? " pp" : "%");
+  };
+  function opts(el,options){
+    el.replaceChildren(...options.map(([value,title])=>new Option(title,value)));
+  }
+  function link(label,url){
+    const a=document.createElement("a");
+    a.href=url; a.textContent=label;
+    return a;
+  }
+  function rows(id,columns,items){
+    const table=document.createElement("table");
+    const header=table.createTHead().insertRow();
+    for(const title of columns){
+      const th=document.createElement("th");
+      th.scope="col"; th.textContent=title; header.append(th);
+    }
+    const body=table.createTBody();
+    for(const dataRow of items){
+      const tr=body.insertRow();
+      dataRow.forEach((value,i)=>{
+        const cell=document.createElement(i===0?"th":"td");
+        if(i===0)cell.scope="row";
+        cell.textContent=value; tr.append(cell);
+      });
+    }
+    byId(id).replaceChildren(table);
+  }
+  const names=data.labels, rankOptions=data.ranks.map(r=>[r,r]), armOptions=data.arms.map(a=>[a,names[a]]);
+  opts(byId("screen-rank"),[["all","All ranks"],...rankOptions]);
+  opts(byId("screen-arm"),[["all","All settings"],...armOptions]);
+  function filter(){
+    const rank=byId("screen-rank").value,arm=byId("screen-arm").value;
+    const grid=[...document.querySelectorAll("#screen-grid tbody tr")];
+    for(const row of grid)row.hidden=(rank!=="all"&&row.dataset.rank!==rank)||(arm!=="all"&&row.dataset.arm!==arm);
+    byId("screen-count").textContent=grid.filter(r=>!r.hidden).length+" of "+grid.length+" screening cells shown.";
+  }
+  byId("screen-arm").onchange=byId("screen-rank").onchange=filter;
+  filter();
+  opts(byId("rank"),rankOptions);
+  let visibleGames=[];
+  function showGame(){
+    const g=visibleGames[Number(byId("game").value)];
+    const box=byId("game-links"); box.replaceChildren();
+    if(!g){byId("game-facts").textContent="No game was scheduled for this cell."; return;}
+    const label=g.verified?"Native replay verified.":"Unverified game counted as unresolved.";
+    byId("game-facts").textContent="Wave "+g.wave+" · "+g.rank+" · "+names[g.arm]+" as "+(g.color==="B"?"Black":"White")+
+      " · "+g.result+" · "+label+" Pair seed "+g.seed+". Reason — "+g.reason.replaceAll("_"," ")+".";
+    if(g.sgf)box.append(link(g.verified?"Original SGF":"Unverified SGF",g.sgf));
+    if(g.record)box.append(link(g.verified?"Original game record":"Unverified game record",g.record));
+    if(!g.sgf&&!g.record)box.textContent="No saved SGF or game record is available.";
+  }
+  function draw(){
+    const stage=byId("stage").value, rank=byId("rank").value, arm=byId("arm").value;
+    const cell=data[stage][rank][arm], decision=data.selection.decisions[rank], measure=cell.measurements;
+    const V=data.verdicts[rank], h=data.human[rank],n=measure.candidate_moves||0, spec=data.settings[arm];
+    const scope=stage==="screen"?"Screening":"Fresh confirmation";
+    byId("detail-title").textContent=rank+" · "+names[arm]+" · "+scope;
+    const method=!spec?"Sample the legal policy at temperature one.":!spec.simulations?"Play the highest-probability legal move.":
+      spec.simulations+" simulations across up to "+spec.width+" candidates, up to "+spec.depth+" plies deep including the root move. Exploration coefficient "+spec.exploration_points+
+        " points, root margin "+spec.margin_points+" points.";
+    const status=stage==="screen" ? (decision.reasons[arm].length?"Excluded from selection ("+decision.reasons[arm].join(", ").replaceAll("_"," ")+").":
+      decision.selected===arm?"Selected for fresh games.":decision.shortlist.includes(arm)?"Within the screening tie window.":"Eligible during screening.") : V.reason;
+    byId("detail-description").textContent=method+" "+status;
+    const forColor=v=>[v.counts.N,...["W","L","D","U"].map(k=>v.counts[k]),limits(v.score_bounds),limits(v.interval)];
+    rows("colors",["Learned color","N","W","L","D","U","Score","95%"],[
+      ["Both",...forColor(cell)],["Black",...forColor(cell.by_color.B)],["White",...forColor(cell.by_color.W)]]);
+    const work=[["Learned decisions",fmt(n,0)],["Policy calls",fmt(measure.policy_calls||0,0)],["Score queries",fmt(measure.score_queries||0,0)],
+      ["Mean policy calls / move",fmt(n?measure.policy_calls/n:null)],["Mean score queries / move",fmt(n?measure.score_queries/n:null)],
+      ["Mean decision wall time (s)",fmt(n?measure.decision_wall_seconds/n:null,3)],["Mean decision CPU time (s)",fmt(n?measure.decision_cpu_seconds/n:null,3)],
+      ["Changed network’s top move",arm==="raw"?"Unrecorded":pct(n?(measure.changed_top||0)/n:null)]];
+    rows("work",["Measurement","Value"],work);
+    const contrasts=stage==="screen"?data.contrasts[rank][arm]:{};
+    byId("contrast-note").textContent=stage==="screen"?"Candidate minus control, in percentage points. Whole color pairs share their seeds across settings.":
+      "Fresh waves contain one setting for each rank. The screening tab has the paired comparisons with both controls.";
+    byId("contrasts").hidden=Object.keys(contrasts).length===0;
+    rows("contrasts",["Comparison","Difference bounds","95% interval"],Object.entries(contrasts).map(([control,c])=>[names[arm]+" minus "+names[control],limits(c.gain_bounds,true),limits(c.interval,true)]));
+    const expected=h.overall.raw?.expected_agreement, nll=h.overall.raw?.nll;
+    byId("human-description").textContent=h.positions+" positions from "+h.games+" recorded games at this rank. These development moves supplied the human comparison for screening."+
+      (Number.isFinite(expected?.estimate)?" The raw policy assigned the recorded move an average probability of "+pct(expected.estimate)+" (95% interval "+limits(expected.interval)+").":"")+
+      (Number.isFinite(nll?.estimate)?" Its mean negative log probability was "+fmt(nll.estimate,3)+" nats.":"");
+    const groups=[["Both cohorts",{positions:h.positions,games:h.games,arms:h.overall}],
+      ["Population",h.cohorts.population_development_komi13],["Unseen accounts",h.cohorts.validation_development_komi13]];
+    rows("cohorts",["Cohort","Games","Positions","Agreement","95% interval","Agreement difference vs top move","Paired 95%","Chose a different move than top","95% interval"],
+      groups.map(([label,cohort])=>{const x=cohort?.arms?.[arm],a=x?.agreement,d=x?.paired_difference_vs_greedy,c=x?.changed_from_greedy;
+        return [label,cohort?.games??0,cohort?.positions??0,pct(a?.estimate),limits(a?.interval),
+          Number.isFinite(d?.estimate)?limits([d.estimate,d.estimate],true):"Unavailable",limits(d?.interval),pct(c?.estimate),limits(c?.interval)];}));
+    const reasons=Object.entries(measure).filter(([k])=>k.startsWith("U/")).map(([k,v])=>k.slice(2).replaceAll("_"," ")+" ("+v+")");
+    const c=cell.coverage;
+    byId("coverage").textContent=c.verified+" of "+cell.counts.N+" games verified. "+c.missing_or_unverified+" missing or unverified, "+
+       c.faults+" runtime faults, "+c.failed_jobs+" incomplete or failed pair jobs, "+(measure.capped||0)+" games at the move cap. "+
+       (reasons.length?"Unresolved endings included "+reasons.join(", ")+".":"");
+    visibleGames=data.games[stage].filter(g=>g.rank===rank&&g.arm===arm)
+      .sort((a,b)=>a.wave-b.wave||a.color.localeCompare(b.color));
+    const select=byId("game");
+    opts(select,visibleGames.map((g,i)=>[String(i),"Wave "+g.wave+" · "+(g.color==="B"?"Black":"White")+" · "+g.result]));
+    select.disabled=visibleGames.length===0;
+    showGame();
+  }
+  function setArms(preferred){
+    const stage=byId("stage").value,rank=byId("rank").value;
+    const arms=data.arms.filter(a=>Object.hasOwn(data[stage][rank],a));
+    opts(byId("arm"),arms.map(a=>[a,names[a]]));
+    const selected=preferred||data.selection.selected[rank];
+    if(arms.includes(selected))byId("arm").value=selected;
+    draw();
+  }
+  byId("stage").onchange=()=>setArms();
+  byId("rank").onchange=()=>setArms();
+  byId("arm").onchange=draw; byId("game").onchange=showGame;
+  for(const b of document.querySelectorAll("button[data-rank][data-arm]"))b.onclick=()=>{
+    byId("stage").value="screen"; byId("rank").value=b.dataset.rank; setArms(b.dataset.arm);
+    byId("cell").scrollIntoView({block:"start"});
+  };
+  setArms();
+  byId("history-holder").append(byId("learning-review"));
+  const run=byId("lr-run"); run.value=data.source_learning_id; run.dispatchEvent(new Event("change"));
+  byId("history-details").addEventListener("toggle",e=>{if(e.target.open)window.dispatchEvent(new Event("resize"));});
+})();
+</script>
+</body>
+</html>
