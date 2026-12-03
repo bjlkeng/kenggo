@@ -196,7 +196,8 @@ def make_schedule(*, arms, profiles, pairs, seed, purpose="validation", scope="s
 def validate_schedule(schedule, *, for_execution=False, release_sha256=None):
     if (not isinstance(schedule, dict) or schedule.get("version") != "match_schedule_v1"
             or schedule.get("purpose") not in ("validation", "confirmation", "final")
-            or schedule.get("scope") not in ("setup", "full", "human_rank", "fixed_human_12k", "rollout_pilot")
+            or schedule.get("scope") not in ("setup", "full", "human_rank", "fixed_human_12k", "rollout_pilot",
+                                             "kyu_calibration_pair")
             or schedule.get("rules") != RULES or schedule.get("komi_halfpoints") != 13):
         raise ValueError("Invalid match schedule")
     MatchLimits(**schedule["limits"])
@@ -218,6 +219,9 @@ def validate_schedule(schedule, *, for_execution=False, release_sha256=None):
     if schedule["scope"] == "rollout_pilot":
         from kenggo.rollout_panel import validate_panel
         validate_panel(schedule)
+    if schedule["scope"] == "kyu_calibration_pair":
+        from kenggo.calibration_matches import validate_pair
+        validate_pair(schedule)
     if schedule["scope"] in ("human_rank", "fixed_human_12k"):
         if (purpose != "validation" or families != {"katago_human"}
                 or len(candidates) != 1 or len(opponents) != 1 or schedule["control_arm"] is not None):
@@ -1071,7 +1075,10 @@ def _validate_observations(game, record, authorized_hashes):
                 or decision["color"] != current.position.to_play):
             raise ValueError("Saved decision differs from its pre-action state")
         profile = record["candidate_profile"] if decision["color"] == game.candidate_color else record["opponent_profile"]
-        if "search" in decision or profile["policy"] == "learned_score_rollout_v1" and decision["action"] is not None:
+        if profile["policy"] == "learned_calibration_rollout_v1" and ("search" in decision or decision["action"] is not None):
+            from kenggo.calibration_matches import verify_decision
+            verify_decision(current, decision, profile)
+        elif "search" in decision or profile["policy"] == "learned_score_rollout_v1" and decision["action"] is not None:
             from kenggo.rollout_panel import verify_trace
             verify_trace(current, decision, profile)
         if (decision["action"] is None and (decision["network_calls"] is not None or decision["gpu_seconds"] is not None)

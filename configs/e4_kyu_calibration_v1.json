@@ -1,0 +1,138 @@
+{
+  "schema": "e4_kyu_calibration_v1",
+  "base_request": {
+    "path": "runs/e2-rank-diagnostics-2026-12-02/12k-request.json",
+    "sha256": "2feede6ba745ed9244a839ac29614cd1176d5df08bb7b1addc59228d4f4d7e01"
+  },
+  "development": {
+    "path": "manifests/e2_rank_diagnostic_inputs_v1.json",
+    "sha256": "7baaed9af6df2436b80908be002397a94cf57fdeb2ad91b09d0e2a524e3b9516"
+  },
+  "historical_pilot": {
+    "path": "manifests/e4_rollout_search_v1.json",
+    "sha256": "c486ef90e9294600ab6732a85db39eb5f34fd825ef8e5e1e92c45f8c61636842"
+  },
+  "ranks": [
+    "12k",
+    "11k",
+    "10k",
+    "9k",
+    "8k",
+    "7k",
+    "6k",
+    "5k",
+    "4k",
+    "3k",
+    "2k",
+    "1k"
+  ],
+  "arm_order": [
+    "greedy",
+    "raw",
+    "narrow",
+    "three",
+    "six",
+    "margin2",
+    "margin5",
+    "exploratory",
+    "wider",
+    "deeper",
+    "twelve"
+  ],
+  "arms": {
+    "greedy": {
+      "simulations": 0,
+      "width": 3,
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0
+    },
+    "raw": null,
+    "narrow": {
+      "simulations": 2,
+      "width": 2,
+      "depth": 1,
+      "exploration_points": 12,
+      "margin_points": 0
+    },
+    "three": {
+      "simulations": 3,
+      "width": 3,
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0
+    },
+    "six": {
+      "simulations": 6,
+      "width": 3,
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0
+    },
+    "margin2": {
+      "simulations": 6,
+      "width": 3,
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 2
+    },
+    "margin5": {
+      "simulations": 6,
+      "width": 3,
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 5
+    },
+    "exploratory": {
+      "simulations": 6,
+      "width": 3,
+      "depth": 3,
+      "exploration_points": 24,
+      "margin_points": 0
+    },
+    "wider": {
+      "simulations": 6,
+      "width": 5,
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0
+    },
+    "deeper": {
+      "simulations": 6,
+      "width": 3,
+      "depth": 5,
+      "exploration_points": 12,
+      "margin_points": 0
+    },
+    "twelve": {
+      "simulations": 12,
+      "width": 3,
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0
+    }
+  },
+  "seed": 2026120313,
+  "bootstrap_seed": 2026120314,
+  "imitation_seed": 2026120315,
+  "start_utc": "2026-12-03T01:13:00+00:00",
+  "screen_hours": 43,
+  "match_hours": 69,
+  "wall_hours": 72,
+  "preflight_cpus": [
+    0,
+    1,
+    2,
+    6,
+    7,
+    8
+  ],
+  "concurrency": 6,
+  "screen_rounds": 12,
+  "confirmation_rounds": 64,
+  "wave_cost_multiplier": 1.2,
+  "stage_reserve_seconds": 300,
+  "pair_wall_seconds": 7200,
+  "human_wall_seconds": 5400,
+  "output_guard_bytes": 68719476736
+}

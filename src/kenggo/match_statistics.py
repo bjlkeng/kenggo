@@ -55,9 +55,9 @@ def _engine_schedule(schedule, records):
         raise ValueError("A fixed engine panel needs a match_schedule_v1 schedule")
     if schedule.get("purpose") not in ("validation", "confirmation", "final"):
         raise ValueError("The schedule must declare its evaluation purpose")
-    if schedule.get("scope") not in ("setup", "full", "human_rank", "fixed_human_12k", "rollout_pilot"):
+    if schedule.get("scope") not in ("setup", "full", "human_rank", "fixed_human_12k", "rollout_pilot", "kyu_calibration_pair"):
         raise ValueError("The schedule must declare a supported engine-panel scope")
-    if schedule["scope"] in ("human_rank", "fixed_human_12k", "rollout_pilot"):
+    if schedule["scope"] in ("human_rank", "fixed_human_12k", "rollout_pilot", "kyu_calibration_pair"):
         from kenggo.matches import validate_schedule
         validate_schedule(schedule)
     arms = schedule.get("arms")
