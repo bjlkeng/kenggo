@@ -128,7 +128,7 @@ Use a new output directory and reserve the full allowance before any repeat.
 The check is limited to 12 one-visit synthetic queries plus version metadata,
 180 CPU seconds, 300 elapsed seconds, 16 MiB of output and no GPU. It preserves
 the replies, exact repeat comparisons, raw pass probabilities, private-RNG
-samples and a W&B run. Five positions are queried twice at `5k`; the empty board
+samples and a local run record. Five positions are queried twice at `5k`; the empty board
 also uses `15k` and `1d`. Two fixture states exercise immediate ko and ko cleared
 after a pass. These are adapter checks, with no source labels, throughput claim
 or baseline selection.

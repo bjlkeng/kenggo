@@ -75,12 +75,10 @@ Use a new output directory and stage intended new source files before execution
 so provenance includes them. The check uses only the first 64 training rows,
 16 distinct updates, batch size eight and a one-block/16-channel model on CPU.
 One additional control update verifies exact continuation after restoring step
-eight. All 17 executed updates and their costs are retained. It uploads a
-checkpoint to the private W&B project, downloads it and verifies the saved
+eight. All 17 executed updates and their costs are retained. It reopens the final local checkpoint by hash and verifies the saved
 state and next-step cursor.
 
-The allowance is 180 calling-process CPU seconds, 300 elapsed seconds, 10 MiB of
-attempted checkpoint uploads and zero GPU allocation. Failed outputs remain on
+The allowance is 180 calling-process CPU seconds, 300 elapsed seconds and zero GPU allocation. Failed outputs remain on
 disk. Checkpoints and run output are ignored; configuration and evidence
 manifests are versioned. The check is not a held-out BASE comparison, throughput
 measurement or qualification result. Small synthetic tests separately verify

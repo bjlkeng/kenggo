@@ -4,7 +4,7 @@ This workspace targets **Linux x86_64 with glibc 2.28 or newer, CPython 3.12.13 
 
 ## Clean setup
 
-Install **uv 0.11.16** using the [official versioned installation instructions](https://docs.astral.sh/uv/getting-started/installation/). Run the following from the repository root. Initial setup needs network access to download Python and the locked wheels; it needs no dataset, GPU or W&B credentials.
+Install **uv 0.11.16** using the [official versioned installation instructions](https://docs.astral.sh/uv/getting-started/installation/). Run the following from the repository root. Initial setup needs network access to download Python and the locked wheels; it needs no dataset, GPU or tracking account.
 
 ```bash
 uv --version
@@ -67,7 +67,7 @@ Create directories as needed. These paths are relative to the repository root an
 | `data/raw/` | Original SGFs and source downloads, with provenance retained alongside them |
 | `data/processed/` | Canonical Parquet tables, split outputs and training shards |
 | `checkpoints/` | Model weights, optimizer state and resume state |
-| `runs/<run-id>/` | Actual run metrics, cost ledgers, logs, generated match SGFs and local W&B output |
+| `runs/<run-id>/` | Actual run metrics, cost ledgers, logs, generated match SGFs and checkpoints |
 | `.cache/`, `.venv/`, `dist/` | Local interpreter/download cache, environment and package builds |
 
-Keep small reusable fixtures in `tests/fixtures/` when tests are added. Keep reviewable configurations in `configs/`, small reproducibility manifests in `manifests/`, and experiment decision reports in `reports/`; these paths are not ignored. A manifest should identify versions, hashes and artifact locations without embedding the raw corpus or weights. These directories are conventions, not empty scaffolding or a second task tracker. Configure W&B authentication and its destination in the existing experiment-tracking bead before actual runs; this check makes no W&B calls.
+Keep small reusable fixtures in `tests/fixtures/` when tests are added. Keep reviewable configurations in `configs/`, small reproducibility manifests in `manifests/`, and experiment decision reports in `reports/`; these paths are not ignored. A manifest should identify versions, hashes and artifact locations without embedding the raw corpus or weights. These directories are conventions, not empty scaffolding or a second task tracker. Experiments keep their metrics and budget evidence in the local run directory.

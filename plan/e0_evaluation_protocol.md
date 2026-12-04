@@ -8,7 +8,7 @@ The [E1 game/data contract](e1_game_and_data_contract.md) fixes ordinary rules, 
 
 ## Freeze each comparison before measuring it
 
-Record the comparison ID, hypothesis, candidate and controls, primary metric, useful gain, regression limits, populations, versions, training seeds, evaluation seeds, scheduled looks and total cost cap. Include source/split manifests, input/result masks, ranks, clocks, rules/endgame adapter, checkpoint hashes, sampling or search settings and hardware. Link the code/configuration and W&B runs when the runner exists.
+Record the comparison ID, hypothesis, candidate and controls, primary metric, useful gain, regression limits, populations, versions, training seeds, evaluation seeds, scheduled looks and total cost cap. Include source/split manifests, input/result masks, ranks, clocks, rules/endgame adapter, checkpoint hashes, sampling or search settings and hardware. Link the code/configuration and local run records.
 
 Use validation for selection and reserve final-test games, accounts, opponent configurations and random seeds for E7. Within validation, reserve a separate confirmation portion for each promoted comparison before tuning; publish its membership/counts but do not inspect its predictions or outcomes during selection. For matches this means fresh seed/color blocks, separate from floor-check and tuning blocks, against the frozen validation profiles. If there is too little data or budget for confirmation, record an exploratory result and defer promotion. Reusing an opened confirmation portion for a revised candidate is exploratory; a new confirmatory claim needs a fresh portion and a recorded budget.
 

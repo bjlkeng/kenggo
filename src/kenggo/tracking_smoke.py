@@ -1,4 +1,4 @@
-"""Exercise online tracking and exact checkpoint continuation on synthetic CPU tensors."""
+"""Exercise local tracking and exact checkpoint continuation on synthetic CPU tensors."""
 
 import argparse
 import copy
@@ -83,45 +83,35 @@ def run(config_path, config_pin, output):
             check_budget()
             resumed.finish(summary={"scope": "Synthetic tracking/resume check; no Go model or GPU work",
                                     "resume_exact": True, "checkpoint_sha256": latest["sha256"], "gpu_seconds": 0})
-        import wandb
-        api = wandb.Api(overrides={"base_url": config["base_url"]}, timeout=15)
         state = json.loads((run_path / "run.json").read_text())
-        online = api.run(f"{config['entity']}/{config['project']}/{state['id']}")
-        if (online.state != "finished" or online.summary.get("resume_exact") is not True
-                or online.summary.get("attempts/count") != 2
-                or online.summary.get("attempts/1/status") != "partial"
-                or online.summary.get("attempts/2/status") != "completed"
-                or online.summary.get("costs/incomplete_attempts") != 0
-                or online.summary.get("gpu_seconds") != 0):
-            raise ValueError("Online W&B run does not confirm successful resume")
-        recorded_cpu = sum(a["cpu_seconds"] for a in state["attempts"])
-        if online.summary.get("costs/process_cpu_seconds", -1) < recorded_cpu:
-            raise ValueError("Online W&B run omits recorded attempt costs")
-        artifact_ref = state["checkpoints"][-1]["wandb"]["name"]
-        artifact = api.artifact(artifact_ref, type="checkpoint")
-        downloaded = Path(artifact.download(root=str(output / "downloaded-checkpoint")))
+        summary = state["tracking_summary"]
+        if (state["status"] != "completed" or summary["resume_exact"] is not True
+                or summary["attempts/count"] != 2 or summary["attempts/1/status"] != "partial"
+                or summary["attempts/2/status"] != "completed" or summary["costs/incomplete_attempts"] != 0
+                or summary["gpu_seconds"] != 0):
+            raise ValueError("Local run record does not confirm successful resume")
+        if summary["costs/process_cpu_seconds"] < sum(a["cpu_seconds"] for a in state["attempts"]):
+            raise ValueError("Local run record omits attempt costs")
         restored_model, restored_optimizer, restored_scheduler = components()
-        loaded = load_checkpoint(downloaded / "manifest.json", latest["sha256"], restored_model,
+        loaded = load_checkpoint(latest["path"], latest["sha256"], restored_model,
             restored_optimizer, scheduler=restored_scheduler,
             config_sha256=state["config_sha256"], provenance_sha256=state["provenance_sha256"])
         for key, value in restored_model.state_dict().items():
             torch.testing.assert_close(value, expected_state[key], rtol=0, atol=0)
         if loaded["step"] != 2:
-            raise ValueError("Downloaded checkpoint has the wrong step")
+            raise ValueError("Local checkpoint has the wrong step")
         check_budget()
         costs = {"cpu_seconds": time.process_time() - cpu, "wall_seconds": time.monotonic() - started}
         ledger.record("tracking-smoke", allocations=[], outcome="completed", arm_shares={config["arm"]: 1}, **costs)
         settled = True
-        result = {"version": "tracking_smoke_v1", "status": "completed", "wandb_url": state["wandb"]["url"],
-                  "wandb_run": f"{config['entity']}/{config['project']}/{state['id']}",
-                  "artifact": artifact_ref, "config_sha256": config_pin,
+        result = {"version": "tracking_smoke_v2", "status": "completed", "config_sha256": config_pin,
                   "run_manifest_sha256": file_hash(run_path / "run.json"),
                   "checkpoint": {"path": str(Path(latest["path"]).relative_to(output)), "sha256": latest["sha256"]},
                   "provenance_sha256": state["provenance_sha256"], "ledger_sha256": file_hash(output / "resources.json"),
-                  "resume_exact": True, "downloaded_checkpoint_verified": True, "attempts": 2,
+                  "resume_exact": True, "local_checkpoint_verified": True, "attempts": 2,
                   "gpu_seconds": 0, "costs": costs, "artifact_bytes_attempted": state["artifact_bytes_attempted"],
                   "cost_scope": "Calling-process CPU and elapsed smoke body after imports; no total background-service CPU claim.",
-                  "scope": "Synthetic CPU tracking/resume and artifact round trip; data pins are provenance only, no BASE result."}
+                  "scope": "Synthetic CPU tracking/resume and local checkpoint verification; data pins are provenance only, no BASE result."}
         save_json(output / "summary.json", result)
         print(json.dumps(result, indent=2))
         return result

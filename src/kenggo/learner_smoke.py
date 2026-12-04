@@ -88,31 +88,25 @@ def run(config_path, config_pin, output):
             resumed.finish(summary={"scope": "Training-prefix implementation check; no BASE or held-out result",
                                     "resume_exact": True, "distinct_updates": 16,
                                     "actual_updates_including_control": actual_updates, "gpu_seconds": 0})
-        import wandb
         state = json.loads((output / "run/run.json").read_text())
-        api = wandb.Api(overrides={"base_url": config["base_url"]}, timeout=15)
-        artifact_name = state["checkpoints"][-1]["wandb"]["name"]
-        downloaded = Path(api.artifact(artifact_name, type="checkpoint").download(
-            root=str(output / "downloaded-checkpoint")))
         restored_model, restored_optimizer = components()
-        restored = load_checkpoint(downloaded / "manifest.json", latest["sha256"],
+        restored = load_checkpoint(latest["path"], latest["sha256"],
             restored_model, restored_optimizer, config_sha256=state["config_sha256"],
             provenance_sha256=state["provenance_sha256"])
         if restored != {"step": 16, "progress": {"next_step": 16}}:
-            raise ValueError("Downloaded artifact has the wrong training cursor")
+            raise ValueError("Local checkpoint has the wrong training cursor")
         for name, value in model.state_dict().items():
             torch.testing.assert_close(value, restored_model.state_dict()[name], rtol=0, atol=0)
         check_budget()
         costs = {"cpu_seconds": time.process_time() - cpu, "wall_seconds": time.monotonic() - started}
         ledger.record("learner-smoke", allocations=[], outcome="completed", arm_shares={config["arm"]: 1}, **costs)
         settled = True
-        result = {"version": "learner_smoke_v1", "status": "completed", "config_sha256": config_pin,
-                  "wandb_url": state["wandb"]["url"], "artifact": artifact_name,
+        result = {"version": "learner_smoke_v2", "status": "completed", "config_sha256": config_pin,
                   "provenance_sha256": state["provenance_sha256"], "training_rows": len(data),
                   "training_row_keys_sha256": json_hash(list(data.row_keys)),
                   "distinct_updates": 16, "actual_updates_including_control": actual_updates,
                   "actual_examples_processed": actual_updates * PARAMETERS["batch_size"],
-                  "resume_exact": True, "downloaded_checkpoint_verified": True,
+                  "resume_exact": True, "local_checkpoint_verified": True,
                   "checkpoint": {"path": str(Path(latest["path"]).relative_to(output)), "sha256": latest["sha256"]},
                   "run_manifest_sha256": file_hash(output / "run/run.json"),
                   "ledger_sha256": file_hash(output / "resources.json"), "costs": costs,

@@ -8,7 +8,7 @@ The [Python research workspace](docs/workspace.md) provides a pinned CPU setup a
 
 See the [project plan](plan/go_project_plan_v0.5.md) for scope and experiments, and [AGENTS.md](AGENTS.md) for the Beads, pstack, and review workflow.
 
-The [experiment-tracking guide](docs/experiments.md) covers W&B runs, pinned
+The [experiment-tracking guide](docs/experiments.md) covers local run records, pinned
 checkpoints, exact continuation checks and resource accounting.
 
 The [compact learner](docs/learner.md) provides masked policy/value training and

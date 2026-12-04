@@ -111,8 +111,7 @@ and unresolved endings remain part of the result.
 
 The frozen allowance is 600 CPU seconds, 900 elapsed seconds and 128 MiB of
 match output. Thirty CPU seconds and 75 elapsed seconds are reserved outside
-the match budget for tracking and shutdown. W&B receives metadata and summary
-metrics; generated SGFs stay local. All failed or incomplete outputs remain on
+the match budget for tracking and shutdown. The run directory contains metadata, summary metrics and generated SGFs. All failed or incomplete outputs remain on
 disk. CPU accounting covers known wrapper/child work and conservative runner
-charges; the tracking service's CPU is not fully measured. This check is not
+charges. This check is not
 the E0 throughput probe or the full validation panel.

@@ -1,10 +1,10 @@
 # Track an experiment and restore its checkpoint
 
 Use the locked [CPU workspace](workspace.md) for setup and the separate
-[CUDA environment](gpu_workspace.md) for verified GPU work. W&B SDK **0.31.0**
-is pinned in both environments. The project is **`bjlkeng/kenggo`**, with private
-access. Authentication uses the existing W&B login; credentials are never copied
-into configuration, provenance, checkpoints or reports.
+[CUDA environment](gpu_workspace.md) for verified GPU work. Experiments write their
+metrics and checkpoints to the chosen run directory. The CPU and CUDA locks retain
+the SDK used by older studies so their environment hashes remain reproducible.
+New runs use local files and require no tracking account.
 
 ## Check the complete tracking path
 
@@ -20,20 +20,11 @@ timeout 180s uv run --locked python -m kenggo.tracking_smoke \
 
 Choose a new output directory. Stage intended new source files before a run so
 the provenance snapshot includes them. The command verifies input pins, records
-the Git revision and complete binary patch, and saves package versions. It makes
-an actual online W&B run on synthetic CPU tensors, intentionally ends a partial
-attempt, resumes the same run, and compares the next stochastic optimizer update
-exactly with uninterrupted execution. It uploads a checkpoint, downloads it from
-W&B, and verifies its hash, state and progress. E1 inputs are referenced by hash;
-no Go positions, sealed targets or source SGFs are loaded or uploaded.
-
-The frozen allowance is 120 calling-process CPU seconds, 180 elapsed seconds,
-10 MiB of attempted checkpoint uploads and zero GPU allocation. The outer
-timeout also bounds stalled SDK calls. A killed process can leave a running
-attempt or outstanding resource reservation; retain it as incomplete evidence
-and recover its actual costs before proceeding. Dependency setup is accounted
-separately. This check establishes tracking and continuation, not a Go learner,
-throughput result, baseline comparison or GPU readiness.
+the Git revision and complete binary patch, and saves package versions. The smoke check trains on synthetic CPU tensors, interrupts a run, restores
+its local checkpoint and compares the next stochastic update with uninterrupted
+execution. It then loads the final checkpoint by its saved hash and checks the
+weights and training cursor. The bounds are 120 calling-process CPU seconds,
+180 elapsed seconds and zero GPU allocation.
 
 ## Run records and checkpoints
 
@@ -66,8 +57,7 @@ module's train/eval mode, Python/NumPy/Torch RNGs, initialized CUDA RNGs and det
 settings. Store loader cursor, sampler state and any additional application-owned
 RNG state in `progress`; the library cannot infer those from a model.
 
-Resume with the same config, source/environment provenance and `mode="online"`.
-W&B must recognize the existing run. Call `run.restore(checkpoint, model,
+Resume with the same config, source and environment provenance. Call `run.restore(checkpoint, model,
 optimizer, scheduler=...)` before logging or saving resumed work. It verifies the
 independent manifest pin, payload hash, component types and model structure,
 then restores state with Torch's weights-only loader. The checkpoint's config
@@ -75,7 +65,7 @@ and provenance must match the run. Interrupted attempts and their metrics remain
 visible; each metric carries its attempt number. Restoring an older checkpoint
 may repeat steps, so report those extra costs and select the intended attempt
 when analyzing metrics. A completed run cannot be resumed as if it were unfinished.
-W&B summary fields retain each attempt separately and aggregate recorded costs.
+The local `tracking_summary` fields in `run.json` retain each attempt separately and aggregate recorded costs.
 An interrupted process can leave unknown costs; the summary counts those
 incomplete attempts rather than treating the displayed aggregate as a full total.
 
@@ -83,12 +73,9 @@ incomplete attempts rather than treating the displayed aggregate as a full total
 Incomplete outcomes require reasons; uncaught exceptions and tracking failures
 retain failed records. A run stays recoverable as `finishing` until tracking
 shutdown succeeds. Process death during shutdown becomes an interrupted attempt
-on resume, with its missing shutdown costs marked incomplete. Offline mode is explicitly unsynced and cannot satisfy the
-online tracking check or resume an online run. CPU/time and process peak-memory
-observations are local to the calling process; tracking shutdown time is recorded
-separately. Background-service CPU is not claimed as measured total CPU.
+on resume, with its missing shutdown costs marked incomplete. The attempt records include calling-process CPU, elapsed time and peak memory.
 
-Keep runs, checkpoints and downloaded artifacts under ignored `runs/` or
+Keep runs and checkpoints under ignored `runs/` or
 `checkpoints/`. Version the small configuration and final evidence manifest.
 
 ## Account for allocated GPU time

@@ -8,6 +8,7 @@ Read [plan/go_project_plan_v0.5.md](plan/go_project_plan_v0.5.md) and the releva
 - Adjustable difficulty is a project goal. Use supported, evaluated opponent profiles; establish the available range from data and calibration.
 - Keep move prediction, strength, and human-like behavior separate. Do not claim a human rank without the plan's calibration evidence.
 - Preserve the plan's data splits, missing-data masks, full legality history, endgame contract, player/value perspectives, and termination versus truncation semantics.
+- Save experiment metrics, resource ledgers and checkpoints locally. The owner retired W&B on 4 December 2026, including its offline writer.
 - Record experiment decisions, budgets, provenance, and acceptance evidence. A negative result or a decision to defer an extension can complete an experiment.
 
 Make the smallest change that meets the bead's acceptance criteria.

@@ -1,4 +1,4 @@
-"""Local run evidence, W&B tracking, and explicit checkpoint-based continuation."""
+"""Local run evidence and explicit checkpoint-based continuation."""
 
 from datetime import datetime, timezone
 import fcntl
@@ -48,53 +48,16 @@ def capture_provenance(repository, inputs):
     return provenance, patch
 
 
-class WandbSink:
-    def __init__(self, directory, config, provenance, run_id, *, mode, resume):
-        import wandb
-        self.mode = mode
-        self.run = wandb.init(entity=config["entity"], project=config["project"], id=run_id,
-            group=config["comparison"], job_type=config["purpose"], name=f"{config['arm']}-{run_id}",
-            mode=mode, resume="must" if resume else "never", dir=str(directory), save_code=False,
-            config={"experiment": config, "provenance": provenance},
-            settings=wandb.Settings(base_url=config["base_url"], console="off", disable_git=True,
-                disable_code=True, x_disable_stats=True, init_timeout=30, finish_timeout=45,
-                finish_timeout_raises=True, x_graphql_timeout_seconds=15, x_graphql_retry_max=1,
-                x_file_transfer_timeout_seconds=30, x_file_transfer_retry_max=1,
-                x_file_stream_timeout_seconds=15, x_file_stream_retry_max=1))
-        self.run.define_metric("train_step")
-        self.run.define_metric("*", step_metric="train_step")
-        self.reference = {"entity": config["entity"], "project": config["project"], "id": run_id,
-                          "mode": mode, "url": self.run.url if mode == "online" else None}
-
-    def log(self, step, metrics, attempt):
-        self.run.log({"train_step": step, "attempt": attempt, **metrics})
-
-    def artifact(self, name, files, metadata):
-        import wandb
-        artifact = wandb.Artifact(name, type="checkpoint", metadata=metadata)
-        for label, path in files.items():
-            artifact.add_file(str(path), name=label)
-        self.run.log_artifact(artifact)
-        if self.mode == "offline":
-            return {"mode": "offline", "name": name, "synced": False}
-        artifact.wait(timeout=45)
-        return {"mode": "online", "name": artifact.qualified_name, "digest": artifact.digest,
-                "synced": True}
-
-    def finish(self, status, summary):
-        self.run.summary.update(summary)
-        self.run.finish(exit_code=0 if status == "completed" else 1)
-
-
 def validate_config(config):
-    if (set(config) != {"version", "entity", "project", "base_url", "comparison", "arm", "purpose",
-                       "seed", "parameters", "inputs", "budget_id"}
+    required = {"version", "comparison", "arm", "purpose", "seed", "parameters", "inputs", "budget_id"}
+    legacy = {"entity", "project", "base_url"}
+    if (set(config) not in (required, required | legacy)
             or config["version"] != "experiment_config_v1"
-            or config["base_url"] != "https://api.wandb.ai"
+            or ("base_url" in config and config["base_url"] != "https://api.wandb.ai")
             or type(config["seed"]) is not int or not 0 <= config["seed"] < 2**32
             or not isinstance(config["parameters"], dict) or not isinstance(config["inputs"], dict)):
         raise ValueError("Invalid experiment configuration")
-    for key in ("entity", "project", "comparison", "arm", "purpose", "budget_id"):
+    for key in {"entity", "project", "comparison", "arm", "purpose", "budget_id"} & config.keys():
         if not isinstance(config[key], str) or re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]{0,127}", config[key]) is None:
             raise ValueError(f"Invalid experiment {key}")
     json_bytes(config)
@@ -104,11 +67,15 @@ def validate_config(config):
 
 
 class Experiment:
-    def __init__(self, directory, config, provenance, patch=b"", *, mode="online", resume=False,
-                 sink_factory=WandbSink):
+    def __init__(self, directory, config, provenance, patch=b"", *, mode="local", resume=False,
+                 sink_factory=None):
         validate_config(config)
-        if mode not in {"online", "offline"} or resume and mode != "online":
-            raise ValueError("Resume needs online W&B; offline runs remain explicitly unsynced")
+        if mode not in {"local", "online", "offline"}:
+            raise ValueError("Unknown tracking mode")
+        if sink_factory is None:
+            mode = "local"
+        elif resume and mode == "offline":
+            raise ValueError("Cannot resume an injected offline sink")
         if (provenance.get("version") != "experiment_provenance_v1"
                 or provenance.get("inputs") != config["inputs"]
                 or provenance.get("source", {}).get("patch_sha256") != sha256(patch).hexdigest()):
@@ -137,7 +104,7 @@ class Experiment:
                 if (self.state["version"] != VERSION or self.state["status"] == "completed"
                         or self.state["config_sha256"] != self.config_sha256
                         or self.state["provenance_sha256"] != self.provenance_sha256
-                        or self.state["wandb"]["mode"] != "online"):
+                        or (sink_factory is not None and self.state["wandb"]["mode"] == "offline")):
                     raise ValueError("Run cannot resume under this configuration")
                 if self.state["status"] == "finishing":
                     self.state["attempts"][-1].update(status="interrupted",
@@ -161,9 +128,16 @@ class Experiment:
             self.state.update(status="running", tracking_finished=False)
             self.state.pop("requested_status", None)
             self._write()
-            self.sink = sink_factory(self.directory, self.config, self.provenance, self.state["id"],
-                                     mode=mode, resume=resume)
-            self.state["wandb"] = self.sink.reference
+            if sink_factory is None:
+                self.state["tracking"] = {"mode": "local", "id": self.state["id"]}
+                previous = self.state.get("wandb", {})
+                if resume and previous.get("id") and previous.get("mode") in {"online", "offline"}:
+                    self.state["previous_tracking"] = previous
+                self.state["wandb"] = {"mode": "local", "url": None}
+            else:
+                self.sink = sink_factory(self.directory, self.config, self.provenance, self.state["id"],
+                                         mode=mode, resume=resume)
+                self.state["wandb"] = self.sink.reference
             self._write()
         except BaseException as error:
             if hasattr(self, "attempt"):
@@ -198,7 +172,8 @@ class Experiment:
             os.fsync(stream.fileno())
         self.attempt["last_step"] = step
         self._write()
-        self.sink.log(step, metrics, self.attempt["number"])
+        if self.sink is not None:
+            self.sink.log(step, metrics, self.attempt["number"])
 
     def checkpoint(self, model, optimizer, *, step, progress, scheduler=None, scaler=None):
         self._require_open()
@@ -237,6 +212,8 @@ class Experiment:
                  "step": step, "attempt": self.attempt["number"], "wandb": None}
         self.state["checkpoints"].append(entry)
         self._write()
+        if self.sink is None:
+            return ref
         files = {"state.pt": path.parent / "state.pt", "manifest.json": path,
                  **{name: self.directory / name for name in ("config.json", "provenance.json", "source.patch")}}
         total = self.state["artifact_bytes_attempted"] + sum(file.stat().st_size for file in files.values())
@@ -286,23 +263,25 @@ class Experiment:
         self._costs()
         self._write()
         shutdown, cpu = time.monotonic(), time.process_time()
-        remote_summary = {"outcome": status, "reason": reason, **(summary or {}),
+        tracking_summary = {"outcome": status, "reason": reason, **(summary or {}),
                           "attempts/count": len(self.state["attempts"]),
                           "cost_scope": "Recorded attempt costs only; missing interrupted-process costs and final tracking shutdown are not included."}
         for attempt in self.state["attempts"]:
             for key, value in attempt.items():
-                remote_summary[f"attempts/{attempt['number']}/{key}"] = value
-        remote_summary["costs/process_cpu_seconds"] = sum(
+                tracking_summary[f"attempts/{attempt['number']}/{key}"] = value
+        tracking_summary["costs/process_cpu_seconds"] = sum(
             a.get("cpu_seconds", 0) + a.get("tracking_shutdown_cpu_seconds", 0) for a in self.state["attempts"])
-        remote_summary["costs/wall_seconds"] = sum(
+        tracking_summary["costs/wall_seconds"] = sum(
             a.get("wall_seconds", 0) + a.get("tracking_shutdown_wall_seconds", 0) for a in self.state["attempts"])
-        remote_summary["costs/incomplete_attempts"] = sum(
+        tracking_summary["costs/incomplete_attempts"] = sum(
             "cpu_seconds" not in a or "wall_seconds" not in a
             or a is not self.attempt and ("tracking_shutdown_cpu_seconds" not in a
                                          or "tracking_shutdown_wall_seconds" not in a)
             for a in self.state["attempts"])
         try:
-            self.sink.finish(status, remote_summary)
+            self.state["tracking_summary"] = tracking_summary
+            if self.sink is not None:
+                self.sink.finish(status, tracking_summary)
             self.state.update(status=status, tracking_finished=True)
         except BaseException as error:
             self.state.update(status="failed", tracking_finished=False)

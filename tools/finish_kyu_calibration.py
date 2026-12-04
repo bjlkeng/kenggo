@@ -3,7 +3,6 @@
 import argparse
 from datetime import datetime, timezone
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -43,27 +42,15 @@ def summary_inputs(run, freeze_pin):
 
 
 def tracking(run, summary, summary_pin, directory, costs_path, costs_pin):
-    import wandb
-    from kenggo.tracking import WandbSink
-
     resources = read_json(costs_path, costs_pin)
-    if (resources["schema"] != "kyu_calibration_resources_v1"
+    if (file_hash(run / "freeze.json") != summary["freeze"]["sha256"]
+            or resources["schema"] != "kyu_calibration_resources_v1"
             or resources["freeze"]["sha256"] != summary["freeze"]["sha256"]):
         raise ValueError("Tracking requires a pinned resource snapshot from this calibration")
     costs_ref = {"path": pin(costs_path)["path"], "sha256": costs_pin}
     directory.mkdir(parents=True, exist_ok=False)
-    for key in ("WANDB_CACHE_DIR", "WANDB_DATA_DIR", "WANDB_CONFIG_DIR"):
-        os.environ[key] = str(directory / key.lower())
     cfg = read(summary["config"])
-    base = read(cfg["base_request"])["learned_artifacts"]
-    train = read_json(base["config_path"], base["config_sha256"])
-    settings = {k: train[k] for k in ("entity", "project", "base_url")}
-    settings.update(comparison="twelve-kyu-calibration", purpose="engine-calibration", arm="rank-grid",
-                    seed=cfg["seed"], parameters=cfg["arms"], inputs={"freeze": summary["freeze"]})
-    sink = WandbSink(directory, settings, {"source": summary["source"], "summary_sha256": summary_pin,
-                                         "resource_snapshot": costs_ref},
-                     "kyu-grid-"+summary_pin[:12], mode="offline", resume=False)
-    step = 0
+    rows = []
     for phase in ("screen", "confirmation"):
         for rank in cfg["ranks"]:
             for arm, cell in summary[phase][rank].items():
@@ -75,9 +62,11 @@ def tracking(run, summary, summary_pin, directory, costs_path, costs_pin):
                 agreement = summary["human"][rank]["overall"].get(arm, {}).get("agreement", {}).get("estimate")
                 if agreement is not None:
                     measures["human_agreement"] = agreement
-                sink.log(step, measures, 0)
-                step += 1
-    sink.finish("completed", {
+                rows.append(measures)
+    metrics = {
+        "schema": "kyu_calibration_metrics_v1",
+        "source": summary["source"], "summary_sha256": summary_pin,
+        "cells": rows,
         "training_updates": 0,
         "screen_games": len(summary["games"]["screen"]),
         "confirmation_games": len(summary["games"]["confirmation"]),
@@ -89,13 +78,10 @@ def tracking(run, summary, summary_pin, directory, costs_path, costs_pin):
         "resource_snapshot_sha256": costs_pin,
         "resource_snapshot_utc": resources["as_of_utc"],
         "resource_scope": resources["scope"],
-    })
-    # The offline writer can still flush its last records after Run.finish() returns.
-    wandb.teardown()
-    files = sorted(directory.rglob(f"run-{sink.reference['id']}.wandb"))
-    if len(files) != 1:
-        raise ValueError("Expected one finished offline W&B run file")
-    return save_json(directory / "reference.json", {**sink.reference, "offline_file": pin(files[0]),
+    }
+    path = directory / "metrics.json"
+    save_json(path, metrics)
+    return save_json(directory / "reference.json", {"mode": "local", "metrics": pin(path),
                                                     "cost_snapshot": costs_ref})
 
 
@@ -148,6 +134,13 @@ def delivery_manifest(run, frozen, summary_file, summary_pin, costs_file, costs_
     index = json.loads(index_path.read_text())
     if Path(index["intended_release_manifest"]).resolve() != output or index["summary"]["sha256"] != summary_pin:
         raise ValueError("The published pages must link to this release and use this summary")
+    local_record = json.loads(tracking_ref.read_text())
+    metrics = read(local_record["metrics"])
+    snapshot = read(local_record["cost_snapshot"])
+    if (local_record["mode"] != "local" or metrics["summary_sha256"] != summary_pin
+            or metrics["resource_snapshot_sha256"] != local_record["cost_snapshot"]["sha256"]
+            or snapshot["freeze"]["sha256"] != summary["freeze"]["sha256"]):
+        raise ValueError("Local metrics differ from the calibration or its cost snapshot")
     source_paths = subprocess.check_output(["git","diff","--name-only",BASE,"--","src","tools","plan","configs","tests"],
                                            cwd=REPO, text=True).splitlines()
     if not source_paths:
@@ -164,7 +157,7 @@ def delivery_manifest(run, frozen, summary_file, summary_pin, costs_file, costs_
             "human_evidence": {r: s["result"] for r,s in summary["human"].items()},
             "verdicts": summary["verdicts"], "selected": summary["selection"]["selected"],
             "resources": {**resources,"file":pin(costs_file)}, "publication": {p.name:pin(p) for p in publication},
-            "tracking": {**json.loads(tracking_ref.read_text()), "file":pin(tracking_ref)},
+            "tracking": {**local_record, "file":pin(tracking_ref)},
             "checks": [pin(p) for p in checks]}
 
 

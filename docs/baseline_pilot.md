@@ -77,12 +77,12 @@ The [probe report](../reports/e2_base_cost_probe_2026-11-14.md) records actual
 costs and the resulting [pilot recipe](../configs/e2_base_plan_v1.json).
 `python -m kenggo.base_pilot` freezes the common sets, runs both paired training
 jobs, evaluates all controls, checks raw play, and computes paired reports.
-Each job has its own W&B run and consumes the same SL ledger. Checkpoints are
+Each job has its own local run record and consumes the same SL ledger. Checkpoints are
 registered from the owned worker directory without restoring training RNG in
 the CPU supervisor. Failed jobs stop the pipeline; unfilled match slots remain
 explicitly unresolved and the match run is marked partial.
 
-W&B receives the recorded-position metrics, paired contrasts, sampling
+The run directory contains the recorded-position metrics, paired contrasts, sampling
 diagnostics, match outcomes and behavior flags. Tagged infinite or unavailable
 estimates retain their status. Job CPU, elapsed time and charged GPU allocations
 are logged from the shared ledger, including settled failures. Parent overhead

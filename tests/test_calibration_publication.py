@@ -6,9 +6,9 @@ from unittest.mock import patch
 
 from kenggo.calibration_statistics import cell_summary, choose_arm, confirmation_verdict, paired_difference
 from kenggo.checkpoints import save_json
-from kenggo.continuation_data import reference
+from kenggo.continuation_data import read, reference
 from kenggo.learning_review import normalize, read_review
-from tools import review_kyu_calibration as publication
+from tools import finish_kyu_calibration, review_kyu_calibration as publication
 
 
 def fixture(run, *, config=None):
@@ -93,6 +93,27 @@ class CalibrationPublicationTests(unittest.TestCase):
         self.source = self.root / "summary.json"
         self.output = self.root / "publication" / "review-v1.html"
         self.pin = save_json(self.source, self.data)
+
+    def test_local_metrics_include_every_cell_and_the_pinned_costs(self):
+        costs = {"schema": "kyu_calibration_resources_v1", "freeze": self.data["freeze"],
+                 "cpu_seconds": 10.5, "gpu_seconds": 0, "elapsed_seconds": 30,
+                 "production_cpu_nsec": 9_000_000_000, "auxiliary_cpu_usec": 1_500_000,
+                 "as_of_utc": "2026-12-04T00:00:00Z", "scope": "Fixture"}
+        cost_path = self.root / "costs.json"
+        cost_pin = save_json(cost_path, costs)
+        directory = self.root / "tracking"
+        with patch.dict("sys.modules", {"wandb": None}):
+            finish_kyu_calibration.tracking(self.root, self.data, self.pin, directory, cost_path, cost_pin)
+        record = read(reference(directory / "reference.json"))
+        self.assertEqual(record["mode"], "local")
+        metrics = read(record["metrics"])
+        self.assertEqual(metrics["resource_snapshot_sha256"], cost_pin)
+        self.assertEqual(metrics["cpu_seconds"], 10.5)
+        self.assertEqual(metrics["summary_sha256"], self.pin)
+        expected = {(phase, rank, arm) for phase in ("screen", "confirmation")
+                    for rank, arms in self.data[phase].items() for arm in arms}
+        self.assertEqual({(r["stage"], r["rank"], r["arm"]) for r in metrics["cells"]}, expected)
+        self.assertEqual(len(metrics["cells"]), len(expected))
 
     def test_report_preserves_fallback_unverified_games_and_large_seed(self):
         with patch.object(publication, "summarize_history", stub_history):

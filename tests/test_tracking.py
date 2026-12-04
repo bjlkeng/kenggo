@@ -54,6 +54,27 @@ def exit_during_finish(root):
 
 
 class TrackingTests(unittest.TestCase):
+    def test_default_and_legacy_modes_keep_metrics_and_checkpoints_local(self):
+        with tempfile.TemporaryDirectory() as temporary, mock.patch.dict("sys.modules", {"wandb": None}):
+            for mode in ("local", "online", "offline"):
+                with self.subTest(mode=mode):
+                    root = Path(temporary) / mode
+                    config = {k: v for k, v in CONFIG.items() if mode != "local" or k not in {"entity", "project", "base_url"}}
+                    config = dict(config, parameters={"max_artifact_bytes": 1})
+                    with Experiment(root, config, PROVENANCE, mode=mode) as run:
+                        run.log(1, {"loss": 2})
+                        ref = run.checkpoint(*components(), step=1, progress={"next": 2})
+                        run.finish("partial", reason="Verify local resume")
+                    with Experiment(root, config, PROVENANCE, mode=mode, resume=True) as resumed:
+                        self.assertEqual(resumed.restore(ref, *components())["progress"], {"next": 2})
+                        resumed.log(2, {"loss": 1})
+                    state = json.loads((root / "run.json").read_text())
+                    self.assertEqual(state["tracking"]["mode"], "local")
+                    self.assertEqual(state["tracking_summary"]["attempts/count"], 2)
+                    self.assertEqual(state["artifact_bytes_attempted"], 0)
+                    self.assertIsNone(state["checkpoints"][0]["wandb"])
+                    self.assertEqual(len((root / "metrics.jsonl").read_text().splitlines()), 2)
+
     def test_worker_checkpoint_registers_without_restoring_rng_and_remains_restorable(self):
         with tempfile.TemporaryDirectory() as temporary:
             with Experiment(Path(temporary) / "run", CONFIG, PROVENANCE, sink_factory=Sink) as run:
