@@ -1,5 +1,13 @@
 # CUDA workspace and driver recovery
 
+## Neural network inference
+
+Use the [CUDA Python environment](#install-the-pinned-python-environment) for PyTorch inference. Put the model and its input tensors on CUDA before the forward pass and check the output tensor's device. For KataGo Human SL and neural scoring, pin a GPU-enabled KataGo binary in the run's engine profile and check the device in its startup log. Record the backend, device and GPU time with the run. Keep automatic CPU fallback disabled and report any backend that cannot run on the GPU.
+
+The [December calibration](../plan/e4_kyu_calibration_v1.md#resources) pinned the learned match adapter and KataGo engines to CPU. New runs using those components need GPU-capable adapters and profiles. Board updates, legality checks and rule-only replay can run on CPU.
+
+## CUDA workspace readiness
+
 The CUDA environment is prepared separately from the existing CPU environment.
 The 13 November host and synchronized CUDA check passed after the owner
 restarted Ubuntu. The [readiness evidence](../manifests/gpu_workspace_2026-11-13.json)
