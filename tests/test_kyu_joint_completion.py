@@ -27,7 +27,9 @@ class InterruptedCompletionTests(unittest.TestCase):
         inv = "f"*32
         state = {"Id": UNIT, "MainPID": "0", "ControlGroup": "", "TasksCurrent": "0", "Result": "timeout",
                  "SubState": "failed", "InvocationID": inv, "ExecMainStatus": "15", "CPUUsageNSec": "900000000"}
-        with tempfile.TemporaryDirectory() as work, patch("kyu_joint_runtime.unit_fields", return_value=state):
+        with (tempfile.TemporaryDirectory() as work,
+              patch("kyu_joint_runtime.unit_fields", return_value=state),
+              patch("kyu_joint_runtime._active_pids", return_value=[])):
             run = Path(work)
             for folder in ("accounting","schedules","blocks","invocations","games"):
                 (run/folder).mkdir()

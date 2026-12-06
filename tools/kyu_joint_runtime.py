@@ -26,7 +26,7 @@ TECHNICAL_COST_PIN = "7c52d4a1b945674d70e7a8cad4e6b0b250a8a3cf0cd4fe447535693d6d
 DECK_TIME_PIN = "a50d8c9d33d298e31162badc9401af601732e67004da8720dab6d5174e2ce062"
 FIELDS = ("Id", "LoadState", "ActiveState", "SubState", "Result", "MainPID", "ExecMainPID",
           "InvocationID", "ControlGroup", "TasksCurrent", "CPUAccounting", "CPUUsageNSec",
-          "CPUAffinity", "CPUQuotaPerSecUSec", "ExecMainStatus", "ExecMainCode", "ExecStart",
+          "CPUAffinity", "CPUQuotaPerSecUSec", "ExecMainStatus", "ExecMainCode",
           "ExecMainStartTimestampMonotonic", "ExecMainExitTimestampMonotonic", "Restart",
           "NRestarts", "KillMode", "RemainAfterExit", "RuntimeMaxUSec", "TimeoutStopUSec")
 PROPERTIES = ("Type=exec", "Slice=app.slice", "Restart=no", "RemainAfterExit=yes", "KillMode=control-group",
@@ -222,8 +222,25 @@ def _counter(state):
     return start, stop, int(state["CPUUsageNSec"])
 
 
+def _service_command(state):
+    manager = "org.freedesktop.systemd1"
+    query = ["busctl", "--user", "--json=short"]
+    path = json.loads(subprocess.check_output(
+        [*query, "call", manager, "/org/freedesktop/systemd1", manager + ".Manager", "GetUnit", "s", state["Id"]],
+        text=True, timeout=10))["data"][0]
+    rows = json.loads(subprocess.check_output(
+        [*query, "get-property", manager, path, manager + ".Service", "ExecStart"], text=True, timeout=10))["data"]
+    if len(rows) != 1:
+        return None
+    executable, argv, _, _, start_us, _, exit_us, pid, _, _ = rows[0]
+    if (not argv or argv[0] != executable or str(pid) != state["ExecMainPID"] or str(start_us) != state["ExecMainStartTimestampMonotonic"]
+            or str(exit_us) != state["ExecMainExitTimestampMonotonic"]):
+        return None
+    return argv
+
+
 def _submitted_argv_matches(state, argv):
-    return " ; argv[]=" + " ".join(argv) + " ;" in state.get("ExecStart", "")
+    return _service_command(state) == argv
 
 
 def settle(run, pin):

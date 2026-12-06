@@ -1,3 +1,4 @@
+import json
 from contextlib import ExitStack
 from pathlib import Path
 import subprocess
@@ -31,6 +32,7 @@ class JointRuntimeTests(unittest.TestCase):
         runtime.create(self.run / "freeze.json", self.frozen)
         self.pin = runtime.fingerprint(self.run / "freeze.json")
         self.stack.enter_context(patch.object(runtime, "ROOT", self.clone))
+        self.stack.enter_context(patch.object(runtime, "_active_pids", return_value=[]))
         self.stack.enter_context(patch.object(runtime.os, "sched_getaffinity", return_value=runtime.CPUS))
         self.stack.enter_context(patch("kyu_joint_schedule.source_identity", return_value=self.source))
         self.stack.enter_context(patch.object(runtime, "remaining", side_effect=lambda s: -300 if s == runtime.START else 80))
@@ -95,18 +97,35 @@ class JointRuntimeTests(unittest.TestCase):
                  "ExecMainExitTimestampMonotonic": "4000000", "ExecMainPID": "70",
                  "ExecStart": "{ path=x ; argv[]=bad ; pid=70 }"}
         self.fields.return_value = state
+        actual = self.stack.enter_context(patch.object(runtime, "_service_command", return_value=["unexpected"]))
         with self.assertRaisesRegex(ValueError, "no workers"):
             runtime.settle(self.run, self.pin)
         state["TasksCurrent"] = "[not set]"
         with self.assertRaisesRegex(ValueError, "one-use launch"):
             runtime.settle(self.run, self.pin)
         state["ExecStart"] = "{ path=x ; argv[]=" + " ".join(request["argv"]) + " ; pid=70 }"
+        actual.return_value = request["argv"]
         saved = runtime.settle(self.run, self.pin)
         self.assertEqual((saved["cpu_ns"], saved["gpu_reserved_seconds"]), (219, 2))
         self.assertEqual(runtime.settle(self.run, self.pin), saved)
         state["CPUUsageNSec"] = "221"
         with self.assertRaisesRegex(ValueError, "changed"):
             runtime.settle(self.run, self.pin)
+
+    def test_accounting_preserves_multiline_arguments_and_argument_boundaries(self):
+        unit = "kenggo-joint-aux-accounting-example.service"
+        args = ["/usr/bin/timeout", "30", "python", "-c", "print(1)\nprint(2)", "two words"]
+        state = {"Id":unit,"ExecMainPID":"70","ExecMainStartTimestampMonotonic":"20",
+                 "ExecMainExitTimestampMonotonic":"40","ExecStart":"{ path=/usr/bin/timeout ; argv[]=truncated"}
+        entry = [args[0],args,False,10,20,30,40,70,1,0]
+        def check(command, **kwargs):
+            if "GetUnit" in command:
+                return '{"type":"o","data":["/org/freedesktop/systemd1/unit/example"]}'
+            return json.dumps({"type":"a(sasbttttuii)","data":[entry]})
+        with patch.object(runtime.subprocess, "check_output", side_effect=check):
+            self.assertTrue(runtime._submitted_argv_matches(state,args))
+            self.assertFalse(runtime._submitted_argv_matches(state,[*args[:-1],"two","words"]))
+            self.assertFalse(runtime._submitted_argv_matches({**state,"ExecMainPID":"71"},args))
 
     def test_gpu_aux_refuses_active_production_and_label_reuse(self):
         runtime.launch(self.run, self.pin)
