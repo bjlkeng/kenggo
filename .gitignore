@@ -5,7 +5,8 @@
 .aws/
 
 # Python environments, caches, and builds
-/.cache/
+/.cache
+/.venv
 .venv/
 venv/
 __pycache__/
@@ -32,7 +33,7 @@ coverage/
 /data/
 /datasets/
 /checkpoints/
-/runs/
+/runs
 /outputs/
 /artifacts/
 /wandb/
