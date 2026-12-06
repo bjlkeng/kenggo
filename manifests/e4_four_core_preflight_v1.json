@@ -1,0 +1,321 @@
+{
+  "archive_index": {
+    "bytes": 69661,
+    "path": "runs/e4-four-core-preflight-2026-12-06/evidence-index-v1.json",
+    "sha256": "94e2c65f33a5c4203ebb2ec86ba20e2d57f3f3f78777eda48ac24df3c1419eed"
+  },
+  "bead": "kenggo-0nb.7",
+  "checkpoint_and_openings": {
+    "frozen_move_sample_sha256": "3b989870a5a3ccfe05623362649cf17569eb11fb331fd8bb729108babd3df821",
+    "gpu_profile_sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d",
+    "opening_deck": {
+      "cohorts": {
+        "population_development_komi13": 32,
+        "validation_development_komi13": 32
+      },
+      "n": 64,
+      "ordering_sha256": "654683c8c6a85dba6bfdcd12e55ada2b4e4bd62ad76ff420c491f4d923cf8b18"
+    },
+    "trained_checkpoint_lifetime_updates": 250008,
+    "trained_checkpoint_sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+  },
+  "cost_scope": "GPU allocation includes warmup, shutdown, preparation and CPU wait inside every GPU operation, including smoke and failed attempts. CPU is measured across those jobs and their engines. GPU time is reserved wall time. CPU-only reporting, software checks and review are outside the benchmark totals.",
+  "evidence_files_in_index": 323,
+  "gpu_operation_costs": {
+    "cpu_hours": 0.6642161422222222,
+    "gpu_hours": 0.3638857304321809,
+    "operations": [
+      {
+        "cpu_s": 77.378421,
+        "exit": 0,
+        "gpu_s": 38.08771081105806,
+        "name": "raw-smoke-v1"
+      },
+      {
+        "cpu_s": 376.643662,
+        "exit": 0,
+        "gpu_s": 179.5133065909613,
+        "name": "raw-v1"
+      },
+      {
+        "cpu_s": 108.236295,
+        "exit": 0,
+        "gpu_s": 48.862542636925355,
+        "name": "search-smoke-v1"
+      },
+      {
+        "cpu_s": 535.839734,
+        "exit": 0,
+        "gpu_s": 234.08506951690651,
+        "name": "search-v1"
+      },
+      {
+        "cpu_s": 17.11,
+        "exit": 0,
+        "gpu_s": 17.03,
+        "name": "judge-smoke"
+      },
+      {
+        "cpu_s": 1275.97,
+        "exit": 0,
+        "gpu_s": 792.41,
+        "name": "judge-benchmark"
+      }
+    ]
+  },
+  "judge": {
+    "bytes": 4254,
+    "path": "runs/e4-four-core-preflight-2026-12-06/judge-v1/benchmark/result.json",
+    "sha256": "9a6e331d0c2285b2b02186ee7efafadaf408d2010b1563c03a6793836f6b3f5a"
+  },
+  "matched_work": {
+    "raw": {
+      "distinct_positions_or_windows": 18,
+      "rounds": {
+        "bytes": 3220,
+        "path": "runs/e4-four-core-preflight-2026-12-06/raw-v1/result.json",
+        "sha256": "af30c58a824c9305b22c9aff7af7e533f062cfa1fc81b26474374d0b5a0751da"
+      },
+      "sample": {
+        "bytes": 32354,
+        "path": "runs/e4-four-core-preflight-2026-12-06/raw-v1/sample.json",
+        "sha256": "a47d8f825eb8f424815b87b7702175f58dacc4a6961bfadb76ac93dd90979f73"
+      },
+      "scheduled_per_repeat": 18,
+      "source_games": 6
+    },
+    "search": {
+      "distinct_positions_or_windows": 48,
+      "rounds": {
+        "bytes": 3198,
+        "path": "runs/e4-four-core-preflight-2026-12-06/search-v1/result.json",
+        "sha256": "ba7b13e97187763a3f244f841d6569905dee73074487fd5ebd04ffae0a23e976"
+      },
+      "sample": {
+        "bytes": 144784,
+        "path": "runs/e4-four-core-preflight-2026-12-06/search-v1/sample.json",
+        "sha256": "0a488db6d2187e7f839d5e2baa88cb67bd4ae4b71139517390e040ee1fe245d3"
+      },
+      "scheduled_per_repeat": 54,
+      "source_games": 21
+    }
+  },
+  "panel_projections": {
+    "combined": {
+      "games": 2512,
+      "hours": {
+        "central": 17.72149298110123,
+        "longer": 24.040989884219037,
+        "shorter": 14.068619082660698
+      }
+    },
+    "rank_and_search": {
+      "games": 864,
+      "hours": {
+        "central": 11.378777542095309,
+        "longer": 15.110551414050136,
+        "shorter": 9.059860069997846
+      },
+      "move_s": 0.11047147403695379
+    },
+    "rank_only": {
+      "games": 1648,
+      "hours": {
+        "central": 6.342715439005921,
+        "longer": 8.930438470168903,
+        "shorter": 5.008759012662852
+      },
+      "move_s": 0.012756837564800796
+    }
+  },
+  "prior_and_protocol": [
+    {
+      "bytes": 34697,
+      "path": "manifests/e4_cross_rank_preflight_v1.json",
+      "sha256": "479e2a4ca3157b9b1c13c4c44bf0bd6f9bf5ed1de3b8a6fc76cba40bad99757e"
+    },
+    {
+      "bytes": 5957,
+      "path": "plan/e4_cross_rank_selfplay_v1.md",
+      "sha256": "7e02c3e4fef6e18e7440fa66626bdd7fbc1e44d11b69629b08b8ecfe87704f94"
+    },
+    {
+      "bytes": 13944,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/publication/summary-v1.json",
+      "sha256": "dd99160e4cb1eb9b9e67fec5ad9411150be28bc7577c854ca2e955db94196e0a"
+    },
+    {
+      "bytes": 2444,
+      "path": "runs/e4-four-core-preflight-2026-12-06/protocol-v1.json",
+      "sha256": "64ce674fec756c4acf68566c9bbf8c7a85635ee2257b53ca4ea3ffe49d299096"
+    }
+  ],
+  "prior_combined_wall_hours": {
+    "central": 57.76565709576184,
+    "longer": 78.10425443167806,
+    "shorter": 45.84826207686048
+  },
+  "proposed_wall_cap_h": 36,
+  "protocol": {
+    "base": "5faa67741b181a8df3e4b7c2618cc91feb0974a7",
+    "batch_wait_ms": 2,
+    "bead": "kenggo-0nb.7",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "cuda_precision": "FP32",
+    "frozen_utc": "2026-12-06T01:01:52.029599+00:00",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "integrity": "Freeze identities and budgets before timings. Compare choices, legality, action paths and call counts, CUDA placement, native snapshots, exact/empirical ending and pass decisions with pinned evidence. Search leaf score tolerance 0.02 points versus the prior CUDA route. Any substantive mismatch makes that configuration ineligible for a production recommendation until explained and resolved.",
+    "judge_workers": [
+      1,
+      4
+    ],
+    "judging": {
+      "games": 6,
+      "pass_events": 41,
+      "plies": 2073
+    },
+    "maximums": {
+      "measured_window_hours": 4,
+      "preflight_gpu_reserved_hours": 2
+    },
+    "move_modes": {
+      "four1": [
+        4,
+        1
+      ],
+      "four4": [
+        4,
+        4
+      ],
+      "serial1x1": [
+        1,
+        1
+      ]
+    },
+    "physical_cores": 4,
+    "preserved_schedule_games": {
+      "rank_and_search": 864,
+      "rank_only": 1648
+    },
+    "previous_release": {
+      "path": "manifests/e4_cross_rank_preflight_v1.json",
+      "sha256": "479e2a4ca3157b9b1c13c4c44bf0bd6f9bf5ed1de3b8a6fc76cba40bad99757e"
+    },
+    "projection": "For each proposal use the duration per productive ply and matched pass/judge overhead at the selected concurrency, with previous scenario plies/pass multipliers and 20% overhead. Concurrent judging amortizes six routes together. Never divide prior GPU hours by four.",
+    "randomness": "Only archived content and incidental diagnostic simulations within archived search roots. No new cross-rank matches. Separate per-game seed and complete rules history.",
+    "raw_move_windows": {
+      "consecutive_plies": 24,
+      "games": 6,
+      "phases_per_game": 3
+    },
+    "repeats_per_mode": 5,
+    "schema": "kyu_four_core_benchmark_v1",
+    "search_slots": {
+      "deeper": 8,
+      "greedy": 14,
+      "margin2": 4,
+      "narrow": 6,
+      "three": 8,
+      "twelve": 10,
+      "wider": 4
+    },
+    "selection": "Use median warm job makespan, equal matched work per mode. Require at least 1.10 times serial throughput and choose the simpler eligible mode among those within 5% of the fastest wall time. Modes ordered 1x1, 4x1, 4x4. With no eligible parallel mode keep the verified reference and label the cost basis."
+  },
+  "publications": [
+    {
+      "bytes": 3375,
+      "path": "runs/e4-four-core-preflight-2026-12-06/publication/chart-v1.html",
+      "sha256": "fa791f3b2f352b2c393e68640dc647e3d194a7a01566d07e011cb1a030381d19"
+    },
+    {
+      "bytes": 6400,
+      "path": "runs/e4-four-core-preflight-2026-12-06/publication/report-v1.md",
+      "sha256": "6f121c3d34fb537b6c50b4e151a6fb55c6a771853fde500521e7e51850d3770b"
+    },
+    {
+      "bytes": 1342466,
+      "path": "runs/e4-four-core-preflight-2026-12-06/publication/review-v1.html",
+      "sha256": "4a595b784d12a9a29df2332a44ed232cb315fc6e0825086a1c02cdc726d96561"
+    },
+    {
+      "bytes": 7973,
+      "path": "runs/e4-four-core-preflight-2026-12-06/publication/summary-v1.json",
+      "sha256": "82729e69d7525b8ae193f6c95de30590c9398d7e80d0687dc11ec7ead07b4004"
+    },
+    {
+      "bytes": 6442,
+      "path": "reports/e4_four_core_selfplay_preflight_2026-12-06.md",
+      "sha256": "ec4935f54b5607bac69a592e3ce9e38d0dbb062e1ac102a50a30d311bd575460"
+    }
+  ],
+  "recommended_modes": {
+    "judge": "four",
+    "raw": "four1",
+    "search": "four1"
+  },
+  "reproduce": {
+    "display": "Open review-v1.html locally. Its charts, workload selector and historical training curves are embedded.",
+    "measure": "The archived reproduction directory contains finite, affinity-limited launchers and the checks. Run commands in sequence on the single GPU. Fresh repetitions produce different durations.",
+    "offline_publisher": "taskset -c 0-3,6-9 .venv/bin/python tools/review_kyu_parallel.py runs/e4-four-core-preflight-2026-12-06 NEW_PUBLICATION_DIRECTORY",
+    "requirements": "Use the pinned local sources, original archive, GPU engine, CUDA workspace and four matching physical cores. Recreate the protocol by writing the protocol object in this manifest with sorted keys, indent 2 and one trailing newline. Verify the protocol SHA256 before measuring. Supply new output directories.",
+    "serial_gpu_operations": [
+      "taskset -c 0-3,6-9 env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=0 .cache/venvs/cuda/bin/python tools/kyu_parallel_moves.py raw NEW_RAW_DIRECTORY",
+      "taskset -c 0-3,6-9 env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=0 .cache/venvs/cuda/bin/python tools/kyu_parallel_moves.py search NEW_SEARCH_DIRECTORY",
+      "taskset -c 0-3,6-9 env OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES=0 .cache/venvs/cuda/bin/python tools/kyu_parallel_judge.py NEW_JUDGE_DIRECTORY"
+    ]
+  },
+  "review_base": "5faa67741b181a8df3e4b7c2618cc91feb0974a7",
+  "schema": "kenggo_four_core_preflight_release_v1",
+  "sources": [
+    {
+      "bytes": 4641,
+      "path": "tests/test_kyu_gpu_batch.py",
+      "sha256": "58bee44945a6003c98bd0e7249b44fd861e373d9466c4dd7d7cf0ff0ef75e443"
+    },
+    {
+      "bytes": 3558,
+      "path": "tests/test_kyu_parallel_moves.py",
+      "sha256": "eb1427f9080d40eadc7abd95318633973fcc3aad76896bf0b5650b6c500858d3"
+    },
+    {
+      "bytes": 2150,
+      "path": "tests/test_kyu_parallel_projection.py",
+      "sha256": "ced8f423d56ef8b7dd21d240d484f00ced039a723b682d2cbfde20d111296d32"
+    },
+    {
+      "bytes": 9985,
+      "path": "tools/kyu_gpu_batch.py",
+      "sha256": "b0e7130fd73e3d19a7255c62568dcabf9e7b593fae65e29cff7b1326ee37dce0"
+    },
+    {
+      "bytes": 11617,
+      "path": "tools/kyu_parallel_judge.py",
+      "sha256": "6c7f8ed68fbfaa1926b9c974bfe055f4aaac3bcd5e66f523b41c5d1863e14121"
+    },
+    {
+      "bytes": 19269,
+      "path": "tools/kyu_parallel_moves.py",
+      "sha256": "ee8f75a4127f6c420dff3285622b54061956dd5a6a5d3ff8ec637a213f98a578"
+    },
+    {
+      "bytes": 2533,
+      "path": "tools/kyu_parallel_projection.py",
+      "sha256": "998eac38ad2b02438be022a0ccc5f7e67cbf59b120c0bb7cff3f933faf14e972"
+    },
+    {
+      "bytes": 25075,
+      "path": "tools/review_kyu_parallel.py",
+      "sha256": "dab810e4ee967fe3b1b1f35e41bbbe5e4ad7afa5fbfe8be55a3fd88674290d35"
+    }
+  ],
+  "state": "Measured archive replay. Zero new cross-rank matches. Panel approval pending."
+}
