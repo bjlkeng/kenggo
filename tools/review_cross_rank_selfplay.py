@@ -74,8 +74,11 @@ def historical_evidence():
     if not match:
         raise ValueError("Missing the saved training and validation history")
     learning = json.loads(match[1])
+    source_pin = preflight["checkpoint_and_openings"]["trained_checkpoint_sha256"]
     for item in learning["runs"]:
         item["current"] = False
+        if any((model.get("checkpoint") or {}).get("sha256") == source_pin for model in item["training"].values()):
+            item["short"] = "Source training"
     current = learning_review.normalize({"bundle_id": "e4_cross_rank_selfplay_v1", "training": {}, "evaluations": {}}, {
         "title": "Cross-rank KengGo self-play", "short": "Cross-rank play",
         "description": "The two panels used frozen checkpoint 250008 at each real mover’s rank. This run played games "
@@ -165,8 +168,31 @@ def next_step(data):
     if groups["supported_step"]:
         return ("Use the supported steps when an internal ordering is needed. Fresh color-reversed openings would "
                 "help distinguish the remaining adjacent settings.")
-    return ("The primary panel leaves the full rank order unconfirmed. Inspect the wider gaps for separation and the "
-            "unresolved reasons before choosing a new adjacent comparison.")
+    return "Keep the individual ranks provisional. The primary panel leaves the full order unconfirmed."
+
+
+def profile_guidance(data):
+    wider = {r["edge"]: r for r in data["cells"] if r["panel"] == "rank_only" and r["kind"] == "wider"}
+    anchors = [wider.get(edge) for edge in ("12k-9k", "9k-6k")]
+    if all(r and r["pointwise"]["interval"][0] > .5 for r in anchors):
+        scores = " and ".join(f'{matchup(r)} scored {format_range(r["score_bounds"])}' for r in anchors)
+        yield ("For a first set of internal difficulty presets, try raw 12k, 9k and 6k. On the wider matches, "
+               f"{scores}. Both pointwise 95% intervals lay above 50%. Test these provisional presets on fresh "
+               "color-reversed openings before release.")
+    upper = [wider.get(edge) for edge in ("6k-3k", "3k-1k")]
+    if all(r and r["pointwise"]["interval"][0] <= .5 <= r["pointwise"]["interval"][1] for r in upper):
+        yield ("The raw 3k vs 6k and 1k vs 3k intervals both include 50%. Keep the upper settings in a provisional "
+               "group until fresh games distinguish them.")
+
+    changes = {r["edge"]: r for r in data["contrasts"]}
+    opposed = [r for r in data["cells"] if r["panel"] == "rank_and_search" and r["kind"] == "adjacent"
+               and r["pointwise"]["interval"][1] < .5 and changes[r["edge"]]["pointwise"]["interval"][1] < 0]
+    if opposed:
+        scores = ", ".join(f'{matchup(r)} ({format_range(r["score_bounds"])})' for r in opposed)
+        yield (f"With the selected move rules, the stronger label scored below half for {scores}. On shared "
+               "openings, switching both players’ rules lowered the stronger setting’s score in each matchup. The "
+               "paired 95% intervals were entirely below zero. Keep those profiles out of an ordered difficulty menu "
+               "for now. Test each matchup with the same search budget on both sides to isolate the rank input under search.")
 
 
 def cell_rows(data):
@@ -206,7 +232,7 @@ def md_table(headers, rows):
 
 
 def resources(costs):
-    return (f'The study used {costs["elapsed_seconds"]/3600:.3f} elapsed hours, '
+    return (f'At the prepublication snapshot the study had used {costs["elapsed_seconds"]/3600:.3f} elapsed hours, '
             f'{costs["gpu_reserved_seconds"]/3600:.3f} GPU allocation hours and '
             f'{costs["cpu_seconds"]/3600:.3f} measured CPU-hours. {costs["scope"]}')
 
@@ -233,7 +259,7 @@ def markdown(data, directory, output, run):
                f'**Supported steps** · {evidence_label(groups["supported_step"])}',
                "", f'**Supported reversals** · {evidence_label(groups["supported_reversal"])}',
                "", f'**Insufficient evidence** · {evidence_label(groups["insufficient_evidence"])}',
-               "", next_step(data), "", "## Results by matchup", "", methods["scoring"], "", methods["verdicts"], "", unresolved(data), "",
+               "", next_step(data), "", "\n\n".join(profile_guidance(data)), "", "## Results by matchup", "", methods["scoring"], "", methods["verdicts"], "", unresolved(data), "",
                md_table(CELL_HEADERS, cell_rows(data)), "", "## Effect of switching both move rules", "",
                methods["contrasts"], "", md_table(CONTRAST_HEADERS, comparison_rows(data)), "",
                "## Frozen move rules", "", methods["play"], "", md_table(BUDGET_HEADERS, budget_rows(data)), "",
@@ -389,6 +415,7 @@ def review(data, learning, output, run):
     parts = ['<h1 id="replay-title">Does KengGo’s stronger rank setting win?</h1>',
              f'<p><strong>{escape(headlines(data))}</strong></p><p>{escape(methods["scope"])}</p>',
              '<p>' + " · ".join(f'{PANEL[p]} <strong>{data["totals"][p]["N"]:,} games</strong>' for p in PANELS) + '</p>',
+             *(f'<p>{escape(paragraph)}</p>' for paragraph in profile_guidance(data)),
              score_chart(data, True), '<p class="xr-note">The score range and its uncertainty appear at the right of each row. '
              'Select a matchup to see the color split and original games.</p>',
              '<section id="xr-detail"><h2>Matchup details</h2><div class="xr-controls">'
@@ -414,7 +441,8 @@ def review(data, learning, output, run):
              f'tested KengGo against same-rank KataGo Human SL. The 40–60% score target was supported at {hist["supported"]} '
              'of 12 settings. Each rank faced a different opponent. The selected rules from that study define the search panel here.</p>',
              history_table(hist), f'<a href="{escape(relative(ROOT/hist["review"]["path"],output))}">Complete earlier comparison</a></details>',
-             '<details id="xr-history"><summary>Historical training and validation curves</summary>' +
+             '<details id="xr-history"><summary>Historical training and validation curves</summary>'
+             '<p>Choose <strong>Source checkpoint training</strong> to inspect the model used by both players.</p>' +
              learning_review.insert("<main></main>", learning).removesuffix("\n<main></main>") + '</details>',
              '<p><a href="report-v1.md">Full report</a> · <a href="matchups-v1.csv">All matchups</a> · '
              '<a href="contrasts-v1.csv">Paired changes</a> · <a href="games-v1.csv">All scheduled games</a> · '

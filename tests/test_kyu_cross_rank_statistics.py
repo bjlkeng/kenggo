@@ -32,6 +32,26 @@ def fixtures(raw, search):
 
 
 class CrossRankStatisticsTests(unittest.TestCase):
+    def test_profile_guidance_requires_both_wide_comparisons_or_a_paired_decline(self):
+        def cell(panel, edge, kind, interval):
+            weaker, stronger = edge.split("-")
+            return {"panel": panel, "edge": edge, "kind": kind, "weaker": weaker, "stronger": stronger,
+                    "score_bounds": [sum(interval)/2]*2, "pointwise": {"interval": interval}}
+
+        first = cell("rank_only", "12k-9k", "wider", [.6, .8])
+        second = cell("rank_only", "9k-6k", "wider", [.5, .7])
+        selected = cell("rank_and_search", "6k-5k", "adjacent", [.1, .3])
+        contrast = {"edge": "6k-5k", "pointwise": {"interval": [-.4, 0]}}
+        data = {"cells": [first, second, selected], "contrasts": [contrast]}
+        self.assertEqual(list(publication.profile_guidance(data)), [])
+        second["pointwise"]["interval"][0] = .51
+        contrast["pointwise"]["interval"][1] = -.01
+        preset, search = publication.profile_guidance(data)
+        self.assertIn("try raw 12k, 9k and 6k", preset)
+        self.assertIn("5k vs 6k", search)
+        selected["pointwise"]["interval"][1] = .5
+        self.assertEqual(list(publication.profile_guidance(data)), [preset])
+
     def test_draws_missing_and_colors_stay_in_all_scheduled_counts(self):
         raw = [("W", "D"), ("L", "U"), ("W", "U"), ("W", "D")]
         games = fixtures(raw, raw[:2])

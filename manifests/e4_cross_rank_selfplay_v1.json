@@ -1,0 +1,4169 @@
+{
+  "bead": "kenggo-0nb.8",
+  "browser": {
+    "bytes": 2291,
+    "path": "runs/e4-cross-rank-selfplay-2026-12-06/browser-v2/browser.json",
+    "sha256": "55bb227a7e7256ff6879bc7608301eb8bcc02e9f66412dfabc3dccf536888ea7"
+  },
+  "cells": [
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.453125,
+          0.703125
+        ],
+        "if_all_U_worst": [
+          0.4296875,
+          0.671875
+        ],
+        "interval": [
+          0.4296875,
+          0.703125
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 22,
+          "N": 64,
+          "U": 2,
+          "W": 40,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 32,
+          "N": 64,
+          "U": 1,
+          "W": 31,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 54,
+        "N": 128,
+        "U": 3,
+        "W": 71,
+        "verified": 128
+      },
+      "edge": "12k-11k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4921875,
+          0.6640625
+        ],
+        "if_all_U_worst": [
+          0.46875,
+          0.640625
+        ],
+        "interval": [
+          0.46875,
+          0.6640625
+        ]
+      },
+      "score_bounds": [
+        0.5546875,
+        0.578125
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 1,
+          "N": 32,
+          "U": 0,
+          "W": 31,
+          "verified": 32
+        },
+        "W": {
+          "D": 0,
+          "L": 4,
+          "N": 32,
+          "U": 0,
+          "W": 28,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 5,
+        "N": 64,
+        "U": 0,
+        "W": 59,
+        "verified": 64
+      },
+      "edge": "12k-11k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.859375,
+          0.984375
+        ],
+        "if_all_U_worst": [
+          0.859375,
+          0.984375
+        ],
+        "interval": [
+          0.859375,
+          0.984375
+        ]
+      },
+      "score_bounds": [
+        0.921875,
+        0.921875
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4296875,
+          0.6484375
+        ],
+        "if_all_U_worst": [
+          0.4296875,
+          0.6484375
+        ],
+        "interval": [
+          0.4296875,
+          0.6484375
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 32,
+          "N": 64,
+          "U": 0,
+          "W": 32,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 27,
+          "N": 64,
+          "U": 0,
+          "W": 37,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 59,
+        "N": 128,
+        "U": 0,
+        "W": 69,
+        "verified": 128
+      },
+      "edge": "11k-10k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4609375,
+          0.6171875
+        ],
+        "if_all_U_worst": [
+          0.4609375,
+          0.6171875
+        ],
+        "interval": [
+          0.4609375,
+          0.6171875
+        ]
+      },
+      "score_bounds": [
+        0.5390625,
+        0.5390625
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 8,
+          "N": 32,
+          "U": 0,
+          "W": 24,
+          "verified": 32
+        },
+        "W": {
+          "D": 0,
+          "L": 7,
+          "N": 32,
+          "U": 1,
+          "W": 24,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 15,
+        "N": 64,
+        "U": 1,
+        "W": 48,
+        "verified": 64
+      },
+      "edge": "11k-10k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.671875,
+          0.859375
+        ],
+        "if_all_U_worst": [
+          0.65625,
+          0.84375
+        ],
+        "interval": [
+          0.65625,
+          0.859375
+        ]
+      },
+      "score_bounds": [
+        0.75,
+        0.765625
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4609375,
+          0.703125
+        ],
+        "if_all_U_worst": [
+          0.4609375,
+          0.703125
+        ],
+        "interval": [
+          0.4609375,
+          0.703125
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 23,
+          "N": 64,
+          "U": 0,
+          "W": 41,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 30,
+          "N": 64,
+          "U": 0,
+          "W": 34,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 53,
+        "N": 128,
+        "U": 0,
+        "W": 75,
+        "verified": 128
+      },
+      "edge": "10k-9k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.5,
+          0.671875
+        ],
+        "if_all_U_worst": [
+          0.5,
+          0.671875
+        ],
+        "interval": [
+          0.5,
+          0.671875
+        ]
+      },
+      "score_bounds": [
+        0.5859375,
+        0.5859375
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 27,
+          "N": 32,
+          "U": 0,
+          "W": 5,
+          "verified": 32
+        },
+        "W": {
+          "D": 0,
+          "L": 24,
+          "N": 32,
+          "U": 2,
+          "W": 6,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 51,
+        "N": 64,
+        "U": 2,
+        "W": 11,
+        "verified": 64
+      },
+      "edge": "10k-9k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.109375,
+          0.3125
+        ],
+        "if_all_U_worst": [
+          0.078125,
+          0.28125
+        ],
+        "interval": [
+          0.078125,
+          0.3125
+        ]
+      },
+      "score_bounds": [
+        0.171875,
+        0.203125
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4921875,
+          0.7109375
+        ],
+        "if_all_U_worst": [
+          0.484375,
+          0.703125
+        ],
+        "interval": [
+          0.484375,
+          0.7109375
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 25,
+          "N": 64,
+          "U": 1,
+          "W": 38,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 26,
+          "N": 64,
+          "U": 0,
+          "W": 38,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 51,
+        "N": 128,
+        "U": 1,
+        "W": 76,
+        "verified": 128
+      },
+      "edge": "9k-8k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.5234375,
+          0.6796875
+        ],
+        "if_all_U_worst": [
+          0.515625,
+          0.671875
+        ],
+        "interval": [
+          0.515625,
+          0.6796875
+        ]
+      },
+      "score_bounds": [
+        0.59375,
+        0.6015625
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 5,
+          "N": 32,
+          "U": 2,
+          "W": 25,
+          "verified": 31
+        },
+        "W": {
+          "D": 0,
+          "L": 5,
+          "N": 32,
+          "U": 0,
+          "W": 27,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 10,
+        "N": 64,
+        "U": 2,
+        "W": 52,
+        "verified": 63
+      },
+      "edge": "9k-8k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.75,
+          0.921875
+        ],
+        "if_all_U_worst": [
+          0.71875,
+          0.90625
+        ],
+        "interval": [
+          0.71875,
+          0.921875
+        ]
+      },
+      "score_bounds": [
+        0.8125,
+        0.84375
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4296875,
+          0.6796875
+        ],
+        "if_all_U_worst": [
+          0.421875,
+          0.671875
+        ],
+        "interval": [
+          0.421875,
+          0.6796875
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 30,
+          "N": 64,
+          "U": 0,
+          "W": 34,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 27,
+          "N": 64,
+          "U": 1,
+          "W": 36,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 57,
+        "N": 128,
+        "U": 1,
+        "W": 70,
+        "verified": 128
+      },
+      "edge": "8k-7k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.46875,
+          0.640625
+        ],
+        "if_all_U_worst": [
+          0.4609375,
+          0.6328125
+        ],
+        "interval": [
+          0.4609375,
+          0.640625
+        ]
+      },
+      "score_bounds": [
+        0.546875,
+        0.5546875
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 29,
+          "N": 32,
+          "U": 1,
+          "W": 2,
+          "verified": 32
+        },
+        "W": {
+          "D": 0,
+          "L": 23,
+          "N": 32,
+          "U": 1,
+          "W": 8,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 52,
+        "N": 64,
+        "U": 2,
+        "W": 10,
+        "verified": 64
+      },
+      "edge": "8k-7k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.109375,
+          0.265625
+        ],
+        "if_all_U_worst": [
+          0.078125,
+          0.234375
+        ],
+        "interval": [
+          0.078125,
+          0.265625
+        ]
+      },
+      "score_bounds": [
+        0.15625,
+        0.1875
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4453125,
+          0.7109375
+        ],
+        "if_all_U_worst": [
+          0.4296875,
+          0.6796875
+        ],
+        "interval": [
+          0.4296875,
+          0.7109375
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 23,
+          "N": 64,
+          "U": 3,
+          "W": 38,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 31,
+          "N": 64,
+          "U": 0,
+          "W": 33,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 54,
+        "N": 128,
+        "U": 3,
+        "W": 71,
+        "verified": 128
+      },
+      "edge": "7k-6k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.484375,
+          0.6640625
+        ],
+        "if_all_U_worst": [
+          0.46875,
+          0.640625
+        ],
+        "interval": [
+          0.46875,
+          0.6640625
+        ]
+      },
+      "score_bounds": [
+        0.5546875,
+        0.578125
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 2,
+          "N": 32,
+          "U": 6,
+          "W": 24,
+          "verified": 30
+        },
+        "W": {
+          "D": 0,
+          "L": 0,
+          "N": 32,
+          "U": 1,
+          "W": 31,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 2,
+        "N": 64,
+        "U": 7,
+        "W": 55,
+        "verified": 62
+      },
+      "edge": "7k-6k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.921875,
+          1
+        ],
+        "if_all_U_worst": [
+          0.78125,
+          0.9375
+        ],
+        "interval": [
+          0.78125,
+          1
+        ]
+      },
+      "score_bounds": [
+        0.859375,
+        0.96875
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4140625,
+          0.671875
+        ],
+        "if_all_U_worst": [
+          0.4140625,
+          0.6640625
+        ],
+        "interval": [
+          0.4140625,
+          0.671875
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 28,
+          "N": 64,
+          "U": 0,
+          "W": 36,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 30,
+          "N": 64,
+          "U": 1,
+          "W": 33,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 58,
+        "N": 128,
+        "U": 1,
+        "W": 69,
+        "verified": 128
+      },
+      "edge": "6k-5k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.453125,
+          0.6328125
+        ],
+        "if_all_U_worst": [
+          0.453125,
+          0.625
+        ],
+        "interval": [
+          0.453125,
+          0.6328125
+        ]
+      },
+      "score_bounds": [
+        0.5390625,
+        0.546875
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 29,
+          "N": 32,
+          "U": 0,
+          "W": 3,
+          "verified": 32
+        },
+        "W": {
+          "D": 0,
+          "L": 27,
+          "N": 32,
+          "U": 1,
+          "W": 4,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 56,
+        "N": 64,
+        "U": 1,
+        "W": 7,
+        "verified": 64
+      },
+      "edge": "6k-5k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.0625,
+          0.203125
+        ],
+        "if_all_U_worst": [
+          0.046875,
+          0.1875
+        ],
+        "interval": [
+          0.046875,
+          0.203125
+        ]
+      },
+      "score_bounds": [
+        0.109375,
+        0.125
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4375,
+          0.6875
+        ],
+        "if_all_U_worst": [
+          0.40625,
+          0.65625
+        ],
+        "interval": [
+          0.40625,
+          0.6875
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 26,
+          "N": 64,
+          "U": 2,
+          "W": 36,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 30,
+          "N": 64,
+          "U": 2,
+          "W": 32,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 56,
+        "N": 128,
+        "U": 4,
+        "W": 68,
+        "verified": 128
+      },
+      "edge": "5k-4k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4765625,
+          0.6484375
+        ],
+        "if_all_U_worst": [
+          0.4453125,
+          0.6171875
+        ],
+        "interval": [
+          0.4453125,
+          0.6484375
+        ]
+      },
+      "score_bounds": [
+        0.53125,
+        0.5625
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 10,
+          "N": 32,
+          "U": 1,
+          "W": 21,
+          "verified": 32
+        },
+        "W": {
+          "D": 0,
+          "L": 17,
+          "N": 32,
+          "U": 0,
+          "W": 15,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 27,
+        "N": 64,
+        "U": 1,
+        "W": 36,
+        "verified": 64
+      },
+      "edge": "5k-4k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.46875,
+          0.6875
+        ],
+        "if_all_U_worst": [
+          0.46875,
+          0.65625
+        ],
+        "interval": [
+          0.46875,
+          0.6875
+        ]
+      },
+      "score_bounds": [
+        0.5625,
+        0.578125
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.453125,
+          0.6953125
+        ],
+        "if_all_U_worst": [
+          0.4453125,
+          0.6796875
+        ],
+        "interval": [
+          0.4453125,
+          0.6953125
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 27,
+          "N": 64,
+          "U": 2,
+          "W": 35,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 27,
+          "N": 64,
+          "U": 0,
+          "W": 37,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 54,
+        "N": 128,
+        "U": 2,
+        "W": 72,
+        "verified": 128
+      },
+      "edge": "4k-3k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4921875,
+          0.6640625
+        ],
+        "if_all_U_worst": [
+          0.484375,
+          0.640625
+        ],
+        "interval": [
+          0.484375,
+          0.6640625
+        ]
+      },
+      "score_bounds": [
+        0.5625,
+        0.578125
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 2,
+          "N": 32,
+          "U": 2,
+          "W": 28,
+          "verified": 30
+        },
+        "W": {
+          "D": 0,
+          "L": 4,
+          "N": 32,
+          "U": 1,
+          "W": 27,
+          "verified": 31
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 6,
+        "N": 64,
+        "U": 3,
+        "W": 55,
+        "verified": 61
+      },
+      "edge": "4k-3k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.84375,
+          0.96875
+        ],
+        "if_all_U_worst": [
+          0.765625,
+          0.9375
+        ],
+        "interval": [
+          0.765625,
+          0.96875
+        ]
+      },
+      "score_bounds": [
+        0.859375,
+        0.90625
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.40625,
+          0.65625
+        ],
+        "if_all_U_worst": [
+          0.3671875,
+          0.6328125
+        ],
+        "interval": [
+          0.3671875,
+          0.65625
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 32,
+          "N": 64,
+          "U": 1,
+          "W": 31,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 28,
+          "N": 64,
+          "U": 3,
+          "W": 33,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 60,
+        "N": 128,
+        "U": 4,
+        "W": 64,
+        "verified": 128
+      },
+      "edge": "3k-2k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4453125,
+          0.6171875
+        ],
+        "if_all_U_worst": [
+          0.40625,
+          0.59375
+        ],
+        "interval": [
+          0.40625,
+          0.6171875
+        ]
+      },
+      "score_bounds": [
+        0.5,
+        0.53125
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 19,
+          "N": 32,
+          "U": 3,
+          "W": 10,
+          "verified": 32
+        },
+        "W": {
+          "D": 0,
+          "L": 16,
+          "N": 32,
+          "U": 0,
+          "W": 16,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 35,
+        "N": 64,
+        "U": 3,
+        "W": 26,
+        "verified": 64
+      },
+      "edge": "3k-2k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.328125,
+          0.578125
+        ],
+        "if_all_U_worst": [
+          0.296875,
+          0.515625
+        ],
+        "interval": [
+          0.296875,
+          0.578125
+        ]
+      },
+      "score_bounds": [
+        0.40625,
+        0.453125
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": {
+        "alpha": 0.004545454545454546,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.40625,
+          0.65625
+        ],
+        "if_all_U_worst": [
+          0.375,
+          0.6171875
+        ],
+        "interval": [
+          0.375,
+          0.65625
+        ]
+      },
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 29,
+          "N": 64,
+          "U": 1,
+          "W": 34,
+          "verified": 64
+        },
+        "W": {
+          "D": 0,
+          "L": 31,
+          "N": 64,
+          "U": 4,
+          "W": 29,
+          "verified": 64
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 60,
+        "N": 128,
+        "U": 5,
+        "W": 63,
+        "verified": 128
+      },
+      "edge": "2k-1k",
+      "kind": "adjacent",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4453125,
+          0.6171875
+        ],
+        "if_all_U_worst": [
+          0.40625,
+          0.578125
+        ],
+        "interval": [
+          0.40625,
+          0.6171875
+        ]
+      },
+      "score_bounds": [
+        0.4921875,
+        0.53125
+      ],
+      "verdict": "insufficient_evidence"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 17,
+          "N": 32,
+          "U": 0,
+          "W": 15,
+          "verified": 32
+        },
+        "W": {
+          "D": 0,
+          "L": 8,
+          "N": 32,
+          "U": 1,
+          "W": 23,
+          "verified": 32
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 25,
+        "N": 64,
+        "U": 1,
+        "W": 38,
+        "verified": 64
+      },
+      "edge": "2k-1k",
+      "kind": "adjacent",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.53125,
+          0.703125
+        ],
+        "if_all_U_worst": [
+          0.5,
+          0.6875
+        ],
+        "interval": [
+          0.5,
+          0.703125
+        ]
+      },
+      "score_bounds": [
+        0.59375,
+        0.609375
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 4,
+          "N": 24,
+          "U": 0,
+          "W": 20,
+          "verified": 24
+        },
+        "W": {
+          "D": 0,
+          "L": 6,
+          "N": 24,
+          "U": 0,
+          "W": 18,
+          "verified": 24
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 10,
+        "N": 48,
+        "U": 0,
+        "W": 38,
+        "verified": 48
+      },
+      "edge": "12k-9k",
+      "kind": "wider",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.6666666666666667,
+          0.8958333333333334
+        ],
+        "if_all_U_worst": [
+          0.6666666666666667,
+          0.8958333333333334
+        ],
+        "interval": [
+          0.6666666666666667,
+          0.8958333333333334
+        ]
+      },
+      "score_bounds": [
+        0.7916666666666667,
+        0.7916666666666667
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 6,
+          "N": 16,
+          "U": 0,
+          "W": 10,
+          "verified": 16
+        },
+        "W": {
+          "D": 0,
+          "L": 3,
+          "N": 16,
+          "U": 0,
+          "W": 13,
+          "verified": 16
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 9,
+        "N": 32,
+        "U": 0,
+        "W": 23,
+        "verified": 32
+      },
+      "edge": "12k-9k",
+      "kind": "wider",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.5625,
+          0.84375
+        ],
+        "if_all_U_worst": [
+          0.5625,
+          0.84375
+        ],
+        "interval": [
+          0.5625,
+          0.84375
+        ]
+      },
+      "score_bounds": [
+        0.71875,
+        0.71875
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 2,
+          "N": 24,
+          "U": 1,
+          "W": 21,
+          "verified": 24
+        },
+        "W": {
+          "D": 0,
+          "L": 2,
+          "N": 24,
+          "U": 0,
+          "W": 22,
+          "verified": 24
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 4,
+        "N": 48,
+        "U": 1,
+        "W": 43,
+        "verified": 48
+      },
+      "edge": "12k-1k",
+      "kind": "wider",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.8333333333333333,
+          0.9791666666666667
+        ],
+        "if_all_U_worst": [
+          0.8125,
+          0.9791666666666667
+        ],
+        "interval": [
+          0.8125,
+          0.9791666666666667
+        ]
+      },
+      "score_bounds": [
+        0.8958333333333333,
+        0.9166666666666667
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 0,
+          "N": 16,
+          "U": 2,
+          "W": 14,
+          "verified": 16
+        },
+        "W": {
+          "D": 0,
+          "L": 1,
+          "N": 16,
+          "U": 0,
+          "W": 15,
+          "verified": 16
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 1,
+        "N": 32,
+        "U": 2,
+        "W": 29,
+        "verified": 32
+      },
+      "edge": "12k-1k",
+      "kind": "wider",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.90625,
+          1
+        ],
+        "if_all_U_worst": [
+          0.8125,
+          1
+        ],
+        "interval": [
+          0.8125,
+          1
+        ]
+      },
+      "score_bounds": [
+        0.90625,
+        0.96875
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 7,
+          "N": 24,
+          "U": 0,
+          "W": 17,
+          "verified": 24
+        },
+        "W": {
+          "D": 0,
+          "L": 7,
+          "N": 24,
+          "U": 0,
+          "W": 17,
+          "verified": 24
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 14,
+        "N": 48,
+        "U": 0,
+        "W": 34,
+        "verified": 48
+      },
+      "edge": "9k-6k",
+      "kind": "wider",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.5833333333333333,
+          0.8333333333333333
+        ],
+        "if_all_U_worst": [
+          0.5833333333333333,
+          0.8333333333333333
+        ],
+        "interval": [
+          0.5833333333333333,
+          0.8333333333333333
+        ]
+      },
+      "score_bounds": [
+        0.7083333333333334,
+        0.7083333333333334
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 1,
+          "N": 16,
+          "U": 1,
+          "W": 14,
+          "verified": 16
+        },
+        "W": {
+          "D": 0,
+          "L": 2,
+          "N": 16,
+          "U": 3,
+          "W": 11,
+          "verified": 16
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 3,
+        "N": 32,
+        "U": 4,
+        "W": 25,
+        "verified": 32
+      },
+      "edge": "9k-6k",
+      "kind": "wider",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.8125,
+          1
+        ],
+        "if_all_U_worst": [
+          0.625,
+          0.90625
+        ],
+        "interval": [
+          0.625,
+          1
+        ]
+      },
+      "score_bounds": [
+        0.78125,
+        0.90625
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 8,
+          "N": 24,
+          "U": 1,
+          "W": 15,
+          "verified": 23
+        },
+        "W": {
+          "D": 0,
+          "L": 12,
+          "N": 24,
+          "U": 1,
+          "W": 11,
+          "verified": 24
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 20,
+        "N": 48,
+        "U": 2,
+        "W": 26,
+        "verified": 47
+      },
+      "edge": "6k-3k",
+      "kind": "wider",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.4583333333333333,
+          0.7083333333333333
+        ],
+        "if_all_U_worst": [
+          0.41666666666666663,
+          0.6666666666666667
+        ],
+        "interval": [
+          0.41666666666666663,
+          0.7083333333333333
+        ]
+      },
+      "score_bounds": [
+        0.5416666666666667,
+        0.5833333333333334
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 3,
+          "N": 16,
+          "U": 0,
+          "W": 13,
+          "verified": 16
+        },
+        "W": {
+          "D": 0,
+          "L": 6,
+          "N": 16,
+          "U": 1,
+          "W": 9,
+          "verified": 15
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 9,
+        "N": 32,
+        "U": 1,
+        "W": 22,
+        "verified": 31
+      },
+      "edge": "6k-3k",
+      "kind": "wider",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.53125,
+          0.875
+        ],
+        "if_all_U_worst": [
+          0.5,
+          0.84375
+        ],
+        "interval": [
+          0.5,
+          0.875
+        ]
+      },
+      "score_bounds": [
+        0.6875,
+        0.71875
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 11,
+          "N": 24,
+          "U": 1,
+          "W": 12,
+          "verified": 24
+        },
+        "W": {
+          "D": 0,
+          "L": 13,
+          "N": 24,
+          "U": 1,
+          "W": 10,
+          "verified": 24
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 24,
+        "N": 48,
+        "U": 2,
+        "W": 22,
+        "verified": 48
+      },
+      "edge": "3k-1k",
+      "kind": "wider",
+      "panel": "rank_only",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.3541666666666667,
+          0.6458333333333333
+        ],
+        "if_all_U_worst": [
+          0.3125,
+          0.6041666666666666
+        ],
+        "interval": [
+          0.3125,
+          0.6458333333333333
+        ]
+      },
+      "score_bounds": [
+        0.45833333333333337,
+        0.5
+      ],
+      "verdict": "descriptive"
+    },
+    {
+      "adjusted": null,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 6,
+          "N": 16,
+          "U": 1,
+          "W": 9,
+          "verified": 16
+        },
+        "W": {
+          "D": 0,
+          "L": 9,
+          "N": 16,
+          "U": 0,
+          "W": 7,
+          "verified": 16
+        }
+      },
+      "counts": {
+        "D": 0,
+        "L": 15,
+        "N": 32,
+        "U": 1,
+        "W": 16,
+        "verified": 32
+      },
+      "edge": "3k-1k",
+      "kind": "wider",
+      "panel": "rank_and_search",
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.375,
+          0.6875
+        ],
+        "if_all_U_worst": [
+          0.34375,
+          0.65625
+        ],
+        "interval": [
+          0.34375,
+          0.6875
+        ]
+      },
+      "score_bounds": [
+        0.5,
+        0.53125
+      ],
+      "verdict": "descriptive"
+    }
+  ],
+  "delivery_costs": {
+    "as_of_utc": "2026-12-06T15:12:24.911938+00:00",
+    "auxiliary_cpu_seconds": 6508.102155,
+    "cpu_seconds": 170351.235309,
+    "elapsed_seconds": 47544.911938,
+    "gpu_reserved_seconds": 42941.03862780496,
+    "production_cpu_seconds": 163843.133154,
+    "scope": "Systemd cgroup CPU for all production invocations and listed measured auxiliary operations. GPU allocation is wall time of an invocation reserving the RTX 3090. Elapsed time starts at the original allowance boundary. Routine host inspection, editing and remote review are outside the local CPU counters. Receipts include failed operations.",
+    "within_window": true
+  },
+  "finalization": "Open the standalone review page locally. All study measurements and checkpoints are local. The interactive page uses the prepublication snapshot. The versioned report also reconciles the subsequent publication, browser and numerical checks with the delivery snapshot. The original freeze supplies the approved time window, seeds, participant rules and scorer pins.",
+  "freeze": {
+    "bytes": 6978,
+    "path": "runs/e4-cross-rank-selfplay-2026-12-06/freeze.json",
+    "sha256": "9ea062a18f022183dd818d14d4c4f99423886b3e93185af40edb093df390e7f7"
+  },
+  "frozen_inputs": {
+    "bytes": 9475,
+    "path": "manifests/e4_cross_rank_selfplay_inputs_v1.json",
+    "sha256": "80d16abee80921bfc0b9d2bbcb6e1bfc2494facba4ce488fa4d0a582be8963f2"
+  },
+  "operation_sources": [
+    {
+      "bytes": 9897,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/0bc2e625023b42130913c7a5722e7b6f26d5a6cabd52cb6973403957a691d620/check_frozen_pairs.py",
+      "sha256": "0bc2e625023b42130913c7a5722e7b6f26d5a6cabd52cb6973403957a691d620"
+    },
+    {
+      "bytes": 6393,
+      "current_at_capture": false,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/16571f3c7cab2b90958ca035e7fce4b2ab3a1b38f6915dad4cbc2635316c7fd6/release.py",
+      "sha256": "16571f3c7cab2b90958ca035e7fce4b2ab3a1b38f6915dad4cbc2635316c7fd6"
+    },
+    {
+      "bytes": 9714,
+      "current_at_capture": false,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/1d45a26209cc6ef29548fffdcb1cc244ee0b0651b429902feaac6f06b27e7232/verify_page.py",
+      "sha256": "1d45a26209cc6ef29548fffdcb1cc244ee0b0651b429902feaac6f06b27e7232"
+    },
+    {
+      "bytes": 6315,
+      "current_at_capture": false,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/2046ff9302251905bc2bd996a2f6028a8366f0e8e5c4c976ddc1b3f3d8f3c9d3/release.py",
+      "sha256": "2046ff9302251905bc2bd996a2f6028a8366f0e8e5c4c976ddc1b3f3d8f3c9d3"
+    },
+    {
+      "bytes": 3959,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/2ca89dbe0571f1ef22f215284ca64a5b0091de5701833141c6c791a174f4c590/check_exports.py",
+      "sha256": "2ca89dbe0571f1ef22f215284ca64a5b0091de5701833141c6c791a174f4c590"
+    },
+    {
+      "bytes": 7019,
+      "current_at_capture": false,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/31106d1217db9a08967027f2c4d4dd219243692e45dcf6274e52324c7b683feb/verify_page.py",
+      "sha256": "31106d1217db9a08967027f2c4d4dd219243692e45dcf6274e52324c7b683feb"
+    },
+    {
+      "bytes": 2359,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/343bc54a1031961f41276f4f265bd07ccce62296b5f1be1ebf84730784c1faa4/finalize.py",
+      "sha256": "343bc54a1031961f41276f4f265bd07ccce62296b5f1be1ebf84730784c1faa4"
+    },
+    {
+      "bytes": 1447,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/775a468548093803386da2d8f5af0d199d9049f58d55a8dbe383e364519c26f3/dry_browser.py",
+      "sha256": "775a468548093803386da2d8f5af0d199d9049f58d55a8dbe383e364519c26f3"
+    },
+    {
+      "bytes": 11314,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/92afd4b388e07121557d94104ff79a08d86da35b332baf6f318aef10bb9962ed/release.py",
+      "sha256": "92afd4b388e07121557d94104ff79a08d86da35b332baf6f318aef10bb9962ed"
+    },
+    {
+      "bytes": 3686,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/a3623c26915684d81bae4c7dcab30430182e6360820c1d9186c8fad70b883832/archived_gpu.py",
+      "sha256": "a3623c26915684d81bae4c7dcab30430182e6360820c1d9186c8fad70b883832"
+    },
+    {
+      "bytes": 10452,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/a923f46ae903a01b9d0a291a8b3d6b9eca675a91f376d666f7d0bc839125af2d/verify_page.py",
+      "sha256": "a923f46ae903a01b9d0a291a8b3d6b9eca675a91f376d666f7d0bc839125af2d"
+    },
+    {
+      "bytes": 2409,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/c8b18613606a94806e8b88600c55152a02538e2e3b2176b6b7e7d030b47ad198/final_native_suite.py",
+      "sha256": "c8b18613606a94806e8b88600c55152a02538e2e3b2176b6b7e7d030b47ad198"
+    },
+    {
+      "bytes": 3243,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/dfd0b4645b948759fa0ea3ec05f2c356cb2afbea6ecf5e0cdeebcf66764bf725/live_health.py",
+      "sha256": "dfd0b4645b948759fa0ea3ec05f2c356cb2afbea6ecf5e0cdeebcf66764bf725"
+    },
+    {
+      "bytes": 2581,
+      "current_at_capture": true,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operation-sources/f2efabf972e30b7b6d21504a886c15d37aff6e9c09cb78b04b7b26cf4ce88dd9/archived_ending.py",
+      "sha256": "f2efabf972e30b7b6d21504a886c15d37aff6e9c09cb78b04b7b26cf4ce88dd9"
+    }
+  ],
+  "original_evidence": "Each completed block records the hashes of its game receipts. A verified game has hashes for the journal, native proof, SGF and move decisions. A faulty game retains its available files and counts as unresolved.",
+  "panel_totals": {
+    "rank_and_search": {
+      "D": 0,
+      "L": 321,
+      "N": 864,
+      "U": 31,
+      "W": 512,
+      "verified": 857
+    },
+    "rank_only": {
+      "D": 0,
+      "L": 688,
+      "N": 1648,
+      "U": 29,
+      "W": 931,
+      "verified": 1647
+    }
+  },
+  "primary_decisions": {
+    "insufficient_evidence": [
+      "12k-11k",
+      "11k-10k",
+      "10k-9k",
+      "9k-8k",
+      "8k-7k",
+      "7k-6k",
+      "6k-5k",
+      "5k-4k",
+      "4k-3k",
+      "3k-2k",
+      "2k-1k"
+    ],
+    "supported_reversal": [],
+    "supported_step": []
+  },
+  "production_source": "13092e2ff85c40e75899740574601f784a68cf44",
+  "production_tree": "63e1f5f05fd38e1235461c1e6addac347de3f12b",
+  "publication": [
+    {
+      "bytes": 21112,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/publication/chart-v1.html",
+      "sha256": "dd2fc4d689ea0527fd8064d5e6b93fd78813beb4a66a7cda724f5145281001fd"
+    },
+    {
+      "bytes": 3745,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/publication/contrasts-v1.csv",
+      "sha256": "a31ea057b8a3e8e7124891afea71e7810fe1176168161a103aa17834a2dea0ae"
+    },
+    {
+      "bytes": 465161,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/publication/games-v1.csv",
+      "sha256": "086150decb803191b44053ceb73b7174f6c20d665b2508883afddfe16235e708"
+    },
+    {
+      "bytes": 11875,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/publication/matchups-v1.csv",
+      "sha256": "9896d31855df35b947532716961cd982013d41f254e56b75d1fb6dd133dfa822"
+    },
+    {
+      "bytes": 11862,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/publication/report-v1.md",
+      "sha256": "c07c11d088f9fbd607e218526c475c0f98378bfc8b038a18da4faaef4bbba9f8"
+    },
+    {
+      "bytes": 2386173,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/publication/review-v1.html",
+      "sha256": "8e49ddfb06bbad3c1f16ca0194c1d66438f872e9ce65013b74c9ba8dd0f6598d"
+    },
+    {
+      "bytes": 1237971,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/publication/summary-v1.json",
+      "sha256": "a4134bc61707d482eda781788c40984839713d4da1043cf2b072937b80f2b08a"
+    }
+  ],
+  "reconciliation_errors": [],
+  "replay": "From the author checkout with the pinned assets, use finish_cross_rank_selfplay.py verify with the original run, a new output and the freeze SHA256. The offline publisher accepts the SHA256 of the official verified file and the original publication accounting snapshot, plus a new directory. Reconciliation verifies saved choices, both colors' passes, native full-game replay and the score. It runs without neural inference.",
+  "report": {
+    "bytes": 15489,
+    "path": "reports/e4_cross_rank_selfplay_2026-12-06.md",
+    "sha256": "af16e9881c573759399fb89697eef1e54c5edce8d28611f0d2ce685bf6a9c904"
+  },
+  "resource_snapshots": {
+    "delivery": {
+      "bytes": 17039,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/accounting/delivery-v1.json",
+      "sha256": "64d18ac311ad194718ad197c253af4988675d693d1cb8f109f9c0e9c027385b4"
+    },
+    "publication": {
+      "bytes": 15327,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/accounting/final-v1.json",
+      "sha256": "22e779bcdac87aff85f74c2dc1565146d4db8e486e9b1517f0624fee3a25428c"
+    }
+  },
+  "retained_service_and_operations": [
+    {
+      "bytes": 287,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/origin.json",
+      "sha256": "5ce371f50580a92ec7f3e77202763cad249fac43de5d73412f2915505d5aca90"
+    },
+    {
+      "bytes": 2427,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/invocations/e2c82839e0064fd398aaf96b630a8254.json",
+      "sha256": "4a78ca2795da65313dee08d88ba455a2e0dbfd4f2da1a836806336d59b6efacc"
+    },
+    {
+      "bytes": 2281,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/launch-requests/request-001.json",
+      "sha256": "ba58eaa4e419adc9decd2d86907754e0c20d47dced9877c59637a2dbdd47fc90"
+    },
+    {
+      "bytes": 4754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/001-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "6139b8eceeb80ead614d880ff68221e3e58f382252f3031826e3ba7b4e990d52"
+    },
+    {
+      "bytes": 4754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/002-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "7c95d9f1987120065ced76d803af97869fb1888d412dfb9dc669f9aa206a8750"
+    },
+    {
+      "bytes": 4754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/003-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "8b5cfe1e85153c8415b363df9bd4b6c7a6a2ed0fee14910d71c6a569fd137d68"
+    },
+    {
+      "bytes": 4754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/004-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "ac2189a0c219e7a768a59de66b18213e94237f861a285186ffb4025db1974867"
+    },
+    {
+      "bytes": 4754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/005-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "224c65f83912687f578af3eb5ce5244de378b6e305e63324e9a953d3d3559af5"
+    },
+    {
+      "bytes": 4754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/006-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "ef8a27091d963b8e0e915b0949a5f2f5b513f4dce1e52a9f4372c14862e43a5e"
+    },
+    {
+      "bytes": 4754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/007-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "64681d3926d1aba04aa3a89b2892655b8d8596bdc77d2df37ac77a8037689e9f"
+    },
+    {
+      "bytes": 4754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/008-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "b2234e2473d7dd1b73f7982cbf7661c19c7a1af5c6a8aa9a0b40fe4946226d18"
+    },
+    {
+      "bytes": 4680,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/009-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "90872b20f63e6ba82822dcb81da98e3f8a7731a3b9c7203e9191a5b6ee12207c"
+    },
+    {
+      "bytes": 4687,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/010-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "cc26bb6264531f958d36db275c1fcd0e63025c9f441ce11ef4bb9953e5d36cff"
+    },
+    {
+      "bytes": 4687,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/011-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "f938078e10936df005bcbee36d7459c895fd6c4388c3ad9a23d15cb187c7b5d2"
+    },
+    {
+      "bytes": 4733,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/012-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "a8b009403e7286435848e316d477ef97b7b012ef763ba2b48ddf3659c0c03303"
+    },
+    {
+      "bytes": 4759,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/013-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "cfedaba2698461d1baa69f1874500ccedb10c71425761fd895103905fd447eed"
+    },
+    {
+      "bytes": 4759,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/014-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "8c88f55d7ba9c372a37e8b292939f2aee10bc9a735239a7faff01b840855264c"
+    },
+    {
+      "bytes": 4413,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/015-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "165744816aa977714eef12a7a5e856ae46afab90b532d7698c1d55d55b030d7b"
+    },
+    {
+      "bytes": 4371,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/016-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "48fa086fef669fa47ee4f5e23d31a75e65cc205a667b6f8470edc933d1bb48ac"
+    },
+    {
+      "bytes": 4379,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/017-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "15588ab13b700b755cc34876acb5059a44d86d41eda2d6e68f627b9a1ba814be"
+    },
+    {
+      "bytes": 4372,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/018-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "52bcf0c476a3dbb0da23b1f12745588af5488e70e32f6f9fdfebda602396eb58"
+    },
+    {
+      "bytes": 4373,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/019-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "f92015e07c96dd089eb9988b7dd1efb2f8002d9c581ae71a1ff29b90c85e6662"
+    },
+    {
+      "bytes": 2814,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/020-e2c82839e0064fd398aaf96b630a8254/plan.json",
+      "sha256": "7b42f472e6d3099f7f308437eea4a9b4c02e9bf340428752aa733da8f1604ec0"
+    },
+    {
+      "bytes": 25605,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/001-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "4f7f8be1b167aeb6e362e30cf47dd3acadf0137af056711f4f28d5498aa1e08a"
+    },
+    {
+      "bytes": 25610,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/002-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "d7927f5d1307990557d9a37aed42f2f2436d2c280eac653373ec9a3389f22e27"
+    },
+    {
+      "bytes": 25606,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/003-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "111ae8b089b04e905211651f08c19523cb15672a15e0f8110c2439fddb389326"
+    },
+    {
+      "bytes": 25606,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/004-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "331c684e9ae165044ce8c728edfea0e4367c1f8b7750053e8356988011981fbf"
+    },
+    {
+      "bytes": 25610,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/005-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "101dee2ca4d5d6eb86ead813022f2364e2321d363b1e9bd303a08044913c0791"
+    },
+    {
+      "bytes": 25613,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/006-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "6dab7bd5e5f07252ac8e15c01835a722b518d8b326515708464a55135ca1ebe7"
+    },
+    {
+      "bytes": 25611,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/007-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "582ce03a427b9fa849a4b147a85c406a9bc88616f045733a6e1973e4a9409192"
+    },
+    {
+      "bytes": 25611,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/008-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "6b5f0b98358927f814b62f5d72003b1d41c7ac3bcc595e4927eeee4e5e5948ff"
+    },
+    {
+      "bytes": 25458,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/009-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "5e28c25e692eeada8d834cfb63de7a8080cab63f9f9ef37ad4eebc5c4b6f3a60"
+    },
+    {
+      "bytes": 25481,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/010-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "d4e8e3e0c3985813e1b4fd8b87887bbeca05858d74925c6bc37b76dec6068f7c"
+    },
+    {
+      "bytes": 25475,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/011-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "0df0229bdc90ca65bf6f4bfa1801a4088fdb09cc3143e14820dd8c4f82dec5a7"
+    },
+    {
+      "bytes": 25563,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/012-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "728e1363bf8765f285ca3c6e1eb291069efab222595d5d248e0c00c766fde90b"
+    },
+    {
+      "bytes": 25620,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/013-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "5b5719873d990ea21642b1ba64212aa32f8462d65d63bce9fcd632648417d60a"
+    },
+    {
+      "bytes": 25615,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/014-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "d2abae4234bcc47404709e95bb825d7ff89bec9fc3dbe21f2e0fdb494a49e78d"
+    },
+    {
+      "bytes": 24919,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/015-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "1c15900932e4ee95579ae1c3d5064c2638b7ac94073051e5e0dc1cdb0e6cd415"
+    },
+    {
+      "bytes": 24839,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/016-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "f63211ee2ec25a7fe19748c9bbf483b46474fb897afd08b9ec07d7380594eec0"
+    },
+    {
+      "bytes": 24855,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/017-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "c1e571293677883c1070fd62155c29833892c86b658de216d9f0a5ca13d10d1f"
+    },
+    {
+      "bytes": 24842,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/018-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "c14d33884a8c7edaaf938f33412759ea9925166dcefe83817946708015ff424b"
+    },
+    {
+      "bytes": 24839,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/019-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "da8375f042077fec74712173b6b62dcf7be26c4f04fc6bea535c9e3ee4dde85e"
+    },
+    {
+      "bytes": 15971,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/blocks/020-e2c82839e0064fd398aaf96b630a8254/done.json",
+      "sha256": "6e3455566369a81923bd94129ad3b9578f5b3b43ad7ea3fd9dd70d714eace019"
+    },
+    {
+      "bytes": 351,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/production-stop.json",
+      "sha256": "35a624fac799a4eebb83599e4db466a594b9a0be4fedbf6f18c7bbf756f1d50d"
+    },
+    {
+      "bytes": 1076,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/cost-checkpoint.json",
+      "sha256": "973032882cef198866d6aa52341fcd65166e55ae9e8cbc07d7fb4e9ae2eca719"
+    },
+    {
+      "bytes": 1599,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/accounting/service-e2c82839e0064fd398aaf96b630a8254.json",
+      "sha256": "91f5364b073aaa5dfda651104d8c1b87c7bafce27a9216d9d9ceeb38a030f053"
+    },
+    {
+      "bytes": 3869,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/accounting-readiness-1235-v1/receipt.json",
+      "sha256": "582906a95a0ef1698e7bd42382952f96e405d52e501b39f86547dc994a29d118"
+    },
+    {
+      "bytes": 754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-ending-v1/receipt.json",
+      "sha256": "6b4482db6ef3e2b3630cdb23a1812271ebe5f838ed6a9001ab56a6933e2614d3"
+    },
+    {
+      "bytes": 754,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-ending-v2/receipt.json",
+      "sha256": "7a10c38e8048896d951f35906ad414da6feea976d56bd4065d4fe7c8c1f597ad"
+    },
+    {
+      "bytes": 745,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v1/receipt.json",
+      "sha256": "48dfc5b8c21b2bf3c2b46bc7f1d59fc3700d08307712deab15b55b294a7bdc5c"
+    },
+    {
+      "bytes": 745,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v2/receipt.json",
+      "sha256": "bb29e78249940b1b7ea6238015d97e4314cc6329097530f3307541b094767ff7"
+    },
+    {
+      "bytes": 745,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v3/receipt.json",
+      "sha256": "f0e65c2fe0b1912303c5eb02c2bb8820961b70eaafb1b996a7b02b4bee772179"
+    },
+    {
+      "bytes": 1979,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-bounds-diagnosis-v1/receipt.json",
+      "sha256": "111775d3d9dff5354cbd79c94b6a3fa7d81574a9b60691359568bf6e4a2452d6"
+    },
+    {
+      "bytes": 649,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-fixture-v1/receipt.json",
+      "sha256": "25d805edb510cc3b576a04fefa0925e34ea1d37c204e26992bdda5e50bd8bf28"
+    },
+    {
+      "bytes": 685,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-label-red-v1/receipt.json",
+      "sha256": "bb8a46dd23437ab019f8d998cde99a414050d2972e954451a9af7c9c48ec0a65"
+    },
+    {
+      "bytes": 688,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-source-green-v1/receipt.json",
+      "sha256": "63c73c3fe73a605db2010c1dfd1bd217989dbd8b0d01a2bccad81c1ed2e5a031"
+    },
+    {
+      "bytes": 686,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-source-red-v1/receipt.json",
+      "sha256": "d82f6006b675a5bc57c0fd4107436adbbcc8e0043a7b62ca29ac50682d83649a"
+    },
+    {
+      "bytes": 820,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-v1/receipt.json",
+      "sha256": "8454cc30c226bf88f9aadb9075a52386138cee3482848911a3fb00a841ac1e06"
+    },
+    {
+      "bytes": 747,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-v2/receipt.json",
+      "sha256": "6b373fe00425d4bb6506efaaf5a972cc2f67d85fe4beaec34ebf1a57bf60bb1b"
+    },
+    {
+      "bytes": 797,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/compare-published-pairs-v1/receipt.json",
+      "sha256": "e1b7fe823970446e38bea879ca617e96b9f47a39acf14bada0683f70951d85be"
+    },
+    {
+      "bytes": 706,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/controller-tests-v1/receipt.json",
+      "sha256": "16cb0ce3ac068e6c1898191963f07901430ae146896e105890151fca6da06aae"
+    },
+    {
+      "bytes": 975,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/early-verify-v1/receipt.json",
+      "sha256": "7a2f1b9f749bab84fadda00698b2cb65ec05e4fa5c0035deeb72f2b0cbc9b3d2"
+    },
+    {
+      "bytes": 4410,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-frozen-inputs-v1/receipt.json",
+      "sha256": "0018363095ee6e0877d39672d2361b3061970d39a2dc848a39d504f91f5d1aa2"
+    },
+    {
+      "bytes": 702,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-native-suite-v1/receipt.json",
+      "sha256": "e56d69575188beee3766eec6851a660391c7ff150a44416f5051749b96c48379"
+    },
+    {
+      "bytes": 701,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-native-suite-v2/receipt.json",
+      "sha256": "90ea03b98410bd6ab5965dc0253946d6be0468696740f8963e60e6349b2a6715"
+    },
+    {
+      "bytes": 713,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-report-tests-v1/receipt.json",
+      "sha256": "2a4aa0ea33743ea27c5779c74a7ea3f5b54b15ab246de38eddb704f1d7126447"
+    },
+    {
+      "bytes": 629,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-workspace-v1/receipt.json",
+      "sha256": "3d35cfcd071694818cb5fb7633fd3b51f5420fc7483569a500648db9224a9e27"
+    },
+    {
+      "bytes": 629,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-workspace-v2/receipt.json",
+      "sha256": "025563d589f332ed2f7c3af3477e7149d519f22053932011963e1510b0f1a3d4"
+    },
+    {
+      "bytes": 929,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/first-block-native-v1/receipt.json",
+      "sha256": "2cc9c775ba6826088a3a60560f272bfb92030a9a8cb5f00fd1ce6bc219558ddd"
+    },
+    {
+      "bytes": 691,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v1/receipt.json",
+      "sha256": "15ae4622e7ad284a08383de4c80f894852735bb72c899757d3b597428a960fee"
+    },
+    {
+      "bytes": 692,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v2/receipt.json",
+      "sha256": "a43f4b61918a0e73e1a84cf3080c3c46810c241ce53aa8021cae158a91c78ccc"
+    },
+    {
+      "bytes": 692,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v3/receipt.json",
+      "sha256": "6bc6c39caeaa03feaa41779e789dc151e3889b84c446f0b853464ede769d989a"
+    },
+    {
+      "bytes": 1027,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/freeze-v1/receipt.json",
+      "sha256": "d6d827e3e12b11a4ca0ca34662a2fe924215d39c65114b0a376aec740815c281"
+    },
+    {
+      "bytes": 4478,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/gate-cost-check-v1/receipt.json",
+      "sha256": "68c57cdb0a0c8f1d35e457d9faffd2c12d35a2e0d9474e53b0002803c7ab21ff"
+    },
+    {
+      "bytes": 1022,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/history-fixture-stable-v1/receipt.json",
+      "sha256": "f7bbbae45dd5761c39eef5e8342e8ccf834f75a622fc16511cd8beff77c4a2af"
+    },
+    {
+      "bytes": 594,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/host-v1/receipt.json",
+      "sha256": "76238c8833a6787c72303713960692db491c40197837bdfc0216ece1d29a7dc2"
+    },
+    {
+      "bytes": 802,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/independent-signed-pairs-v1/receipt.json",
+      "sha256": "f49344221ce23b098d8280fb6ac693f60692a8781080a03aeb7c434269022682"
+    },
+    {
+      "bytes": 834,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/input-release-v1/receipt.json",
+      "sha256": "ad43ab43e2e55453646a9cbb3214383d8de7031f92a3f7bf9313180c16adb2e4"
+    },
+    {
+      "bytes": 835,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-0520-v1/receipt.json",
+      "sha256": "1a8de3093155eb7a99d0e6e078ace852ceba6a20512be152b40610fda095033d"
+    },
+    {
+      "bytes": 835,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-0750-v1/receipt.json",
+      "sha256": "82f8c6909756e5f0e89ba7039b85d80e4c43a285f719493a51cf84e8e4eca0ad"
+    },
+    {
+      "bytes": 835,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1020-v1/receipt.json",
+      "sha256": "d84c7d58732d539df20e476c8256dbc3c1cb05354be39b9087a30d5d6b5f8f96"
+    },
+    {
+      "bytes": 835,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1235-v1/receipt.json",
+      "sha256": "cb89fc254c558ba34efdceb009ecbda6582cee669cac78f6abbed0bcbdc3c0d7"
+    },
+    {
+      "bytes": 835,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1425-v1/receipt.json",
+      "sha256": "2439fc346fef69e10c10a7cf1e383b27ff6e2a2e84e990f82f4553b9db1db565"
+    },
+    {
+      "bytes": 892,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-v1/receipt.json",
+      "sha256": "971fdde0d909ebe7d7c97f1b833d04a4772ee82995c656932f50df0a69aac7fb"
+    },
+    {
+      "bytes": 3766,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/matched-openings-1020-v1/receipt.json",
+      "sha256": "519f128815d8b2775922066e2a3e38d517eabe0f6abafa91e4092dd1ef70ce58"
+    },
+    {
+      "bytes": 658,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/native-suite-v1/receipt.json",
+      "sha256": "cd80513df7e4e453ca5bf6953d8776168c88563e7a665810fac77b59710119f3"
+    },
+    {
+      "bytes": 888,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/native-suite-v2/receipt.json",
+      "sha256": "a1ace12aa869be46099644337f56b53cd7c4644343ebe02623544f979cf2d1bc"
+    },
+    {
+      "bytes": 709,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/operation-sources-v1/receipt.json",
+      "sha256": "0623354186eb9a7b5e25da5092ee3b358d99b9b1a5a0ecfb4a1abc3f87b25ebf"
+    },
+    {
+      "bytes": 710,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/operation-sources-v2/receipt.json",
+      "sha256": "ccb3ba40f4c90d3bd43bf32729beaa12e69fff542ee45f9f1ab1a3cbfa8cbd30"
+    },
+    {
+      "bytes": 1197,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/publish-v1/receipt.json",
+      "sha256": "3350569076cc0c86c5b9290976551b2889d075d159e24e7f6d8b568085e01904"
+    },
+    {
+      "bytes": 980,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/readiness-red-v1/receipt.json",
+      "sha256": "1e41cfc6d4e5c421aacfd9689c155208012727a98c307f3bda1d9747b47fc103"
+    },
+    {
+      "bytes": 746,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/report-source-tests-v1/receipt.json",
+      "sha256": "ad5090e645a5916370c39129ee7d3e48bf5c6544e840432fcb3e7d085f13e4e8"
+    },
+    {
+      "bytes": 3983,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-0520-v1/receipt.json",
+      "sha256": "0b9b2c1b46831ed3bf33d330af92a00b4504d0643e9d633d31f1dea32e470de3"
+    },
+    {
+      "bytes": 3983,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-0750-v1/receipt.json",
+      "sha256": "93f9cabcd396d920814031c4517c4735cb500024692ff2aec9f96d2ca8304f58"
+    },
+    {
+      "bytes": 3983,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-1020-v1/receipt.json",
+      "sha256": "9999082b6e1a6a9a658dfaacfe25d989b9c07c6b5d3a24dedf84acab1986711c"
+    },
+    {
+      "bytes": 3983,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-1235-v1/receipt.json",
+      "sha256": "17b5fb2fb8d426b073b59de9036d4c7325e7331cb143b93c11f6c7342aba98cf"
+    },
+    {
+      "bytes": 815,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/validated-exports-v1/receipt.json",
+      "sha256": "ffc7bcf9d75b295ced7b1cacb758fc0632daead0a96c3c467f9b44ca01a3058c"
+    },
+    {
+      "bytes": 947,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/verify-originals-v1/receipt.json",
+      "sha256": "099261d249d35fa4d762f7d3d4cd63c3d87bd9372c6b6a501618a466bdc5dbb2"
+    },
+    {
+      "bytes": 3101,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/worker-provenance-0750-v1/receipt.json",
+      "sha256": "fb452c21bae2bcde0d58d2d8e2a142fc664266014ba6285bb0368b1678b88fde"
+    },
+    {
+      "bytes": 624,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/workspace-v1/receipt.json",
+      "sha256": "6551d639b23231f2119d6bed9ee26c810134229900771fa6780a2d506b5e0591"
+    },
+    {
+      "bytes": 624,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/workspace-v2/receipt.json",
+      "sha256": "e065c6cb656169d7a86f749634b696adb366fafe14b780598fbfe469a42de8a3"
+    },
+    {
+      "bytes": 649,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/accounting-readiness-1235-v1/stdout.log",
+      "sha256": "0f395ad3bdc1189a23e8ff4965de37a174c63fdd5dc3ad644e4a81d6fbacae8a"
+    },
+    {
+      "bytes": 65,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-ending-v1/stdout.log",
+      "sha256": "36c4dc67dd9d034d1e40831bedc67475af62886f808938ec501552201016f296"
+    },
+    {
+      "bytes": 65,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-ending-v2/stdout.log",
+      "sha256": "5bc3c3a857ea728d1f49c78db2a85cb59e8c3e7a94e82babb419dea053d3c57c"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 65,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v2/stdout.log",
+      "sha256": "e31b966b2289aa43a9b6c16b5e8c3cb843e81041ff88aa5dbee546d5f32263b4"
+    },
+    {
+      "bytes": 65,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v3/stdout.log",
+      "sha256": "9c39a055cc89601d6d695ee42e461b08bf7781b7f1e6d9ddcc45ced6a2282cec"
+    },
+    {
+      "bytes": 372,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-bounds-diagnosis-v1/stdout.log",
+      "sha256": "b503a8d946c541d9075656eba01f6657a49b05a351aa83fc0aaccc37dbccc3dc"
+    },
+    {
+      "bytes": 1122,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-fixture-v1/stdout.log",
+      "sha256": "f48096037760222d046b7e74f7ec0ffab6e1027bb4ddfb1d05b9ba0800606846"
+    },
+    {
+      "bytes": 1232,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-label-red-v1/stdout.log",
+      "sha256": "e3abc6a234c698209ba4fdff3736fa3b7db8448a9421c5ee51db190173fd8e40"
+    },
+    {
+      "bytes": 1816,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-source-green-v1/stdout.log",
+      "sha256": "b2bf50f210cc901338d12659a41ef9e99c3391cdaaa24ad1ee1ec4c21089919f"
+    },
+    {
+      "bytes": 1250,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-source-red-v1/stdout.log",
+      "sha256": "bb89d18aa3b30419ed20605f6a4fabc099f1845f168251819f4d769dd76e1e9f"
+    },
+    {
+      "bytes": 1204,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-v1/stdout.log",
+      "sha256": "71b92f1c2c908c799edc03dfe61662579e8d08e89969553a439f44c492999127"
+    },
+    {
+      "bytes": 1816,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-v2/stdout.log",
+      "sha256": "3b77c6f6b4bd8cccbee7a152742ade114f6c165fac7bec8e6e040cfe3b2df3ae"
+    },
+    {
+      "bytes": 149,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/compare-published-pairs-v1/stdout.log",
+      "sha256": "f8db28379fe982e763f16305937c26673c5d2812d3dd6283f0ab64d37f9e15e4"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/controller-tests-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 120,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/early-verify-v1/stdout.log",
+      "sha256": "1f3fb2d98275e40526e9a4c355bd0524bc9b5ea49406eaec38a08ec60d98ca6b"
+    },
+    {
+      "bytes": 683,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-frozen-inputs-v1/stdout.log",
+      "sha256": "6a9df929191d00923a348563359f0dc5428bf8d149bbde7b930f58fe3e50504c"
+    },
+    {
+      "bytes": 716,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-native-suite-v1/stdout.log",
+      "sha256": "793ce92077d0e01624c7508b3e1b0eff7953bf3bf3f9fb9ca342c98afebf2741"
+    },
+    {
+      "bytes": 718,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-native-suite-v2/stdout.log",
+      "sha256": "b760b57fd9b157526b0ddd4f91255a826e4361304dd5c0eaa5d9eaee558ee238"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-report-tests-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 546,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-workspace-v1/stdout.log",
+      "sha256": "c1bbe21dccf9f3cefed28f54ac7167c912f8333965d2a1b8a84c464cbf6cc0c8"
+    },
+    {
+      "bytes": 546,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-workspace-v2/stdout.log",
+      "sha256": "c1bbe21dccf9f3cefed28f54ac7167c912f8333965d2a1b8a84c464cbf6cc0c8"
+    },
+    {
+      "bytes": 124,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/first-block-native-v1/stdout.log",
+      "sha256": "4570f3c1b7a2db16a64f7f5aedbf676b533d629fc785145ca1ffe194c0676e87"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v2/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v3/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 65,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/freeze-v1/stdout.log",
+      "sha256": "bff50e258622f1770298e9d3146d7f9ee8320d7084b439e9817009493b3c4193"
+    },
+    {
+      "bytes": 544,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/gate-cost-check-v1/stdout.log",
+      "sha256": "5a0e7b9a901198451e1db6f607abf7ab20f6bea572d4a1be12feaa5e260416df"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/history-fixture-stable-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 253,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/host-v1/stdout.log",
+      "sha256": "89588b6528d1ba2c23b02357a787e27d1658854c45acde3c0df47e344cd81785"
+    },
+    {
+      "bytes": 363,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/independent-signed-pairs-v1/stdout.log",
+      "sha256": "a6253c969c2c3628959b60ed8f3cc8cf28ae1871e12b2ada76c13a00105c5a68"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/input-release-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 116,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-0520-v1/stdout.log",
+      "sha256": "0ed5261a46a5f61c392cb93c579d39ad2fee96e893f9c6efa7771d53ab945bfb"
+    },
+    {
+      "bytes": 116,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-0750-v1/stdout.log",
+      "sha256": "68163b3c3b2c08d9fad446e2c6ce710a4204d22e26a4861b13194ae6b2ca1c84"
+    },
+    {
+      "bytes": 118,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1020-v1/stdout.log",
+      "sha256": "ebd5d2b67336c5be3d3c39b6214cee736cc75995ee4ca97e2697fa4412433faa"
+    },
+    {
+      "bytes": 118,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1235-v1/stdout.log",
+      "sha256": "8c274d0350f3ca0c18156a4e371a2c8d336e5499c966d5f5765091e8e8c99ab8"
+    },
+    {
+      "bytes": 118,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1425-v1/stdout.log",
+      "sha256": "ebeb444840380525d46b20e43642566a601a2a81d9eae26a3f66acba765a9902"
+    },
+    {
+      "bytes": 112,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-v1/stdout.log",
+      "sha256": "e3304f5f5150184153bd3ca1019e1d5ed4c36f14714a209062e4c9bfcc5f62c1"
+    },
+    {
+      "bytes": 437,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/matched-openings-1020-v1/stdout.log",
+      "sha256": "32be122b58314ace296f713a3c56a8bb439e45b24709c262ce97183c96588fa4"
+    },
+    {
+      "bytes": 530,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/native-suite-v1/stdout.log",
+      "sha256": "78beb7832e525fe053d7e296e2a8a1b7c0ccba4394b4fb5c7c7d2ff4a76b7fe6"
+    },
+    {
+      "bytes": 531,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/native-suite-v2/stdout.log",
+      "sha256": "7a3ee8662bad9e1a224d25119d88be1e4ca442a28e73e0bc636c88d154e72d9b"
+    },
+    {
+      "bytes": 1896,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/operation-sources-v1/stdout.log",
+      "sha256": "eba8640281bdd686c2f25bd298076c47ba78cbc3b944abe4b3f9c9daa633743f"
+    },
+    {
+      "bytes": 2436,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/operation-sources-v2/stdout.log",
+      "sha256": "6c99caa9096171051297bd68a5604d21a42d2c5fd975660a9387cd73e4c0cda1"
+    },
+    {
+      "bytes": 128,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/publish-v1/stdout.log",
+      "sha256": "cae10c79e3d3e8bf65a34988f3d6dd3876a710e0f0d3f4fb54c12f79e9c25e1e"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/readiness-red-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/report-source-tests-v1/stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1625,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-0520-v1/stdout.log",
+      "sha256": "805e448c3f7bb89dfd199139178967b3a0c6af5ef3ef54e9a04c7dc905fddc1c"
+    },
+    {
+      "bytes": 2226,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-0750-v1/stdout.log",
+      "sha256": "0d3a4aa20172c5e570d585168d1b7b77305437f4ff3cd1c2de68f5852e643040"
+    },
+    {
+      "bytes": 2675,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-1020-v1/stdout.log",
+      "sha256": "7f84c978f516ae2b6947a3c6ba6769a5193afdbaedf9e18a73fcface1931ba96"
+    },
+    {
+      "bytes": 3123,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-1235-v1/stdout.log",
+      "sha256": "6385bc8e783b87429f972d1726d65a432939ff2c2a6063707b7667153fd4df70"
+    },
+    {
+      "bytes": 146,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/validated-exports-v1/stdout.log",
+      "sha256": "88f96120cf2ba2a1c30597af2dd6026997f29895f770921f8d5850ac7d104f51"
+    },
+    {
+      "bytes": 126,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/verify-originals-v1/stdout.log",
+      "sha256": "ae604fd7fa5866e9fe246c849381a90d4602dfe787e3ceebe27072cfda45506e"
+    },
+    {
+      "bytes": 601,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/worker-provenance-0750-v1/stdout.log",
+      "sha256": "c0c9bb9e591ae95b5b30cc866d968b6aa7be8fab19d5f36b64dfc4891695e47a"
+    },
+    {
+      "bytes": 546,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/workspace-v1/stdout.log",
+      "sha256": "c1bbe21dccf9f3cefed28f54ac7167c912f8333965d2a1b8a84c464cbf6cc0c8"
+    },
+    {
+      "bytes": 546,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/workspace-v2/stdout.log",
+      "sha256": "c1bbe21dccf9f3cefed28f54ac7167c912f8333965d2a1b8a84c464cbf6cc0c8"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/accounting-readiness-1235-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-ending-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-ending-v2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 512,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v1/stderr.log",
+      "sha256": "0fbc67de29a91c8bad79849c2fab03a5dd99578c04ea8b771c5566da3a0a373e"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/archived-gpu-v3/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-bounds-diagnosis-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-fixture-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 861,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-label-red-v1/stderr.log",
+      "sha256": "3e4900d03e8bba2571141eaba76207fb784238cd3304f4e3247560a76560764e"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-source-green-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 861,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-source-red-v1/stderr.log",
+      "sha256": "2eaa0f1c3c246c3909e1c6b7ca5381b0afa25a839064926ec100471388be6292"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/browser-v2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/compare-published-pairs-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 440,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/controller-tests-v1/stderr.log",
+      "sha256": "29dfec4cc12560f0b53f1df97ae644b3540c288d23951f31014b64419e9f8beb"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/early-verify-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-frozen-inputs-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 172999,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-native-suite-v1/stderr.log",
+      "sha256": "8b5dee39a03a301f97ddd95244a6fc1c68b2043efd77483b88ffe59f28269766"
+    },
+    {
+      "bytes": 173210,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-native-suite-v2/stderr.log",
+      "sha256": "39872f5180a39c2674987fb74203c9807ab22f5a05319c67238b2584e34b87a9"
+    },
+    {
+      "bytes": 1664,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-report-tests-v1/stderr.log",
+      "sha256": "78ea61c853d2db5e78c53918d92fe23d22714296013e144eda331baa4b831f12"
+    },
+    {
+      "bytes": 365,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-workspace-v1/stderr.log",
+      "sha256": "424bd5b5fc1b095a98288ff5b979788bcd33459c0b2c21dfe2d56f62499a4fd6"
+    },
+    {
+      "bytes": 365,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/final-workspace-v2/stderr.log",
+      "sha256": "33a044a1ed98198d99921db6a3a0725bf788b6ff21be75fca36210b526ed8748"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/first-block-native-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3673,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v1/stderr.log",
+      "sha256": "3981705439ac6cb5355483a2c808ec39efae6a722c10b60556dab4f3e760dfd8"
+    },
+    {
+      "bytes": 4227,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v2/stderr.log",
+      "sha256": "8ddb5a379d95b0bd24cd1ec378e98b686009cc4fec3418a840a3c03fc0e1ab67"
+    },
+    {
+      "bytes": 4432,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/focused-v3/stderr.log",
+      "sha256": "e2dfd63ecf7368bedd6115af074684f70be4507b64823d6bc9074c17a49d727f"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/freeze-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/gate-cost-check-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 300,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/history-fixture-stable-v1/stderr.log",
+      "sha256": "770c318f95be5c6a91ac71515880711087057397f1c062b04e1444162b8b9e7d"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/host-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/independent-signed-pairs-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/input-release-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-0520-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-0750-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1020-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1235-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-1425-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/live-health-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/matched-openings-1020-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 173633,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/native-suite-v1/stderr.log",
+      "sha256": "cf494a60e863662b8f893948abc8be74da1d7a44d65fe94edc4fdb46b9fa3e6e"
+    },
+    {
+      "bytes": 173007,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/native-suite-v2/stderr.log",
+      "sha256": "ac66213fcf7361a8c1056e1f5492e8ea8f2463493f87263aeb66eb8afaf2ba0f"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/operation-sources-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/operation-sources-v2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/publish-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1968,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/readiness-red-v1/stderr.log",
+      "sha256": "cfc30ee312558868979f23e6856df272bf6e0f08eebe628b44cadc64659d1b68"
+    },
+    {
+      "bytes": 1453,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/report-source-tests-v1/stderr.log",
+      "sha256": "d968c4076f2ac4d1e2ec0f6dbfb2f2edbfa1e330b3846f1fb14e76d710b209c4"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-0520-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-0750-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-1020-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/signed-block-timing-1235-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/validated-exports-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/verify-originals-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/worker-provenance-0750-v1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 365,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/workspace-v1/stderr.log",
+      "sha256": "c86e30bb8e23a26b5172a6d35987d8cb19f2adf3c461e3db71540d9df1b2c005"
+    },
+    {
+      "bytes": 365,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/operations/workspace-v2/stderr.log",
+      "sha256": "aa199cf760f72467845ecd39e594bf576847f4cd6e6adc6cef03f3aa67911029"
+    },
+    {
+      "bytes": 1718,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/archived-gpu-v2.json",
+      "sha256": "b339728314db158d9c76a372b331986a2f91df271758b2aa106452da0dfd876f"
+    },
+    {
+      "bytes": 1718,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/archived-gpu-v3.json",
+      "sha256": "ce9fb41a29075a33892767e246f4c3d92bfd4264baa728fc97544bd50fe781ea"
+    },
+    {
+      "bytes": 1049,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/archived-ending-v1.json",
+      "sha256": "18088830740789e284aa4ebb193c7cf3c37b46890a6d7b96e615369311f5675e"
+    },
+    {
+      "bytes": 1049,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/archived-ending-v2.json",
+      "sha256": "c7d9223be65ce5d74d3f7ba4d5fb8dbf35c5354d208592b7d1efff9ba2887b92"
+    },
+    {
+      "bytes": 3438,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/launch-review-pass1.json",
+      "sha256": "a5da47071ab4461ea8be694dd2dae3c0f9419706149ee28f60ef2ab3d296b372"
+    },
+    {
+      "bytes": 1674,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/launch-review-pass2.json",
+      "sha256": "0273a3e56808bdb09efc50b10074c7890a9c043f7b8e4f1d6a5e68efc3d73980"
+    },
+    {
+      "bytes": 23027,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/launch-health-v1.json",
+      "sha256": "88c4651ff127864fa5ca00bfb30d7cb2b988adffbb702def3e982d49d07c3092"
+    },
+    {
+      "bytes": 1444,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/early-verified-v1.json",
+      "sha256": "abd4670a0f4921f8e2f992d259a3ce22f3661d260a1bc73665cd3917b7c0d0ac"
+    },
+    {
+      "bytes": 23091,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/live-health-20261206t0520z.json",
+      "sha256": "db551ad84a2ea790abecc1e8d684b2676afa3ab0c2bd2c28445ab3adb9b9dd51"
+    },
+    {
+      "bytes": 23082,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/live-health-20261206t0750z.json",
+      "sha256": "c3901c18b1041007fcd1c755a7d04ed314ed917a1298b1e7d2a95e616ed67dc2"
+    },
+    {
+      "bytes": 23095,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/live-health-20261206t1020z.json",
+      "sha256": "c0ac214b790e99df7191b0567fde5dce1b17765e4a4cbb3a171441694e632d88"
+    },
+    {
+      "bytes": 23135,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/live-health-20261206t1235z.json",
+      "sha256": "9d0aa2a6a80e14c3752b777b2e28d68eb87711db50553b3cfa97381f474eef6a"
+    },
+    {
+      "bytes": 23047,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/live-health-20261206t1425z.json",
+      "sha256": "0d140ba6045199100a7f61dae46134d14740f93d608a37b74f68f376baa615f8"
+    },
+    {
+      "bytes": 1823,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/signed-block-timing-20261206t0520z.json",
+      "sha256": "fe6235f329c2ec74a208d1f55f4ddb25185d03dd32a71a2f79d9db72cf3e9931"
+    },
+    {
+      "bytes": 2536,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/signed-block-timing-20261206t0750z.json",
+      "sha256": "6750d7c8a39c2c79e20c6f36cb3d6637365cc6692cf9f5b11d3ecade986d4e6d"
+    },
+    {
+      "bytes": 3069,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/signed-block-timing-20261206t1020z.json",
+      "sha256": "70c81e8c8b9d6c994780701f12fc752d90bbfc70c2fd8f6e52b19b18bfad041c"
+    },
+    {
+      "bytes": 3601,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/signed-block-timing-20261206t1235z.json",
+      "sha256": "e65bba28bf7b3c950f210b46c32c4bb2583e66ac00f3b24e6ccf63c5366f3688"
+    },
+    {
+      "bytes": 73865,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/first-block-verified-v1.json",
+      "sha256": "603f14455e70ced75a7a5c630240a683c011e9bfe98a6b5bdf08206f1b7d538f"
+    },
+    {
+      "bytes": 1555,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/browser-v1/browser.json",
+      "sha256": "bd65f47d356d69ac6a923d64b538358fe78428cb8f430169405b753e9b431d81"
+    },
+    {
+      "bytes": 2291,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/browser-v2/browser.json",
+      "sha256": "55bb227a7e7256ff6879bc7608301eb8bcc02e9f66412dfabc3dccf536888ea7"
+    },
+    {
+      "bytes": 60042,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/browser-v2/chart-v1-390.png",
+      "sha256": "1da94c52eb3740f7f645831fd8362ff16d0ada44d51c002cf80023cb00c5889b"
+    },
+    {
+      "bytes": 72182,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/browser-v2/chart-v1-728.png",
+      "sha256": "4efd248d431cef58f80aed1a2ff81024799f87406ffed3b4a89ff4705e42c165"
+    },
+    {
+      "bytes": 125657,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/browser-v2/review-v1-390.png",
+      "sha256": "48a265da688f7a3cd2ed82c4b2a504f28f8c1e2ea8bf3c47342481f96355353c"
+    },
+    {
+      "bytes": 195504,
+      "path": "runs/e4-cross-rank-selfplay-2026-12-06/browser-v2/review-v1-728.png",
+      "sha256": "add2d6d99557ad87b2380be0a65876b60af7db0691f2e218aa9ec1be9532fb82"
+    }
+  ],
+  "review_base": "d47dae0f7c045190dfa718cef302b6a02b04cd09",
+  "schedule": {
+    "bytes": 1076260,
+    "path": "runs/e4-cross-rank-selfplay-2026-12-06/schedule.json",
+    "sha256": "0932bfbfdbbbb082a17761688461ff3209dfd2a901d3ae1992a3a48acd41c30c"
+  },
+  "schema": "kenggo_cross_rank_selfplay_release_v1",
+  "selected_rules": {
+    "10k": "deeper",
+    "11k": "wider",
+    "12k": "greedy",
+    "1k": "twelve",
+    "2k": "margin2",
+    "3k": "narrow",
+    "4k": "three",
+    "5k": "three",
+    "6k": "twelve",
+    "7k": "greedy",
+    "8k": "deeper",
+    "9k": "greedy"
+  },
+  "shared_openings": [
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 5,
+          "N": 64,
+          "U": 0,
+          "W": 59,
+          "verified": 64
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 25,
+          "N": 64,
+          "U": 2,
+          "W": 37,
+          "verified": 64
+        }
+      },
+      "edge": "12k-11k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.203125,
+          0.484375
+        ],
+        "if_all_U_worst": [
+          0.171875,
+          0.453125
+        ],
+        "interval": [
+          0.171875,
+          0.484375
+        ]
+      },
+      "score_bounds": [
+        0.3125,
+        0.34375
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 15,
+          "N": 64,
+          "U": 1,
+          "W": 48,
+          "verified": 64
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 32,
+          "N": 64,
+          "U": 0,
+          "W": 32,
+          "verified": 64
+        }
+      },
+      "edge": "11k-10k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.125,
+          0.40625
+        ],
+        "if_all_U_worst": [
+          0.109375,
+          0.390625
+        ],
+        "interval": [
+          0.109375,
+          0.40625
+        ]
+      },
+      "score_bounds": [
+        0.25,
+        0.265625
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 51,
+          "N": 64,
+          "U": 2,
+          "W": 11,
+          "verified": 64
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 24,
+          "N": 64,
+          "U": 0,
+          "W": 40,
+          "verified": 64
+        }
+      },
+      "edge": "10k-9k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.578125,
+          -0.25
+        ],
+        "if_all_U_worst": [
+          -0.609375,
+          -0.28125
+        ],
+        "interval": [
+          -0.609375,
+          -0.25
+        ]
+      },
+      "score_bounds": [
+        -0.453125,
+        -0.421875
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 10,
+          "N": 64,
+          "U": 2,
+          "W": 52,
+          "verified": 63
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 29,
+          "N": 64,
+          "U": 0,
+          "W": 35,
+          "verified": 64
+        }
+      },
+      "edge": "9k-8k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.15625,
+          0.4375
+        ],
+        "if_all_U_worst": [
+          0.125,
+          0.40625
+        ],
+        "interval": [
+          0.125,
+          0.4375
+        ]
+      },
+      "score_bounds": [
+        0.265625,
+        0.296875
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 52,
+          "N": 64,
+          "U": 2,
+          "W": 10,
+          "verified": 64
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 28,
+          "N": 64,
+          "U": 0,
+          "W": 36,
+          "verified": 64
+        }
+      },
+      "edge": "8k-7k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.484375,
+          -0.265625
+        ],
+        "if_all_U_worst": [
+          -0.515625,
+          -0.28125
+        ],
+        "interval": [
+          -0.515625,
+          -0.265625
+        ]
+      },
+      "score_bounds": [
+        -0.40625,
+        -0.375
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 2,
+          "N": 64,
+          "U": 7,
+          "W": 55,
+          "verified": 62
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 25,
+          "N": 64,
+          "U": 1,
+          "W": 38,
+          "verified": 64
+        }
+      },
+      "edge": "7k-6k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.25,
+          0.515625
+        ],
+        "if_all_U_worst": [
+          0.09375,
+          0.40625
+        ],
+        "interval": [
+          0.09375,
+          0.515625
+        ]
+      },
+      "score_bounds": [
+        0.25,
+        0.375
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 56,
+          "N": 64,
+          "U": 1,
+          "W": 7,
+          "verified": 64
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 31,
+          "N": 64,
+          "U": 0,
+          "W": 33,
+          "verified": 64
+        }
+      },
+      "edge": "6k-5k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.515625,
+          -0.265625
+        ],
+        "if_all_U_worst": [
+          -0.546875,
+          -0.265625
+        ],
+        "interval": [
+          -0.546875,
+          -0.265625
+        ]
+      },
+      "score_bounds": [
+        -0.40625,
+        -0.390625
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 27,
+          "N": 64,
+          "U": 1,
+          "W": 36,
+          "verified": 64
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 27,
+          "N": 64,
+          "U": 3,
+          "W": 34,
+          "verified": 64
+        }
+      },
+      "edge": "5k-4k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.109375,
+          0.203125
+        ],
+        "if_all_U_worst": [
+          -0.171875,
+          0.140625
+        ],
+        "interval": [
+          -0.171875,
+          0.203125
+        ]
+      },
+      "score_bounds": [
+        -0.015625,
+        0.046875
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 6,
+          "N": 64,
+          "U": 3,
+          "W": 55,
+          "verified": 61
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 28,
+          "N": 64,
+          "U": 1,
+          "W": 35,
+          "verified": 64
+        }
+      },
+      "edge": "4k-3k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.234375,
+          0.484375
+        ],
+        "if_all_U_worst": [
+          0.125,
+          0.453125
+        ],
+        "interval": [
+          0.125,
+          0.484375
+        ]
+      },
+      "score_bounds": [
+        0.296875,
+        0.359375
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 35,
+          "N": 64,
+          "U": 3,
+          "W": 26,
+          "verified": 64
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 29,
+          "N": 64,
+          "U": 3,
+          "W": 32,
+          "verified": 64
+        }
+      },
+      "edge": "3k-2k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.21875,
+          0.125
+        ],
+        "if_all_U_worst": [
+          -0.3125,
+          0.03125
+        ],
+        "interval": [
+          -0.3125,
+          0.125
+        ]
+      },
+      "score_bounds": [
+        -0.140625,
+        -0.046875
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 25,
+          "N": 64,
+          "U": 1,
+          "W": 38,
+          "verified": 64
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 28,
+          "N": 64,
+          "U": 2,
+          "W": 34,
+          "verified": 64
+        }
+      },
+      "edge": "2k-1k",
+      "pairs": 32,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.046875,
+          0.203125
+        ],
+        "if_all_U_worst": [
+          -0.109375,
+          0.171875
+        ],
+        "interval": [
+          -0.109375,
+          0.203125
+        ]
+      },
+      "score_bounds": [
+        0.03125,
+        0.078125
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 9,
+          "N": 32,
+          "U": 0,
+          "W": 23,
+          "verified": 32
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 4,
+          "N": 32,
+          "U": 0,
+          "W": 28,
+          "verified": 32
+        }
+      },
+      "edge": "12k-9k",
+      "pairs": 16,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.375,
+          0.0625
+        ],
+        "if_all_U_worst": [
+          -0.375,
+          0.0625
+        ],
+        "interval": [
+          -0.375,
+          0.0625
+        ]
+      },
+      "score_bounds": [
+        -0.15625,
+        -0.15625
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 1,
+          "N": 32,
+          "U": 2,
+          "W": 29,
+          "verified": 32
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 3,
+          "N": 32,
+          "U": 0,
+          "W": 29,
+          "verified": 32
+        }
+      },
+      "edge": "12k-1k",
+      "pairs": 16,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.0625,
+          0.1875
+        ],
+        "if_all_U_worst": [
+          -0.15625,
+          0.15625
+        ],
+        "interval": [
+          -0.15625,
+          0.1875
+        ]
+      },
+      "score_bounds": [
+        0.0,
+        0.0625
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 3,
+          "N": 32,
+          "U": 4,
+          "W": 25,
+          "verified": 32
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 12,
+          "N": 32,
+          "U": 0,
+          "W": 20,
+          "verified": 32
+        }
+      },
+      "edge": "9k-6k",
+      "pairs": 16,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          0.0625,
+          0.5
+        ],
+        "if_all_U_worst": [
+          -0.0625,
+          0.375
+        ],
+        "interval": [
+          -0.0625,
+          0.5
+        ]
+      },
+      "score_bounds": [
+        0.15625,
+        0.28125
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 9,
+          "N": 32,
+          "U": 1,
+          "W": 22,
+          "verified": 31
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 14,
+          "N": 32,
+          "U": 2,
+          "W": 16,
+          "verified": 31
+        }
+      },
+      "edge": "6k-3k",
+      "pairs": 16,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.0625,
+          0.46875
+        ],
+        "if_all_U_worst": [
+          -0.15625,
+          0.375
+        ],
+        "interval": [
+          -0.15625,
+          0.46875
+        ]
+      },
+      "score_bounds": [
+        0.125,
+        0.21875
+      ]
+    },
+    {
+      "by_panel": {
+        "rank_and_search": {
+          "D": 0,
+          "L": 15,
+          "N": 32,
+          "U": 1,
+          "W": 16,
+          "verified": 32
+        },
+        "rank_only": {
+          "D": 0,
+          "L": 16,
+          "N": 32,
+          "U": 1,
+          "W": 15,
+          "verified": 32
+        }
+      },
+      "edge": "3k-1k",
+      "pairs": 16,
+      "pointwise": {
+        "alpha": 0.05,
+        "endpoint_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "if_all_U_best": [
+          -0.15625,
+          0.28125
+        ],
+        "if_all_U_worst": [
+          -0.1875,
+          0.1875
+        ],
+        "interval": [
+          -0.1875,
+          0.28125
+        ]
+      },
+      "score_bounds": [
+        0.0,
+        0.0625
+      ]
+    }
+  ],
+  "signed_pair_check": {
+    "bytes": 386843,
+    "path": "runs/e4-cross-rank-selfplay-2026-12-06/signed-pair-check-v1.json",
+    "sha256": "77a251fbe2787f7757e4accf804165ab3fe02d61ab8f97030eb558206d2db915"
+  },
+  "study_tools": [
+    {
+      "bytes": 9352,
+      "path": "tools/finish_cross_rank_selfplay.py",
+      "sha256": "651eacd3dea4a66c407c0320671a82486d3b96f9f96ffee29ccd2f9d0bd88d03"
+    },
+    {
+      "bytes": 29260,
+      "path": "tools/kyu_cross_rank_game.py",
+      "sha256": "767504447d0fcb61ebf689a55ec19a0deb661c936b94552497820896f01ec10e"
+    },
+    {
+      "bytes": 14124,
+      "path": "tools/kyu_cross_rank_runtime.py",
+      "sha256": "04becb37013f6c4ef8706f603a04b4dd4e3e8b2412490007819c8d49a55f5f35"
+    },
+    {
+      "bytes": 14272,
+      "path": "tools/kyu_cross_rank_schedule.py",
+      "sha256": "0f84c82646c5dfae92043619a88095610c2dbc1aa5e310a7f513292b91490244"
+    },
+    {
+      "bytes": 9746,
+      "path": "tools/kyu_cross_rank_statistics.py",
+      "sha256": "c91ccd27f7af82cf7c6863c0230ec651a92af853a1bb987f463959409f478578"
+    },
+    {
+      "bytes": 37744,
+      "path": "tools/review_cross_rank_selfplay.py",
+      "sha256": "388106dc6d5b12cf993c4c98f81c0db7af6204fbe8763cb61bde1ab11be76ff9"
+    },
+    {
+      "bytes": 13509,
+      "path": "tools/run_cross_rank_selfplay.py",
+      "sha256": "7dc50b120132d647e25e9dccffa9e5710e4f6822820ee7ae0da2608b86c61b3d"
+    }
+  ],
+  "verified_originals": {
+    "bytes": 1440542,
+    "path": "runs/e4-cross-rank-selfplay-2026-12-06/verified-v1.json",
+    "sha256": "94e81ed2209f73234a8c2e6c38f976056be7e4f0db6154894c80ac068f374f26"
+  },
+  "whole_ladder_supported": false
+}
