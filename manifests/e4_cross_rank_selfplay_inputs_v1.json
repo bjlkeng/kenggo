@@ -1,0 +1,269 @@
+{
+  "bead": "kenggo-0nb.8",
+  "freeze": {
+    "arm_budgets": {
+      "deeper": {
+        "depth": 5,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 6,
+        "width": 3
+      },
+      "exploratory": {
+        "depth": 3,
+        "exploration_points": 24,
+        "margin_points": 0,
+        "simulations": 6,
+        "width": 3
+      },
+      "greedy": {
+        "depth": 3,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 0,
+        "width": 3
+      },
+      "margin2": {
+        "depth": 3,
+        "exploration_points": 12,
+        "margin_points": 2,
+        "simulations": 6,
+        "width": 3
+      },
+      "margin5": {
+        "depth": 3,
+        "exploration_points": 12,
+        "margin_points": 5,
+        "simulations": 6,
+        "width": 3
+      },
+      "narrow": {
+        "depth": 1,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 2,
+        "width": 2
+      },
+      "raw": null,
+      "six": {
+        "depth": 3,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 6,
+        "width": 3
+      },
+      "three": {
+        "depth": 3,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 3,
+        "width": 3
+      },
+      "twelve": {
+        "depth": 3,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 12,
+        "width": 3
+      },
+      "wider": {
+        "depth": 3,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 6,
+        "width": 5
+      }
+    },
+    "bead": "kenggo-0nb.8",
+    "checkpoint_step": 250008,
+    "cost_checkpoint": {
+      "max_fault_or_unverified_fraction": 0.1,
+      "opening_pairs_per_edge_per_panel": 2,
+      "projection": "Check throughput and remaining time from costs and failure reasons. A slower projection keeps the scheduled order until the game cutoff.",
+      "stop": "Stop on wrong GPU or CPU placement, or a fault/unverified fraction above 10%. Exclude verified unresolved endings from this fault rate."
+    },
+    "cost_checkpoint_slots": 128,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "deadline_utc": "2026-12-07T14:00:00Z",
+    "deck_sha256": "654683c8c6a85dba6bfdcd12e55ada2b4e4bd62ad76ff420c491f4d923cf8b18",
+    "game_deadline_utc": "2026-12-07T13:00:00Z",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "inputs": {
+      "calibration": {
+        "path": "manifests/e4_kyu_calibration_v1.json",
+        "sha256": "734530a7fa40d55efe1650dac2054dcae1c2a9b4444828a0d3061a1cf0de5c9a"
+      },
+      "checkpoint": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+        "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+      },
+      "config": {
+        "path": "configs/e4_kyu_calibration_v1.json",
+        "sha256": "df3cd550bdae97a0fb8cbf447bd063a051f863c05a08dd128e6b243e051934f4"
+      },
+      "deck": {
+        "path": "runs/e4-cross-rank-preflight-2026-12-05/openings-v1.json",
+        "sha256": "5598beb7e2717730dca9a8a127c62a1719bd5762794519e7937fb5d91938b334"
+      },
+      "four_core_preflight": {
+        "path": "manifests/e4_four_core_preflight_v1.json",
+        "sha256": "7887a05409e0770d42330209efcef8c0abf40d58a1395297de8201cb69dc7ecf"
+      },
+      "gpu_preflight": {
+        "path": "manifests/e4_cross_rank_preflight_v1.json",
+        "sha256": "479e2a4ca3157b9b1c13c4c44bf0bd6f9bf5ed1de3b8a6fc76cba40bad99757e"
+      },
+      "match_plan": {
+        "path": "plan/e4_cross_rank_selfplay_v1.md",
+        "sha256": "7e02c3e4fef6e18e7440fa66626bdd7fbc1e44d11b69629b08b8ecfe87704f94"
+      },
+      "model_config": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/config.json",
+        "sha256": "50d5c67d3313c8d34492343b81b5a7223dc2efc7cb7156b4e59d1200df55c83f"
+      },
+      "normalizer": {
+        "path": "runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json",
+        "sha256": "d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754"
+      },
+      "profile": {
+        "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json",
+        "sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+      },
+      "referee_config": {
+        "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/katago-cuda.cfg",
+        "sha256": "cabd107daf54ec99cec41a165b44720e70bbb7535563240a279ec6403f7529d2"
+      },
+      "referee_engine": {
+        "path": ".cache/kyu-selfplay-preflight-engine/cuda-runtime/usr/bin/katago",
+        "sha256": "7ff543f6bc73a99616bdb98df249133e5f5d30768cbd646e05568b45eab105ea"
+      },
+      "referee_model": {
+        "path": ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz",
+        "sha256": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4"
+      },
+      "referee_native": {
+        "path": ".cache/katago-reference/katago-reference",
+        "sha256": "ba02d03b424d0c2429e4df61e17954a72d6072a8043ce0c20a70bb9acbd0bce7"
+      },
+      "request": {
+        "path": "runs/e2-rank-diagnostics-2026-12-02/12k-request.json",
+        "sha256": "2feede6ba745ed9244a839ac29614cd1176d5df08bb7b1addc59228d4f4d7e01"
+      },
+      "selection": {
+        "path": "runs/e4-kyu-calibration-2026-12-03/selection.json",
+        "sha256": "efcf437e2f825195ba5a14588dfa51ed70cb513cfbfd3ffb1bda88a790187dcd"
+      },
+      "weights": {
+        "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/state.pt",
+        "sha256": "a670107864f91603d24f5f7f581721bc300e37cb9cd2e035f9c65dba0f50d7c1"
+      }
+    },
+    "match_limits": {
+      "action_limit": 800,
+      "empirical_cpu_seconds": 120,
+      "empirical_wall_seconds": 180,
+      "exact_cpu_seconds": 2,
+      "exact_wall_seconds": 10,
+      "game_seconds": 3600,
+      "reply_grace_actions": 1,
+      "response_seconds": 60,
+      "shutdown_seconds": 0.25
+    },
+    "max_batch": 1,
+    "max_judge_workers": 4,
+    "physical_cores": 4,
+    "precision": "FP32",
+    "referee_limits": {
+      "cpu_seconds": 120,
+      "evidence_bytes": 8388608,
+      "nodes": 150000,
+      "request_bytes": 4194304,
+      "response_bytes": 33554432,
+      "stderr_bytes": 4194304,
+      "wall_seconds": 180
+    },
+    "referee_profile_id": "katago_b10_cuda_fp32_32_128_v1",
+    "review_base": "d47dae0f7c045190dfa718cef302b6a02b04cd09",
+    "rules": {
+      "action_limit": 800,
+      "candidate": "stronger_color",
+      "contract": "kgs_japanese_certified_v1",
+      "judging": "exact first, then pinned GPU referee",
+      "komi_halfpoints": 13,
+      "mover_input": "own rank, missing clocks",
+      "opening_plies": 8,
+      "pass_correction": false,
+      "resignation": false,
+      "search_rollout_rank": "searching player's rank",
+      "size": 19
+    },
+    "schedule": {
+      "path": "schedule.json",
+      "sha256": "0932bfbfdbbbb082a17761688461ff3209dfd2a901d3ae1992a3a48acd41c30c"
+    },
+    "scheduled_games": {
+      "rank_and_search": 864,
+      "rank_only": 1648
+    },
+    "schema": "kyu_cross_rank_freeze_v1",
+    "seeds": {
+      "domain": "e4-cross-rank-selfplay-player-v1",
+      "input": [
+        "domain",
+        "edge",
+        "opening",
+        "stronger_color",
+        "color",
+        "rank"
+      ],
+      "method": "First four SHA256 bytes of compact sorted-key JSON, unsigned big-endian. The dealt opening consumes no player RNG draws; both panels share seeds."
+    },
+    "selected_rules": {
+      "10k": "deeper",
+      "11k": "wider",
+      "12k": "greedy",
+      "1k": "twelve",
+      "2k": "margin2",
+      "3k": "narrow",
+      "4k": "three",
+      "5k": "three",
+      "6k": "twelve",
+      "7k": "greedy",
+      "8k": "deeper",
+      "9k": "greedy"
+    },
+    "source_commit": "13092e2ff85c40e75899740574601f784a68cf44",
+    "source_tree": "63e1f5f05fd38e1235461c1e6addac347de3f12b",
+    "start_utc": "2026-12-06T02:00:00Z",
+    "statistics": {
+      "adjusted_alpha": 0.004545454545454546,
+      "bootstrap_seed": 2026120608,
+      "decisions": "For each primary adjacent raw edge, compare the adjusted two-sided interval with 50%. Every missing, faulty or unverified game counts as unresolved. Report both endpoint assignments for unresolved games and give each draw half a point. Wider edges and the search panel are descriptive.",
+      "max_unresolved": 0.1,
+      "pointwise_alpha": 0.05,
+      "require_verified_coverage": true,
+      "resamples": 100000,
+      "resampling": "Resample whole color pairs within opening cohort. Share draws across panels for paired differences. Use the bounded-mean fallback for constant endpoints.",
+      "seed_derivation": "First eight SHA256 bytes of compact JSON [base,edge,analysis], big-endian. Analysis is rank_only, rank_and_search or shared."
+    },
+    "workers": 4
+  },
+  "freeze_sha256": "9ea062a18f022183dd818d14d4c4f99423886b3e93185af40edb093df390e7f7",
+  "run_directory": "e4-cross-rank-selfplay-2026-12-06",
+  "schedule": {
+    "bytes": 1076260,
+    "path": "schedule.json",
+    "sha256": "0932bfbfdbbbb082a17761688461ff3209dfd2a901d3ae1992a3a48acd41c30c"
+  },
+  "scheduled_slots": 2512,
+  "schema": "kyu_cross_rank_input_release_v1"
+}
