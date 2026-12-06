@@ -271,6 +271,44 @@ class HumanPrediction:
         return last
 
 
+def human_policy_request(game, rank, request_id):
+    """Build a one-visit query for the raw policy with the full game history."""
+    if rank not in RANKS:
+        raise ReferenceError("unsupported_conditioning_rank")
+    initial = game.positions[0]
+    return {"id": request_id,
+            "initialStones": [[color, _coordinate(action)]
+                              for action, color in enumerate(initial.board) if color != "."],
+            "initialPlayer": initial.to_play,
+            "moves": [[move.color, _coordinate(move.action)] for move in game.moves],
+            "rules": RULES, "komi": 6.5, "boardXSize": 19, "boardYSize": 19,
+            "includePolicy": True, "maxVisits": 1,
+            "overrideSettings": {"humanSLProfile": "rank_" + rank, "ignorePreRootHistory": False}}
+
+
+def decode_human_policy(game, rank, request_id, result, mask):
+    """Validate the raw Human SL policy against the requested mover and legal mask."""
+    root, raw_policy = result.get("rootInfo"), result.get("humanPolicy")
+    if (result.get("id") != request_id or type(result.get("turnNumber")) is not int
+            or result["turnNumber"] != len(game.moves) or result.get("isDuringSearch") is not False
+            or not isinstance(root, dict) or root.get("currentPlayer") != game.position.to_play
+            or not _integer(root.get("visits"), 1, 1)
+            or not _finite(root.get("humanWinrate"), 0, 1)
+            or not isinstance(raw_policy, list) or len(raw_policy) != PASS + 1):
+        raise ReferenceError("invalid_or_stale_human_analysis")
+    policy = []
+    for legal, probability in zip(mask, raw_policy):
+        if not _finite(probability, 0 if legal else -1, 1 if legal else -1):
+            raise ReferenceError("human_policy_legality_mismatch")
+        policy.append(probability if legal else 0.0)
+    if abs(math.fsum(policy) - 1.0) > POLICY_MASS_TOLERANCE:
+        raise ReferenceError("human_policy_mass_mismatch")
+    white_value = 2 * root["humanWinrate"] - 1
+    return HumanPrediction(tuple(raw_policy), tuple(policy),
+                           white_value if game.position.to_play == "W" else -white_value,
+                           game.snapshot, rank)
+
+
 class HumanSL:
     def __init__(self, profile, *, engine, main_model, human_model, config, budget,
                  runtime_root=None, trace_sink=None, _analysis=None):
@@ -499,37 +537,12 @@ class HumanSL:
         if rank not in RANKS:
             raise ReferenceError("unsupported_conditioning_rank")
         self._validate_game(game, allow_fixture)
-        initial, mask = game.positions[0], game.legal_mask()
+        mask = game.legal_mask()
         self._sequence += 1
-        request = {"id": f"{game.snapshot}:{self._sequence}",
-                   "initialStones": [[color, _coordinate(action)]
-                                     for action, color in enumerate(initial.board) if color != "."],
-                   "initialPlayer": initial.to_play,
-                   "moves": [[move.color, _coordinate(move.action)] for move in game.moves],
-                   "rules": RULES, "komi": 6.5, "boardXSize": 19, "boardYSize": 19,
-                   "includePolicy": True, "maxVisits": 1,
-                   "overrideSettings": {"humanSLProfile": "rank_" + rank, "ignorePreRootHistory": False}}
+        request = human_policy_request(game, rank, f"{game.snapshot}:{self._sequence}")
 
         def validate(result):
-            root, raw_policy = result.get("rootInfo"), result.get("humanPolicy")
-            if (result.get("id") != request["id"] or type(result.get("turnNumber")) is not int
-                    or result["turnNumber"] != len(game.moves) or result.get("isDuringSearch") is not False
-                    or not isinstance(root, dict) or root.get("currentPlayer") != game.position.to_play
-                    or not _integer(root.get("visits"), 1, 1)
-                    or not _finite(root.get("humanWinrate"), 0, 1)
-                    or not isinstance(raw_policy, list) or len(raw_policy) != PASS + 1):
-                raise ReferenceError("invalid_or_stale_human_analysis")
-            policy = []
-            for legal, probability in zip(mask, raw_policy):
-                if not _finite(probability, 0 if legal else -1, 1 if legal else -1):
-                    raise ReferenceError("human_policy_legality_mismatch")
-                policy.append(probability if legal else 0.0)
-            if abs(math.fsum(policy) - 1.0) > POLICY_MASS_TOLERANCE:
-                raise ReferenceError("human_policy_mass_mismatch")
-            white_value = 2 * root["humanWinrate"] - 1
-            return HumanPrediction(tuple(raw_policy), tuple(policy),
-                                   white_value if game.position.to_play == "W" else -white_value,
-                                   game.snapshot, rank)
+            return decode_human_policy(game, rank, request["id"], result, mask)
 
         return self._call(request, analysis=True, validate=validate)
 

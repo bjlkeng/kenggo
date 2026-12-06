@@ -1,0 +1,159 @@
+{
+  "schema": "kenggo_joint_protocol_v1",
+  "bead": "kenggo-0nb.9",
+  "review_base": "51c9b5203577a00f4a2a3327989580761e85e189",
+  "start_utc": "2026-12-06T19:35:00Z",
+  "screen_cutoff_utc": "2026-12-08T01:35:00Z",
+  "game_cutoff_utc": "2026-12-09T13:35:00Z",
+  "deadline_utc": "2026-12-09T19:35:00Z",
+  "four_core_affinity": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+  ],
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "workers": 4,
+  "policy_batch": 1,
+  "block_size": 92,
+  "cost_safety_factor": 1.3,
+  "screen_pairs": [
+    2,
+    4,
+    6,
+    8,
+    12,
+    16
+  ],
+  "confirm_pairs": [
+    2,
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    40,
+    48,
+    64,
+    80,
+    96
+  ],
+  "candidate_order": [
+    "greedy",
+    "common3",
+    "gentle",
+    "graduated",
+    "direct_light",
+    "direct_strong"
+  ],
+  "controls": [
+    "raw",
+    "legacy"
+  ],
+  "ramp_ranks": [
+    12,
+    7,
+    1
+  ],
+  "component_order": [
+    "raw",
+    "greedy",
+    "three",
+    "twelve",
+    "direct5",
+    "direct8"
+  ],
+  "ramp_knots": {
+    "gentle": [
+      {
+        "raw": 120,
+        "greedy": 880
+      },
+      {
+        "greedy": 700,
+        "three": 300
+      },
+      {
+        "greedy": 100,
+        "three": 900
+      }
+    ],
+    "graduated": [
+      {
+        "greedy": 1000
+      },
+      {
+        "greedy": 400,
+        "three": 600
+      },
+      {
+        "twelve": 1000
+      }
+    ],
+    "direct_light": [
+      {
+        "raw": 150,
+        "greedy": 850
+      },
+      {
+        "greedy": 720,
+        "direct5": 280
+      },
+      {
+        "greedy": 300,
+        "direct8": 700
+      }
+    ],
+    "direct_strong": [
+      {
+        "greedy": 920,
+        "direct5": 80
+      },
+      {
+        "greedy": 200,
+        "direct5": 800
+      },
+      {
+        "direct8": 1000
+      }
+    ]
+  },
+  "extra_arms": {
+    "direct5": {
+      "simulations": 5,
+      "width": 5,
+      "depth": 1,
+      "exploration_points": 12,
+      "margin_points": 0
+    },
+    "direct8": {
+      "simulations": 8,
+      "width": 8,
+      "depth": 1,
+      "exploration_points": 12,
+      "margin_points": 0
+    }
+  },
+  "old_inputs": {
+    "path": "manifests/e4_cross_rank_selfplay_inputs_v1.json",
+    "sha256": "80d16abee80921bfc0b9d2bbcb6e1bfc2494facba4ce488fa4d0a582be8963f2"
+  },
+  "old_results": {
+    "path": "manifests/e4_cross_rank_selfplay_v1.json",
+    "sha256": "9588c8788087d3c3140a924ae840531443058139088550b566775dfe167af74f"
+  },
+  "deck_domain": "joint-kyu-unseen-openings-20261206-v1",
+  "seed_domain": "joint-kyu-matched-players-20261206-v1",
+  "deck_sha256": "0ddf463723a331a7ea400f371fc0f6997a0f188f9f9f12fe4cf16d97b7aba9bf",
+  "component_domain": "kyu_joint_component_v1",
+  "human_preflight": {
+    "path": "human-preflight/repeat-v1/receipt.json",
+    "sha256": "e4991b62b64b931fcf3893378d242cc7c19a9e0b163ac2a8574e418f0bade75f",
+    "inputs_sha256": "878d7b3ada088dc41ae93272aee01d163347f4385494563b277cff3ab3bb2a17"
+  }
+}

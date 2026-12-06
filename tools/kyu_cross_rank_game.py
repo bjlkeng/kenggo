@@ -18,7 +18,7 @@ import numpy as np
 from kenggo.adjudication import adjudicate, adjudicate_empirical, judge_pass
 from kenggo.calibration_matches import POLICY, choose_for_margin, verify_decision
 from kenggo.checkpoints import file_hash, json_bytes, json_hash, read_json, save_json
-from kenggo.go import Game, PASS, digest
+from kenggo.go import Game, IllegalMove, PASS, digest, neighbors
 from kenggo.katago_referee import _Budget, METHOD
 from kenggo.match_sgf import export_match_sgf, replay_match_sgf
 from kenggo.matches import MatchLimits
@@ -188,6 +188,19 @@ class GameFactory:
 
 
 class GameWorker:
+    schema = "cross_rank"
+
+    @staticmethod
+    def options_for_game():
+        return read_json(CONFIG, CONFIG_PIN)["arms"]
+
+    def identity(self, slot):
+        return _identity(self.referee)
+
+    @staticmethod
+    def check_identity(slot, identity):
+        _check_identity(identity)
+
     def __init__(self, run_path, freeze_pin, slots, policies, referee):
         self.run_path = Path(run_path)
         self.freeze_pin = freeze_pin
@@ -195,23 +208,25 @@ class GameWorker:
         self.policies = policies
         self.referee = referee
         self.scorer = OneVisitScorer(referee)
-        self.options = read_json(CONFIG, CONFIG_PIN)["arms"]
+        self.options = self.options_for_game()
         (self.run_path / "games").mkdir(exist_ok=True)
 
     def close(self):
         self.referee.close()
 
     def choose(self, slot, game, rngs):
+        return self.choose_arm(slot, game, rngs, slot["arms"][game.position.to_play])
+
+    def choose_arm(self, slot, game, rngs, arm):
         color = game.position.to_play
-        arm, rank = slot["arms"][color], slot["ranks"][color]
+        rank = slot["ranks"][color]
         policy = self.policies[rank]
         row = {"ply": len(game.moves), "snapshot": game.snapshot, "color": color, "rank": rank, "arm": arm}
         start = monotonic()
         if arm == "raw":
             weights = policy(game)
-            action = rngs[color].choices(range(PASS + 1), weights=weights, k=1)[0]
-            row["probabilities_f64le"] = base64.b64encode(np.asarray(weights, dtype="<f8").tobytes()).decode("ascii")
-            row["network_calls"] = 1
+            action, encoded = _sample_policy(weights, rngs[color])
+            row.update(probabilities_f64le=encoded, network_calls=1)
         else:
             options = self.options[arm]
             budget = SearchBudget(**{k: v for k, v in options.items() if k != "margin_points"})
@@ -227,6 +242,13 @@ class GameWorker:
                        network_calls=trace["policy_calls"])
         row.update(action=action, wall_s=monotonic() - start)
         return row
+
+    @staticmethod
+    def verify_choice(slot, game, row, rng, settings):
+        if row["arm"] == "raw":
+            _verify_sample(game, row, rng, check_legal=False)
+        else:
+            _verify_search(game, row, settings[row["arm"]])
 
     def judged(self, operation, game, *, empirical):
         wall_start, cpu_start = monotonic(), self.referee._cpu()
@@ -264,7 +286,7 @@ class GameWorker:
         verified = False
         stage = "setup"
         try:
-            identity = _identity(self.referee)
+            identity = self.identity(slot)
             with (directory / "moves.jsonl").open("xb", buffering=0) as journal:
                 for action in slot["opening_actions"]:
                     color = game.position.to_play
@@ -330,12 +352,12 @@ class GameWorker:
                   game.outcome.reason if game.outcome else game.pending_cap or game.status)
         result = _score(game, slot["stronger_color"]) if verified else "U"
         moves = _moves(game)
-        record = {"schema": "cross_rank_game_v1", **meta, "slot": slot, "moves": moves, "decisions": decisions,
+        record = {"schema": f"{self.schema}_game_v1", **meta, "slot": slot, "moves": moves, "decisions": decisions,
                   "passes": passes, "ending": ending, "snapshot": game.snapshot, "failure": failure}
         artifacts["game.json.gz"] = _write(directory / "game.json.gz", gzip.compress(json_bytes(record), compresslevel=1, mtime=0))
         if (directory / "moves.jsonl").is_file():
             artifacts["moves.jsonl"] = file_hash(directory / "moves.jsonl")
-        receipt = {"schema": "cross_rank_game_receipt_v1", **meta, **writer, "attempt_sha256": attempt_sha,
+        receipt = {"schema": f"{self.schema}_game_receipt_v1", **meta, **writer, "attempt_sha256": attempt_sha,
                    "slot": slot, "result": result,
                    "verified": verified, "reason": reason, "status": "fault" if failure else game.status,
                    "failure": failure, "plies": len(moves), "pass_count": sum(action == PASS for _, action in moves),
@@ -398,8 +420,48 @@ def _check_pass(game, passed, referee):
         raise ValueError("Empirical pass verdict differs from the saved comparisons")
 
 
-def _verify_actions(game, slot, record, referee):
-    settings = read_json(CONFIG, CONFIG_PIN)["arms"]
+def _sample_policy(weights, rng):
+    action = rng.choices(range(PASS + 1), weights=weights, k=1)[0]
+    encoded = base64.b64encode(np.asarray(weights, dtype="<f8").tobytes()).decode("ascii")
+    return action, encoded
+
+
+def _legal_sample_point(position, action):
+    if action == PASS:
+        return True
+    if position.board[action] != "." or position.ko == action:
+        return False
+    # An adjacent empty intersection guarantees a liberty. The kernel decides surrounded plays and captures.
+    if any(position.board[other] == "." for other in neighbors(action)):
+        return True
+    try:
+        position.place(action)
+    except IllegalMove:
+        return False
+    return True
+
+
+def _verify_sample(game, row, rng, *, check_legal):
+    encoded = base64.b64decode(row["probabilities_f64le"], validate=True)
+    weights = np.frombuffer(encoded, dtype="<f8")
+    values = weights.tolist()
+    if (weights.shape != (PASS + 1,) or not np.isfinite(weights).all() or np.any(weights < 0)
+            or not math.isclose(math.fsum(weights), 1, rel_tol=0, abs_tol=1e-6)
+            or check_legal and any(p and not _legal_sample_point(game.position, a) for a, p in enumerate(values))
+            or rng.choices(range(PASS + 1), weights=values, k=1)[0] != row["action"]
+            or row["network_calls"] != 1):
+        raise ValueError("Raw choice differs from the frozen player's policy or RNG")
+    return values
+
+
+def _verify_search(game, row, options):
+    profile = {"policy": POLICY, "margin_points": options["margin_points"],
+               "search": {k: v for k, v in options.items() if k != "margin_points"}}
+    verify_decision(game, row, profile)
+
+
+def _verify_actions(game, slot, record, referee, worker_type=GameWorker):
+    settings = worker_type.options_for_game()
     openings, decisions, passes = slot["opening_actions"], record["decisions"], record["passes"]
     actual = record["moves"]
     if len(actual) < len(openings) or len(decisions) + len(openings) != len(actual):
@@ -417,19 +479,7 @@ def _verify_actions(game, slot, record, referee):
                     ("ply", "color", "action", "rank", "arm", "snapshot"))
                     or not 0 <= row["wall_s"] <= LIMITS.response_seconds):
                 raise ValueError("Decision identity differs from its game, rank or rule")
-            if arm == "raw":
-                encoded = base64.b64decode(row["probabilities_f64le"], validate=True)
-                weights = np.frombuffer(encoded, dtype="<f8")
-                if (weights.shape != (PASS + 1,) or not np.isfinite(weights).all() or np.any(weights < 0)
-                        or not math.isclose(math.fsum(weights), 1, rel_tol=0, abs_tol=1e-6)
-                        or rngs[side].choices(range(PASS + 1), weights=weights.tolist(), k=1)[0] != action
-                        or row["network_calls"] != 1):
-                    raise ValueError("Raw choice differs from the frozen player's policy or RNG")
-            else:
-                options = settings[arm]
-                profile = {"policy": POLICY, "margin_points": options["margin_points"],
-                           "search": {k: v for k, v in options.items() if k != "margin_points"}}
-                verify_decision(game, row, profile)
+            worker_type.verify_choice(slot, game, row, rngs[side], settings)
             if action == PASS:
                 if observed_passes >= len(passes):
                     raise ValueError("Missing pre-pass judgment")
@@ -469,7 +519,7 @@ def _verify_ending(original, judged, ending):
         raise ValueError("Wrong empirical referee or frozen ending")
 
 
-def verify_game(run_path, slot, freeze_sha256, receipt_sha256=None, *, referee=None):
+def verify_game(run_path, slot, freeze_sha256, receipt_sha256=None, *, referee=None, worker_type=GameWorker):
     """Recheck a frozen slot using source hashes, seeded decisions, exact rules and native replay.
 
     The caller supplies the slot from load_schedule and its independently held freeze
@@ -480,7 +530,7 @@ def verify_game(run_path, slot, freeze_sha256, receipt_sha256=None, *, referee=N
     meta = _metadata(slot, freeze_sha256)
     path = directory / "receipt.json"
     receipt = read_json(path, receipt_sha256 or file_hash(path))
-    if (receipt["schema"] != "cross_rank_game_receipt_v1" or receipt["slot"] != slot
+    if (receipt["schema"] != f"{worker_type.schema}_game_receipt_v1" or receipt["slot"] != slot
             or any(receipt[k] != v for k, v in meta.items()) or type(receipt["verified"]) is not bool):
         raise ValueError("Receipt identity differs from the frozen slot")
     attempt = read_json(directory/"attempt.json", receipt["attempt_sha256"])
@@ -496,7 +546,7 @@ def verify_game(run_path, slot, freeze_sha256, receipt_sha256=None, *, referee=N
             raise ValueError(f"Original {name} differs from its receipt")
     with gzip.open(directory/"game.json.gz", "rb") as stream:
         record = json.load(stream)
-    if (record["schema"] != "cross_rank_game_v1" or record["slot"] != slot
+    if (record["schema"] != f"{worker_type.schema}_game_v1" or record["slot"] != slot
             or any(record[k] != v for k, v in meta.items()) or record["failure"] != receipt["failure"]):
         raise ValueError("Recorded game differs from its receipt")
     actual = record["moves"]
@@ -513,11 +563,11 @@ def verify_game(run_path, slot, freeze_sha256, receipt_sha256=None, *, referee=N
         return receipt
     if receipt["failure"] is not None or refs.keys() != set(FILES):
         raise ValueError("Verified game has missing original evidence or a fault")
-    _check_identity(receipt["identity"])
+    worker_type.check_identity(slot, receipt["identity"])
     with gpu_referee() if referee is None else nullcontext(referee) as checker:
         if checker.profile.sha256 != PROFILE_SHA256:
             raise ValueError("Unexpected offline referee")
-        original = _verify_actions(Game.new(candidate_color=slot["stronger_color"]), slot, record, checker)
+        original = _verify_actions(Game.new(candidate_color=slot["stronger_color"]), slot, record, checker, worker_type)
         native = read_json(directory/"native.json", refs["native.json"])
         if (native != _native(checker, original) or original.snapshot != native["snapshot"]
                 or len(actual) != native["actions"] or record["snapshot"] != original.snapshot):
