@@ -1,0 +1,992 @@
+{
+  "bead": "kenggo-0nb.6",
+  "cpu_release_sha256": "734530a7fa40d55efe1650dac2054dcae1c2a9b4444828a0d3061a1cf0de5c9a",
+  "evidence_files": [
+    {
+      "bytes": 5957,
+      "path": "plan/e4_cross_rank_selfplay_v1.md",
+      "sha256": "7e02c3e4fef6e18e7440fa66626bdd7fbc1e44d11b69629b08b8ecfe87704f94"
+    },
+    {
+      "bytes": 6303,
+      "path": "reports/e4_cross_rank_gpu_preflight_2026-12-05.md",
+      "sha256": "897e5ae00c42476c00cb8ef4cdb84c7c06403e979a28165ac79a721ec9a452d4"
+    },
+    {
+      "bytes": 70716,
+      "path": "manifests/e4_kyu_calibration_v1.json",
+      "sha256": "734530a7fa40d55efe1650dac2054dcae1c2a9b4444828a0d3061a1cf0de5c9a"
+    },
+    {
+      "bytes": 2781,
+      "path": "configs/e4_kyu_calibration_v1.json",
+      "sha256": "df3cd550bdae97a0fb8cbf447bd063a051f863c05a08dd128e6b243e051934f4"
+    },
+    {
+      "bytes": 85759,
+      "path": "environments/cuda/requirements.lock",
+      "sha256": "1bed946da2e98f08abe964b26f3953b5c0054b7c108fbd33531011ddeca8959e"
+    },
+    {
+      "bytes": 1453,
+      "path": "manifests/e1_katago_referee_profile_v2.json",
+      "sha256": "2831d93dfbba8713a7e3fb00a1318bd4024ae9defd8032e39737f807ee4a1be4"
+    },
+    {
+      "bytes": 40831,
+      "path": "src/kenggo/katago_referee.py",
+      "sha256": "3f8cd8ffb30a6aa3afc0f555af51e85b1462800a5ac95b0da27508043759600f"
+    },
+    {
+      "bytes": 11329,
+      "path": "src/kenggo/learning_review.py",
+      "sha256": "7751d169f31cfd14b0b5f177aa725e2411a7af930d52ddf159586ccda1d23739"
+    },
+    {
+      "bytes": 21161,
+      "path": "tools/learning_review.html",
+      "sha256": "53f0d3436ab965f2bf4a1ad3cacda2aa7c3df6ce2da5ccec9700f340eee768a1"
+    },
+    {
+      "bytes": 28270,
+      "path": "tests/test_katago_referee.py",
+      "sha256": "dab990859a5757d9f5375204382d9fc4a39499dd5d8c9148dd38e370da2ec66d"
+    },
+    {
+      "bytes": 2158,
+      "path": "tests/test_cross_rank_projection.py",
+      "sha256": "9c9c65a80ede6e73a88a8df5643ddaf3b8a06d8142eca97f2742ff8b11cf7b08"
+    },
+    {
+      "bytes": 5216,
+      "path": "tools/kyu_gpu_engine.py",
+      "sha256": "f91d4a5a32ea97d437c267380702ed25985dde28344f9f187ea2e5285d7ec1c1"
+    },
+    {
+      "bytes": 14725,
+      "path": "tools/kyu_gpu_move_probe.py",
+      "sha256": "8943f07cc88a07a95d38defab27b6b8a878d02835fd61858165478ccf8ff571e"
+    },
+    {
+      "bytes": 11608,
+      "path": "tools/kyu_gpu_move_summary.py",
+      "sha256": "ddc467417f2811e2c00e0c3481a5ce526dba2842d1fb1d70e12b80bdc6d1dfe0"
+    },
+    {
+      "bytes": 9023,
+      "path": "tools/kyu_gpu_route_probe.py",
+      "sha256": "040e3c8952c91d783afe41be17841bf7f1ffba251ba6adbdf9c95aa741cd7756"
+    },
+    {
+      "bytes": 9385,
+      "path": "tools/kyu_selfplay_cost_inputs.py",
+      "sha256": "807ddc3613645acdd823e53a540cac6edb91634378a85dcb77642f7354c890c8"
+    },
+    {
+      "bytes": 7774,
+      "path": "tools/kyu_selfplay_openings.py",
+      "sha256": "737d1f9ed1e66769d55218217be799340194604576997aca8dc99f49f0233862"
+    },
+    {
+      "bytes": 5979,
+      "path": "tools/kyu_selfplay_projection.py",
+      "sha256": "32e634e6938ea2aad493dc92447680ef954535e3b016aed1250340edb81b6e93"
+    },
+    {
+      "bytes": 25403,
+      "path": "tools/review_kyu_gpu_preflight.py",
+      "sha256": "82ac37c21e30a3b5ec93e379d13958e1b21fff17fb239614e14cef0d42042782"
+    },
+    {
+      "bytes": 79,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/accounting/judge-v1.time",
+      "sha256": "c2d2e4c698ef0ed174f5590735869875c7c7017c3b6464596a3c30ae99115f6e"
+    },
+    {
+      "bytes": 79,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/accounting/policy-v1.time",
+      "sha256": "e76bb62c7eede65f1d05846f11b7ef0aa624309c8ca6bf469b2190174cbde157"
+    },
+    {
+      "bytes": 2636,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/accounting/timing-v1.json",
+      "sha256": "7a7d139abdd5be5593a93ef289409d28c4b03488d52e9601098a07b0a2c108f8"
+    },
+    {
+      "bytes": 1285,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/browser-v1/browser.json",
+      "sha256": "2767486b35f878f459eae1428d43d0a7f4411b04d9d16fb19844ecb322dbd3ca"
+    },
+    {
+      "bytes": 29677,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/browser-v1/chart-v1-390.png",
+      "sha256": "83be6acbe3fb232861f55a72707286efd9af580624f52393d0c2afe855b92939"
+    },
+    {
+      "bytes": 32983,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/browser-v1/chart-v1-728.png",
+      "sha256": "966c75819b11120b4db27255aa1ee60aa579b69437f9ee881991f1b500a27658"
+    },
+    {
+      "bytes": 4185,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/browser-v1/check-page.py",
+      "sha256": "8395b3015015a178f014b59ad4a4f5814307055b72fc1e2e82626dd73b928d23"
+    },
+    {
+      "bytes": 469,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/browser-v1/inline-v1.json",
+      "sha256": "5e911837318469b642f7595e8c264f05e97cca6516f0b0c40f2857fe4c0bd2e9"
+    },
+    {
+      "bytes": 88378,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/browser-v1/review-v1-390.png",
+      "sha256": "f45d4c0cc6782a71183cae801c1b14ca0bd9c397d1803f9776c0dd12eea82872"
+    },
+    {
+      "bytes": 148313,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/browser-v1/review-v1-728.png",
+      "sha256": "75c0c6ce6df1589b7210c53095dc255d9d2da57b8e991c78dc3d2483a3d676a8"
+    },
+    {
+      "bytes": 6672,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/source-v1/release.py",
+      "sha256": "7e6d68f999b33d1c2914a8e375bc4a634be6edb93c09127c71ff825545961aac"
+    },
+    {
+      "bytes": 4083,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/source-v1/targeted-native.log",
+      "sha256": "5aba2ec354dab7589a34a054b19cda1a05e296b9984b4ae1c43a08cc7aa46a63"
+    },
+    {
+      "bytes": 4132,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/source-v1/targeted.log",
+      "sha256": "9a44d41e73ecf2a8de630228e7a0e52751839af6e183ff8806f7e224b4384fca"
+    },
+    {
+      "bytes": 601,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/checks/source-v1/workspace.log",
+      "sha256": "d7bdf12935d22d4b3a66848a9a4d4f2fa56543e1a3345943109330041d408161"
+    },
+    {
+      "bytes": 511308,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/cost-inputs/history-v1.json",
+      "sha256": "32a9b4429eac4c027cc28641f2e46cc49c99f1bb09613519ab300935c747af99"
+    },
+    {
+      "bytes": 94,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/cost-inputs/opening-verification-v1.time",
+      "sha256": "6fe2d35d56aefb1363a2402dfa33068b37e435bafe59829228b1d0319c25c657"
+    },
+    {
+      "bytes": 2976,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/acquisition-v1.json",
+      "sha256": "97863d26d3463d8b16c49776ab6e3fd4433a166ec8c493960abea4a8853198b7"
+    },
+    {
+      "bytes": 1897,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/adapter-stderr-v1.log",
+      "sha256": "1907f838f7079d79b3514d87f1a7466e5535d50d80d3d2173d5b2b831bfefcfd"
+    },
+    {
+      "bytes": 560,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/answer-initial.json",
+      "sha256": "b566688a0dc2bb670cb66dfa50dbfd657123cfb0df0d3e71f09ae42d03a0b832"
+    },
+    {
+      "bytes": 2840,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/check-ending.py",
+      "sha256": "1ed53c1a6944a65e9caef0e372e00c5b85b4f1eada7d5f03ccd593c1f67e718a"
+    },
+    {
+      "bytes": 1856,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/ending-check-v1.json",
+      "sha256": "448290ff01e3b6cbdda650c688db508ab73716ec5d0c06712b4f54b025dc7c0f"
+    },
+    {
+      "bytes": 21442,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/ending-evidence-v1.json",
+      "sha256": "43798ce22110bb698c2bdc6bdd128a142f3fce9d872649f50f905a2f649395a8"
+    },
+    {
+      "bytes": 3454,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/gpu-operations-v1.json",
+      "sha256": "b087dc31d4788a8ec57db6e7eb08f3f7627a1030f1ae75605599a64379e3b6e4"
+    },
+    {
+      "bytes": 692,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/katago-cuda-initial.cfg",
+      "sha256": "cabd107daf54ec99cec41a165b44720e70bbb7535563240a279ec6403f7529d2"
+    },
+    {
+      "bytes": 692,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/katago-cuda.cfg",
+      "sha256": "cabd107daf54ec99cec41a165b44720e70bbb7535563240a279ec6403f7529d2"
+    },
+    {
+      "bytes": 3335,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json",
+      "sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+    },
+    {
+      "bytes": 290,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/query-initial.json",
+      "sha256": "02511e29bc8afb0fb82723bc50602e871074805582cd7ddc81eb8f99d6ce4955"
+    },
+    {
+      "bytes": 50,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/receipt-adapter-v1.txt",
+      "sha256": "05978847a6720ce309c062a9e0ca4a8eb794361beb77cc6bb246278a817c385b"
+    },
+    {
+      "bytes": 50,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/receipt-initial.txt",
+      "sha256": "864a98ca007307ceb8dafc5be3173a632200b9765571f5e640e3598a58ebd07c"
+    },
+    {
+      "bytes": 2170,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/stderr-initial.log",
+      "sha256": "6b66a5c60fd95345fbc88c6d808952b2d5a6379cb7c04b38993a01a76f96119e"
+    },
+    {
+      "bytes": 3787,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/test-referee-v1.log",
+      "sha256": "750959a673ecb4c8f03fe6560b99cd6cb033d11f6fd775ee1cab020fdb1ed7ac"
+    },
+    {
+      "bytes": 3787,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/test-referee-v2.log",
+      "sha256": "eb7ad466cd89ae9f9372b4f32c135087280595790fe7d102eb9f459885fd9cd7"
+    },
+    {
+      "bytes": 407,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/10k-cost.json",
+      "sha256": "7f733def60fdc282d727dd83d1eb2f5dbfe5f11bdda5f20e41193f2a5d452e86"
+    },
+    {
+      "bytes": 43133,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/10k-evidence.json",
+      "sha256": "47cf1a34166e53e374caa911ef358878eda396d44d026ee95e28c305118b8d9a"
+    },
+    {
+      "bytes": 85699,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/10k.sgf",
+      "sha256": "a4bb4be1ebecb458a56ddfd125a4d4b45d53fb9d7b016cfe64dda6163cd8908e"
+    },
+    {
+      "bytes": 419,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/12k-cost.json",
+      "sha256": "ff72c75b1864784eae3fe11ca831ff239562c0290fdae38e2886dcd7147343f5"
+    },
+    {
+      "bytes": 41093,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/12k-evidence.json",
+      "sha256": "1b2c6b9b81c8bc24d0d79435863bf770e04ce8e6a6e35d99a8e5bf738a4f95be"
+    },
+    {
+      "bytes": 46797,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/12k.sgf",
+      "sha256": "b0e8c69e6c7e6e68161c3c1d9355a35d372d85869c422fa187af74fbf174f622"
+    },
+    {
+      "bytes": 420,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/1k-cost.json",
+      "sha256": "d3f011efc23cbe8023cc3c6153989c0986a7b03eb95212d2f15651e034181f7b"
+    },
+    {
+      "bytes": 151684,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/1k-evidence.json",
+      "sha256": "631fd812804c496af708fd8e0f72969e042463a92e633319ed6844daca8060d5"
+    },
+    {
+      "bytes": 38531,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/1k.sgf",
+      "sha256": "c30d68dbe2b9646875f89f3506b1592d70cec4ccd858f3c351545910397ffeb7"
+    },
+    {
+      "bytes": 406,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/3k-cost.json",
+      "sha256": "7e48ea81683bb9cddaee9fb344a0f831e6315410e1e2f67b74435f55ea81c24f"
+    },
+    {
+      "bytes": 134741,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/3k-evidence.json",
+      "sha256": "3dba19bf15479bcc688c4f5e9f1c1b6794675b296cb6b5c2996c30a52c7beb5e"
+    },
+    {
+      "bytes": 91868,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/3k.sgf",
+      "sha256": "ed8ffb8f46a841ee110f423ef043fb7c73bada3bdd09d22659a8d21021b7abb3"
+    },
+    {
+      "bytes": 407,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/6k-cost.json",
+      "sha256": "6ee7c5c20e845470706238451cc4dd5ba3f3850c763a13c4b87b598caac52edd"
+    },
+    {
+      "bytes": 41074,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/6k-evidence.json",
+      "sha256": "7861ef2fea4c9b48571a3b390eb7ebb56827afdb7109a8642270f0cef6c8e37c"
+    },
+    {
+      "bytes": 73651,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/6k.sgf",
+      "sha256": "ab21755658a42ff1e7fe6c9ea469dd2aade80d781859de7b8f9fc6257dbd6693"
+    },
+    {
+      "bytes": 419,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/8k-cost.json",
+      "sha256": "c4a40b8349b4c36f1469f67462827cae54c919590eddab9000c520313c314b1f"
+    },
+    {
+      "bytes": 41621,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/8k-evidence.json",
+      "sha256": "219afaebe1b18563eadb3d9e929c3f2035573c258feb85cd1670c37697b08816"
+    },
+    {
+      "bytes": 41777,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/8k.sgf",
+      "sha256": "11bc1567751424f5ff081ad3319ae9b1fd9915763a5a37b9e9bcf68f9117056b"
+    },
+    {
+      "bytes": 4064,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/judge-v1/result.json",
+      "sha256": "993e03149917ff6fd87a5b46ed6256d066e477f9daeea61bb725f703050ef1a4"
+    },
+    {
+      "bytes": 9822,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/aggregate.py",
+      "sha256": "1b6364439240e3ffc16d2a05a0e347b7c61687645625713e87bd31a141d42716"
+    },
+    {
+      "bytes": 196116,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/archived-v1/round-1.json",
+      "sha256": "8c48eec306e46658786dd71359aaa456888c40e68a4201e5e310f16f8d295783"
+    },
+    {
+      "bytes": 55509,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/comparison-v1.json",
+      "sha256": "340a7e0312a5db750181d016d356afeea1e3d3bd0ca52fcfa7fb3f4c80dd7874"
+    },
+    {
+      "bytes": 196266,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/full-v1/round-1.json",
+      "sha256": "b84bc76b68a441591affaffd459376335990afafa7330618d34b6620aba42c02"
+    },
+    {
+      "bytes": 196264,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/full-v1/round-2.json",
+      "sha256": "ba890b4981daecc4d98e493a952ae1224c91bfb0a8dc077ac034d5f575c4a4ce"
+    },
+    {
+      "bytes": 196268,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/full-v1/round-3.json",
+      "sha256": "29965a3d29125853931d956e317be74b98254d75cf3c9dd4447497c002d13004"
+    },
+    {
+      "bytes": 196264,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/full-v1/round-4.json",
+      "sha256": "8c3aa2aed5efcb77fa127e12150f4bc34ccd5ac9053380cb85a6ebcc84e9c66a"
+    },
+    {
+      "bytes": 196261,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/full-v1/round-5.json",
+      "sha256": "dc0b48490f8496dae8e8d75059d0ab0a33fb53a867764f30d10218f2b74c34b8"
+    },
+    {
+      "bytes": 450710,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/paired-prefixes-v1.json",
+      "sha256": "7d4564f19008570f92b886b4a409449611e91cfc05ad9f39984ae8923c725023"
+    },
+    {
+      "bytes": 50794,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/sample.json",
+      "sha256": "3b989870a5a3ccfe05623362649cf17569eb11fb331fd8bb729108babd3df821"
+    },
+    {
+      "bytes": 14395,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/source-5f2a5bc.py",
+      "sha256": "5f2a5bcde4b912e86e4c30b4880250924ae7358adf41e34cea770de44e3a71ad"
+    },
+    {
+      "bytes": 14725,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/source-8943f07.py",
+      "sha256": "8943f07cc88a07a95d38defab27b6b8a878d02835fd61858165478ccf8ff571e"
+    },
+    {
+      "bytes": 39089,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/openings-v1.json",
+      "sha256": "5598beb7e2717730dca9a8a127c62a1719bd5762794519e7937fb5d91938b334"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-1-batch-1.json",
+      "sha256": "7346b0ff7b332472495646aed9d861b42cd9f9845ee68114bad1faa553c71d04"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-1-batch-6.json",
+      "sha256": "94c09e27edd2344a058ff71ca3e0296453c7cca99f0c059e1a554213356b1c3f"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-2-batch-1.json",
+      "sha256": "83498b525e561556f6dc242fad84ee6f2eccb173af318a2c7a5591513cc931b4"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-2-batch-6.json",
+      "sha256": "a825c49ce2d02c059a645cc11dc6e56d7ae62b49d81091a002ebaa5f6c268502"
+    },
+    {
+      "bytes": 431,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-3-batch-1.json",
+      "sha256": "deab0c20d7dfc3761cf70e850aacf51fc325fd4aa84fef3d9edca74a3abb54e3"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-3-batch-6.json",
+      "sha256": "f7991ac0c1df6c9f893107c8cc951b9c875a1ff46e7e7458557ad4e1611aece3"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-4-batch-1.json",
+      "sha256": "5ab60db5ebfb84154efa3bfffb43f3a685cc825a2f8af7479a10e8e4d817ad3c"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-4-batch-6.json",
+      "sha256": "3bb9339640f5f086a96d5fbc11ba41610fe96627c324083cefa491c7092546d5"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-5-batch-1.json",
+      "sha256": "fa944ab0d8610bf1c7ee98dbb9945d02096d95d437bb61afe2d68461a550b781"
+    },
+    {
+      "bytes": 432,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/repeat-5-batch-6.json",
+      "sha256": "9f3eefe39b24749402008cf8bad01b9a0f14bd24c70248bfcf0835dd80835718"
+    },
+    {
+      "bytes": 5917,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/policy-v1/result.json",
+      "sha256": "3955db9193077be883b595160b008dd71fa8dc3a984ca50499473d3ade944161"
+    },
+    {
+      "bytes": 3269,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/publication/chart-v1.html",
+      "sha256": "d66391408051a4041a969fc4152133cc76118d72665f51c59295786549df138c"
+    },
+    {
+      "bytes": 6260,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/publication/report-v1.md",
+      "sha256": "22dea95a5d0b158e41e7c6e8838da674b10f10e270096cc9cc75e14c57f79819"
+    },
+    {
+      "bytes": 1341900,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/publication/review-v1.html",
+      "sha256": "f8a971af9c983b4c4e44ea4063015bbd0fc141f1cb8f196692142723ba9e0e06"
+    },
+    {
+      "bytes": 13944,
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/publication/summary-v1.json",
+      "sha256": "dd99160e4cb1eb9b9e67fec5ad9411150be28bc7577c854ca2e955db94196e0a"
+    }
+  ],
+  "frozen_move_sample_sha256": "3b989870a5a3ccfe05623362649cf17569eb11fb331fd8bb729108babd3df821",
+  "gpu_profile_sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d",
+  "measurements": {
+    "endings": {
+      "games": [
+        {
+          "cpu_reason": "winner_stable_empirical_cleanup",
+          "cpu_winner": "W",
+          "gpu_reason": "winner_stable_empirical_cleanup",
+          "gpu_winner": "W",
+          "pass_count": 4,
+          "plies": 290,
+          "rank": "12k",
+          "route_overhead_seconds": 12.288061099126935
+        },
+        {
+          "cpu_reason": "judgment_cpu_budget",
+          "cpu_winner": null,
+          "gpu_reason": "cleanup_move_budget_exhausted",
+          "gpu_winner": null,
+          "pass_count": 4,
+          "plies": 331,
+          "rank": "10k",
+          "route_overhead_seconds": 16.3875119171571
+        },
+        {
+          "cpu_reason": "winner_stable_empirical_cleanup",
+          "cpu_winner": "W",
+          "gpu_reason": "winner_stable_empirical_cleanup",
+          "gpu_winner": "W",
+          "pass_count": 4,
+          "plies": 300,
+          "rank": "8k",
+          "route_overhead_seconds": 11.612480106996372
+        },
+        {
+          "cpu_reason": "judgment_cpu_budget",
+          "cpu_winner": null,
+          "gpu_reason": "winner_stable_empirical_cleanup",
+          "gpu_winner": "B",
+          "pass_count": 4,
+          "plies": 289,
+          "rank": "6k",
+          "route_overhead_seconds": 16.080944806104526
+        },
+        {
+          "cpu_reason": "judgment_cpu_budget",
+          "cpu_winner": null,
+          "gpu_reason": "winner_stable_empirical_cleanup",
+          "gpu_winner": "W",
+          "pass_count": 13,
+          "plies": 310,
+          "rank": "3k",
+          "route_overhead_seconds": 32.52394098392688
+        },
+        {
+          "cpu_reason": "winner_stable_empirical_cleanup",
+          "cpu_winner": "B",
+          "gpu_reason": "winner_stable_empirical_cleanup",
+          "gpu_winner": "B",
+          "pass_count": 12,
+          "plies": 553,
+          "rank": "1k",
+          "route_overhead_seconds": 21.123100786935538
+        }
+      ],
+      "passes": {
+        "acceptable to unjudgeable": 1,
+        "matched": 35,
+        "same_verdict": 32,
+        "unjudgeable to acceptable": 1,
+        "unjudgeable to premature": 1
+      }
+    },
+    "lead_flips": 0,
+    "leaf_points": {
+      "max": 0.14770510000001025,
+      "mean": 0.005342874338248986,
+      "median": 0.0029835600000003293,
+      "min": 1.1400000001771105e-05,
+      "n": 434,
+      "p95_nearest_rank": 0.021591000000000804
+    },
+    "live_flips_between_passes": 0,
+    "live_same": 99,
+    "move_seconds": {
+      "deeper": {
+        "cpu_s": 2.868028320527325,
+        "gpu_s": 0.9523519633544816,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "exploratory": {
+        "cpu_s": 1.463793685944337,
+        "gpu_s": 0.46438224859432214,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "greedy": {
+        "cpu_s": 0.15850350035664937,
+        "gpu_s": 0.07071872601389056,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "margin2": {
+        "cpu_s": 1.2121676272298727,
+        "gpu_s": 0.4442373361283292,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "margin5": {
+        "cpu_s": 1.4331186568985383,
+        "gpu_s": 0.46214191111115116,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "narrow": {
+        "cpu_s": 0.2564760451205075,
+        "gpu_s": 0.07687841177297135,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "raw": {
+        "cpu_s": 0.22798445890657604,
+        "gpu_s": 0.12142725084494385,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "six": {
+        "cpu_s": 1.209909133457889,
+        "gpu_s": 0.4303425699731128,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "three": {
+        "cpu_s": 1.0418712503225025,
+        "gpu_s": 0.34719131679998505,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "twelve": {
+        "cpu_s": 1.7172242584379598,
+        "gpu_s": 0.48924926502837074,
+        "positions": 9,
+        "same_every_repeat": 9
+      },
+      "wider": {
+        "cpu_s": 1.826995621357734,
+        "gpu_s": 0.5610457169823349,
+        "positions": 9,
+        "same_every_repeat": 9
+      }
+    },
+    "policy_only_same": 99,
+    "raw_route": {
+      "1": {
+        "max_s": 0.04510941016451836,
+        "min_s": 0.04387583855903014,
+        "n": 5,
+        "seconds_per_move": 0.04420594674143338
+      },
+      "6": {
+        "max_s": 0.042139155074758156,
+        "min_s": 0.04195383991897861,
+        "n": 5,
+        "seconds_per_move": 0.04204801264548296
+      }
+    }
+  },
+  "method": "99 prefixes from 33 archived screen games; 5 live GPU passes and 1 archived-leaf control. Six fixed trajectory timings for policy, both-side passes, endings and native replay; the six are not an independent game outcome panel and may overlap the 33 source games.",
+  "opening_deck": {
+    "cohorts": {
+      "population_development_komi13": 32,
+      "validation_development_komi13": 32
+    },
+    "n": 64,
+    "ordering_sha256": "654683c8c6a85dba6bfdcd12e55ada2b4e4bd62ad76ff420c491f4d923cf8b18"
+  },
+  "proposal": {
+    "combined_wall_hours": {
+      "central": 57.76565709576184,
+      "longer": 78.10425443167806,
+      "shorter": 45.84826207686048
+    },
+    "gpu_seconds_per_audited_pass": 1.3799409661612405,
+    "other_route_seconds_per_game": 8.906410014606081,
+    "panels": {
+      "rank_and_search": {
+        "expected_passes": 8.305556,
+        "expected_plies": 302.482456,
+        "games": 864,
+        "matchups": [
+          {
+            "games": 64,
+            "seconds_per_move": 0.31588222149811274,
+            "stronger": "11k",
+            "weaker": "12k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.7566988401684083,
+            "stronger": "10k",
+            "weaker": "11k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.511535344684186,
+            "stronger": "9k",
+            "weaker": "10k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.511535344684186,
+            "stronger": "8k",
+            "weaker": "9k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.511535344684186,
+            "stronger": "7k",
+            "weaker": "8k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.2799839955211306,
+            "stronger": "6k",
+            "weaker": "7k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.4182202909141779,
+            "stronger": "5k",
+            "weaker": "6k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.34719131679998505,
+            "stronger": "4k",
+            "weaker": "5k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.2120348642864782,
+            "stronger": "3k",
+            "weaker": "4k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.2605578739506503,
+            "stronger": "2k",
+            "weaker": "3k"
+          },
+          {
+            "games": 64,
+            "seconds_per_move": 0.46674330057835,
+            "stronger": "1k",
+            "weaker": "2k"
+          },
+          {
+            "games": 32,
+            "seconds_per_move": 0.07071872601389056,
+            "stronger": "9k",
+            "weaker": "12k"
+          },
+          {
+            "games": 32,
+            "seconds_per_move": 0.2799839955211306,
+            "stronger": "6k",
+            "weaker": "9k"
+          },
+          {
+            "games": 32,
+            "seconds_per_move": 0.28306383840067106,
+            "stronger": "3k",
+            "weaker": "6k"
+          },
+          {
+            "games": 32,
+            "seconds_per_move": 0.28306383840067106,
+            "stronger": "1k",
+            "weaker": "3k"
+          },
+          {
+            "games": 32,
+            "seconds_per_move": 0.2799839955211306,
+            "stronger": "1k",
+            "weaker": "12k"
+          }
+        ],
+        "opening_plies": 8,
+        "wall_hours": {
+          "central": 38.47301019729484,
+          "longer": 50.996512654538456,
+          "shorter": 30.619131404285955
+        }
+      },
+      "rank_only": {
+        "expected_passes": 10.083334,
+        "expected_plies": 300.505952,
+        "games": 1648,
+        "matchups": [
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "11k",
+            "weaker": "12k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "10k",
+            "weaker": "11k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "9k",
+            "weaker": "10k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "8k",
+            "weaker": "9k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "7k",
+            "weaker": "8k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "6k",
+            "weaker": "7k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "5k",
+            "weaker": "6k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "4k",
+            "weaker": "5k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "3k",
+            "weaker": "4k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "2k",
+            "weaker": "3k"
+          },
+          {
+            "games": 128,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "1k",
+            "weaker": "2k"
+          },
+          {
+            "games": 48,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "9k",
+            "weaker": "12k"
+          },
+          {
+            "games": 48,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "6k",
+            "weaker": "9k"
+          },
+          {
+            "games": 48,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "3k",
+            "weaker": "6k"
+          },
+          {
+            "games": 48,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "1k",
+            "weaker": "3k"
+          },
+          {
+            "games": 48,
+            "seconds_per_move": 0.04204801264548296,
+            "stronger": "1k",
+            "weaker": "12k"
+          }
+        ],
+        "opening_plies": 8,
+        "wall_hours": {
+          "central": 19.292646898467,
+          "longer": 27.107741777139605,
+          "shorter": 15.229130672574527
+        }
+      }
+    },
+    "reserve_fraction": 0.2,
+    "scenarios_length_pass_multipliers": {
+      "central": [
+        1.0,
+        1.0
+      ],
+      "longer": [
+        1.3,
+        1.75
+      ],
+      "shorter": [
+        0.8,
+        0.65
+      ]
+    }
+  },
+  "reproduce": "Use the pinned local prior archive and CPU manifest. Prepare the pinned CUDA binary with tools/kyu_gpu_engine.py. The frozen prefixes, move worker, both route timings, historical cost collector, opening selector and release comparison each have a separate tool listed below. To rebuild the readout without inference use .venv/bin/python tools/review_kyu_gpu_preflight.py runs/e4-cross-rank-preflight-2026-12-05 <new-directory-at-same-depth-as-publication>. The committed report and local copy have the same measurements and location-relative links. Counts and timings are retained even when outcomes differ.",
+  "resources": {
+    "affinity": [
+      0,
+      1,
+      2,
+      6,
+      7,
+      8
+    ],
+    "cpu_seconds_in_timed_gpu_operations": 1353.0439652834261,
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_reserved_seconds": 1311.1345211042371,
+    "gpu_windows": [
+      {
+        "cpu_s": 899.57,
+        "gpu_reserved_s": 899.32,
+        "operation": "policy route on six archived games",
+        "receipt": {
+          "bytes": 79,
+          "path": "runs/e4-cross-rank-preflight-2026-12-05/accounting/policy-v1.time",
+          "sha256": "e76bb62c7eede65f1d05846f11b7ef0aa624309c8ca6bf469b2190174cbde157"
+        }
+      },
+      {
+        "cpu_s": 113.08,
+        "gpu_reserved_s": 112.35,
+        "operation": "judge route on six archived games",
+        "receipt": {
+          "bytes": 79,
+          "path": "runs/e4-cross-rank-preflight-2026-12-05/accounting/judge-v1.time",
+          "sha256": "c2d2e4c698ef0ed174f5590735869875c7c7017c3b6464596a3c30ae99115f6e"
+        }
+      },
+      {
+        "cpu_s": 9.42,
+        "gpu_reserved_s": 10.5,
+        "operation": "CUDA engine startup, one leaf and an archived ending",
+        "receipt": {
+          "bytes": 3454,
+          "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/gpu-operations-v1.json",
+          "sha256": "b087dc31d4788a8ec57db6e7eb08f3f7627a1030f1ae75605599a64379e3b6e4"
+        }
+      },
+      {
+        "cpu_s": 49.562656000000004,
+        "gpu_reserved_s": 45.052683010930195,
+        "operation": "archived-leaves paired decisions",
+        "receipt": {
+          "bytes": 55509,
+          "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/comparison-v1.json",
+          "sha256": "340a7e0312a5db750181d016d356afeea1e3d3bd0ca52fcfa7fb3f4c80dd7874"
+        }
+      },
+      {
+        "cpu_s": 281.411309283426,
+        "gpu_reserved_s": 243.91183809330687,
+        "operation": "full paired decisions",
+        "receipt": {
+          "bytes": 55509,
+          "path": "runs/e4-cross-rank-preflight-2026-12-05/moves/comparison-v1.json",
+          "sha256": "340a7e0312a5db750181d016d356afeea1e3d3bd0ca52fcfa7fb3f4c80dd7874"
+        }
+      }
+    ],
+    "new_cross_rank_games": 0,
+    "prior_cpu_game_replays_for_timing": 0,
+    "scope": "Nonoverlapping outer GNU time windows for the engine and complete-game routes. Paired decision totals cover every match worker from spawn to teardown, including child engines. The initial parent-only parsing and wait for the shared GPU lock are outside the paired worker meter. GPU seconds count wall time while the neural workers were reserved, including board processing. This is not measured GPU kernel time. CPU totals here cover those same timed operations; setup, some data preparation, publication, test fixtures and remote review are separate."
+  },
+  "review_base": "e0de6c3be20b30af2efa4ad079ec2099b7028b38",
+  "schema": "e4_cross_rank_gpu_preflight_release_v1",
+  "status": "Measured preflight; cross-rank play awaits separate owner approval. Zero new cross-rank games.",
+  "trained_checkpoint_lifetime_updates": 250008,
+  "trained_checkpoint_sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+}

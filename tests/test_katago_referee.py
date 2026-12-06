@@ -12,7 +12,7 @@ import time
 import unittest
 
 from kenggo.go import Game, PASS, canonical, digest
-from kenggo.katago_referee import (KataGoReferee, Profile, RefereeError, REQUIRED_CONFIG,
+from kenggo.katago_referee import (CUDA_PROFILE, KataGoReferee, Profile, RefereeError, REQUIRED_CONFIG,
                                    _Budget, _JsonProcess, _action)
 from go_fixtures import dense, two_passes
 
@@ -132,6 +132,36 @@ class RefereeTests(unittest.TestCase):
                 operation()
         self.assertEqual(referee.analysis.requests, [])
         self.assertEqual(referee.native.requests, [])
+
+    def test_cuda_judgment_requires_device_proof_and_charges_reserved_wall_time(self):
+        config = self.paths["config"]
+        with config.open("a") as output:
+            output.write("cudaDeviceToUse = 0\ncudaUseFP16 = false\n")
+        self.settings["artifacts"]["config"] = hashlib.sha256(config.read_bytes()).hexdigest()
+        self.settings.update(schema=CUDA_PROFILE, score_selection="higher_visit_when_winners_agree",
+                             cuda_device_name="NVIDIA GeForce RTX 3090")
+        game = ending()
+        device_line = b"Cuda backend thread 0: Found GPU NVIDIA GeForce RTX 3090 memory 123\n"
+        precision_line = b"Cuda backend thread 0: Model version 8 useFP16 = false useNHWC = false\n"
+        for log in (b"", device_line.replace(b"RTX 3090", b"Other") + precision_line,
+                    device_line + precision_line.replace(b"useFP16 = false", b"useFP16 = true")):
+            referee = self.referee()
+            referee.analysis.stderr_tail = log
+            decision = referee.adjudicate(game)
+            self.assertEqual((decision.status, decision.reason), ("unresolved", "cuda_device_or_precision_unverified"))
+
+        referee = self.referee()
+        referee.analysis.stderr_tail = device_line + precision_line
+        decision = referee.adjudicate(game)
+        evidence = json.loads(decision.evidence)
+        cost = evidence["cost"]
+        self.assertEqual(decision.status, "resolved")
+        self.assertGreater(cost["gpu_seconds"], 0)
+        self.assertEqual(cost["gpu_seconds"], cost["wall_seconds"])
+        self.assertEqual(referee.verify(game, decision.evidence, authorized_hashes={digest(evidence)}), decision)
+        cost["gpu_seconds"] = 0
+        with self.assertRaisesRegex(ValueError, "authorized budget"):
+            referee.verify(game, canonical(evidence), authorized_hashes={digest(evidence)})
 
     def test_cleanup_agreement_preserves_original_and_is_immutable(self):
         game = ending()

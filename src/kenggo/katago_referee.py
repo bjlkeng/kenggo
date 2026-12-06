@@ -19,6 +19,7 @@ from kenggo.go import Game, PASS, canonical, digest
 
 METHOD = "katago_cleanup_referee_v1"
 PASS_METHOD = "katago_pass_referee_v1"
+CUDA_PROFILE = "katago_referee_cuda_profile_v1"
 RULES = {"ko": "SIMPLE", "scoring": "TERRITORY", "tax": "SEKI", "suicide": False,
          "hasButton": False, "whiteHandicapBonus": "0", "friendlyPassOk": False}
 REQUIRED_CONFIG = {
@@ -106,10 +107,16 @@ class Profile:
                     "cleanup_move_limit", "acceptable_gain", "premature_gain", "no_result_limit", "limits"}
         if not isinstance(data, dict):
             raise ValueError("Invalid referee profile schema")
-        winner_profile = data.get("schema") == "katago_referee_profile_v2"
+        cuda_profile = data.get("schema") == CUDA_PROFILE
+        winner_profile = data.get("schema") == "katago_referee_profile_v2" or cuda_profile
         if winner_profile:
             expected.add("score_selection")
-        if (set(data) != expected or data["schema"] not in ("katago_referee_profile_v1", "katago_referee_profile_v2")
+        if cuda_profile:
+            expected.add("cuda_device_name")
+            name = data.get("cuda_device_name")
+            if not isinstance(name, str) or not name.isascii() or not name.isprintable() or not 1 <= len(name) <= 100:
+                raise ValueError("Invalid CUDA device name")
+        if (set(data) != expected or data["schema"] not in ("katago_referee_profile_v1", "katago_referee_profile_v2", CUDA_PROFILE)
                 or winner_profile and data["score_selection"] != "higher_visit_when_winners_agree"):
             raise ValueError("Invalid referee profile schema")
         for field in ("profile_id", "engine_version", "native_revision", "model_name"):
@@ -174,8 +181,9 @@ class PassDecision:
 
 
 class _Budget:
-    def __init__(self, limits, cpu):
+    def __init__(self, limits, cpu, *, gpu_reserved=False):
         self.limits, self.cpu = limits, cpu
+        self.gpu_reserved = gpu_reserved
         self.started, self.cpu_started = time.monotonic(), cpu()
         self.nodes = self.requests = self.request_bytes = self.response_bytes = self.stderr_bytes = 0
 
@@ -192,10 +200,11 @@ class _Budget:
         self.check()
 
     def record(self):
+        wall = time.monotonic() - self.started
         return {"limits": self.limits, "nodes": self.nodes, "requests": self.requests,
                 "request_bytes": self.request_bytes, "response_bytes": self.response_bytes,
                 "stderr_bytes": self.stderr_bytes, "cpu_seconds": self.cpu() - self.cpu_started,
-                "wall_seconds": time.monotonic() - self.started, "gpu_seconds": 0}
+                "wall_seconds": wall, "gpu_seconds": wall if self.gpu_reserved else 0}
 
 
 class _JsonProcess:
@@ -349,7 +358,10 @@ class KataGoReferee:
             if key in values:
                 raise RefereeError("duplicate_config_key")
             values[key] = value
-        for key, expected in REQUIRED_CONFIG.items():
+        required = REQUIRED_CONFIG
+        if self.settings["schema"] == CUDA_PROFILE:
+            required = {**required, "cudaDeviceToUse": "0", "cudaUseFP16": "false"}
+        for key, expected in required.items():
             actual = values.get(key)
             matches = actual == expected
             if expected in ("0", "1") and actual is not None:
@@ -392,7 +404,16 @@ class KataGoReferee:
             raise RefereeError("request_byte_limit")
         budget.requests += 1
         budget.request_bytes += len(raw)
-        reply = self._process(kind).exchange(raw, budget)
+        process = self._process(kind)
+        reply = process.exchange(raw, budget)
+        if (kind == "analysis" and self.settings["schema"] == CUDA_PROFILE
+                and not getattr(process, "cuda_device_verified", False)):
+            device = self.settings["cuda_device_name"]
+            startup = getattr(process, "stderr_tail", b"")
+            if (f"Cuda backend thread 0: Found GPU {device} memory ".encode() not in startup
+                    or b"useFP16 = false useNHWC = " not in startup):
+                raise RefereeError("cuda_device_or_precision_unverified")
+            process.cuda_device_verified = True
         if not isinstance(reply, bytes) or len(reply) > budget.limits["response_bytes"]:
             raise RefereeError("response_byte_limit")
         budget.response_bytes += len(reply)
@@ -522,7 +543,7 @@ class KataGoReferee:
             raise ValueError("A shared Game is required")
         if game.komi_halfpoints != 13:
             raise ValueError("The referee profile supports only 6.5-point komi")
-        budget = _Budget(self.settings["limits"], self._cpu)
+        budget = _Budget(self.settings["limits"], self._cpu, gpu_reserved=self.settings["schema"] == CUDA_PROFILE)
         evidence = {"method": method, "claim": "empirical_not_certified", "snapshot": game.snapshot,
                     "original": game.action_record(), "profile_sha256": self.profile.sha256,
                     "profile": self.settings, "calls": [], "runs": []}
@@ -548,9 +569,16 @@ class KataGoReferee:
             "status": status, "reason": reason, "white_minus_black_halfpoints": None,
             "omitted_evidence_sha256": digest(evidence), "cost": cost})
 
+    def _valid_gpu_cost(self, cost):
+        seconds = cost.get("gpu_seconds")
+        if self.settings["schema"] == CUDA_PROFILE:
+            # The GPU is reserved for the entire judgment, including the native replay.
+            return type(seconds) is float and 0 < seconds == cost["wall_seconds"]
+        return type(seconds) is int and seconds == 0
+
     def _select_cleanup_score(self, runs):
         first, second = (run["terminal"]["white_minus_black_halfpoints"] for run in runs)
-        if self.settings["schema"] == "katago_referee_profile_v2":
+        if self.settings["schema"] != "katago_referee_profile_v1":
             if (first > 0) == (second > 0):
                 return second, "winner_stable_empirical_cleanup"
             return None, "cleanup_winner_disagreement"
@@ -688,7 +716,7 @@ class KataGoReferee:
                 or not _integer(cost.get("stderr_bytes"), 0, self.settings["limits"]["stderr_bytes"])
                 or not _finite(cost.get("cpu_seconds"), 0, self.settings["limits"]["cpu_seconds"])
                 or not _finite(cost.get("wall_seconds"), 0, self.settings["limits"]["wall_seconds"])
-                or type(cost.get("gpu_seconds")) is not int or cost["gpu_seconds"] != 0
+                or not self._valid_gpu_cost(cost)
                 or not isinstance(calls, list) or len(calls) != cost["requests"]):
             raise ValueError("Referee evidence exceeded its authorized budget")
         for call in calls:
