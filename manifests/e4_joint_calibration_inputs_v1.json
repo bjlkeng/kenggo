@@ -1,0 +1,1335 @@
+{
+  "code_reviews": [
+    {
+      "bytes": 2784,
+      "path": "runs/e4-joint-calibration-2026-12-06/readiness-review-v1.json",
+      "sha256": "1a307611072497c314fe6f62980c5b382804689f30bfa61929d396de6f6cde1b"
+    },
+    {
+      "bytes": 1891,
+      "path": "runs/e4-joint-calibration-2026-12-06/readiness-review-v2.json",
+      "sha256": "e202224665607b60d6a3da7fd79d96f423c85b4b721e178930a1aaa1dbf83d65"
+    }
+  ],
+  "config": {
+    "bytes": 2955,
+    "path": "configs/e4_joint_calibration_v1.json",
+    "sha256": "524087e99b5186228e421e870fd262f2278a7569fd562165ceb9b27dfb60287b"
+  },
+  "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+  "human_inputs": {
+    "backend": "CUDA",
+    "config_override": "cudaDeviceToUse=0,cudaUseFP16=false",
+    "device": "NVIDIA GeForce RTX 3090",
+    "files": {
+      ".cache/katago-human/b18c384nbt-humanv0.bin.gz": "637746e44f0efe00ad1245a50aa9bbf0716efe364c43965ead97bd6835d84ab5",
+      ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4",
+      ".cache/kyu-selfplay-preflight-engine/cuda-runtime/usr/bin/katago": "7ff543f6bc73a99616bdb98df249133e5f5d30768cbd646e05568b45eab105ea",
+      "configs/katago_human_v1.cfg": "458d11b4559397e29c2e91503bbfafdcb9f15fe79a8edb11a71ad6d07ce76ecb",
+      "manifests/katago_human_profile_v1.json": "f78423b5ba58485a7ffeee38bb7b39fcb7c797083f69c1389112ed1e04863d5b",
+      "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+    },
+    "git_hash": "92ee95c0a4b25fec214da00951ab69e97e207729",
+    "max_visits": 1,
+    "nvidia_tf32_override": "0",
+    "pass_correction": false,
+    "policy": "humanPolicy",
+    "precision": "FP32",
+    "ranks": [
+      "12k",
+      "11k",
+      "10k",
+      "9k",
+      "8k",
+      "7k",
+      "6k",
+      "5k",
+      "4k",
+      "3k",
+      "2k",
+      "1k"
+    ],
+    "schema": "kyu_joint_human_inputs_v1",
+    "source_context": {
+      "byoyomi_period_seconds": 30,
+      "byoyomi_periods": 5,
+      "main_time_seconds": 1200,
+      "opponent_rank": "same_as_profile",
+      "profile_date": "2020-03-01",
+      "source": "KGS"
+    },
+    "temperature": 1,
+    "version": "1.18.1",
+    "visible_devices": "0"
+  },
+  "input_assets": {
+    "calibration": {
+      "path": "manifests/e4_kyu_calibration_v1.json",
+      "sha256": "734530a7fa40d55efe1650dac2054dcae1c2a9b4444828a0d3061a1cf0de5c9a"
+    },
+    "checkpoint": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+      "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+    },
+    "config": {
+      "path": "configs/e4_kyu_calibration_v1.json",
+      "sha256": "df3cd550bdae97a0fb8cbf447bd063a051f863c05a08dd128e6b243e051934f4"
+    },
+    "deck": {
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/openings-v1.json",
+      "sha256": "5598beb7e2717730dca9a8a127c62a1719bd5762794519e7937fb5d91938b334"
+    },
+    "four_core_preflight": {
+      "path": "manifests/e4_four_core_preflight_v1.json",
+      "sha256": "7887a05409e0770d42330209efcef8c0abf40d58a1395297de8201cb69dc7ecf"
+    },
+    "gpu_preflight": {
+      "path": "manifests/e4_cross_rank_preflight_v1.json",
+      "sha256": "479e2a4ca3157b9b1c13c4c44bf0bd6f9bf5ed1de3b8a6fc76cba40bad99757e"
+    },
+    "match_plan": {
+      "path": "plan/e4_cross_rank_selfplay_v1.md",
+      "sha256": "7e02c3e4fef6e18e7440fa66626bdd7fbc1e44d11b69629b08b8ecfe87704f94"
+    },
+    "model_config": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/config.json",
+      "sha256": "50d5c67d3313c8d34492343b81b5a7223dc2efc7cb7156b4e59d1200df55c83f"
+    },
+    "normalizer": {
+      "path": "runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json",
+      "sha256": "d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754"
+    },
+    "profile": {
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json",
+      "sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+    },
+    "referee_config": {
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/katago-cuda.cfg",
+      "sha256": "cabd107daf54ec99cec41a165b44720e70bbb7535563240a279ec6403f7529d2"
+    },
+    "referee_engine": {
+      "path": ".cache/kyu-selfplay-preflight-engine/cuda-runtime/usr/bin/katago",
+      "sha256": "7ff543f6bc73a99616bdb98df249133e5f5d30768cbd646e05568b45eab105ea"
+    },
+    "referee_model": {
+      "path": ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz",
+      "sha256": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4"
+    },
+    "referee_native": {
+      "path": ".cache/katago-reference/katago-reference",
+      "sha256": "ba02d03b424d0c2429e4df61e17954a72d6072a8043ce0c20a70bb9acbd0bce7"
+    },
+    "request": {
+      "path": "runs/e2-rank-diagnostics-2026-12-02/12k-request.json",
+      "sha256": "2feede6ba745ed9244a839ac29614cd1176d5df08bb7b1addc59228d4f4d7e01"
+    },
+    "selection": {
+      "path": "runs/e4-kyu-calibration-2026-12-03/selection.json",
+      "sha256": "efcf437e2f825195ba5a14588dfa51ed70cb513cfbfd3ffb1bda88a790187dcd"
+    },
+    "weights": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/state.pt",
+      "sha256": "a670107864f91603d24f5f7f581721bc300e37cb9cd2e035f9c65dba0f50d7c1"
+    }
+  },
+  "opening_deck": {
+    "cohorts": {
+      "population_development_komi13": 57,
+      "validation_development_komi13": 57
+    },
+    "confirmation_reserve_pairs": 96,
+    "count": 114,
+    "original": {
+      "bytes": 75922,
+      "path": "runs/e4-joint-calibration-2026-12-06/deck.json",
+      "sha256": "0ddf463723a331a7ea400f371fc0f6997a0f188f9f9f12fe4cf16d97b7aba9bf"
+    },
+    "screen_reserve_pairs": 16,
+    "technical_pairs": 2
+  },
+  "plan": {
+    "bytes": 8286,
+    "path": "plan/e4_joint_calibration_v1.md",
+    "sha256": "5f62536f010c5e9a3991c1bc8f734a9465e12b22913a2f86ad351525246f10f5"
+  },
+  "production_source": {
+    "commit": "b828951514599b11496f89e60bb6d7c270149dfd",
+    "tree": "91695d22a522bbe9b14f4024f59c636d3a5b9d58"
+  },
+  "protocol": {
+    "bead": "kenggo-0nb.9",
+    "block_size": 92,
+    "candidate_order": [
+      "greedy",
+      "common3",
+      "gentle",
+      "graduated",
+      "direct_light",
+      "direct_strong"
+    ],
+    "component_domain": "kyu_joint_component_v1",
+    "component_order": [
+      "raw",
+      "greedy",
+      "three",
+      "twelve",
+      "direct5",
+      "direct8"
+    ],
+    "confirm_pairs": [
+      2,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32,
+      40,
+      48,
+      64,
+      80,
+      96
+    ],
+    "controls": [
+      "raw",
+      "legacy"
+    ],
+    "cost_safety_factor": 1.3,
+    "deadline_utc": "2026-12-09T19:35:00Z",
+    "deck_domain": "joint-kyu-unseen-openings-20261206-v1",
+    "deck_sha256": "0ddf463723a331a7ea400f371fc0f6997a0f188f9f9f12fe4cf16d97b7aba9bf",
+    "extra_arms": {
+      "direct5": {
+        "depth": 1,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 5,
+        "width": 5
+      },
+      "direct8": {
+        "depth": 1,
+        "exploration_points": 12,
+        "margin_points": 0,
+        "simulations": 8,
+        "width": 8
+      }
+    },
+    "four_core_affinity": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "game_cutoff_utc": "2026-12-09T13:35:00Z",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "human_preflight": {
+      "inputs_sha256": "878d7b3ada088dc41ae93272aee01d163347f4385494563b277cff3ab3bb2a17",
+      "path": "human-preflight/repeat-v1/receipt.json",
+      "sha256": "e4991b62b64b931fcf3893378d242cc7c19a9e0b163ac2a8574e418f0bade75f"
+    },
+    "old_inputs": {
+      "path": "manifests/e4_cross_rank_selfplay_inputs_v1.json",
+      "sha256": "80d16abee80921bfc0b9d2bbcb6e1bfc2494facba4ce488fa4d0a582be8963f2"
+    },
+    "old_results": {
+      "path": "manifests/e4_cross_rank_selfplay_v1.json",
+      "sha256": "9588c8788087d3c3140a924ae840531443058139088550b566775dfe167af74f"
+    },
+    "policy_batch": 1,
+    "ramp_knots": {
+      "direct_light": [
+        {
+          "greedy": 850,
+          "raw": 150
+        },
+        {
+          "direct5": 280,
+          "greedy": 720
+        },
+        {
+          "direct8": 700,
+          "greedy": 300
+        }
+      ],
+      "direct_strong": [
+        {
+          "direct5": 80,
+          "greedy": 920
+        },
+        {
+          "direct5": 800,
+          "greedy": 200
+        },
+        {
+          "direct8": 1000
+        }
+      ],
+      "gentle": [
+        {
+          "greedy": 880,
+          "raw": 120
+        },
+        {
+          "greedy": 700,
+          "three": 300
+        },
+        {
+          "greedy": 100,
+          "three": 900
+        }
+      ],
+      "graduated": [
+        {
+          "greedy": 1000
+        },
+        {
+          "greedy": 400,
+          "three": 600
+        },
+        {
+          "twelve": 1000
+        }
+      ]
+    },
+    "ramp_ranks": [
+      12,
+      7,
+      1
+    ],
+    "review_base": "51c9b5203577a00f4a2a3327989580761e85e189",
+    "schema": "kenggo_joint_protocol_v1",
+    "screen_cutoff_utc": "2026-12-08T01:35:00Z",
+    "screen_pairs": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "seed_domain": "joint-kyu-matched-players-20261206-v1",
+    "start_utc": "2026-12-06T19:35:00Z",
+    "workers": 4
+  },
+  "receipts": [
+    {
+      "bytes": 2381,
+      "path": "runs/e4-joint-calibration-2026-12-06/clone-cuda-paths-v1.json",
+      "sha256": "25eecb141f7da5faad71d644789adda2dacf96ccb5da19bd262659ab0d209618"
+    },
+    {
+      "bytes": 75922,
+      "path": "runs/e4-joint-calibration-2026-12-06/deck.json",
+      "sha256": "0ddf463723a331a7ea400f371fc0f6997a0f188f9f9f12fe4cf16d97b7aba9bf"
+    },
+    {
+      "bytes": 94317,
+      "path": "runs/e4-joint-calibration-2026-12-06/freeze.json",
+      "sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1"
+    },
+    {
+      "bytes": 1544,
+      "path": "runs/e4-joint-calibration-2026-12-06/human-preflight/costs-v1.json",
+      "sha256": "a028839067eb06c6526b36eebd153a827c87c15147bacb5fc653784952eb1396"
+    },
+    {
+      "bytes": 3039,
+      "path": "runs/e4-joint-calibration-2026-12-06/human-preflight/repeat-v1/receipt.json",
+      "sha256": "e4991b62b64b931fcf3893378d242cc7c19a9e0b163ac2a8574e418f0bade75f"
+    },
+    {
+      "bytes": 12635,
+      "path": "runs/e4-joint-calibration-2026-12-06/launch-health-v1.json",
+      "sha256": "5b89c6f1383491f3a13590f8cd40e42e07c8c71794e91b018da50d5b69d57d0f"
+    },
+    {
+      "bytes": 3435,
+      "path": "runs/e4-joint-calibration-2026-12-06/launch-request.json",
+      "sha256": "e0e83db3b2285e6a8c235e8862476f8e25cb3bfe8eb4dda69650a148832f0e63"
+    },
+    {
+      "bytes": 251,
+      "path": "runs/e4-joint-calibration-2026-12-06/launch-submission.json",
+      "sha256": "b17bdc2a0d45b59bee41346e9e9b278120445cfcff4e947aaae62454a33d5be7"
+    },
+    {
+      "bytes": 1846,
+      "path": "runs/e4-joint-calibration-2026-12-06/native-block-check-v1/verified.json",
+      "sha256": "3f0209b6a6acacf8100613c4c929058c4d2c6b0e13d4cb1a06f1e35779795b03"
+    },
+    {
+      "bytes": 2663,
+      "path": "runs/e4-joint-calibration-2026-12-06/origin.json",
+      "sha256": "c7bb1a5e7baf0b4742678510d95b20391d448a359d74b482e8beda63c2327bce"
+    },
+    {
+      "bytes": 2616,
+      "path": "runs/e4-joint-calibration-2026-12-06/technical-preflight-v1/service-accounting.json",
+      "sha256": "7c52d4a1b945674d70e7a8cad4e6b0b250a8a3cf0cd4fe447535693d6d17302c"
+    },
+    {
+      "bytes": 16443,
+      "path": "runs/e4-joint-calibration-2026-12-06/technical-preflight-v1/verification.json",
+      "sha256": "c18a8858def2b44dd2d7da5ffca73cf3b4d2799a4f04f091117851e89cab7d95"
+    }
+  ],
+  "recipes": {
+    "common3": {
+      "10k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "11k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "12k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "1k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "2k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "3k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "4k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "5k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "6k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "7k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "8k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "9k": [
+        [
+          "three",
+          1000
+        ]
+      ]
+    },
+    "direct_light": {
+      "10k": [
+        [
+          "raw",
+          90
+        ],
+        [
+          "greedy",
+          798
+        ],
+        [
+          "direct5",
+          112
+        ]
+      ],
+      "11k": [
+        [
+          "raw",
+          120
+        ],
+        [
+          "greedy",
+          824
+        ],
+        [
+          "direct5",
+          56
+        ]
+      ],
+      "12k": [
+        [
+          "raw",
+          150
+        ],
+        [
+          "greedy",
+          850
+        ]
+      ],
+      "1k": [
+        [
+          "greedy",
+          300
+        ],
+        [
+          "direct8",
+          700
+        ]
+      ],
+      "2k": [
+        [
+          "greedy",
+          370
+        ],
+        [
+          "direct5",
+          47
+        ],
+        [
+          "direct8",
+          583
+        ]
+      ],
+      "3k": [
+        [
+          "greedy",
+          440
+        ],
+        [
+          "direct5",
+          93
+        ],
+        [
+          "direct8",
+          467
+        ]
+      ],
+      "4k": [
+        [
+          "greedy",
+          510
+        ],
+        [
+          "direct5",
+          140
+        ],
+        [
+          "direct8",
+          350
+        ]
+      ],
+      "5k": [
+        [
+          "greedy",
+          580
+        ],
+        [
+          "direct5",
+          187
+        ],
+        [
+          "direct8",
+          233
+        ]
+      ],
+      "6k": [
+        [
+          "greedy",
+          650
+        ],
+        [
+          "direct5",
+          233
+        ],
+        [
+          "direct8",
+          117
+        ]
+      ],
+      "7k": [
+        [
+          "greedy",
+          720
+        ],
+        [
+          "direct5",
+          280
+        ]
+      ],
+      "8k": [
+        [
+          "raw",
+          30
+        ],
+        [
+          "greedy",
+          746
+        ],
+        [
+          "direct5",
+          224
+        ]
+      ],
+      "9k": [
+        [
+          "raw",
+          60
+        ],
+        [
+          "greedy",
+          772
+        ],
+        [
+          "direct5",
+          168
+        ]
+      ]
+    },
+    "direct_strong": {
+      "10k": [
+        [
+          "greedy",
+          632
+        ],
+        [
+          "direct5",
+          368
+        ]
+      ],
+      "11k": [
+        [
+          "greedy",
+          776
+        ],
+        [
+          "direct5",
+          224
+        ]
+      ],
+      "12k": [
+        [
+          "greedy",
+          920
+        ],
+        [
+          "direct5",
+          80
+        ]
+      ],
+      "1k": [
+        [
+          "direct8",
+          1000
+        ]
+      ],
+      "2k": [
+        [
+          "greedy",
+          34
+        ],
+        [
+          "direct5",
+          133
+        ],
+        [
+          "direct8",
+          833
+        ]
+      ],
+      "3k": [
+        [
+          "greedy",
+          67
+        ],
+        [
+          "direct5",
+          267
+        ],
+        [
+          "direct8",
+          666
+        ]
+      ],
+      "4k": [
+        [
+          "greedy",
+          100
+        ],
+        [
+          "direct5",
+          400
+        ],
+        [
+          "direct8",
+          500
+        ]
+      ],
+      "5k": [
+        [
+          "greedy",
+          134
+        ],
+        [
+          "direct5",
+          533
+        ],
+        [
+          "direct8",
+          333
+        ]
+      ],
+      "6k": [
+        [
+          "greedy",
+          167
+        ],
+        [
+          "direct5",
+          667
+        ],
+        [
+          "direct8",
+          166
+        ]
+      ],
+      "7k": [
+        [
+          "greedy",
+          200
+        ],
+        [
+          "direct5",
+          800
+        ]
+      ],
+      "8k": [
+        [
+          "greedy",
+          344
+        ],
+        [
+          "direct5",
+          656
+        ]
+      ],
+      "9k": [
+        [
+          "greedy",
+          488
+        ],
+        [
+          "direct5",
+          512
+        ]
+      ]
+    },
+    "gentle": {
+      "10k": [
+        [
+          "raw",
+          72
+        ],
+        [
+          "greedy",
+          808
+        ],
+        [
+          "three",
+          120
+        ]
+      ],
+      "11k": [
+        [
+          "raw",
+          96
+        ],
+        [
+          "greedy",
+          844
+        ],
+        [
+          "three",
+          60
+        ]
+      ],
+      "12k": [
+        [
+          "raw",
+          120
+        ],
+        [
+          "greedy",
+          880
+        ]
+      ],
+      "1k": [
+        [
+          "greedy",
+          100
+        ],
+        [
+          "three",
+          900
+        ]
+      ],
+      "2k": [
+        [
+          "greedy",
+          200
+        ],
+        [
+          "three",
+          800
+        ]
+      ],
+      "3k": [
+        [
+          "greedy",
+          300
+        ],
+        [
+          "three",
+          700
+        ]
+      ],
+      "4k": [
+        [
+          "greedy",
+          400
+        ],
+        [
+          "three",
+          600
+        ]
+      ],
+      "5k": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "three",
+          500
+        ]
+      ],
+      "6k": [
+        [
+          "greedy",
+          600
+        ],
+        [
+          "three",
+          400
+        ]
+      ],
+      "7k": [
+        [
+          "greedy",
+          700
+        ],
+        [
+          "three",
+          300
+        ]
+      ],
+      "8k": [
+        [
+          "raw",
+          24
+        ],
+        [
+          "greedy",
+          736
+        ],
+        [
+          "three",
+          240
+        ]
+      ],
+      "9k": [
+        [
+          "raw",
+          48
+        ],
+        [
+          "greedy",
+          772
+        ],
+        [
+          "three",
+          180
+        ]
+      ]
+    },
+    "graduated": {
+      "10k": [
+        [
+          "greedy",
+          760
+        ],
+        [
+          "three",
+          240
+        ]
+      ],
+      "11k": [
+        [
+          "greedy",
+          880
+        ],
+        [
+          "three",
+          120
+        ]
+      ],
+      "12k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "1k": [
+        [
+          "twelve",
+          1000
+        ]
+      ],
+      "2k": [
+        [
+          "greedy",
+          67
+        ],
+        [
+          "three",
+          100
+        ],
+        [
+          "twelve",
+          833
+        ]
+      ],
+      "3k": [
+        [
+          "greedy",
+          133
+        ],
+        [
+          "three",
+          200
+        ],
+        [
+          "twelve",
+          667
+        ]
+      ],
+      "4k": [
+        [
+          "greedy",
+          200
+        ],
+        [
+          "three",
+          300
+        ],
+        [
+          "twelve",
+          500
+        ]
+      ],
+      "5k": [
+        [
+          "greedy",
+          267
+        ],
+        [
+          "three",
+          400
+        ],
+        [
+          "twelve",
+          333
+        ]
+      ],
+      "6k": [
+        [
+          "greedy",
+          333
+        ],
+        [
+          "three",
+          500
+        ],
+        [
+          "twelve",
+          167
+        ]
+      ],
+      "7k": [
+        [
+          "greedy",
+          400
+        ],
+        [
+          "three",
+          600
+        ]
+      ],
+      "8k": [
+        [
+          "greedy",
+          520
+        ],
+        [
+          "three",
+          480
+        ]
+      ],
+      "9k": [
+        [
+          "greedy",
+          640
+        ],
+        [
+          "three",
+          360
+        ]
+      ]
+    },
+    "greedy": {
+      "10k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "11k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "12k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "1k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "2k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "3k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "4k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "5k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "6k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "7k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "8k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "9k": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "legacy": {
+      "10k": [
+        [
+          "deeper",
+          1000
+        ]
+      ],
+      "11k": [
+        [
+          "wider",
+          1000
+        ]
+      ],
+      "12k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "1k": [
+        [
+          "twelve",
+          1000
+        ]
+      ],
+      "2k": [
+        [
+          "margin2",
+          1000
+        ]
+      ],
+      "3k": [
+        [
+          "narrow",
+          1000
+        ]
+      ],
+      "4k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "5k": [
+        [
+          "three",
+          1000
+        ]
+      ],
+      "6k": [
+        [
+          "twelve",
+          1000
+        ]
+      ],
+      "7k": [
+        [
+          "greedy",
+          1000
+        ]
+      ],
+      "8k": [
+        [
+          "deeper",
+          1000
+        ]
+      ],
+      "9k": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "raw": {
+      "10k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "11k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "12k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "1k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "2k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "3k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "4k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "5k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "6k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "7k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "8k": [
+        [
+          "raw",
+          1000
+        ]
+      ],
+      "9k": [
+        [
+          "raw",
+          1000
+        ]
+      ]
+    }
+  },
+  "review_base": "51c9b5203577a00f4a2a3327989580761e85e189",
+  "schema": "e4_joint_calibration_inputs_v1",
+  "search_budgets": {
+    "deeper": {
+      "depth": 5,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 6,
+      "width": 3
+    },
+    "direct5": {
+      "depth": 1,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 5,
+      "width": 5
+    },
+    "direct8": {
+      "depth": 1,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 8,
+      "width": 8
+    },
+    "exploratory": {
+      "depth": 3,
+      "exploration_points": 24,
+      "margin_points": 0,
+      "simulations": 6,
+      "width": 3
+    },
+    "greedy": {
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 0,
+      "width": 3
+    },
+    "margin2": {
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 2,
+      "simulations": 6,
+      "width": 3
+    },
+    "margin5": {
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 5,
+      "simulations": 6,
+      "width": 3
+    },
+    "narrow": {
+      "depth": 1,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 2,
+      "width": 2
+    },
+    "raw": null,
+    "six": {
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 6,
+      "width": 3
+    },
+    "three": {
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 3,
+      "width": 3
+    },
+    "twelve": {
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 12,
+      "width": 3
+    },
+    "wider": {
+      "depth": 3,
+      "exploration_points": 12,
+      "margin_points": 0,
+      "simulations": 6,
+      "width": 5
+    }
+  }
+}
