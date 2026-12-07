@@ -106,14 +106,18 @@ def sample(root):
                "continuation_source": {"commit": "1"*40}, "cpu_ns": 123000000000, "gpu_reserved_seconds": 50.}
     service_file = run / "accounting" / ("service-" + new_inv + ".json")
     acc_pin = write(service_file, account)
-    write(run / "launch-request.json", {"freeze_sha256": pin})
+    write(run / "launch-request-v2.json", {"freeze_sha256": pin})
+    failed_path = "accounting/service-startup.json"
+    failed = {"invocation": "2" * 32, "cpu_ns": 1000000000, "gpu_reserved_seconds": .25}
+    failed_pin = write(run / failed_path, failed)
     old_cost = {"freeze_sha256": pin, "production": {"sha256": old_account_pin}, "cpu_seconds": 10., "gpu_reserved_seconds": 5.}
     old_cost_pin = write(parent / "publication/costs.json", old_cost)
     cost = {"schema": "kyu_joint_continuation_costs_v1", "freeze_sha256": pin, "as_of_utc": "2026-12-07T23:55:00Z",
             "original": {"path": "publication/costs.json", "sha256": old_cost_pin, "cpu_seconds": 10., "gpu_reserved_seconds": 5.},
             "production": {"path": str(service_file.relative_to(run)), "sha256": acc_pin, "invocation": new_inv,
                            "cpu_ns": account["cpu_ns"], "gpu_reserved_seconds": account["gpu_reserved_seconds"]},
-            "operations": [], "cpu_seconds": 133., "gpu_reserved_seconds": 55.,
+            "failed_startup": {"sha256": failed_pin, "path": failed_path, **failed},
+            "operations": [], "cpu_seconds": 134., "gpu_reserved_seconds": 55.25,
             "elapsed_since_allowance_start_seconds": 200., "scope": "Test fixture."}
     write(run / "costs.json", cost)
     return parent, run, pin, account, old, [*screen, *confirm], rows
@@ -130,6 +134,8 @@ class ContinuationFinishTests(unittest.TestCase):
                   patch.object(finish, "PARENT_GATE", fingerprint(parent / "cost-checkpoint.json")),
                   patch.object(finish, "settled_stop", return_value=old["production_stop"]),
                   patch("joint_continuation.runtime.settled_receipt", return_value=account),
+                  patch("joint_continuation.runtime.FAILED_ACCOUNT", "accounting/service-startup.json"),
+                  patch("joint_continuation.runtime.FAILED_ACCOUNT_PIN", fingerprint(run / "accounting/service-startup.json")),
                   patch("joint_continuation.evidence.continued_rows", return_value=(formal, rows)) as replay,
                   patch.object(finish, "analyze", side_effect=lambda *args, **kw: analyze(*args, repeats=64, **kw))):
                 summary = finish.summarize(parent, run, summary_path, pin)

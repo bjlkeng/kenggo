@@ -1,0 +1,74 @@
+{
+  "schema": "e4_joint_calibration_startup_recovery_v1",
+  "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+  "remainder_sha256": "73636c3ceae82de9fa44fbad2b4443d94c0004f4843f3c457d80f44c59298aa8",
+  "source": {
+    "commit": "211399978d9f2b35a59816dc448f7ca89ca95eb0",
+    "tree": "3c8a86136bf6df9af8aeedf3585b9aad5ad3cecc"
+  },
+  "stop": {
+    "unit": "kenggo-e4-joint-remainder-20261207.service",
+    "invocation": "79295418f8444f7985369deaa0de435f",
+    "cpu_ns": 97548000,
+    "gpu_reservation_seconds": 0.101351,
+    "attempted_games": 0,
+    "result": "A live systemd timestamp check stopped the controller before any game or neural inference."
+  },
+  "continuation": {
+    "unit": "kenggo-e4-joint-remainder-20261207-v2.service",
+    "request": "launch-request-v2.json",
+    "submission": "launch-submission-v2.json",
+    "eligible_screen_games": 2741,
+    "game_cutoff_utc": "2026-12-09T13:35:00Z",
+    "deadline_utc": "2026-12-09T19:35:00Z",
+    "accounting": "Both game services, the pre-game startup and all measured operations enter cumulative costs once.",
+    "identity": "Check the exact process arguments, cgroup and PID while the service runs. Use the retained systemd arguments and counters after exit."
+  },
+  "evidence": [
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/launch-request.json",
+      "sha256": "b42be1335c935cd5d430acd597f205c5b0b6cb4643aee4f2ca7db17f07ec9e4e",
+      "bytes": 4290
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/launch-submission.json",
+      "sha256": "f2c3443d9c78aeb2c33947635e7fe1006be767e799513e4a3039992e90df6d4b",
+      "bytes": 249
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/startup-service-snapshot-v1.json",
+      "sha256": "42ad9d4d1b2122f274d29eda88d195a38d007bad5f5d19c8f8240af631ce9f75",
+      "bytes": 1231
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/accounting/service-79295418f8444f7985369deaa0de435f.json",
+      "sha256": "2b3a4aaa52a3083034f2d834c9a645b3b2738bfbca176ac0aa822336a40c3e6a",
+      "bytes": 1714
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/readiness-review-v2.json",
+      "sha256": "e30bef14866e221baa9a20170a6d7a72376bdf37494584eb98ce07da3a1cb025",
+      "bytes": 2022
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-real-live-identity-v1/stdout.log",
+      "sha256": "b4fbf7c71ce37f7a05fdc98e9f1859e72117d75c5568550a3ff12cc28f04201b",
+      "bytes": 350
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-real-live-identity-v1/receipt.json",
+      "sha256": "7e48cdea4348a1b84a0212e6f8a939142f99035dc429bc03c3cf0f67d1bf10ae",
+      "bytes": 1179
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-live-start-clock-red/receipt.json",
+      "sha256": "bbf27364ba4d3b476c658812df85dfd9cc1f74edfa864871f3e73e32e5d2dfd5",
+      "bytes": 1179
+    },
+    {
+      "path": "manifests/e4_joint_calibration_continuation_inputs_v1.json",
+      "sha256": "a888c9287599066299c3110a23236e000dcf3ff155a7b2ef204b4c18ccfce3e3",
+      "bytes": 7534
+    }
+  ]
+}

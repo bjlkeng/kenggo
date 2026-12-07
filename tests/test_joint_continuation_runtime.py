@@ -34,6 +34,9 @@ class ContinuationRuntimeTests(unittest.TestCase):
         return runtime.launch(self.parent, self.run, self.pin, self.commit)
 
     def fake_launch(self, exit_code=0):
+        (self.run / "accounting").mkdir()
+        (self.run / runtime.FAILED_ACCOUNT).touch()
+        self.mock(runtime, "_failed_startup", {"sha256": runtime.FAILED_ACCOUNT_PIN})
         self.mock(runtime, "_study", {"source": runtime.ORIGINAL_SOURCE})
         self.mock(runtime, "_source", self.source)
         self.mock(runtime, "_check_inputs", None)
@@ -56,13 +59,13 @@ class ContinuationRuntimeTests(unittest.TestCase):
         (self.run / "blocks").rmdir()
         with self.assertRaises(subprocess.CalledProcessError):
             self.launch()
-        req = runtime.read(self.run / "launch-request.json")
+        req = runtime.read(self.run / runtime.REQUEST)
         self.assertEqual(req["argv"], runtime._argv(self.parent, self.run, self.pin, runtime.SOURCE))
         self.assertEqual(req["continuation_source"], self.source)
         self.assertEqual(req["remainder_sha256"], runtime.fingerprint(self.run / "remainder.json"))
         self.assertIn("--working-directory=" + str(runtime.ORIGINAL), req["systemd_command"])
         self.assertIn("--property=RuntimeMaxSec=60s", req["systemd_command"])
-        self.assertEqual(runtime.read(self.run / "launch-submission.json")["returncode"], 1)
+        self.assertEqual(runtime.read(self.run / runtime.SUBMISSION)["returncode"], 1)
         with self.assertRaises(FileExistsError):
             self.launch()
         submit.assert_called_once()
@@ -108,7 +111,22 @@ class ContinuationRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "differs"):
             runtime.settled_receipt(self.parent, self.run, self.pin)
 
+    def test_live_identity_uses_the_running_main_process_when_systemd_start_clocks_differ(self):
+        state = self.state(runtime.UNIT, self.inv)
+        state.update(ActiveState="active", SubState="running", MainPID="70", ExecMainExitTimestampMonotonic="0",
+                     ControlGroup="/user.slice/" + runtime.UNIT)
+        argv = ["/path/python", "/path/run.py", "parent", "run"]
+        req = {"argv": argv, "monotonic_s": 1.0, "limit_seconds": 60}
+        self.mock(runtime.systemd, "_submitted_argv_matches", False)
+        proc = self.mock(runtime, "process_identity", {"pid": 70, "argv": argv, "cgroup": state["ControlGroup"]})
+        runtime._properties(state, req)
+        proc.return_value = {**proc.return_value, "argv": ["/other", *argv[1:]]}
+        with self.assertRaisesRegex(ValueError, "argv"):
+            runtime._properties(state, req)
+
     def test_combined_costs_count_failures_and_refuse_missing_or_duplicate_aux_receipts(self):
+        self.mock(runtime, "_failed_startup", {"invocation": runtime.FAILED_INVOCATION,
+                                               "cpu_ns": 1000000000, "gpu_reserved_seconds": .25})
         old = {"cpu_seconds": 11, "gpu_reserved_seconds": 6, "preparation": [], "operations": []}
         self.mock(runtime, "_original_account", (old, {"invocation": runtime.OLD_INVOCATION}))
         service = {"invocation": self.inv, "cpu_ns": 5_000_000_000, "gpu_reserved_seconds": 3}
@@ -135,6 +153,7 @@ class ContinuationRuntimeTests(unittest.TestCase):
         record["invocation"] = state["InvocationID"] = "02" * 16
         runtime.create(receipt, record)
         book = runtime.costs(self.parent, self.run, self.pin)
-        self.assertEqual((book["cpu_seconds"], book["gpu_reserved_seconds"]), (23, 11))
+        self.assertEqual((book["cpu_seconds"], book["gpu_reserved_seconds"]), (24, 11.25))
+        self.assertEqual(book["failed_startup"]["invocation"], runtime.FAILED_INVOCATION)
         self.assertEqual(book["operations"][0]["exit"], 1)
         self.assertEqual(book["original"]["sha256"], runtime.OLD_COSTS_PIN)

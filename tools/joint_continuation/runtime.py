@@ -21,11 +21,17 @@ FREEZE = "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1"
 OLD_INVOCATION = "af56fe68a3b14e8d998ac1e1e6385e69"
 OLD_COSTS = "publication/costs-delivery-v1.json"
 OLD_COSTS_PIN = "aac11a54cbda0f0dedea6540adf8307e632fceedace7a23e04dbdd9b4030a773"
-UNIT = "kenggo-e4-joint-remainder-20261207.service"
+FAILED_UNIT = "kenggo-e4-joint-remainder-20261207.service"
+FAILED_INVOCATION = "79295418f8444f7985369deaa0de435f"
+FAILED_ACCOUNT = f"accounting/service-{FAILED_INVOCATION}.json"
+FAILED_ACCOUNT_PIN = "2b3a4aaa52a3083034f2d834c9a645b3b2738bfbca176ac0aa822336a40c3e6a"
+UNIT = "kenggo-e4-joint-remainder-20261207-v2.service"
+REQUEST = "launch-request-v2.json"
+SUBMISSION = "launch-submission-v2.json"
 RUN_NAME = "e4-joint-calibration-2026-12-07-continuation"
-PRODUCTION_FILES = ("launch-request.json", "launch-submission.json", "origin.json", "games", "blocks",
+PRODUCTION_FILES = (REQUEST, SUBMISSION, "origin.json", "games", "blocks",
                     "invocations", "schedules", "progress.json", "production-stop.json", "selection.json",
-                    "confirmation-budget.json", "accounting", "gpu-observations.jsonl", "gpu-preflight.json")
+                    "confirmation-budget.json", "gpu-observations.jsonl", "gpu-preflight.json")
 
 # The old game tree predates the argv-boundary fix for systemd accounting.
 _spec = util.spec_from_file_location("joint_service_accounting", SOURCE / "tools/kyu_joint_runtime.py")
@@ -173,7 +179,28 @@ def _gpu_idle():
     return gpu
 
 
+def _failed_startup(run):
+    saved = read(run / FAILED_ACCOUNT, FAILED_ACCOUNT_PIN)
+    request = read(run / "launch-request.json", saved["launch_request_sha256"])
+    submission = read(run / "launch-submission.json", "f2c3443d9c78aeb2c33947635e7fe1006be767e799513e4a3039992e90df6d4b")
+    state = systemd.unit_fields(FAILED_UNIT)
+    start, end, cpu = systemd._counter(state)
+    if (state["Id"] != FAILED_UNIT or state["InvocationID"] != FAILED_INVOCATION
+            or saved["invocation"] != FAILED_INVOCATION or saved["freeze_sha256"] != FREEZE
+            or saved["boot_id"] != clock_identity()["boot_id"] or saved["remainder_sha256"] != fingerprint(run / "remainder.json")
+            or request["unit"] != FAILED_UNIT or submission["returncode"] != 0
+            or any(state[k] != saved["service"][k] for k in ("ExecMainPID", "ExecMainStartTimestampMonotonic",
+                   "ExecMainExitTimestampMonotonic", "ExecMainStatus", "ExecMainCode", "Result", "NRestarts"))
+            or cpu != saved["cpu_ns"] or (end - start) / 1e6 != saved["gpu_reserved_seconds"]):
+        raise ValueError("The stopped pre-game service differs from its pinned accounting")
+    return {"path": FAILED_ACCOUNT, "sha256": FAILED_ACCOUNT_PIN,
+            **{k: saved[k] for k in ("invocation", "cpu_ns", "gpu_reserved_seconds")}}
+
+
 def _require_new_run(run):
+    _failed_startup(run)
+    if set((run / "accounting").iterdir()) != {run / FAILED_ACCOUNT}:
+        raise ValueError("Only the settled pre-game attempt may precede this launch")
     if any(os.path.lexists(run / name) for name in PRODUCTION_FILES):
         raise FileExistsError("The continuation already has a launch request or production evidence")
 
@@ -197,13 +224,14 @@ def launch(parent, run, pin, source_commit):
         argv = _argv(parent, run, pin, SOURCE)
         command = _command(limit, environment, argv)
         request = {**clock_identity(), "unit": UNIT, "argv": argv, "freeze_sha256": pin,
-                   "remainder_sha256": fingerprint(run / "remainder.json"), "source": frozen["source"],
+                   "remainder_sha256": fingerprint(run / "remainder.json"), "failed_startup_sha256": FAILED_ACCOUNT_PIN,
+                   "source": frozen["source"],
                    "continuation_source": source, "continuation_checkout": str(SOURCE),
                    "working_directory": str(ORIGINAL), "environment": environment, "gpu_before_launch": gpu,
                    "systemd_command": command, "limit_seconds": limit}
-        create(run / "launch-request.json", request)
+        create(run / REQUEST, request)
         result = subprocess.run(command, capture_output=True, text=True, timeout=15)
-        create(run / "launch-submission.json", {**clock_identity(), "returncode": result.returncode,
+        create(run / SUBMISSION, {**clock_identity(), "returncode": result.returncode,
                                                 "stdout": result.stdout, "stderr": result.stderr})
         result.check_returncode()
     return request
@@ -211,7 +239,7 @@ def launch(parent, run, pin, source_commit):
 
 def _request(parent, run, pin):
     frozen = _study(parent, run, pin)
-    req = read(run / "launch-request.json")
+    req = read(run / REQUEST)
     directory = Path(req["continuation_checkout"])
     source = _source(directory, parent, req["continuation_source"]["commit"])
     argv = _argv(parent, run, pin, directory)
@@ -220,6 +248,7 @@ def _request(parent, run, pin):
     authorized = datetime.fromisoformat(systemd.GAME_END) - datetime.fromisoformat(req["utc"])
     if (req["freeze_sha256"] != pin or req["source"] != frozen["source"] or req["unit"] != UNIT
             or req["continuation_source"] != source or req["working_directory"] != str(ORIGINAL)
+            or req["failed_startup_sha256"] != _failed_startup(run)["sha256"]
             or req["remainder_sha256"] != fingerprint(run / "remainder.json")
             or req["boot_id"] != clock_identity()["boot_id"] or req["argv"] != argv
             or req["environment"] != environment or req["systemd_command"] != _command(limit, environment, argv)
@@ -247,13 +276,23 @@ def _duration(text):
 def _properties(state, req):
     expected = {"Id": UNIT, "CPUAccounting": "yes", "CPUQuotaPerSecUSec": "4s", "CPUAffinity": "0-3 6-9",
                 "Restart": "no", "NRestarts": "0", "RemainAfterExit": "yes", "KillMode": "control-group",
-                "TimeoutStopUSec": "3s", "Type": "exec", "Slice": "app.slice", "WorkingDirectory": str(ORIGINAL),
-                "RestrictAddressFamilies": "AF_NETLINK AF_UNIX"}
-    if (_duration(state.get("RuntimeMaxUSec", "")) != req["limit_seconds"] or not all(state.get(k) == v for k, v in expected.items()) or state.get("InvocationID") == OLD_INVOCATION
+                "TimeoutStopUSec": "3s", "Type": "exec", "Slice": "app.slice", "WorkingDirectory": str(ORIGINAL)}
+    wrong = [k for k, v in expected.items() if state.get(k) != v]
+    if (wrong or _duration(state.get("RuntimeMaxUSec", "")) != req["limit_seconds"]
+            or set(state.get("RestrictAddressFamilies", "").split()) != {"AF_NETLINK", "AF_UNIX"}
+            or state.get("InvocationID") in (OLD_INVOCATION, FAILED_INVOCATION)
             or not re.fullmatch("[a-f0-9]{32}", state.get("InvocationID", ""))
-            or not 0 < req["monotonic_s"] <= int(state["ExecMainStartTimestampMonotonic"]) / 1e6
-            or not systemd._submitted_argv_matches(state, req["argv"])):
-        raise ValueError("The retained unit properties or actual systemd argv differ from the launch")
+            or not 0 < req["monotonic_s"] <= int(state["ExecMainStartTimestampMonotonic"]) / 1e6):
+        raise ValueError(f"The unit properties differ from the launch: {wrong or 'clock, invocation or address families'}")
+    if state.get("MainPID", "0") != "0":
+        # Type=exec reports distinct launch and main-process clocks while its process is alive.
+        proc = process_identity(int(state["MainPID"]))
+        matches = (state["MainPID"] == state["ExecMainPID"] and proc is not None
+                   and proc["cgroup"] == state["ControlGroup"] and proc["argv"] == req["argv"])
+    else:
+        matches = systemd._submitted_argv_matches(state, req["argv"])
+    if not matches:
+        raise ValueError("The service process or its exact argv differs from the launch")
 
 
 def service_origin(parent, run, pin):
@@ -287,7 +326,7 @@ def service_origin(parent, run, pin):
     if gpu != req["gpu_before_launch"]:
         raise ValueError("The target device changed between submission and service startup")
     return {**clock_identity(), "freeze_sha256": pin, "invocation": invocation, "process": process,
-            "launch_request_sha256": fingerprint(run / "launch-request.json"), "remainder_sha256": req["remainder_sha256"],
+            "launch_request_sha256": fingerprint(run / REQUEST), "remainder_sha256": req["remainder_sha256"],
             "source": req["source"], "continuation_source": req["continuation_source"], "systemd": state,
             "working_directory": str(Path.cwd()), "gpu_before_work": gpu}
 
@@ -298,7 +337,7 @@ def _settled(parent, run, pin):
     start, stop, cpu = systemd._counter(state)
     _properties(state, req)
     invocation = state["InvocationID"]
-    launch_pin = fingerprint(run / "launch-request.json")
+    launch_pin = fingerprint(run / REQUEST)
     path = run / "origin.json"
     if path.exists():
         origin = read(path)
@@ -324,8 +363,8 @@ def _account_file(run, receipt):
 def settled_receipt(parent, run, pin):
     receipt = _settled(parent, run, pin)
     path = _account_file(run, receipt)
-    if set(path.parent.iterdir()) != {path}:
-        raise ValueError("Expected the single continuation service receipt")
+    if set(path.parent.iterdir()) != {run / FAILED_ACCOUNT, path}:
+        raise ValueError("Expected the pre-game and game service receipts")
     saved = read(path)
     stable = set(receipt["service"]) - {"TasksCurrent", "ControlGroup"}
     if (any(saved.get(k) != v for k, v in receipt.items() if k != "service")
@@ -360,7 +399,7 @@ def status(parent, run, pin):
         origin = read(run / "origin.json")
         report["controller_matches_origin"] = (origin["invocation"] == state["InvocationID"]
             and origin["boot_id"] == report["boot_id"] and origin["freeze_sha256"] == pin
-            and origin["launch_request_sha256"] == fingerprint(run / "launch-request.json")
+            and origin["launch_request_sha256"] == fingerprint(run / REQUEST)
             and all(origin["process"][k] == main[k] for k in ("pid", "start_ticks", "cgroup", "argv", "affinity")))
     for name in ("progress", "production-stop"):
         if (run / (name + ".json")).exists():
@@ -398,9 +437,10 @@ def costs(parent, run, pin):
     book, old_service = _original_account(parent)
     used = {old_service["invocation"], *(r.get("invocation") for r in book["preparation"] + book["operations"])}
     used.discard(None)
-    if receipt["invocation"] in used:
+    failed = _failed_startup(run)
+    if failed["invocation"] in used or receipt["invocation"] in used | {failed["invocation"]}:
         raise ValueError("Repeated production invocation")
-    used.add(receipt["invocation"])
+    used.update((failed["invocation"], receipt["invocation"]))
     operations = []
     for dest in sorted((run / "operations").glob("*")):
         start = read(dest / "start.json")
@@ -426,15 +466,16 @@ def costs(parent, run, pin):
             used.add(inv)
         operations.append({"path": str(path_aux.relative_to(run)), "sha256": fingerprint(path_aux),
                            **{key: aux[key] for key in ("exit", "invocation", "cpu_ns", "gpu_reserved_seconds")}})
-    cpu = book["cpu_seconds"] + (receipt["cpu_ns"] + sum(r["cpu_ns"] for r in operations)) / 1e9
-    gpu = book["gpu_reserved_seconds"] + receipt["gpu_reserved_seconds"] + sum(r["gpu_reserved_seconds"] for r in operations)
+    new_services = [failed, receipt, *operations]
+    cpu = book["cpu_seconds"] + sum(r["cpu_ns"] for r in new_services) / 1e9
+    gpu = book["gpu_reserved_seconds"] + sum(r["gpu_reserved_seconds"] for r in new_services)
     elapsed = -remaining(systemd.START)
     return {"schema": "kyu_joint_continuation_costs_v1", "freeze_sha256": pin, "as_of_utc": clock_identity()["utc"],
             "cpu_seconds": cpu, "gpu_reserved_seconds": gpu, "elapsed_since_allowance_start_seconds": elapsed,
             "unmetered_local_cpu_seconds_upper_bound": max(0, min(72 * 3600, elapsed) * len(CPUS) - cpu + 0.02),
             "original": {"path": OLD_COSTS, "sha256": OLD_COSTS_PIN, "cpu_seconds": book["cpu_seconds"],
                          "gpu_reserved_seconds": book["gpu_reserved_seconds"]},
-            "production": {"path": str(path.relative_to(run)), "sha256": fingerprint(path),
+            "failed_startup": failed, "production": {"path": str(path.relative_to(run)), "sha256": fingerprint(path),
                            **{k: receipt[k] for k in ("cpu_ns", "gpu_reserved_seconds", "invocation")}},
             "operations": operations, "scope": ("The original delivery snapshot includes its failed jobs and preparation. "
                 "The continuation uses whole-service CPU and GPU reservation time, including failed operations. "

@@ -82,7 +82,11 @@ def check_costs(parent, run, summary, path, pin):
         raise ValueError("Historical contribution differs from the original resource receipt")
     cpu, gpu = old["cpu_seconds"], old["gpu_reserved_seconds"]
     invocations = {provenance["parent_stop"]["invocation"]}
-    for item in [costs["production"], *costs["operations"]]:
+    from joint_continuation.runtime import FAILED_ACCOUNT, FAILED_ACCOUNT_PIN
+    failed = costs["failed_startup"]
+    if failed["path"] != FAILED_ACCOUNT or failed["sha256"] != FAILED_ACCOUNT_PIN:
+        raise ValueError("The pre-game startup is missing its pinned service receipt")
+    for item in [failed, costs["production"], *costs["operations"]]:
         receipt = read(run / item["path"], item["sha256"])
         inv = item["invocation"]
         if ((inv is not None and inv in invocations)
@@ -92,7 +96,7 @@ def check_costs(parent, run, summary, path, pin):
         cpu += item["cpu_ns"] / 1e9
         gpu += item["gpu_reserved_seconds"]
     if not math.isclose(cpu, costs["cpu_seconds"], abs_tol=1e-6) or not math.isclose(gpu, costs["gpu_reserved_seconds"], abs_tol=1e-6):
-        raise ValueError("Published resources differ from the two production services and their operations")
+        raise ValueError("Published resources differ from the service and operation receipts")
     return costs, ref
 
 
@@ -173,9 +177,12 @@ def publish(parent, run, summary_path, output, pin, costs_path, report_path=None
     sources = (f'Original engine source {provenance["original_source"]["commit"]}. '
                f'Continuation controller source {provenance["continuation_source"]["commit"]}. '
                f'The original service invocation was {provenance["parent_stop"]["invocation"]} and the continuation was '
-               f'{provenance["continuation_invocation"]}. Reported CPU and GPU costs use the separately settled reservations.')
+               f'{provenance["continuation_invocation"]}. A startup check stopped an intervening service before any '
+               f'game began. Its {costs["failed_startup"]["cpu_ns"] / 1e9:.6f} CPU seconds and '
+               f'{costs["failed_startup"]["gpu_reserved_seconds"]:.6f} GPU reservation seconds enter the combined costs.')
     links = [("Archived original summary", old_path), ("Archived original review", parent / "publication/review-v1/review-v1.html"),
              ("Combined summary", summary_path), ("Original service receipt", parent / provenance["parent_stop"]["accounting"]["path"]),
+             ("Pre-game startup receipt", run / costs["failed_startup"]["path"]),
              ("Continuation service receipt", run / provenance["continuation_settlement"]["path"]),
              ("Continuation launch request", run / provenance["launch_request"]["path"]),
              ("Original screen remainder", run / provenance["remainder"]["path"]), ("Combined cost receipts", costs_path)]

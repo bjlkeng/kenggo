@@ -185,7 +185,7 @@ def account_games(probes, formal, rows, old, remainder, new_attempts, new_receip
 
 def summarize(parent, run, output, pin):
     from joint_continuation.evidence import continued_rows
-    from joint_continuation.runtime import settled_receipt
+    from joint_continuation.runtime import REQUEST, settled_receipt
 
     output = output.resolve()
     if not output.is_relative_to(run.resolve()) or output.exists():
@@ -226,7 +226,7 @@ def summarize(parent, run, output, pin):
                   "parent_stop": original_stop, "original_source": frozen["source"],
                   "continuation_source": account["continuation_source"], "continuation_invocation": account["invocation"],
                   "continuation_settlement": artifact(account_path, run), "remainder": artifact(run / "remainder.json", run),
-                  "launch_request": artifact(run / "launch-request.json", run),
+                  "launch_request": artifact(run / REQUEST, run),
                   "decisions": [artifact(p, run) for p in (run / "selection.json", run / "confirmation-budget.json",
                                 run / "production-stop.json") if p.is_file()]}
     admissions = [{"run": "original", **a} for a in old["admissions"]]
