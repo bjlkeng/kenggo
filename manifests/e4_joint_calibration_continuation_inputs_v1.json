@@ -1,0 +1,208 @@
+{
+  "schema": "kyu_joint_continuation_inputs_v1",
+  "bead": "kenggo-0nb.9",
+  "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+  "historical_source": {
+    "commit": "b828951514599b11496f89e60bb6d7c270149dfd",
+    "tree": "91695d22a522bbe9b14f4024f59c636d3a5b9d58"
+  },
+  "parent_invocation": "af56fe68a3b14e8d998ac1e1e6385e69",
+  "parent_review_base": "51c9b5203577a00f4a2a3327989580761e85e189",
+  "continuation_review_base": "05dc19f9174942f4ef2c79332cc077313ffdcae8",
+  "allowance_utc": {
+    "start_utc": "2026-12-06T19:35:00Z",
+    "screen_cutoff_utc": "2026-12-08T01:35:00Z",
+    "game_cutoff_utc": "2026-12-09T13:35:00Z",
+    "deadline_utc": "2026-12-09T19:35:00Z"
+  },
+  "placement": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "four_core_affinity": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "workers": 4,
+    "policy_batch": 1
+  },
+  "technical_games": 8,
+  "screen_games": 4416,
+  "original_attempts": 1675,
+  "unsigned_original_attempts": 19,
+  "eligible_screen_slots": 2741,
+  "eligible_order_sha256": "73636c3ceae82de9fa44fbad2b4443d94c0004f4843f3c457d80f44c59298aa8",
+  "continued_screen_block_sizes": [
+    73,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92
+  ],
+  "original_evidence": [
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/freeze.json",
+      "sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+      "bytes": 94317
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/origin.json",
+      "sha256": "c7bb1a5e7baf0b4742678510d95b20391d448a359d74b482e8beda63c2327bce",
+      "bytes": 2663
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/cost-checkpoint.json",
+      "sha256": "8dd11bb5be3584f9d2ce336d7f92dd32c0cc0c9068ff9aa4ba021460d0edc3bf",
+      "bytes": 1187
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/schedules/00-probe.json",
+      "sha256": "7ea26cf3ea0bab4787ff65812a9fb0dd826b54f6cc744b39aca0d0ea1761710e",
+      "bytes": 539
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/schedules/01-screen-gate.json",
+      "sha256": "48bd83e65a61c70b4b5e67ff67480571d6f751ec52853fa02d891aaaa10ebdc1",
+      "bytes": 32338
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/schedules/02-screen-tail.json",
+      "sha256": "15c24d8fdc582267eaa9eea44a8e3878df7735ac46c82471fbbe1e1becfd332e",
+      "bytes": 160371
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/publication/summary-v1.json",
+      "sha256": "738099b37db66b8aa07daa8493a1fdfe034b9191fbb11e134d5a518aabb28d68",
+      "bytes": 1390020
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/publication/costs-delivery-v1.json",
+      "sha256": "aac11a54cbda0f0dedea6540adf8307e632fceedace7a23e04dbdd9b4030a773",
+      "bytes": 13625
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/unsigned-prefix-native-v1.json",
+      "sha256": "5b6d94e609c5495c1be3baecfd085b9a74add9a086dc757065710e75957a446c",
+      "bytes": 14790
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/invocations/af56fe68a3b14e8d998ac1e1e6385e69.error",
+      "sha256": "454b5aea20219e3d253ad76f1c0092873d1f51bab8e9ebd44d4644509c84d067",
+      "bytes": 763
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/accounting/service-af56fe68a3b14e8d998ac1e1e6385e69.json",
+      "sha256": "21f275fd4e0c58fc8c59d3109f6c71f8c0e78cb7d098ec0899dd0a4ffacf65d9",
+      "bytes": 1309
+    },
+    {
+      "path": "manifests/e4_joint_calibration_inputs_v1.json",
+      "sha256": "34d6fed21485dfeda17bc66adaa668ea51af8ff23bc9134a3284c3d5118c0063",
+      "bytes": 25217
+    },
+    {
+      "path": "manifests/e4_joint_calibration_v1.json",
+      "sha256": "de581d0bab5c0f43a22df00c15680f2c223d515b9e052e1dd36196820671a8a2",
+      "bytes": 80031
+    }
+  ],
+  "continuation_inputs": [
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/freeze.json",
+      "sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+      "bytes": 94317
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/remainder.json",
+      "sha256": "73636c3ceae82de9fa44fbad2b4443d94c0004f4843f3c457d80f44c59298aa8",
+      "bytes": 194461
+    },
+    {
+      "path": "plan/e4_joint_calibration_continuation_v1.md",
+      "sha256": "7eab5d1766b241b545001c95caaaef5e6b17b7ce3436872af2b312f501ec97cd",
+      "bytes": 3086
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-prepare-v1/start.json",
+      "sha256": "d9cca24f75ad94be808f71fbd45eccbb53eb2e9d9c74d40e6906713110d630a1",
+      "bytes": 3125
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-prepare-v1/receipt.json",
+      "sha256": "d5b657d0463f545ab54a7c4231042dea0ede3938f270e77a0fbfe0fdcc569716",
+      "bytes": 1150
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-prepare-v1/stdout.log",
+      "sha256": "1df19d11a336e874555c40b382f95db22786a3a9cbce4d5f77df4c3c18c8dc9f",
+      "bytes": 83
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-input-pins-v1/start.json",
+      "sha256": "99907fedbf91ad7ea7100e1c00b9b4ca9decde83ee7ad486c702db54aab06a52",
+      "bytes": 5075
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-input-pins-v1/receipt.json",
+      "sha256": "a64c5370011a47c8a7d5010e67e53e7fd6f28bd9e00bfe662d3b11ff51ef53ba",
+      "bytes": 1157
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-input-pins-v1/stdout.log",
+      "sha256": "728e7a46d452ccc16825cdd73391272bd805497b5ddd98567f5c81d6b7c4e8dc",
+      "bytes": 106
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-gpu-smoke-v1/start.json",
+      "sha256": "e36424db622f4ff64a772d9be0e8a60234e574d11e0c4e326acc3bfc5f99b0b6",
+      "bytes": 6690
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-gpu-smoke-v1/receipt.json",
+      "sha256": "9cb1462a60972fd34b71eaafa72a44265f9c237d996c577e0a9b9004a28ecb93",
+      "bytes": 1163
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-gpu-smoke-v1/stdout.log",
+      "sha256": "db2bf1a189e2ec39735f709684216be2a257df2fadc0173621439925d105a362",
+      "bytes": 278
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/operations/remainder-gpu-smoke-v1/gpu-preflight.json",
+      "sha256": "baa0726afe5c5a5fe2356743577c7702775ccc797ff52588e0b97bbb76ee1b15",
+      "bytes": 3483
+    }
+  ],
+  "selection": "Apply the original rule to the complete combined screen before admitting fresh confirmation. The earlier four-opening comparison was exploratory and visible when the owner authorized the remaining games.",
+  "budget": "Retain the original monotonic screening clock including downtime, weighted by screen worker seconds for the finalists, and apply the frozen pair grid and 1.30 safety factor.",
+  "gpu_process_history": "GPU accounting was disabled when inspected. The original records do not establish that another compute job caused the misaligned-address failure."
+}
