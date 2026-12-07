@@ -1,6 +1,7 @@
 """Publish the two calibration objectives and matched confirmation comparisons locally."""
 
 import argparse
+from itertools import groupby
 import csv
 from hashlib import sha256
 from html import escape
@@ -12,7 +13,7 @@ from pathlib import Path
 import re
 
 from kenggo import learning_review
-from kyu_joint_statistics import CELLS, CONTROLS, METRICS, PANELS, RANKS, target_score
+from kyu_joint_statistics import CELLS, CONTROLS, METRICS, PANELS, RANKS, analyze, target_score
 from review_cross_rank_selfplay import checked
 
 
@@ -187,6 +188,95 @@ COMPARE_COLUMNS = ("method control metric pessimistic_loss_change difference_low
                    "pointwise95_low pointwise95_high simultaneous_lower simultaneous_upper interval_methods").split()
 
 
+def completed_screen(slots, receipts, signed, candidates, repeats):
+    """Describe the complete opening prefix without filtering finished games by their outcome."""
+    prefix, openings = [], []
+    screen = sorted((s for s in slots if s["stage"] == "screen"), key=lambda s: s["opening"])
+    for opening, group in groupby(screen, key=lambda s: s["opening"]):
+        games = list(group)
+        if any(s["id"] not in signed for s in games):
+            break
+        openings.append(opening)
+        prefix.extend(games)
+    if not prefix:
+        return None
+    reduced = {s["id"]: receipts[s["id"]] for s in prefix}
+    stage = analyze(prefix, reduced, candidates, repeats=repeats)["stages"]["screen"]
+    return {"openings": openings, "stage": stage}
+
+
+def interrupted_prefix(run, freeze, pin, summary):
+    from kyu_joint_evidence import admitted
+    if (summary.get("screen_lock") is not None or "controller_error" not in summary.get("production_stop", {})
+            or "screen" not in summary["analysis"]["stages"]):
+        return None
+    slots = admitted(run, freeze, pin)
+    receipts = {r["id"]: r for r in summary["original_games"]}
+    signed = set()
+    for path in sorted((run / "blocks").glob("*/done.json")):
+        done = json.loads(path.read_bytes())
+        plan = json.loads(checked(path.with_name("plan.json"), done["plan_sha256"]))
+        rows = done["execution"]["rows"]
+        if [r["id"] for r in rows] != plan["slots"] or plan["freeze_sha256"] != pin:
+            raise ValueError("Completed block differs from its frozen dispatch")
+        for row in rows:
+            key = row["id"]
+            signature = row["receipt_sha256"]
+            if not signature or receipts[key].get("receipt_sha256") is None:
+                continue
+            if key in signed or receipts[key]["receipt_sha256"] != signature:
+                raise ValueError("Completed block differs from the replayed receipt")
+            signed.add(key)
+    return completed_screen(slots, receipts, signed, freeze["protocol"]["candidate_order"],
+                            summary["analysis"]["bootstrap_repeats"])
+
+
+def interruption_text(summary):
+    stop = summary.get("production_stop", {})
+    if "controller_error" not in stop:
+        return ""
+    error = stop.get("controller_error") or {}
+    cause = "a CUDA misaligned-address error" if "CUDA error: misaligned address" in error.get("error", "") else "a service failure"
+    timing = f' at {error["utc"][:19].replace("T", " ")} UTC' if error.get("utc") else ""
+    return (f"The original service stopped{timing} after {cause}. "
+            "All admitted games remain in the primary results, including unfinished and unstarted games.")
+
+
+def prefix_readout(prefix):
+    stage = prefix["stage"]
+    pairs = stage["pairs_per_cell"]
+    scores = stage["methods"]
+    best = min(scores, key=lambda m: (scores[m]["minimax_loss"], scores[m]["average_loss"]))
+    rows = []
+    for name, record in scores.items():
+        rows.append((method(name), numbers(record["panels"]["sl"]["counts"]),
+                     numbers(record["panels"]["self"]["counts"]),
+                     *(f"{100*estimate(record, k)[1]:.1f}" for k in METRICS)))
+    scope = (f"The first {pairs} complete openings and matching seed pairs supplied {2*pairs} games per rule and matchup. "
+             "This exploratory comparison uses the consecutive blocks that finished for every rule in both colors. "
+             "It keeps unresolved games within those blocks. A smaller loss means closer to target.")
+    details = (f"{method(best)} had the smallest observed worse-family loss "
+               f"({100*scores[best]['minimax_loss']:.1f} percentage points). "
+               "With so few opening pairs, this ordering is uncertain.")
+    for family in PANELS:
+        cells = [c for c in stage["cells"] if c["method"] == best and c["panel"] == family]
+        largest = max(c["distance_bounds"][1] for c in cells)
+        worst = [f"{label(c)} ({span(c['score_bounds'])})" for c in cells if math.isclose(c["distance_bounds"][1], largest)]
+        details += f" Largest {PANEL[family]} gaps occurred at " + ", ".join(worst) + "."
+    for cell in stage["cells"]:
+        if cell["method"] == best and cell["panel"] == "self" and cell["edge"] in ("3k-2k", "2k-1k"):
+            details += (f" At {label(cell)}, the stronger setting recorded {numbers(cell['counts'])} W/L/D/U "
+                        f"(score {span(cell['score_bounds'])}, target {pct(cell['target'])}).")
+    if best not in CONTROLS:
+        details += f" Prioritize {method(best)} for a fresh comparison with both controls after diagnosing the interruption."
+    details += " Keep the current settings provisional."
+    return scope, details, rows
+
+
+PREFIX_HEADERS = ("Move rule", "Human SL W/L/D/U", "Adjacent W/L/D/U", "Human SL loss (pp)",
+                  "Adjacent loss (pp)", "Worse-family loss (pp)")
+
+
 def finding(data):
     result = data["confirmation"]
     name, decision = method(result["selected"]) if result["selected"] else None, result["verdict"]
@@ -243,7 +333,7 @@ def table(columns, rows, *, attrs=None, identity=""):
     return "".join([*result, "</tbody></table></div>"])
 
 
-def chart(data):
+def chart(data, *, heading=None):
     stage = "confirm" if "confirm" in data["stages"] else "screen"
     group = data["stages"].get(stage)
     if group is None:
@@ -259,9 +349,9 @@ def chart(data):
                          f'<b style="left:{100*point:.5f}%"></b></span><strong>{100*point:.1f} pp</strong>'
                          f'<small>95% {100*lo:.1f}–{100*hi:.1f} pp</small></td>')
         rows.append(f'<tr><th scope="row">{escape(method(name))}</th>' + "".join(cells) + "</tr>")
-    return (f'<h2>{STAGES[stage]} calibration losses</h2><p>Smaller distances are closer to target. Each dot shows the '
+    return (f'<h2>{escape(heading or (STAGES[stage] + " calibration losses"))}</h2><p>Smaller distances are closer to target. Each dot shows the '
             'loss under the least favorable unresolved outcomes. Bars show pointwise 95% uncertainty on a common scale of '
-            f'0–100 percentage points. Each cell used {group["pairs_per_cell"]} two-color pairs.</p>'
+            f'0–100 percentage points. Each cell includes {group["pairs_per_cell"]} scheduled two-color pairs.</p>'
             f'<div class="scroll"><table class="loss-chart"><thead><tr><th scope="col">Move rule</th>{columns}</tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
@@ -443,16 +533,20 @@ def history_text(earlier):
             f'fresh games. {sl["supported"]} of 12 choices established the 40–60% band. The earlier KengGo self-play study scheduled '
             f'{own["rank_only"]["N"]:,} raw games and {own["rank_and_search"]["N"]:,} with selected search. Its adjusted raw adjacent tests '
             f'supported {len(steps["supported_step"])} increasing steps and {len(steps["supported_reversal"])} reversals. These earlier '
-            'samples provide context. All reported method differences here use the current, matched confirmation games.')
+            'samples provide historical context.')
 
 
-def report(data, summary, costs, out, report_dir):
+def report(data, summary, costs, out, report_dir, prefix=None):
     def markdown_table(head, rows):
         def line(row):
             return "| " + " | ".join(str(item).replace("|", "\\|") for item in row) + " |"
         return "\n".join([line(head), line(["---"]*len(head)), *(line(r) for r in rows)])
     link = lambda name: os.path.relpath(out/name, report_dir)
-    pieces = ["# Joint calibration against Human SL and adjacent KengGo ranks", finding(data),
+    supplemental = []
+    if prefix:
+        scope, details, rows = prefix_readout(prefix)
+        supplemental = ["## Exploratory comparison on complete openings", scope, details, markdown_table(PREFIX_HEADERS, rows)]
+    pieces = ["# Joint calibration against Human SL and adjacent KengGo ranks", finding(data), interruption_text(summary), *supplemental,
               " ".join(weaknesses(data)), scope_text(), "## Scheduled results", scoring_text(),
               markdown_table(("Stage", "Pairs per cell", "Rules", "Games", "W/L/D/U", "Verified"), stage_count(data)),
               markdown_table(LOSS_HEADERS, loss_rows(data)), "## Paired change on fresh games",
@@ -464,7 +558,7 @@ def report(data, summary, costs, out, report_dir):
     return "\n\n".join(p for p in pieces if p) + "\n"
 
 
-def review(data, summary, freeze, costs, learning, earlier, out):
+def review(data, summary, freeze, costs, learning, earlier, out, prefix=None, delivery_report=None):
     confirm = data["confirmation"]
     verdict = finding(data)
     precision = ""
@@ -480,7 +574,15 @@ def review(data, summary, freeze, costs, learning, earlier, out):
              "and chooses the root move with the best mean lead. Depth includes the candidate move. Direct search scores the board "
              "immediately after each candidate. A positive margin requires a lead improvement over greedy. Mixtures select one "
              "component per move with the frozen probabilities below. The same mover-rank recipe serves both panels.")
-    body = [f'<p><strong>{escape(verdict)}</strong></p>', precision, dominance, chart(data),
+    supplemental = ""
+    if prefix:
+        scope, details, rows = prefix_readout(prefix)
+        supplemental = ('<h2>Exploratory comparison on complete openings</h2>'
+                        f'<p>{escape(scope)}</p><p>{escape(details)}</p>' + table(PREFIX_HEADERS, rows))
+    accounting_link = (f'<p><a href="{local_link(delivery_report, out)}">Versioned report and delivery costs</a></p>'
+                       if delivery_report else "")
+    body = [f'<p><strong>{escape(verdict)}</strong></p>', precision, dominance,
+            f'<p>{escape(interruption_text(summary))}</p>' if interruption_text(summary) else "", supplemental, chart(data),
             *(f'<p>{escape(note)}</p>' for note in weaknesses(data)),
             '<h2>What was tested</h2>', f'<p>{escape(scope_text())}</p>',
             '<p>The Human SL target is 50%. For an adjacent internal step the stronger setting’s design target rises from '
@@ -490,9 +592,9 @@ def review(data, summary, freeze, costs, learning, earlier, out):
             table(("Stage", "Pairs per cell", "Rules", "Scheduled games", "W/L/D/U", "Verified"), stage_count(data)),
             f'<p>{escape(scoring_text())}</p>',
             selector(data), '<h2>Choosing one rule</h2>',
-            '<p>Screening picked one complete ladder by its worse-family loss, breaking ties by the mean of the two '
-            'losses and then the declared simplicity order. Raw sampling and the previous per-rank choices served as controls. '
-            'The fresh games compared the locked choice and the controls on new blocks.</p>',
+            '<p>The selection rule minimizes worse-family loss, breaking ties by the mean of the two '
+            'losses and then the declared simplicity order. Raw sampling and the previous per-rank choices are controls. '
+            'Independent confirmation requires new blocks and a locked screening choice when a challenger qualifies.</p>',
             table(LOSS_HEADERS, loss_rows(data)), '<h2>Paired change on fresh games</h2>',
             '<p>Negative values bring the rule closer to target. The unresolved range allows the candidate and control to take '
             'opposing unresolved outcomes. The paired intervals use the same two-color game blocks across all comparisons. '
@@ -507,7 +609,7 @@ def review(data, summary, freeze, costs, learning, earlier, out):
             f'<p>Seed domain <code>{escape(freeze["protocol"]["seed_domain"])}</code>. Checkpoint manifest '
             f'<code>{escape(freeze["checkpoint"]["sha256"])}</code>. Source <code>{escape(freeze["source"]["commit"])}</code>.</p>',
             f'<p>{escape(verification_text(verified))}</p></details>',
-            '<h2>Resources</h2>', f'<p>{escape(cost_text(costs))}</p>',
+            '<h2>Resources</h2>', f'<p>{escape(cost_text(costs))}</p>', accounting_link,
             '<details><summary>Earlier calibration and the source checkpoint’s training curves</summary>',
             f'<p>{escape(history_text(earlier))}</p>',
             f'<p><a href="{local_link(ROOT/earlier["self_review"]["path"], out)}">Earlier cross-rank comparison</a> · '
@@ -536,12 +638,21 @@ def publish(run, summary_path, output, pin, *, costs_path=None, report_path=None
         raise ValueError("Invalid total verification counts")
     costs, costs_ref = read_costs(run, summary, costs_path, pin)
     learning, earlier = training_history(freeze)
-    compact = page(chart(data) + f'<p>{escape(finding(data))}</p>', "Joint calibration against both targets")
-    files = {"review-v1.html": review(data, summary, freeze, costs, learning, earlier, output),
-             "chart-v1.html": compact, "report-v1.md": report(data, summary, costs, output, output),
+    prefix = interrupted_prefix(run, freeze, pin, summary)
+    plot = chart(data)
+    if prefix:
+        scope, details, _ = prefix_readout(prefix)
+        plot = (chart({"stages": {"screen": prefix["stage"]}}, heading="Exploratory losses on complete openings")
+                + f'<p>{escape(scope)}</p><p>{escape(details)}</p>')
+    compact = page(plot + f'<p>{escape(finding(data))}</p><p>{escape(interruption_text(summary))}</p>',
+                   "Joint calibration against both targets")
+    files = {"review-v1.html": review(data, summary, freeze, costs, learning, earlier, output, prefix, report_path),
+             "chart-v1.html": compact, "report-v1.md": report(data, summary, costs, output, output, prefix),
              "cells-v1.csv": csv_text(cells_csv(data), CELL_COLUMNS),
              "methods-v1.csv": csv_text(methods_csv(data), METHOD_COLUMNS),
              "comparisons-v1.csv": csv_text(comparisons_csv(data), COMPARE_COLUMNS)}
+    if prefix:
+        files["complete-openings-v1.json"] = json.dumps(prefix, allow_nan=False) + "\n"
     manifest = {"schema": "kyu_joint_review_v1", "freeze": reference(run/"freeze.json"), "summary": reference(summary_path),
                 "costs": costs_ref if costs_ref else ("embedded_in_summary" if costs is not None else None),
                 "history_sources": [earlier["release"], earlier["prior_summary"], earlier["self_review"]],
@@ -555,7 +666,7 @@ def publish(run, summary_path, output, pin, *, costs_path=None, report_path=None
             stream.write(value)
     if report_path is not None:
         with report_path.open("x", encoding="utf-8") as stream:
-            stream.write(report(data, summary, costs, output, report_path.parent))
+            stream.write(report(data, summary, costs, output, report_path.parent, prefix))
     return manifest
 
 

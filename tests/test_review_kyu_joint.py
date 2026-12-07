@@ -13,7 +13,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from kenggo import learning_review
 from kyu_joint_statistics import RANKS, analyze
-from review_kyu_joint import publish, reference
+from review_kyu_joint import completed_screen, publish, reference
 from test_kyu_joint_statistics import panel
 
 
@@ -129,6 +129,21 @@ class JointPublicationTests(unittest.TestCase):
             self.assertIn("Fresh confirmation calibration losses", (out/"chart-v1.html").read_text())
             with self.assertRaisesRegex(ValueError, "new output"):
                 publish(run, summary, out, pin)
+
+    def test_interrupted_comparison_uses_only_consecutive_fully_signed_openings(self):
+        contenders = ["gentle", "greedy"]
+        slots, rows = panel("screen", contenders, 4)
+        starts = sorted({s["opening"] for s in slots})
+        signed = set(rows)
+        signed.remove(next(s["id"] for s in slots if s["opening"] == starts[2]))
+        bad = next(s["id"] for s in slots if s["opening"] == starts[0])
+        rows[bad] = {"verified": False, "outcome": "U", "reason": "failed pass audit"}
+        group = completed_screen(slots, rows, signed, contenders, 64)
+        self.assertEqual(group["openings"], starts[:2])
+        self.assertEqual(group["stage"]["pairs_per_cell"], 2)
+        self.assertEqual(sum(c["counts"]["U"] for c in group["stage"]["cells"]), 1)
+        self.assertEqual(sum(c["counts"]["N"] for c in group["stage"]["cells"]), 2 * 4 * 46)
+        self.assertIsNone(completed_screen(slots, rows, set(), contenders, 64))
 
     def test_control_only_and_reject_wrong_or_corrupt_inputs(self):
         with TemporaryDirectory() as temp:
