@@ -257,10 +257,10 @@ def _request(parent, run, pin):
     return req
 
 
-def _unit():
-    state = systemd.unit_fields(UNIT)
+def _unit(unit=UNIT):
+    state = systemd.unit_fields(unit)
     if state.get("LoadState") != "not-found":
-        extra = subprocess.check_output(["systemctl", "--user", "show", UNIT, "-pType", "-pSlice",
+        extra = subprocess.check_output(["systemctl", "--user", "show", unit, "-pType", "-pSlice",
                                          "-pWorkingDirectory", "-pRestrictAddressFamilies"], text=True, timeout=10)
         state.update(line.split("=", 1) for line in extra.splitlines() if "=" in line)
     return state
@@ -273,14 +273,14 @@ def _duration(text):
     return sum(int(value) * fields[unit] for value, unit in re.findall(r"(\d+)(d|h|min|s)", text))
 
 
-def _properties(state, req):
-    expected = {"Id": UNIT, "CPUAccounting": "yes", "CPUQuotaPerSecUSec": "4s", "CPUAffinity": "0-3 6-9",
+def _properties(state, req, *, unit=UNIT, excluded_invocations=(OLD_INVOCATION, FAILED_INVOCATION)):
+    expected = {"Id": unit, "CPUAccounting": "yes", "CPUQuotaPerSecUSec": "4s", "CPUAffinity": "0-3 6-9",
                 "Restart": "no", "NRestarts": "0", "RemainAfterExit": "yes", "KillMode": "control-group",
                 "TimeoutStopUSec": "3s", "Type": "exec", "Slice": "app.slice", "WorkingDirectory": str(ORIGINAL)}
     wrong = [k for k, v in expected.items() if state.get(k) != v]
     if (wrong or _duration(state.get("RuntimeMaxUSec", "")) != req["limit_seconds"]
             or set(state.get("RestrictAddressFamilies", "").split()) != {"AF_NETLINK", "AF_UNIX"}
-            or state.get("InvocationID") in (OLD_INVOCATION, FAILED_INVOCATION)
+            or state.get("InvocationID") in excluded_invocations
             or not re.fullmatch("[a-f0-9]{32}", state.get("InvocationID", ""))
             or not 0 < req["monotonic_s"] <= int(state["ExecMainStartTimestampMonotonic"]) / 1e6):
         raise ValueError(f"The unit properties differ from the launch: {wrong or 'clock, invocation or address families'}")
@@ -295,36 +295,43 @@ def _properties(state, req):
         raise ValueError("The service process or its exact argv differs from the launch")
 
 
-def service_origin(parent, run, pin):
-    """Attest the running controller before it opens a game or consumes GPU work."""
-    req = _request(parent, run, pin)
-    state = _unit()
-    _properties(state, req)
-    _check_inputs(parent, read(run / "freeze.json", pin))
+def _running_controller(run, req, state, *, unit, deadline, checkout, production_files):
     actual_start = int(state["ExecMainStartTimestampMonotonic"]) / 1e6
-    authorized = (datetime.fromisoformat(systemd.GAME_END) - datetime.fromisoformat(req["utc"])).total_seconds()
+    authorized = (datetime.fromisoformat(deadline) - datetime.fromisoformat(req["utc"])).total_seconds()
     if (actual_start - req["monotonic_s"] + req["limit_seconds"] + 3 > authorized
-            or any(os.path.lexists(run / name) for name in PRODUCTION_FILES if not name.startswith("launch-"))):
+            or any(os.path.lexists(run / name) for name in production_files if not name.startswith("launch-"))):
         raise ValueError("The continuation launch is late or already has production evidence")
     process = process_identity(os.getpid())
     invocation = os.environ.get("INVOCATION_ID")
     if (state.get("MainPID") != str(os.getpid()) or invocation != state["InvocationID"] or not process
             or process["affinity"] != CPUS or process["argv"] != req["argv"]
-            or process["cgroup"] != state["ControlGroup"] or Path(process["cgroup"]).name != UNIT
-            or Path.cwd() != ORIGINAL or str(SOURCE) != req["continuation_checkout"]
+            or process["cgroup"] != state["ControlGroup"] or Path(process["cgroup"]).name != unit
+            or Path.cwd() != ORIGINAL or str(SOURCE) != checkout
             or any(os.environ.get(k) != v for k, v in req["environment"].items())
-            or remaining(systemd.GAME_END) <= 20):
+            or remaining(deadline) <= 20):
         raise ValueError("The controller process, clock, cgroup, working directory or environment differs")
     for module, expected in (("kenggo", ORIGINAL / "src/kenggo/__init__.py"),
                              *((name, ORIGINAL / "tools" / (name + ".py")) for name in
                                ("kyu_joint_game", "kyu_joint_schedule", "kyu_joint_evidence", "kyu_gpu_move_probe",
-                                "kyu_gpu_engine", "kyu_gpu_batch", "run_kyu_joint"))):
+                                "kyu_gpu_engine", "kyu_gpu_batch", "kyu_joint_human", "kyu_cross_rank_game",
+                                "kyu_joint_statistics", "run_kyu_joint"))):
         spec = util.find_spec(module)
         if spec is None or Path(spec.origin).resolve() != expected:
             raise ValueError(f"The game module comes from a different checkout: {module}")
     gpu = _gpu_idle()
     if gpu != req["gpu_before_launch"]:
         raise ValueError("The target device changed between submission and service startup")
+    return process, invocation, gpu
+
+
+def service_origin(parent, run, pin):
+    """Attest the running controller before it opens a game or consumes GPU work."""
+    req = _request(parent, run, pin)
+    state = _unit()
+    _properties(state, req)
+    _check_inputs(parent, read(run / "freeze.json", pin))
+    process, invocation, gpu = _running_controller(run, req, state, unit=UNIT, deadline=systemd.GAME_END,
+        checkout=req["continuation_checkout"], production_files=PRODUCTION_FILES)
     return {**clock_identity(), "freeze_sha256": pin, "invocation": invocation, "process": process,
             "launch_request_sha256": fingerprint(run / REQUEST), "remainder_sha256": req["remainder_sha256"],
             "source": req["source"], "continuation_source": req["continuation_source"], "systemd": state,
@@ -386,7 +393,10 @@ def settle(parent, run, pin):
 
 def status(parent, run, pin):
     _study(parent, run, pin)
-    state = _unit()
+    return _status(run, pin, _unit(), REQUEST)
+
+
+def _status(run, pin, state, request_name):
     pids = systemd._active_pids(state)
     group = state.get("ControlGroup")
     processes = [p for pid in pids if (p := process_identity(pid)) and group
@@ -399,7 +409,7 @@ def status(parent, run, pin):
         origin = read(run / "origin.json")
         report["controller_matches_origin"] = (origin["invocation"] == state["InvocationID"]
             and origin["boot_id"] == report["boot_id"] and origin["freeze_sha256"] == pin
-            and origin["launch_request_sha256"] == fingerprint(run / REQUEST)
+            and origin["launch_request_sha256"] == fingerprint(run / request_name)
             and all(origin["process"][k] == main[k] for k in ("pid", "start_ticks", "cgroup", "argv", "affinity")))
     for name in ("progress", "production-stop"):
         if (run / (name + ".json")).exists():
@@ -431,22 +441,13 @@ def run_aux(parent, run, pin, name, device, seconds, argv):
     return systemd.run_aux(run, "remainder-" + name, device, seconds, command)
 
 
-def costs(parent, run, pin):
-    receipt = settled_receipt(parent, run, pin)
-    path = _account_file(run, receipt)
-    book, old_service = _original_account(parent)
-    used = {old_service["invocation"], *(r.get("invocation") for r in book["preparation"] + book["operations"])}
-    used.discard(None)
-    failed = _failed_startup(run)
-    if failed["invocation"] in used or receipt["invocation"] in used | {failed["invocation"]}:
-        raise ValueError("Repeated production invocation")
-    used.update((failed["invocation"], receipt["invocation"]))
+def _operation_receipts(run, used, prefix):
     operations = []
     for dest in sorted((run / "operations").glob("*")):
         start = read(dest / "start.json")
         path_aux = dest / "receipt.json"
         aux = read(path_aux)
-        if (not dest.name.startswith("remainder-") or dest.name != start["name"] or dest.name != aux["name"]
+        if (not dest.name.startswith(prefix) or dest.name != start["name"] or dest.name != aux["name"]
                 or not aux["unit"] == start["unit"] == systemd.AUX_PREFIX + dest.name + ".service"
                 or fingerprint(dest / "start.json") != aux["start_sha256"] or aux["device"] != start["device"]):
             raise ValueError("Unexpected continuation auxiliary receipt or start record")
@@ -466,6 +467,20 @@ def costs(parent, run, pin):
             used.add(inv)
         operations.append({"path": str(path_aux.relative_to(run)), "sha256": fingerprint(path_aux),
                            **{key: aux[key] for key in ("exit", "invocation", "cpu_ns", "gpu_reserved_seconds")}})
+    return operations
+
+
+def costs(parent, run, pin):
+    receipt = settled_receipt(parent, run, pin)
+    path = _account_file(run, receipt)
+    book, old_service = _original_account(parent)
+    used = {old_service["invocation"], *(r.get("invocation") for r in book["preparation"] + book["operations"])}
+    used.discard(None)
+    failed = _failed_startup(run)
+    if failed["invocation"] in used or receipt["invocation"] in used | {failed["invocation"]}:
+        raise ValueError("Repeated production invocation")
+    used.update((failed["invocation"], receipt["invocation"]))
+    operations = _operation_receipts(run, used, "remainder-")
     new_services = [failed, receipt, *operations]
     cpu = book["cpu_seconds"] + sum(r["cpu_ns"] for r in new_services) / 1e9
     gpu = book["gpu_reserved_seconds"] + sum(r["gpu_reserved_seconds"] for r in new_services)

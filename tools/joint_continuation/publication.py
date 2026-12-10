@@ -12,7 +12,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import review_kyu_joint as review
-from joint_continuation.finish import GROUPS, PARENT_SUMMARY
+from joint_continuation.finish import PARENT_SUMMARY
 from kyu_cross_rank_runtime import read
 from kyu_joint_evidence import slots_for
 
@@ -25,8 +25,8 @@ VERSIONED = ("review", "chart", "report", "cells", "methods", "comparisons", "ma
 FOCUS_COLUMNS = ("Move rule", "Comparison", "Matchup", "W/L/D/U", "Score range", "Pointwise 95%", "Target", "Readout")
 
 
-def fresh_readout(data):
-    stage = data["stages"].get("confirm")
+def fresh_readout(data, stage_name="confirm"):
+    stage = data["stages"].get(stage_name)
     if not stage:
         return ["No independent confirmation schedule was admitted."], []
     notes, focused = [], []
@@ -48,21 +48,21 @@ def fresh_readout(data):
     return notes, focused
 
 
-def verification_tables(summary):
+def verification_tables(summary, group_names=GROUP_NAMES):
     groups = summary["continuation"]["groups"]
     fields = ("slots", "attempted", "completed_receipts", "verified")
-    totals = tuple(sum(groups[k][f] for k in GROUPS) for f in fields)
+    totals = tuple(sum(g[f] for g in groups.values()) for f in fields)
     previous = tuple(summary["verification"][k + "_with_probe"] for k in ("admitted", *fields[1:]))
-    if (set(groups) != set(GROUPS) or totals != previous or tuple(sorted(totals, reverse=True)) != totals
+    if (set(groups) != set(group_names) or totals != previous or tuple(sorted(totals, reverse=True)) != totals
             or totals[0] != len(summary["original_games"])):
         raise ValueError("Published verification totals disagree with the original and continuation groups")
     table = []
-    for key in GROUPS:
+    for key in group_names:
         g = groups[key]
         if (sum(g["outcomes"].values()) != g["slots"] or any(
                 g["outcomes"][k] != sum(g["by_color"][c][k] for c in ("B", "W")) for k in review.OUTCOMES)):
             raise ValueError("An outcome group disagrees with its scheduled slots or colors")
-        table.append((GROUP_NAMES[key], *(str(g[f]) for f in fields), review.numbers(g["outcomes"]),
+        table.append((group_names[key], *(str(g[f]) for f in fields), review.numbers(g["outcomes"]),
                       review.numbers(g["by_color"]["B"]), review.numbers(g["by_color"]["W"])))
     return table
 
@@ -100,13 +100,16 @@ def check_costs(parent, run, summary, path, pin):
     return costs, ref
 
 
-def game_rows(parent, run, output, frozen, summary):
+def game_rows(parent, run, output, frozen, summary, *, previous=None):
     provenance = summary["continuation"]
     remaining = read(run / provenance["remainder"]["path"], provenance["remainder"]["sha256"])
-    old_attempts = set(remaining["attempted"])
+    old_attempts = set(remaining["attempted"] if previous is None else remaining["original_attempted"])
+    prior_attempts = set(remaining["previous_attempted"]) if previous is not None else set()
+    current = "resumed" if previous is not None else "continuation"
+    roots = {"original": parent, current: run}
     slots = []
     for ref in summary["admissions"]:
-        root = {"original": parent, "continuation": run}[ref["run"]]
+        root = roots[ref["run"]]
         spec = read(root / ref["path"], ref["sha256"])
         stage = slots_for(frozen, spec)
         if [s["id"] for s in stage] != spec["slots"]:
@@ -115,18 +118,23 @@ def game_rows(parent, run, output, frozen, summary):
     for s, row in zip(slots, summary["original_games"], strict=True):
         if s["id"] != row["id"]:
             raise ValueError("Reported game order differs from the admitted schedules")
-        original = s["stage"] == "probe" or s["id"] in old_attempts
-        directory = (parent if original else run) / "games" / s["id"]
+        source = "original" if s["stage"] == "probe" or s["id"] in old_attempts else current
+        if s["id"] in prior_attempts:
+            source = "previous"
+        directory = (previous if source == "previous" else roots[source]) / "games" / s["id"]
+        if previous is not None and row["reason"] == "not_started":
+            source = "unattempted"
         link = lambda filename: os.path.relpath(directory / filename, output)
         yield {**{k: s[k] for k in ("id", "stage", "method", "panel", "edge", "opening", "cohort", "stronger_color")},
-               "source": "original" if original else "continuation", **{k: row[k] for k in ("outcome", "verified", "reason")},
+               **({"game_directory": os.path.relpath(directory, output) if source != "unattempted" else ""} if previous is not None else {}),
+               "source": source, **{k: row[k] for k in ("outcome", "verified", "reason")},
                "receipt": link("receipt.json") if row.get("receipt_sha256") else "", "receipt_sha256": row.get("receipt_sha256", ""),
                "sgf": link("match.sgf") if row.get("sgf_sha256") else "", "sgf_sha256": row.get("sgf_sha256") or ""}
 
 
-def review_links(text):
+def review_links(text, version=2):
     for base in VERSIONED:
-        text = text.replace(f'href="{base}-v1.', f'href="{base}-v2.')
+        text = text.replace(f'href="{base}-v1.', f'href="{base}-v{version}.')
     return text
 
 
@@ -150,7 +158,6 @@ def publish(parent, run, summary_path, output, pin, costs_path, report_path=None
     review.validate(frozen, data)
     groups = verification_tables(summary)
     costs, cost_ref = check_costs(parent, run, summary, costs_path, pin)
-    learning, earlier = review.training_history(frozen)
     notes, focused = fresh_readout(data)
     old_path = parent / provenance["parent_summary"]["path"]
     previous = read(old_path, PARENT_SUMMARY)
@@ -192,21 +199,31 @@ def publish(parent, run, summary_path, output, pin, costs_path, report_path=None
     group_columns = ("Game source", "Slots", "Attempted", "Final receipts", "Verified", "W/L/D/U", "As Black", "As White")
     sections = [("How the two services contribute", [text, decision], group_columns, groups),
                 ("Fresh outcomes at the strongest settings", notes, FOCUS_COLUMNS, focused)]
+    return write_review(parent, run, summary_path, output, frozen, summary, costs, cost_ref,
+                        links=links, sections=sections, sources=sources, report_path=report_path, publisher=Path(__file__))
+
+
+def write_review(parent, run, summary_path, output, frozen, summary, costs, cost_ref, *,
+                 links, sections, sources, report_path, publisher, previous=None):
+    version = 2 if previous is None else 3
+    schema = "kyu_joint_continuation_review_v2" if previous is None else "kyu_joint_resumed_review_v3"
+    learning, earlier = review.training_history(frozen)
+    data = summary["analysis"]
     supplemental = "".join(f'<h2>{title}</h2>' + "".join(f'<p>{escape(p)}</p>' for p in paragraphs)
                            + (review.table(columns, rows) if rows else "") for title, paragraphs, columns, rows in sections)
-    # The original renderer describes errors from its single service. The continuation has two separate stop receipts.
-    view = {**summary, "production_stop": {"reason": stop["reason"]}}
-    html = review_links(review.review(data, view, frozen, costs, learning, earlier, output, delivery_report=report_path))
+    # The single-service renderer labels errors as original. The sections above identify each service.
+    view = {**summary, "production_stop": {"reason": summary["production_stop"]["reason"]}}
+    html = review_links(review.review(data, view, frozen, costs, learning, earlier, output, delivery_report=report_path), version)
     html = html.replace("</strong></p>", "</strong></p>" + supplemental, 1)
     hrefs = " · ".join(f'<a href="{review.local_link(path, output)}">{escape(name)}</a>' for name, path in links)
-    evidence = f'<h2>Source and original receipts</h2><p>{escape(sources)}</p><p><a href="games-v2.csv">Every scheduled game and receipt</a> · {hrefs}</p>'
+    evidence = f'<h2>Source and original receipts</h2><p>{escape(sources)}</p><p><a href="games-v{version}.csv">Every scheduled game and receipt</a> · {hrefs}</p>'
     html = html.replace("</main></body>", evidence + "</main></body>")
 
     def report_at(directory):
         content = review.report(data, view, costs, output, directory)
         for name, extension in (("review", "html"), ("cells", "csv"), ("methods", "csv"), ("comparisons", "csv")):
             old = os.path.relpath(output / f"{name}-v1.{extension}", directory)
-            new = os.path.relpath(output / f"{name}-v2.{extension}", directory)
+            new = os.path.relpath(output / f"{name}-v{version}.{extension}", directory)
             content = content.replace("(" + old + ")", "(" + new + ")")
         extras = []
         for title, paragraphs, columns, rows in sections:
@@ -215,23 +232,26 @@ def publish(parent, run, summary_path, output, pin, costs_path, report_path=None
                 extras.append(markdown_table(columns, rows))
         extras += ["## Source and original receipts", sources,
                    " · ".join(f'[{name}]({os.path.relpath(path, directory)})' for name, path in
-                              [("Every scheduled game and receipt", output / "games-v2.csv"), *links])]
+                              [("Every scheduled game and receipt", output / f"games-v{version}.csv"), *links])]
         heading, finding, rest = content.split("\n\n", 2)
         return "\n\n".join([heading, finding, *extras, rest])
 
-    files = {"review-v2.html": html,
-             "chart-v2.html": review.page(review.chart(data) + f'<p>{escape(review.finding(data))}</p>', "Joint calibration losses"),
-             "report-v2.md": report_at(output), "cells-v2.csv": review.csv_text(review.cells_csv(data), review.CELL_COLUMNS),
-             "methods-v2.csv": review.csv_text(review.methods_csv(data), review.METHOD_COLUMNS),
-             "comparisons-v2.csv": review.csv_text(review.comparisons_csv(data), review.COMPARE_COLUMNS),
-             "games-v2.csv": review.csv_text(game_rows(parent, run, output, frozen, summary), GAME_COLUMNS)}
-    manifest = {"schema": "kyu_joint_continuation_review_v2", "freeze": review.reference(parent / "freeze.json"),
+    files = {f"review-v{version}.html": html,
+             f"chart-v{version}.html": review.page(review.chart(data) + f'<p>{escape(review.finding(data))}</p>', "Joint calibration losses"),
+             f"report-v{version}.md": report_at(output), f"cells-v{version}.csv": review.csv_text(review.cells_csv(data), review.CELL_COLUMNS),
+             f"methods-v{version}.csv": review.csv_text(review.methods_csv(data), review.METHOD_COLUMNS),
+             f"comparisons-v{version}.csv": review.csv_text(review.comparisons_csv(data), review.COMPARE_COLUMNS),
+             f"games-v{version}.csv": review.csv_text(game_rows(parent, run, output, frozen, summary, previous=previous),
+                                                       [*GAME_COLUMNS, "game_directory"] if previous is not None else GAME_COLUMNS)}
+    manifest = {"schema": schema, "freeze": review.reference(parent / "freeze.json"),
                 "summary": review.reference(summary_path), "costs": cost_ref, "evidence": [review.reference(path) for _, path in links],
                 "history_sources": [earlier["release"], earlier["prior_summary"], earlier["self_review"]],
-                "publisher": review.reference(Path(__file__)), "review_renderer": review.reference(Path(review.__file__)),
+                "publisher": review.reference(publisher), "review_renderer": review.reference(Path(review.__file__)),
                 "learning_component": review.learning_review.source_pins(), "files": {
                     name: {"sha256": sha256(value.encode()).hexdigest(), "bytes": len(value.encode())} for name, value in files.items()}}
-    files["manifest-v2.json"] = json.dumps(manifest, indent=2, allow_nan=False) + "\n"
+    if previous is not None:
+        manifest["continuation_renderer"] = review.reference(Path(__file__))
+    files[f"manifest-v{version}.json"] = json.dumps(manifest, indent=2, allow_nan=False) + "\n"
     published_report = report_at(report_path.parent) if report_path else None
     output.mkdir(parents=True, exist_ok=False)
     for name, value in files.items():

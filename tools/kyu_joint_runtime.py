@@ -93,22 +93,24 @@ def _environment(device):
             "KENGGO_KATAGO_REFERENCE": str(ROOT / ".cache/katago-reference-komi-study/katago-reference")}
 
 
-def _command(unit, cwd, limit, device, program, logs=None):
+def _command(unit, cwd, limit, device, program, logs=None, *, environment=None):
     properties = [*PROPERTIES, f"RuntimeMaxSec={limit}s"]
     if logs is not None:
         properties += ["StandardOutput=file:" + str(logs / "stdout.log"),
                        "StandardError=file:" + str(logs / "stderr.log")]
+    if environment is None:
+        environment = _environment(device)
     return ["systemd-run", "--user", "--unit=" + unit, "--working-directory=" + str(cwd),
             *["--property=" + value for value in properties],
-            *["--setenv=" + k + "=" + v for k, v in _environment(device).items()], *program]
+            *["--setenv=" + k + "=" + v for k, v in environment.items()], *program]
 
 
-def _limit(seconds, deadline):
-    if type(seconds) is not int or seconds < 1 or remaining(START) > 0:
-        raise ValueError("Expected a positive wall limit inside the original allowance")
+def _limit(seconds, deadline, *, start=START):
+    if type(seconds) is not int or seconds < 1 or remaining(start) > 0:
+        raise ValueError("Expected a positive wall limit inside the allowance")
     seconds = min(seconds, int(remaining(deadline)) - 20)
     if seconds < 1:
-        raise ValueError("The original deadline leaves insufficient launch and shutdown time")
+        raise ValueError("The deadline leaves insufficient launch and shutdown time")
     return seconds
 
 
@@ -313,11 +315,13 @@ def settle_aux(run, name):
     return receipt
 
 
-def run_aux(run, name, device, seconds, command):
+def run_aux(run, name, device, seconds, command, *, start_utc=START, end_utc=END,
+            production_unit=UNIT, cwd=None, environment=None, provenance=None):
     dest = _operation(run, name)
     if device not in ("cpu", "gpu") or not command or sorted(os.sched_getaffinity(0)) != CPUS:
         raise ValueError("Auxiliary work needs a command on the four assigned cores and a device")
-    limit = _limit(seconds, END)
+    limit = _limit(seconds, end_utc, start=start_utc)
+    cwd = ROOT if cwd is None else cwd
     unit = AUX_PREFIX + name + ".service"
     with _admission(run):
         if dest.exists():
@@ -325,17 +329,19 @@ def run_aux(run, name, device, seconds, command):
         _require_absent_unit(unit)
         if device == "gpu":
             if (run / "launch-request.json").exists():
-                if not list((run / "accounting").glob("service-*.json")) or _active_pids(unit_fields()):
-                    raise ValueError("The original production GPU reservation is still open")
+                if not list((run / "accounting").glob("service-*.json")) or _active_pids(unit_fields(production_unit)):
+                    raise ValueError("The production GPU reservation is still open")
             _check_no_gpu_job(run)
         program = ["/usr/bin/timeout", "--kill-after=2s", str(limit), *command]
         if device == "gpu":
             program = ["/usr/bin/flock", "--nonblock", str(run / "gpu.lock"), *program]
         dest.mkdir(parents=True, exist_ok=False)
-        invoke = _command(unit, ROOT, limit + 4, device, program, dest)
+        invoke = _command(unit, cwd, limit + 4, device, program, dest, environment=environment)
         start = {**clock_identity(), "unit": unit, "name": name, "device": device, "command": command,
-                 "program": program, "cwd": str(ROOT), "limit_seconds": limit,
+                 "program": program, "cwd": str(cwd), "limit_seconds": limit,
                  "affinity": CPUS, "systemd_command": invoke}
+        if provenance is not None:
+            start["provenance"] = provenance
         create(dest / "start.json", start)
         submitted = subprocess.run(invoke, capture_output=True, text=True, timeout=15)
         create(dest / "submission.json", {"returncode": submitted.returncode, "stdout": submitted.stdout,

@@ -1,0 +1,138 @@
+{
+  "schema": "e4_joint_calibration_resume_inputs_v1",
+  "bead": "kenggo-0nb.9",
+  "original_source": "b828951514599b11496f89e60bb6d7c270149dfd",
+  "previous_source": "ba7a6dff22cf2ed9fc1ced3759f25ccb64e0fb2e",
+  "window": {
+    "path": "manifests/e4_joint_calibration_resume_window_v1.json",
+    "sha256": "d06b927a3a1116fe2d22eb3bd74353e811f26edbe3b3ff6b9dbfcace49dc35be",
+    "bytes": 2430
+  },
+  "freeze": {
+    "path": "runs/e4-joint-calibration-2026-12-06/freeze.json",
+    "sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+    "bytes": 94317
+  },
+  "remaining_admission": {
+    "path": "runs/e4-joint-calibration-2026-12-10-resume/remainder.json",
+    "sha256": "c02c678dc06ab4effa496630f8e98b1f0e1accea52ef8d9fab2057d36024236d",
+    "bytes": 275660
+  },
+  "original_attempted": 1675,
+  "previous_attempted": 135,
+  "remaining": 2606,
+  "remaining_block_sizes": [
+    30,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92,
+    92
+  ],
+  "previous_archive_sha256": "38668a110dc4299b7767e2b9a9391dfa2cba0bfa4d2f8b0427d20cfa8cce7819",
+  "inputs": [
+    {
+      "path": "plan/e4_joint_calibration_resume_v1.md",
+      "sha256": "6e1e69dd28762c98bdc7b23af4db5913db3ecc813d7099dec22d9b6bad1a86c3",
+      "bytes": 2627
+    },
+    {
+      "path": "manifests/e4_joint_calibration_inputs_v1.json",
+      "sha256": "34d6fed21485dfeda17bc66adaa668ea51af8ff23bc9134a3284c3d5118c0063",
+      "bytes": 25217
+    },
+    {
+      "path": "manifests/e4_joint_calibration_v1.json",
+      "sha256": "de581d0bab5c0f43a22df00c15680f2c223d515b9e052e1dd36196820671a8a2",
+      "bytes": 80031
+    },
+    {
+      "path": "manifests/e4_joint_calibration_continuation_inputs_v1.json",
+      "sha256": "a888c9287599066299c3110a23236e000dcf3ff155a7b2ef204b4c18ccfce3e3",
+      "bytes": 7534
+    },
+    {
+      "path": "manifests/e4_joint_calibration_startup_recovery_v1.json",
+      "sha256": "f9ee109af854ab4d46b8f6c273032207af8379bba434b8554c5b8d1627bbb679",
+      "bytes": 3272
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/schedules/01-screen-gate.json",
+      "sha256": "48bd83e65a61c70b4b5e67ff67480571d6f751ec52853fa02d891aaaa10ebdc1",
+      "bytes": 32338
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/schedules/02-screen-tail.json",
+      "sha256": "15c24d8fdc582267eaa9eea44a8e3878df7735ac46c82471fbbe1e1becfd332e",
+      "bytes": 160371
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/cost-checkpoint.json",
+      "sha256": "8dd11bb5be3584f9d2ce336d7f92dd32c0cc0c9068ff9aa4ba021460d0edc3bf",
+      "bytes": 1187
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/publication/summary-v1.json",
+      "sha256": "738099b37db66b8aa07daa8493a1fdfe034b9191fbb11e134d5a518aabb28d68",
+      "bytes": 1390020
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/remainder.json",
+      "sha256": "73636c3ceae82de9fa44fbad2b4443d94c0004f4843f3c457d80f44c59298aa8",
+      "bytes": 194461
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/owner-stop-costs-v1.json",
+      "sha256": "302cd8d9cc88bac3750cb9c23d2184c04cc8af801e2f66142e00074320baa9f5",
+      "bytes": 8840
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/owner-stop-before-20261207T183652564059Z.json",
+      "sha256": "8ef058be553f6ec7b8304d656a0c867e73e3dae18de1a82cf376e567533662bc",
+      "bytes": 3658
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/accounting/service-26662d7e150b475cb2d36adf3c30912a.json",
+      "sha256": "71f7b1ed64fb816d676b699de7921d8aac5d2b1050fa9bb138fa7406115f0497",
+      "bytes": 1727
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/blocks/0001/verified.json",
+      "sha256": "c760250577fdae85c6c88e56b88becf573c4cb57e9907b5ccfc6c690ca4d2f46",
+      "bytes": 31937
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-archive-pin-v1/receipt.json",
+      "sha256": "f545229ae2738396a409993f1b87c0eee5578e5a712107d7c3922e4be588c459",
+      "bytes": 1153
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-remainder-v1/receipt.json",
+      "sha256": "2f66034b75afc79ebf310e2b214b37e83c1f9b9780925dd4a05edc6c3537ea79",
+      "bytes": 1148
+    }
+  ]
+}

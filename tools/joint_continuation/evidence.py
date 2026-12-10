@@ -67,7 +67,8 @@ def _attempt(path, slot, inv, pin, receipt):
             raise ValueError(f"Game identity differs from its dispatch: {slot['id']}")
 
 
-def _game_files(directory, slot, inv, pin, row, *, signed, check_artifacts, allow_partial_start=False):
+def _game_files(directory, slot, inv, pin, row, *, signed, check_artifacts, allow_partial_start=False,
+                replay_error=False):
     receipt_path = directory / "receipt.json"
     receipt_pin = row.get("receipt_sha256")
     if bool(receipt_pin) != receipt_path.is_file():
@@ -85,7 +86,12 @@ def _game_files(directory, slot, inv, pin, row, *, signed, check_artifacts, allo
                 raise ValueError("Unexpected original artifact name")
             if fingerprint(directory / name) != expected:
                 raise ValueError(f"Changed {name} for {slot['id']}")
-    if signed:
+    if replay_error:
+        if not signed or receipt is None or not isinstance(row.get("error"), str) or not row["error"]:
+            raise ValueError("A native replay failure requires a signed receipt and its error")
+        expected = {"id": slot["id"], "verified": False, "outcome": "U", "reason": "evidence_verification_error",
+                    "error": row["error"], "receipt_sha256": receipt_pin, "placement_ok": None, "worker_wall_s": None}
+    elif signed:
         if receipt is None:
             raise ValueError("Signed block has no final game receipt")
         expected = {"id": slot["id"], "verified": receipt["verified"],
@@ -190,6 +196,10 @@ def prepare(parent, run, pin):
     if run.is_relative_to(parent) or parent.is_relative_to(run):
         raise ValueError("The continuation needs a directory separate from the original study")
     remainder, (frozen, _, _, _) = _original(parent, pin)
+    return prepare_remainder(run, pin, frozen, remainder)
+
+
+def prepare_remainder(run, pin, frozen, remainder):
     run.mkdir(parents=True, exist_ok=True)
     state = ("remainder.json", "origin.json", "launch-request.json", "launch-submission.json", "invocations",
              "schedules", "blocks", "games", "selection.json", "confirmation-budget.json", "production-stop.json")
@@ -207,10 +217,14 @@ def prepare(parent, run, pin):
 def baseline(parent, run, pin):
     """Return all formal screen slots, attempted original rows and eligible slots in order."""
     remainder, result = _original(Path(parent), pin)
-    read(Path(run) / "freeze.json", pin)
-    expected = (json.dumps(remainder, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
-    read(Path(run) / "remainder.json", sha256(expected).hexdigest())
+    check_remainder(Path(run), pin, remainder)
     return result
+
+
+def check_remainder(run, pin, remainder):
+    read(run / "freeze.json", pin)
+    expected = (json.dumps(remainder, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+    read(run / "remainder.json", sha256(expected).hexdigest())
 
 
 def _confirmation(run, frozen, pin):
@@ -234,7 +248,7 @@ def _confirmation(run, frozen, pin):
     return admitted(run, frozen, pin)
 
 
-def _block_rows(run, pin, inv, folder, segment, *, replay):
+def _block_rows(run, pin, inv, folder, segment, *, replay, replay_fn, allow_native_errors):
     plan_pin = fingerprint(folder / "plan.json")
     done, saved = folder / "done.json", folder / "verified.json"
     signed = {}
@@ -250,7 +264,9 @@ def _block_rows(run, pin, inv, folder, segment, *, replay):
                 or record["done_sha256"] != fingerprint(done)):
             raise ValueError("Verification does not match the original continuation block")
         archived = record["rows"]
-    rows = replay_block(run, pin, segment, folder) if replay or archived is None else archived
+    must_replay = (replay or archived is None or
+                   (allow_native_errors and any(r["reason"] == "evidence_verification_error" for r in archived)))
+    rows = replay_fn(run, pin, segment, folder) if must_replay else archived
     if archived is not None and rows != archived:
         raise ValueError("Fresh replay differs from the saved continuation verification")
     if [r["id"] for r in rows] != [s["id"] for s in segment]:
@@ -261,8 +277,10 @@ def _block_rows(run, pin, inv, folder, segment, *, replay):
         if key in signed and (not signed[key] or row.get("receipt_sha256") != signed[key]):
             raise ValueError("Verification lost the signed continuation receipt")
         if directory.exists():
+            replay_error = allow_native_errors and row["reason"] == "evidence_verification_error"
             _game_files(directory, slot, inv, pin, row, signed=key in signed,
-                        check_artifacts=not replay or key not in signed, allow_partial_start=True)
+                        check_artifacts=not replay or key not in signed or replay_error,
+                        allow_partial_start=True, replay_error=replay_error)
         elif key in signed or row["reason"] != "not_started" or row["outcome"] != "U" or row["verified"]:
             raise ValueError("A continued game is missing its evidence")
     return rows, saved.exists()
@@ -271,7 +289,16 @@ def _block_rows(run, pin, inv, folder, segment, *, replay):
 def continued_rows(parent, run, pin, *, replay=False, settled_invocation=None):
     """Return all admitted formal slots and the original plus continuation dispatch rows."""
     run = Path(run)
-    frozen, screen, rows, remaining = baseline(parent, run, pin)
+    history = baseline(parent, run, pin)
+    previous = read(run / "remainder.json")["parent_invocation"]
+    return dispatch_rows(run, pin, history, previous_invocations=(previous,), replay=replay,
+                         settled_invocation=settled_invocation)
+
+
+def dispatch_rows(run, pin, history, *, previous_invocations, replay=False, settled_invocation=None,
+                  replay_fn=None, allow_native_errors=False):
+    frozen, screen, old_rows, remaining = history
+    rows = dict(old_rows)
     confirm = _confirmation(run, frozen, pin)
     blocks = run / "blocks"
     folders = sorted(blocks.iterdir()) if blocks.exists() else []
@@ -281,7 +308,7 @@ def continued_rows(parent, run, pin, *, replay=False, settled_invocation=None):
                         and not any((run / name).exists() for name in ("gpu-preflight.json", "progress.json",
                                     "selection.json", "confirmation-budget.json", "production-stop.json")))
         inv = _origin(run, pin, startup_invocation=settled_invocation if startup_only else None)
-        if inv == read(run / "remainder.json")["parent_invocation"] or (settled_invocation and inv != settled_invocation):
+        if inv in previous_invocations or (settled_invocation and inv != settled_invocation):
             raise ValueError("The continuation needs its own service invocation")
 
     size = frozen["protocol"]["block_size"]
@@ -307,7 +334,8 @@ def continued_rows(parent, run, pin, *, replay=False, settled_invocation=None):
                 or type(plan["offset"]) is not int or plan["offset"] != offset or plan["slots"] != keys
                 or plan["schedule_sha256"] != fingerprint(schedule) or set(keys).intersection(rows)):
             raise ValueError("Continuation dispatch differs from the next eligible original slots")
-        verified, complete = _block_rows(run, pin, inv, folder, segment, replay=replay)
+        verified, complete = _block_rows(run, pin, inv, folder, segment, replay=replay,
+                                         replay_fn=replay_fn or replay_block, allow_native_errors=allow_native_errors)
         if i < len(folders) and not complete:
             raise ValueError("Another block followed an unfinished continuation block")
         if stage == "screen" and complete:

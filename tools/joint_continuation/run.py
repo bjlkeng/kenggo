@@ -19,10 +19,10 @@ if __package__ in (None, ""):
     sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 
-def protect_attempts(parent, run, slots):
+def protect_attempts(parent, run, slots, *additional_runs):
     from kyu_cross_rank_game import _folder
     for slot in slots:
-        if any(os.path.lexists(_folder(directory, slot)) for directory in (parent, run)):
+        if any(os.path.lexists(_folder(directory, slot)) for directory in (parent, run, *additional_runs)):
             raise ValueError(f"Refusing a second attempt for {slot['id']}")
 
 
@@ -139,12 +139,24 @@ def warm_policy(run, pin, invocation, config):
 
 
 class Continuation:
+    additional_runs = ()
+
+    def evidence_module(self):
+        from joint_continuation import evidence
+        return evidence
+
+    def game_deadline(self):
+        return self.config["game_cutoff_utc"]
+
+    def selection_inputs(self):
+        return {}
+
     def __init__(self, parent, run, pin, origin, monitor):
-        from joint_continuation.evidence import baseline
         self.parent, self.run, self.pin = parent, run, pin
-        self.frozen, self.screen, self.old_rows, self.remaining = baseline(parent, run, pin)
+        self.frozen, self.screen, self.old_rows, self.remaining = self.evidence_module().baseline(
+            parent, *self.additional_runs, run, pin)
         self.config = self.frozen["protocol"]
-        self.window = Window(self.config["game_cutoff_utc"])
+        self.window = Window(self.game_deadline())
         self.invocation = origin["invocation"]
         for folder in ("invocations", "schedules", "blocks", "games"):
             (run / folder).mkdir()
@@ -176,7 +188,7 @@ class Continuation:
         for offset, segment in dispatch_segments(slots, eligible, self.config["block_size"]):
             if not self.monitor.wait_for_device(self.window, self.progress):
                 return False
-            protect_attempts(self.parent, self.run, segment)
+            protect_attempts(self.parent, self.run, segment, *self.additional_runs)
             self.block += 1
             folder = self.run / "blocks" / f"{self.block:04d}"
             folder.mkdir()
@@ -201,7 +213,6 @@ class Continuation:
         return True
 
     def execute(self):
-        from joint_continuation.evidence import continued_rows
         from kyu_joint_evidence import admit
         from kyu_joint_statistics import select_method
         if not self.monitor.wait_for_device(self.window, self.progress):
@@ -212,19 +223,20 @@ class Continuation:
         if not self.play("screen", self.screen, {s["id"] for s in self.remaining}, remainder):
             return self.stop("game_deadline")
         self.progress("selecting")
-        slots, rows = continued_rows(self.parent, self.run, self.pin)
+        slots, rows = self.evidence_module().continued_rows(
+            self.parent, *self.additional_runs, self.run, self.pin)
         if slots != self.screen or set(rows) != {s["id"] for s in self.screen}:
             raise ValueError("Original and continued evidence must cover exactly the frozen screen before selection")
         gate = read(self.parent / "cost-checkpoint.json")
         decision = select_method(slots, rows, self.config["candidate_order"])
-        lock = {**self.stamp(), **decision, "screen_pairs": gate["screen_pairs_total"],
+        lock = {**self.stamp(), **self.selection_inputs(), **decision, "screen_pairs": gate["screen_pairs_total"],
                 "screen_verification": self.block, "remainder_sha256": fingerprint(remainder),
                 "parent_summary_sha256": fingerprint(self.parent / "publication/summary-v1.json"),
                 "original_screen_attempts": len(self.old_rows), "continued_screen_slots": len(self.remaining)}
         create(self.run / "selection.json", lock)
         stamp = self.stamp()
         cost = confirmation_cost(self.config, slots, rows, gate, lock, self.window.left())
-        create(self.run / "confirmation-budget.json", {**stamp, **cost,
+        create(self.run / "confirmation-budget.json", {**stamp, **self.selection_inputs(), **cost,
                "selection_sha256": fingerprint(self.run / "selection.json")})
         if not cost["pairs"]:
             return self.stop("no_confirmation_budget")
@@ -232,6 +244,17 @@ class Continuation:
         holdout = admit(self.run, self.frozen, self.pin, "03-confirm", spec)
         complete = self.play("confirm", holdout, None, self.run / "schedules/03-confirm.json")
         self.stop("schedule_finished" if complete else "game_deadline")
+
+
+def execute_study(study):
+    try:
+        study.execute()
+    except Exception as error:
+        study.monitor.record("failure")
+        create(study.run / "invocations" / (study.invocation + ".error"),
+               {**study.stamp(), "error": repr(error), "traceback": traceback.format_exc()})
+        study.progress("interrupted", error=repr(error))
+        raise
 
 
 def main():
@@ -246,14 +269,7 @@ def main():
         origin = service_origin(parent, run, pin)
         with GpuMonitor(run, origin["process"]["cgroup"]) as monitor:
             study = Continuation(parent, run, pin, origin, monitor)
-            try:
-                study.execute()
-            except Exception as error:
-                monitor.record("failure")
-                create(run / "invocations" / (study.invocation + ".error"),
-                       {**study.stamp(), "error": repr(error), "traceback": traceback.format_exc()})
-                study.progress("interrupted", error=repr(error))
-                raise
+            execute_study(study)
 
 
 if __name__ == "__main__":

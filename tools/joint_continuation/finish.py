@@ -73,7 +73,7 @@ def verify_budget(cfg, gate, lock, budget, screen, rows, origin):
         raise ValueError("Confirmation size differs from the predeclared grid and measured budget")
 
 
-def check_decisions(parent, run, frozen, pin, account, formal, rows, remainder):
+def check_decisions(parent, run, frozen, pin, account, formal, rows, remainder, *, game_cutoff_utc=None, decision_pins=None):
     cfg = frozen["protocol"]
     gate = read(parent / "cost-checkpoint.json", PARENT_GATE)
     screen = [s for s in formal if s["stage"] == "screen"]
@@ -91,7 +91,8 @@ def check_decisions(parent, run, frozen, pin, account, formal, rows, remainder):
     for decision in (lock, budget):
         if decision is not None and (decision["freeze_sha256"] != pin or decision["boot_id"] != account["boot_id"]
                                      or decision["invocation"] != account["invocation"]
-                                     or not start <= decision["monotonic_s"] <= end):
+                                     or not start <= decision["monotonic_s"] <= end
+                                     or any(decision.get(k) != v for k, v in (decision_pins or {}).items())):
             raise ValueError("Decision falls outside the continuation service or refers to another freeze")
     if (gate["boot_id"] != account["boot_id"] or origin["boot_id"] != account["boot_id"]
             or gate["monotonic_s"] > start or not gate["continue"] or gate["freeze_sha256"] != pin
@@ -129,7 +130,8 @@ def check_decisions(parent, run, frozen, pin, account, formal, rows, remainder):
         return lock, None
     if budget["selection_sha256"] != fingerprint(lock_path) or budget["monotonic_s"] < lock["monotonic_s"]:
         raise ValueError("Confirmation budget differs from the signed prior selection")
-    verify_budget(cfg, gate, lock, budget, screen, reduced, origin)
+    sizing = {**cfg, "game_cutoff_utc": game_cutoff_utc} if game_cutoff_utc is not None else cfg
+    verify_budget(sizing, gate, lock, budget, screen, reduced, origin)
     spec = run / "schedules/03-confirm.json"
     if spec.exists():
         if not budget["pairs"] or confirm != make_slots(frozen, "confirm", budget["methods"], budget["pairs"]):
@@ -142,18 +144,29 @@ def check_decisions(parent, run, frozen, pin, account, formal, rows, remainder):
 def account_games(probes, formal, rows, old, remainder, new_attempts, new_receipts):
     old_rows = {r["id"]: r for r in old["original_games"]}
     attempted, remaining = set(remainder["attempted"]), set(remainder["remaining"])
+    original = set(remainder.get("original_attempted", attempted))
+    previous = set(remainder.get("previous_attempted", ()))
     if (attempted & remaining or attempted | remaining != {s["id"] for s in formal if s["stage"] == "screen"}
+            or original & previous or original | previous != attempted
             or not new_receipts <= new_attempts or new_attempts & attempted
             or not new_attempts <= rows.keys()):
         raise ValueError("Attempt, receipt and original schedule identities disagree")
     groups, complete = {group: [] for group in GROUPS}, []
+    if "previous_attempted" in remainder:
+        groups["previous_screen_attempts"] = []
     for slot in [*probes, *formal]:
         key = slot["id"]
-        if slot["stage"] == "probe" or key in attempted:
+        if slot["stage"] == "probe" or key in original:
             row = old_rows[key]
-            if row["reason"] == "not_started" or key in attempted and rows[key] != row:
+            if row["reason"] == "not_started" or key in original and rows[key] != row:
                 raise ValueError("An original attempt has changed")
             group = "original_probe" if slot["stage"] == "probe" else "original_screen_attempts"
+            played, received = True, bool(row.get("receipt_sha256"))
+        elif key in previous:
+            row = rows[key]
+            if old_rows[key]["reason"] != "not_started" or row["reason"] == "not_started":
+                raise ValueError("A previous attempt differs from the stopped screen")
+            group = "previous_screen_attempts"
             played, received = True, bool(row.get("receipt_sha256"))
         else:
             group = "remaining_screen" if key in remaining else "fresh_confirmation"
@@ -161,7 +174,7 @@ def account_games(probes, formal, rows, old, remainder, new_attempts, new_receip
                 raise ValueError("An attempted original game was replayed")
             row = rows.get(key, {"id": key, "outcome": "U", "reason": "not_started", "verified": False})
             played, received = key in new_attempts, key in new_receipts
-            if played == (row["reason"] == "not_started"):
+            if played == (row["reason"] == "not_started") or received != bool(row.get("receipt_sha256")):
                 raise ValueError("Independent replay differs from the attempted game directories")
         complete.append(row)
         groups[group].append((slot, row, played, received))
@@ -208,17 +221,7 @@ def summarize(parent, run, output, pin):
     receipts = {k for k in attempts if (run / "games" / k / "receipt.json").is_file()}
     probes = technical_slots(frozen)
     games, groups, verified = account_games(probes, formal, rows, old, remainder, attempts, receipts)
-    if (run / "production-stop.json").is_file():
-        plans = sorted((run / "blocks").glob("*/plan.json"))
-        signed = sum(len(read(p)["slots"]) for p in plans if p.with_name("done.json").is_file())
-        if (stop["block"] != len(plans) or stop["new_signed"] != signed
-                or stop["new_verified"] != groups["remaining_screen"]["verified"] + groups["fresh_confirmation"]["verified"]):
-            raise ValueError("Controller stop counts differ from the independently replayed continuation")
-    if stop["reason"] == "schedule_finished":
-        fresh = groups["fresh_confirmation"]
-        if (not lock or not budget or not fresh["slots"] or fresh["slots"] != fresh["completed_receipts"]
-                or stop["new_signed"] != groups["remaining_screen"]["slots"] + fresh["slots"]):
-            raise ValueError("A finished schedule requires the complete admitted confirmation")
+    check_stop(run, stop, groups, lock, budget)
     reduced = {r["id"]: r for r in games[len(probes):]}
     analysis = analyze(formal, reduced, frozen["protocol"]["candidate_order"], **({"selected": lock["selected"]} if lock else {}))
     account_path = run / "accounting" / ("service-" + account["invocation"] + ".json")
@@ -236,6 +239,20 @@ def summarize(parent, run, output, pin):
               "confirmation_budget": budget, "admissions": admissions, "original_games": games, "continuation": provenance}
     create(output, result)
     return result
+
+
+def check_stop(run, stop, groups, lock, budget):
+    if (run / "production-stop.json").is_file():
+        plans = sorted((run / "blocks").glob("*/plan.json"))
+        signed = sum(len(read(p)["slots"]) for p in plans if p.with_name("done.json").is_file())
+        if (stop["block"] != len(plans) or stop["new_signed"] != signed
+                or stop["new_verified"] != groups["remaining_screen"]["verified"] + groups["fresh_confirmation"]["verified"]):
+            raise ValueError("Controller stop counts differ from the independently replayed continuation")
+    if stop["reason"] == "schedule_finished":
+        fresh = groups["fresh_confirmation"]
+        if (not lock or not budget or not fresh["slots"] or fresh["slots"] != fresh["completed_receipts"]
+                or stop["new_signed"] != groups["remaining_screen"]["slots"] + fresh["slots"]):
+            raise ValueError("A finished schedule requires the complete admitted confirmation")
 
 
 if __name__ == "__main__":
