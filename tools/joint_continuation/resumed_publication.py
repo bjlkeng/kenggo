@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 import sys
 
-sys.path.append(str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import review_kyu_joint as review
 from joint_continuation import finish, publication

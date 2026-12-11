@@ -1,7 +1,9 @@
 import csv
 from contextlib import ExitStack
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -122,6 +124,18 @@ def study(root, stack, *, interrupted=False, no_budget=False):
 
 
 class December10ReleaseTests(unittest.TestCase):
+    def test_publisher_cli_uses_its_own_review_module(self):
+        script = Path(resumed_publication.__file__).resolve()
+        with TemporaryDirectory() as tmp:
+            stale = Path(tmp) / "review_kyu_joint.py"
+            stale.write_text("raise RuntimeError('loaded the frozen game checkout review helper')\n")
+            env = os.environ.copy()
+            env["PYTHONPATH"] = os.pathsep.join(filter(None, (tmp, env.get("PYTHONPATH"))))
+            command = subprocess.run([sys.executable, str(script), "--help"], cwd=tmp, env=env,
+                                     capture_output=True, text=True, timeout=30)
+        self.assertEqual(command.returncode, 0, command.stderr)
+        self.assertIn("--costs", command.stdout)
+
     def test_three_sources_one_denominator_and_v3_publication(self):
         with TemporaryDirectory() as tmp, ExitStack() as stack:
             parent, previous, run, pin, replay, inv = study(Path(tmp), stack)

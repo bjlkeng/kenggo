@@ -1,0 +1,4265 @@
+{
+  "schema": "e4_joint_calibration_resume_results_v3",
+  "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+  "window": {
+    "path": "manifests/e4_joint_calibration_resume_window_v1.json",
+    "bytes": 2430,
+    "sha256": "d06b927a3a1116fe2d22eb3bd74353e811f26edbe3b3ff6b9dbfcace49dc35be"
+  },
+  "inputs": {
+    "path": "manifests/e4_joint_calibration_resume_inputs_v1.json",
+    "bytes": 4499,
+    "sha256": "734e91dbdb97b8424a0e0bb2152798d86471215496358a089a91d5f9af7d426c"
+  },
+  "summary": {
+    "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/summary-v3.json",
+    "bytes": 2519885,
+    "sha256": "54ef62986e777b9196d66669f4d93d3b4808d09aff9ef284a53e3fa00aa204cf"
+  },
+  "report": {
+    "path": "reports/e4_joint_calibration_resume_2026-12-10.md",
+    "bytes": 19488,
+    "sha256": "5a1a5bbdca200a5f49c2b6a86594f6fc333ba55f62ff8a94dacb3a155cf82b1b"
+  },
+  "selected": {
+    "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+    "continued_screen_slots": 2606,
+    "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+    "invocation": "5847db219c4a455c908345ae92e7bc34",
+    "method_order": [
+      "greedy",
+      "common3",
+      "gentle",
+      "graduated",
+      "direct_light",
+      "direct_strong"
+    ],
+    "methods": {
+      "common3": {
+        "average_loss": 0.18967322487379384,
+        "eligible": true,
+        "minimax_distance_bounds": [
+          0.2291666666666667,
+          0.25
+        ],
+        "minimax_loss": 0.25,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 122,
+              "N": 264,
+              "U": 10,
+              "W": 132,
+              "verified": 257
+            },
+            "distance_bounds": [
+              0.09146766186879982,
+              0.1293464497475877
+            ],
+            "worst_distance": 0.1293464497475877
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 145,
+              "N": 288,
+              "U": 6,
+              "W": 137,
+              "verified": 284
+            },
+            "distance_bounds": [
+              0.2291666666666667,
+              0.25
+            ],
+            "worst_distance": 0.25
+          }
+        },
+        "quality_failures": []
+      },
+      "direct_light": {
+        "average_loss": 0.09916990729083995,
+        "eligible": true,
+        "minimax_distance_bounds": [
+          0.07291666666666664,
+          0.11805555555555554
+        ],
+        "minimax_loss": 0.11805555555555554,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 91,
+              "N": 264,
+              "U": 7,
+              "W": 166,
+              "verified": 260
+            },
+            "distance_bounds": [
+              0.05486252729510015,
+              0.08028425902612436
+            ],
+            "worst_distance": 0.08028425902612436
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 126,
+              "N": 288,
+              "U": 13,
+              "W": 149,
+              "verified": 280
+            },
+            "distance_bounds": [
+              0.07291666666666664,
+              0.11805555555555554
+            ],
+            "worst_distance": 0.11805555555555554
+          }
+        },
+        "quality_failures": []
+      },
+      "direct_strong": {
+        "average_loss": 0.22500297942479425,
+        "eligible": true,
+        "minimax_distance_bounds": [
+          0.2673611111111111,
+          0.31250000000000006
+        ],
+        "minimax_loss": 0.31250000000000006,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 99,
+              "N": 264,
+              "U": 11,
+              "W": 154,
+              "verified": 255
+            },
+            "distance_bounds": [
+              0.09663925088187991,
+              0.1375059588495884
+            ],
+            "worst_distance": 0.1375059588495884
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 54,
+              "N": 288,
+              "U": 13,
+              "W": 221,
+              "verified": 281
+            },
+            "distance_bounds": [
+              0.2673611111111111,
+              0.31250000000000006
+            ],
+            "worst_distance": 0.31250000000000006
+          }
+        },
+        "quality_failures": []
+      },
+      "gentle": {
+        "average_loss": 0.15817836242282313,
+        "eligible": true,
+        "minimax_distance_bounds": [
+          0.16319444444444442,
+          0.21180555555555555
+        ],
+        "minimax_loss": 0.21180555555555555,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 113,
+              "N": 264,
+              "U": 10,
+              "W": 141,
+              "verified": 259
+            },
+            "distance_bounds": [
+              0.06873962182525616,
+              0.10455116929009071
+            ],
+            "worst_distance": 0.10455116929009071
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 184,
+              "N": 288,
+              "U": 14,
+              "W": 90,
+              "verified": 281
+            },
+            "distance_bounds": [
+              0.16319444444444442,
+              0.21180555555555555
+            ],
+            "worst_distance": 0.21180555555555555
+          }
+        },
+        "quality_failures": []
+      },
+      "graduated": {
+        "average_loss": 0.1287294243905817,
+        "eligible": true,
+        "minimax_distance_bounds": [
+          0.13541666666666666,
+          0.16319444444444445
+        ],
+        "minimax_loss": 0.16319444444444445,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 99,
+              "N": 264,
+              "U": 8,
+              "W": 157,
+              "verified": 259
+            },
+            "distance_bounds": [
+              0.06715327605937106,
+              0.09426440433671894
+            ],
+            "worst_distance": 0.09426440433671894
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 167,
+              "N": 288,
+              "U": 8,
+              "W": 113,
+              "verified": 282
+            },
+            "distance_bounds": [
+              0.13541666666666666,
+              0.16319444444444445
+            ],
+            "worst_distance": 0.16319444444444445
+          }
+        },
+        "quality_failures": []
+      },
+      "greedy": {
+        "average_loss": 0.16742435850644685,
+        "eligible": true,
+        "minimax_distance_bounds": [
+          0.19791666666666666,
+          0.2291666666666667
+        ],
+        "minimax_loss": 0.2291666666666667,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 88,
+              "N": 264,
+              "U": 11,
+              "W": 165,
+              "verified": 255
+            },
+            "distance_bounds": [
+              0.06939923847734608,
+              0.105682050346227
+            ],
+            "worst_distance": 0.105682050346227
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 201,
+              "N": 288,
+              "U": 9,
+              "W": 78,
+              "verified": 285
+            },
+            "distance_bounds": [
+              0.19791666666666666,
+              0.2291666666666667
+            ],
+            "worst_distance": 0.2291666666666667
+          }
+        },
+        "quality_failures": []
+      },
+      "legacy": {
+        "average_loss": 0.22434325909715652,
+        "eligible": true,
+        "minimax_distance_bounds": [
+          0.23649439149320078,
+          0.2889642959720908
+        ],
+        "minimax_loss": 0.2889642959720908,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 111,
+              "N": 264,
+              "U": 14,
+              "W": 139,
+              "verified": 257
+            },
+            "distance_bounds": [
+              0.23649439149320078,
+              0.2889642959720908
+            ],
+            "worst_distance": 0.2889642959720908
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 166,
+              "N": 288,
+              "U": 7,
+              "W": 115,
+              "verified": 282
+            },
+            "distance_bounds": [
+              0.13541666666666666,
+              0.15972222222222224
+            ],
+            "worst_distance": 0.15972222222222224
+          }
+        },
+        "quality_failures": []
+      },
+      "raw": {
+        "average_loss": 0.2711227337136187,
+        "eligible": false,
+        "minimax_distance_bounds": [
+          0.2673611111111111,
+          0.4131944444444445
+        ],
+        "minimax_loss": 0.4131944444444445,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 120,
+              "N": 264,
+              "U": 4,
+              "W": 140,
+              "verified": 260
+            },
+            "distance_bounds": [
+              0.11389950783127781,
+              0.12905102298279295
+            ],
+            "worst_distance": 0.12905102298279295
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 221,
+              "N": 288,
+              "U": 42,
+              "W": 25,
+              "verified": 270
+            },
+            "distance_bounds": [
+              0.2673611111111111,
+              0.4131944444444445
+            ],
+            "worst_distance": 0.4131944444444445
+          }
+        },
+        "quality_failures": [
+          "sl: more than 5% unverified"
+        ]
+      }
+    },
+    "monotonic_s": 2369530.951632553,
+    "original_screen_attempts": 1810,
+    "parent_summary_sha256": "738099b37db66b8aa07daa8493a1fdfe034b9191fbb11e134d5a518aabb28d68",
+    "previous_costs_sha256": "302cd8d9cc88bac3750cb9c23d2184c04cc8af801e2f66142e00074320baa9f5",
+    "previous_stop_sha256": "8ef058be553f6ec7b8304d656a0c867e73e3dae18de1a82cf376e567533662bc",
+    "reason": "minimum_joint_loss",
+    "remainder_sha256": "c02c678dc06ab4effa496630f8e98b1f0e1accea52ef8d9fab2057d36024236d",
+    "screen_pairs": 12,
+    "screen_verification": 29,
+    "selected": "direct_light",
+    "utc": "2026-12-11T10:16:38.413339+00:00",
+    "window_sha256": "d06b927a3a1116fe2d22eb3bd74353e811f26edbe3b3ff6b9dbfcace49dc35be"
+  },
+  "confirmation_budget": {
+    "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+    "cost_safety_factor": 1.3,
+    "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+    "game_seconds_left": 105621.5321276011,
+    "invocation": "5847db219c4a455c908345ae92e7bc34",
+    "methods": [
+      "raw",
+      "legacy",
+      "direct_light"
+    ],
+    "monotonic_s": 2369531.006150516,
+    "pairs": 4,
+    "previous_costs_sha256": "302cd8d9cc88bac3750cb9c23d2184c04cc8af801e2f66142e00074320baa9f5",
+    "previous_stop_sha256": "8ef058be553f6ec7b8304d656a0c867e73e3dae18de1a82cf376e567533662bc",
+    "screen_elapsed_s": 396230.8851780959,
+    "screen_pairs": 12,
+    "selection_sha256": "a4b85205e31c5e6a86f889c2635042cc212f350fb13dbcbe8d3bb3b373c9cec7",
+    "utc": "2026-12-11T10:16:38.467860+00:00",
+    "weighted_s_per_pair": 12335.86096733613,
+    "window_sha256": "d06b927a3a1116fe2d22eb3bd74353e811f26edbe3b3ff6b9dbfcace49dc35be",
+    "worker_wall_s": {
+      "common3": 59780.13494412345,
+      "direct_light": 17029.445688710315,
+      "direct_strong": 20805.703926948132,
+      "gentle": 31120.43929146207,
+      "graduated": 45192.34459107905,
+      "greedy": 14200.12449623039,
+      "legacy": 68128.14000688097,
+      "raw": 16888.134705930017
+    }
+  },
+  "confirmation": {
+    "adverse_comparisons": [],
+    "both_minimax_upper_bounds_below_zero": true,
+    "comparisons": [
+      {
+        "control": "raw",
+        "method": "direct_light",
+        "metrics": {
+          "minimax": {
+            "difference_bounds": [
+              -0.28125,
+              -0.1510835391964843
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": -0.2656668725298177,
+            "pointwise_95": [
+              -0.2916666666666667,
+              -0.020833333333333315
+            ],
+            "simultaneous_lower": -0.2916666666666667,
+            "simultaneous_upper": -0.020833333333333315
+          },
+          "self": {
+            "difference_bounds": [
+              0.05134805520930856,
+              0.11936107466997607
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": 0.096802600663854,
+            "pointwise_95": [
+              -0.08785687905298653,
+              0.11936107466997607
+            ],
+            "simultaneous_lower": -0.08785687905298653,
+            "simultaneous_upper": 0.11936107466997607
+          },
+          "sl": {
+            "difference_bounds": [
+              -0.28125,
+              -0.16666666666666666
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": -0.28125,
+            "pointwise_95": [
+              -0.33333333333333337,
+              -0.020833333333333315
+            ],
+            "simultaneous_lower": -0.33333333333333337,
+            "simultaneous_upper": -0.020833333333333315
+          }
+        }
+      },
+      {
+        "control": "legacy",
+        "method": "direct_light",
+        "metrics": {
+          "minimax": {
+            "difference_bounds": [
+              -0.14867573822622385,
+              -0.08763806530149607
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": -0.13309261075604148,
+            "pointwise_95": [
+              -0.16918804268166135,
+              -0.04360520591621936
+            ],
+            "simultaneous_lower": -0.16918804268166135,
+            "simultaneous_upper": -0.04360520591621936
+          },
+          "self": {
+            "difference_bounds": [
+              -0.17854715621058692,
+              -0.08763806530149607
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": -0.13309261075604148,
+            "pointwise_95": [
+              -0.21006110389297966,
+              -0.04360520591621936
+            ],
+            "simultaneous_lower": -0.21006110389297966,
+            "simultaneous_upper": -0.04360520591621936
+          },
+          "sl": {
+            "difference_bounds": [
+              0.0,
+              0.010416666666666657
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": 0.0,
+            "pointwise_95": [
+              -0.0625,
+              0.052083333333333315
+            ],
+            "simultaneous_lower": -0.0625,
+            "simultaneous_upper": 0.052083333333333315
+          }
+        }
+      },
+      {
+        "control": "raw",
+        "method": "legacy",
+        "metrics": {
+          "minimax": {
+            "difference_bounds": [
+              -0.1780288072283216,
+              -0.01799092844044281
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": -0.13257426177377618,
+            "pointwise_95": [
+              -0.20066365829358263,
+              0.05991131620788104
+            ]
+          },
+          "self": {
+            "difference_bounds": [
+              0.18444066596535008,
+              0.25245368542601754
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": 0.2298952114198955,
+            "pointwise_95": [
+              0.035831043912614324,
+              0.25245368542601754
+            ]
+          },
+          "sl": {
+            "difference_bounds": [
+              -0.2916666666666667,
+              -0.16666666666666666
+            ],
+            "endpoint_methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ],
+            "pessimistic_loss_change": -0.28125,
+            "pointwise_95": [
+              -0.2916666666666667,
+              -0.04166666666666666
+            ]
+          }
+        }
+      }
+    ],
+    "family_upper_bounds_at_most_5pp": false,
+    "fewer_than_20_pairs": true,
+    "minimax_gain_at_least_3pp_against_both_controls": true,
+    "passes_quality": false,
+    "point_tradeoff": false,
+    "selected": "direct_light",
+    "strict_dominance": false,
+    "sufficient_pairs_and_cohorts": false,
+    "verdict": "descriptive_only"
+  },
+  "production_stop": {
+    "block": 35,
+    "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+    "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+    "invocation": "5847db219c4a455c908345ae92e7bc34",
+    "monotonic_s": 2378658.283868975,
+    "new_signed": 3158,
+    "new_verified": 3143,
+    "reason": "schedule_finished",
+    "utc": "2026-12-11T12:48:45.745574+00:00"
+  },
+  "verification": {
+    "admitted_with_probe": 4976,
+    "attempted_with_probe": 4976,
+    "completed_receipts_with_probe": 4968,
+    "unverified_reasons": {
+      "Incomplete pass audit: analysis_no_result_uncertainty": 22,
+      "Incomplete pass audit: invalid_or_stale_analysis": 6,
+      "Incomplete pass audit: original_native_phase_mismatch": 3,
+      "attempt_without_final_receipt": 8,
+      "missing_block_signature": 73
+    },
+    "verification_errors": [],
+    "verified_with_probe": 4864
+  },
+  "by_source": {
+    "fresh_confirmation": {
+      "attempted": 552,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 140,
+          "U": 12,
+          "W": 124
+        },
+        "W": {
+          "D": 0,
+          "L": 134,
+          "U": 10,
+          "W": 132
+        }
+      },
+      "completed_receipts": 552,
+      "outcomes": {
+        "D": 0,
+        "L": 274,
+        "U": 22,
+        "W": 256
+      },
+      "slots": 552,
+      "unresolved_reasons": {
+        "Incomplete pass audit: analysis_no_result_uncertainty": 2,
+        "Incomplete pass audit: invalid_or_stale_analysis": 1,
+        "cleanup_move_budget_exhausted": 19
+      },
+      "verified": 549
+    },
+    "original_probe": {
+      "attempted": 8,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 0,
+          "U": 0,
+          "W": 4
+        },
+        "W": {
+          "D": 0,
+          "L": 2,
+          "U": 0,
+          "W": 2
+        }
+      },
+      "completed_receipts": 8,
+      "outcomes": {
+        "D": 0,
+        "L": 2,
+        "U": 0,
+        "W": 6
+      },
+      "slots": 8,
+      "unresolved_reasons": {},
+      "verified": 8
+    },
+    "original_screen_attempts": {
+      "attempted": 1675,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 407,
+          "U": 38,
+          "W": 390
+        },
+        "W": {
+          "D": 0,
+          "L": 402,
+          "U": 28,
+          "W": 410
+        }
+      },
+      "completed_receipts": 1671,
+      "outcomes": {
+        "D": 0,
+        "L": 809,
+        "U": 66,
+        "W": 800
+      },
+      "slots": 1675,
+      "unresolved_reasons": {
+        "Incomplete pass audit: analysis_no_result_uncertainty": 10,
+        "Incomplete pass audit: invalid_or_stale_analysis": 4,
+        "Incomplete pass audit: original_native_phase_mismatch": 2,
+        "attempt_without_final_receipt": 4,
+        "cleanup_move_budget_exhausted": 25,
+        "cleanup_winner_disagreement": 4,
+        "missing_block_signature": 15,
+        "recurrence": 2
+      },
+      "verified": 1640
+    },
+    "previous_screen_attempts": {
+      "attempted": 135,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 16,
+          "U": 33,
+          "W": 21
+        },
+        "W": {
+          "D": 0,
+          "L": 21,
+          "U": 30,
+          "W": 14
+        }
+      },
+      "completed_receipts": 131,
+      "outcomes": {
+        "D": 0,
+        "L": 37,
+        "U": 63,
+        "W": 35
+      },
+      "slots": 135,
+      "unresolved_reasons": {
+        "attempt_without_final_receipt": 4,
+        "cleanup_move_budget_exhausted": 1,
+        "missing_block_signature": 58
+      },
+      "verified": 73
+    },
+    "remaining_screen": {
+      "attempted": 2606,
+      "by_color": {
+        "B": {
+          "D": 0,
+          "L": 625,
+          "U": 27,
+          "W": 651
+        },
+        "W": {
+          "D": 0,
+          "L": 636,
+          "U": 31,
+          "W": 636
+        }
+      },
+      "completed_receipts": 2606,
+      "outcomes": {
+        "D": 0,
+        "L": 1261,
+        "U": 58,
+        "W": 1287
+      },
+      "slots": 2606,
+      "unresolved_reasons": {
+        "Incomplete pass audit: analysis_no_result_uncertainty": 10,
+        "Incomplete pass audit: invalid_or_stale_analysis": 1,
+        "Incomplete pass audit: original_native_phase_mismatch": 1,
+        "action_limit": 1,
+        "cleanup_move_budget_exhausted": 41,
+        "cleanup_winner_disagreement": 3,
+        "recurrence": 1
+      },
+      "verified": 2594
+    }
+  },
+  "cells": {
+    "columns": [
+      "stage",
+      "method",
+      "panel",
+      "edge",
+      "W",
+      "L",
+      "D",
+      "U",
+      "verified"
+    ],
+    "rows": [
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "12k",
+        1,
+        7,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "11k",
+        0,
+        8,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "10k",
+        1,
+        7,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "9k",
+        2,
+        6,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "8k",
+        1,
+        7,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "7k",
+        0,
+        8,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "6k",
+        0,
+        8,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "5k",
+        0,
+        7,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "4k",
+        0,
+        7,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "3k",
+        0,
+        6,
+        0,
+        2,
+        7
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "2k",
+        0,
+        5,
+        0,
+        3,
+        7
+      ],
+      [
+        "confirm",
+        "raw",
+        "sl",
+        "1k",
+        0,
+        4,
+        0,
+        4,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "12k-11k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "11k-10k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "10k-9k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "9k-8k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "8k-7k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "7k-6k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "6k-5k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "5k-4k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "4k-3k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "3k-2k",
+        3,
+        4,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "raw",
+        "self",
+        "2k-1k",
+        5,
+        2,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "12k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "11k",
+        2,
+        6,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "10k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "9k",
+        3,
+        5,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "8k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "7k",
+        4,
+        3,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "6k",
+        7,
+        1,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "5k",
+        1,
+        7,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "4k",
+        1,
+        7,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "3k",
+        3,
+        5,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "2k",
+        2,
+        6,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "sl",
+        "1k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "12k-11k",
+        5,
+        1,
+        0,
+        2,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "11k-10k",
+        8,
+        0,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "10k-9k",
+        1,
+        6,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "9k-8k",
+        7,
+        1,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "8k-7k",
+        0,
+        8,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "7k-6k",
+        7,
+        0,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "6k-5k",
+        1,
+        7,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "5k-4k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "4k-3k",
+        8,
+        0,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "3k-2k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "legacy",
+        "self",
+        "2k-1k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "12k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "11k",
+        3,
+        5,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "10k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "9k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "8k",
+        6,
+        2,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "7k",
+        7,
+        1,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "6k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "5k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "4k",
+        7,
+        1,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "3k",
+        3,
+        5,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "2k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "sl",
+        "1k",
+        2,
+        6,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "12k-11k",
+        5,
+        2,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "11k-10k",
+        6,
+        2,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "10k-9k",
+        6,
+        1,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "9k-8k",
+        7,
+        0,
+        0,
+        1,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "8k-7k",
+        5,
+        2,
+        0,
+        1,
+        7
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "7k-6k",
+        5,
+        3,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "6k-5k",
+        3,
+        5,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "5k-4k",
+        6,
+        2,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "4k-3k",
+        6,
+        2,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "3k-2k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "confirm",
+        "direct_light",
+        "self",
+        "2k-1k",
+        4,
+        4,
+        0,
+        0,
+        8
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "12k",
+        6,
+        14,
+        0,
+        4,
+        22
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "11k",
+        3,
+        20,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "10k",
+        5,
+        18,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "9k",
+        4,
+        20,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "8k",
+        5,
+        17,
+        0,
+        2,
+        22
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "7k",
+        1,
+        21,
+        0,
+        2,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "6k",
+        0,
+        22,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "5k",
+        1,
+        19,
+        0,
+        4,
+        20
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "4k",
+        0,
+        19,
+        0,
+        5,
+        22
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "3k",
+        0,
+        20,
+        0,
+        4,
+        23
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "2k",
+        0,
+        17,
+        0,
+        7,
+        23
+      ],
+      [
+        "screen",
+        "raw",
+        "sl",
+        "1k",
+        0,
+        14,
+        0,
+        10,
+        20
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "12k-11k",
+        15,
+        9,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "11k-10k",
+        14,
+        9,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "10k-9k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "9k-8k",
+        18,
+        6,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "8k-7k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "7k-6k",
+        11,
+        11,
+        0,
+        2,
+        22
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "6k-5k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "5k-4k",
+        17,
+        7,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "4k-3k",
+        12,
+        12,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "3k-2k",
+        9,
+        14,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "raw",
+        "self",
+        "2k-1k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "12k",
+        10,
+        13,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "11k",
+        8,
+        16,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "10k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "9k",
+        8,
+        16,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "8k",
+        12,
+        9,
+        0,
+        3,
+        22
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "7k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "6k",
+        19,
+        5,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "5k",
+        11,
+        12,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "4k",
+        5,
+        19,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "3k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "2k",
+        7,
+        16,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "legacy",
+        "sl",
+        "1k",
+        2,
+        21,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "12k-11k",
+        18,
+        4,
+        0,
+        2,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "11k-10k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "10k-9k",
+        3,
+        20,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "9k-8k",
+        21,
+        1,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "8k-7k",
+        3,
+        19,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "7k-6k",
+        23,
+        1,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "6k-5k",
+        3,
+        20,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "5k-4k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "4k-3k",
+        20,
+        1,
+        0,
+        3,
+        21
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "3k-2k",
+        15,
+        9,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "legacy",
+        "self",
+        "2k-1k",
+        9,
+        13,
+        0,
+        2,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "12k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "11k",
+        9,
+        14,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "10k",
+        10,
+        14,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "9k",
+        8,
+        16,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "8k",
+        8,
+        16,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "7k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "6k",
+        7,
+        17,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "5k",
+        5,
+        17,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "4k",
+        4,
+        18,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "3k",
+        4,
+        20,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "2k",
+        1,
+        21,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "greedy",
+        "sl",
+        "1k",
+        0,
+        22,
+        0,
+        2,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "12k-11k",
+        16,
+        7,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "11k-10k",
+        13,
+        11,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "10k-9k",
+        16,
+        7,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "9k-8k",
+        20,
+        2,
+        0,
+        2,
+        22
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "8k-7k",
+        15,
+        7,
+        0,
+        2,
+        22
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "7k-6k",
+        13,
+        9,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "6k-5k",
+        15,
+        8,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "5k-4k",
+        12,
+        12,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "4k-3k",
+        14,
+        8,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "3k-2k",
+        17,
+        7,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "greedy",
+        "self",
+        "2k-1k",
+        14,
+        10,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "12k",
+        19,
+        5,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "11k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "10k",
+        19,
+        5,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "9k",
+        16,
+        7,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "8k",
+        15,
+        9,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "7k",
+        19,
+        5,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "6k",
+        14,
+        9,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "5k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "4k",
+        5,
+        19,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "3k",
+        3,
+        20,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "2k",
+        0,
+        23,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "sl",
+        "1k",
+        3,
+        20,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "12k-11k",
+        8,
+        15,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "11k-10k",
+        15,
+        8,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "10k-9k",
+        9,
+        14,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "9k-8k",
+        15,
+        8,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "8k-7k",
+        9,
+        13,
+        0,
+        2,
+        22
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "7k-6k",
+        15,
+        8,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "6k-5k",
+        11,
+        12,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "5k-4k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "4k-3k",
+        14,
+        10,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "3k-2k",
+        12,
+        10,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "common3",
+        "self",
+        "2k-1k",
+        13,
+        11,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "12k",
+        10,
+        12,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "11k",
+        12,
+        11,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "10k",
+        11,
+        12,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "9k",
+        10,
+        14,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "8k",
+        15,
+        9,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "7k",
+        9,
+        15,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "6k",
+        8,
+        15,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "5k",
+        6,
+        18,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "4k",
+        5,
+        19,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "3k",
+        3,
+        19,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "2k",
+        1,
+        21,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "sl",
+        "1k",
+        0,
+        19,
+        0,
+        5,
+        22
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "12k-11k",
+        10,
+        14,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "11k-10k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "10k-9k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "9k-8k",
+        15,
+        6,
+        0,
+        3,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "8k-7k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "7k-6k",
+        10,
+        13,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "6k-5k",
+        17,
+        6,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "5k-4k",
+        12,
+        11,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "4k-3k",
+        14,
+        9,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "3k-2k",
+        12,
+        12,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "gentle",
+        "self",
+        "2k-1k",
+        12,
+        12,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "12k",
+        11,
+        12,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "11k",
+        12,
+        12,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "10k",
+        15,
+        8,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "9k",
+        12,
+        11,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "8k",
+        16,
+        8,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "7k",
+        11,
+        12,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "6k",
+        10,
+        14,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "5k",
+        10,
+        14,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "4k",
+        8,
+        15,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "3k",
+        3,
+        21,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "2k",
+        3,
+        19,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "sl",
+        "1k",
+        2,
+        21,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "12k-11k",
+        16,
+        8,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "11k-10k",
+        15,
+        8,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "10k-9k",
+        12,
+        11,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "9k-8k",
+        12,
+        10,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "8k-7k",
+        11,
+        13,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "7k-6k",
+        16,
+        7,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "6k-5k",
+        17,
+        7,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "5k-4k",
+        15,
+        8,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "4k-3k",
+        17,
+        7,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "3k-2k",
+        14,
+        8,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "graduated",
+        "self",
+        "2k-1k",
+        12,
+        12,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "12k",
+        11,
+        12,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "11k",
+        15,
+        8,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "10k",
+        15,
+        8,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "9k",
+        12,
+        11,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "8k",
+        13,
+        11,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "7k",
+        14,
+        9,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "6k",
+        12,
+        11,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "5k",
+        15,
+        8,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "4k",
+        10,
+        14,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "3k",
+        13,
+        9,
+        0,
+        2,
+        22
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "2k",
+        13,
+        8,
+        0,
+        3,
+        22
+      ],
+      [
+        "screen",
+        "direct_light",
+        "sl",
+        "1k",
+        6,
+        17,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "12k-11k",
+        16,
+        7,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "11k-10k",
+        14,
+        10,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "10k-9k",
+        16,
+        8,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "9k-8k",
+        16,
+        7,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "8k-7k",
+        13,
+        11,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "7k-6k",
+        14,
+        9,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "6k-5k",
+        16,
+        6,
+        0,
+        2,
+        23
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "5k-4k",
+        16,
+        7,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "4k-3k",
+        13,
+        11,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "3k-2k",
+        17,
+        7,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_light",
+        "self",
+        "2k-1k",
+        15,
+        8,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "12k",
+        14,
+        9,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "11k",
+        18,
+        6,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "10k",
+        20,
+        3,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "9k",
+        20,
+        4,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "8k",
+        19,
+        4,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "7k",
+        18,
+        5,
+        0,
+        1,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "6k",
+        20,
+        4,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "5k",
+        17,
+        6,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "4k",
+        20,
+        4,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "3k",
+        19,
+        3,
+        0,
+        2,
+        22
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "2k",
+        15,
+        5,
+        0,
+        4,
+        22
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "sl",
+        "1k",
+        21,
+        1,
+        0,
+        2,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "12k-11k",
+        22,
+        2,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "11k-10k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "10k-9k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "9k-8k",
+        18,
+        6,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "8k-7k",
+        16,
+        6,
+        0,
+        2,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "7k-6k",
+        15,
+        9,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "6k-5k",
+        15,
+        9,
+        0,
+        0,
+        24
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "5k-4k",
+        9,
+        13,
+        0,
+        2,
+        22
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "4k-3k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "3k-2k",
+        13,
+        10,
+        0,
+        1,
+        23
+      ],
+      [
+        "screen",
+        "direct_strong",
+        "self",
+        "2k-1k",
+        7,
+        14,
+        0,
+        3,
+        21
+      ]
+    ]
+  },
+  "formal_unresolved_reasons": {
+    "Incomplete pass audit: invalid_or_stale_analysis": 6,
+    "cleanup_winner_disagreement": 7,
+    "cleanup_move_budget_exhausted": 86,
+    "Incomplete pass audit: analysis_no_result_uncertainty": 22,
+    "Incomplete pass audit: original_native_phase_mismatch": 3,
+    "recurrence": 3,
+    "missing_block_signature": 73,
+    "attempt_without_final_receipt": 8,
+    "action_limit": 1
+  },
+  "resources": {
+    "as_of_utc": "2026-12-11T13:43:57.398447+00:00",
+    "cpu_seconds": 332448.033975,
+    "elapsed_since_allowance_start_seconds": 58017.398414,
+    "gpu_reserved_seconds": 84078.984123,
+    "scope": "The stopped December 7 ledger includes the original December 6 ledger. The December 10 window adds whole-service CPU time and GPU reservation time for production and all auxiliary work, including failed operations. The upper bound for unmetered CPU adds the prior bound and up to eight logical CPUs during the new allowance minus metered CPU.",
+    "unmetered_local_cpu_seconds_upper_bound": 795935.7071450001,
+    "window_cpu_seconds": 207981.188859,
+    "window_gpu_reserved_seconds": 52436.544765,
+    "window_sha256": "d06b927a3a1116fe2d22eb3bd74353e811f26edbe3b3ff6b9dbfcace49dc35be",
+    "window_unmetered_cpu_seconds_upper_bound": 256157.99845300004
+  },
+  "prepublication_costs": {
+    "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/costs-before-publication-v3.json",
+    "bytes": 9408,
+    "sha256": "da8f4e117d81709cf4751c262c309f7008be47c124a8b946076957573536c6e3"
+  },
+  "delivery_costs": {
+    "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/costs-delivery-v3.json",
+    "bytes": 12421,
+    "sha256": "aa825568f88cbd1490f57466af21c4cf2df27d1265ff6fb4f692932b3ee41f84"
+  },
+  "earlier_costs": [
+    {
+      "path": "runs/e4-joint-calibration-2026-12-06/publication/costs-delivery-v1.json",
+      "bytes": 13625,
+      "sha256": "aac11a54cbda0f0dedea6540adf8307e632fceedace7a23e04dbdd9b4030a773"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-07-continuation/owner-stop-costs-v1.json",
+      "bytes": 8840,
+      "sha256": "302cd8d9cc88bac3750cb9c23d2184c04cc8af801e2f66142e00074320baa9f5"
+    }
+  ],
+  "export": [
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/review-v3/cells-v3.csv",
+      "bytes": 64087,
+      "sha256": "c50fe0122d74a087d3dd32b6afd41e6dd3873389f42463a42ea86baa2e94f46f"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/review-v3/chart-v3.html",
+      "bytes": 4274,
+      "sha256": "cd71b1c9ca613e0c580e092ff9d99a55a489f46f7eb73d2c63928a30702952f2"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/review-v3/comparisons-v3.csv",
+      "bytes": 1850,
+      "sha256": "dfed1dd870b41a0ebbb5bc19b674afe97f741a3f5376d6d0109b83ab8dd21986"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/review-v3/games-v3.csv",
+      "bytes": 2377906,
+      "sha256": "b7c1833676ea26b86ac3c320f273e399099742064179e0b106af54099703b75d"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/review-v3/manifest-v3.json",
+      "bytes": 6765,
+      "sha256": "cd723082e78773beb6a145279cd37e04c614e6d52e7b51b53f5c4d7729d46e8f"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/review-v3/methods-v3.csv",
+      "bytes": 5167,
+      "sha256": "450f26cc01b42fad82551ac22f715c89b35a533abba06cc6b557ae6b28de6a4b"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/review-v3/report-v3.md",
+      "bytes": 13750,
+      "sha256": "05816092398abe8efa0a2bef487bcc58e42e5c3b905af79f9017159e855d5bc0"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/review-v3/review-v3.html",
+      "bytes": 1455719,
+      "sha256": "21af9f5ee8af389db3f6997fb942ce1b21ac622f2f16cd15d392629bc4ce1b3d"
+    }
+  ],
+  "checks": [
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/browser-verification-v3.json",
+      "bytes": 394,
+      "sha256": "164a0d9e57317c8a92d094bc4f8fa9ed03b90a054a53abc35c30db203f862cae"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/export-verification-v3.json",
+      "bytes": 387,
+      "sha256": "20bc0a7b712e020557b62210da025b2d698a58b1f3f1f08566e6f431f4f092ee"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-compact-chromium-v1/compact-verified.json",
+      "bytes": 281,
+      "sha256": "d19c07fe3b22584036c87354825c1cda8f14aed0a3faa1a7c51c903c45f398e3"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-confirm-reduction-v1/confirmation-reference.json",
+      "bytes": 14904,
+      "sha256": "cd19527ef6e3174ebcc92b86f24a977a1838c532a6c8f834004d52ffef0ea726"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-confirm-reference-check-v1/confirmation-checked.json",
+      "bytes": 366,
+      "sha256": "d2beb203fb236b7f5a5d4a2d95b84dcdb74c1860de8d30f8053e0f7a860ebbcc"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-lock-proof-v1/screen-lock-proof.json",
+      "bytes": 4694,
+      "sha256": "9ac3133399507aacde6878b019340be2cfcb2d57187551b79cdc5c1f6c845bed"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-historical-curve-proof-v1/historical-curves.json",
+      "bytes": 2388,
+      "sha256": "2bdae43d1eefbe301832d59c152d61e2875b632dcb8e8644990d81cb4ac82522"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-predecessor-cost-proof-v1/predecessor-costs.json",
+      "bytes": 984,
+      "sha256": "575aff3fb2b755faee166b7a6999011b3cf75629a625a8814c08cb96845a979a"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-native-suite-v4/stderr.log",
+      "bytes": 187896,
+      "sha256": "de44922995565b951cbde54e19f6a9f7bf1021368faf73a13687d583fd5b25b7"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publish-v3/stderr.log",
+      "bytes": 999,
+      "sha256": "1cbf43a8078439175c61ef0cea78104d2a62fc94aa38fe08dc149432bb9627bb"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publisher-import-green-v1/stderr.log",
+      "bytes": 805,
+      "sha256": "e048f0e141e175d62eef421aa33d00f62d223dc97cbadb6d8aa39dcae0c7eb26"
+    }
+  ],
+  "service_evidence": [
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/invocations/5847db219c4a455c908345ae92e7bc34.json",
+      "bytes": 3323,
+      "sha256": "bd8d275304ae798b6106db5adc9717371869e95cfdad0e3c3ab884cc4863eeae"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/accounting/service-5847db219c4a455c908345ae92e7bc34.json",
+      "bytes": 2141,
+      "sha256": "8edc19fdf8f3799bd220c71615ba82638bd7609e819b41d938f1cd64b6a0a1d2"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/origin.json",
+      "bytes": 3323,
+      "sha256": "bd8d275304ae798b6106db5adc9717371869e95cfdad0e3c3ab884cc4863eeae"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/remainder.json",
+      "bytes": 275660,
+      "sha256": "c02c678dc06ab4effa496630f8e98b1f0e1accea52ef8d9fab2057d36024236d"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/window.json",
+      "bytes": 2430,
+      "sha256": "d06b927a3a1116fe2d22eb3bd74353e811f26edbe3b3ff6b9dbfcace49dc35be"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/freeze.json",
+      "bytes": 94317,
+      "sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/launch-health-v1.json",
+      "bytes": 13832,
+      "sha256": "e335fba40ec4b5893fa082af3b027fd694b972c1a50f5c92dbc4f04a185ecfb6"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/launch-request.json",
+      "bytes": 8416,
+      "sha256": "d8fdb86c2189e447900f2a9445b57f050e156c52feff476a1350097b7039f8ad"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/launch-submission.json",
+      "bytes": 246,
+      "sha256": "000dff3f9adcae20b7148adb8d3c24102ebfaded04b457cd24a7d9518d8e4779"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/gpu-preflight.json",
+      "bytes": 3478,
+      "sha256": "da828e9ab12b10ec3a63ccc785acdce16999fe9bc86f98fb7d322d7f9903dd95"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/selection.json",
+      "bytes": 9015,
+      "sha256": "a4b85205e31c5e6a86f889c2635042cc212f350fb13dbcbe8d3bb3b373c9cec7"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/confirmation-budget.json",
+      "bytes": 1204,
+      "sha256": "d33029dd4c2b9bda0277fb11018b91cf033230eeb44c4be22de6db134c4be6eb"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/production-stop.json",
+      "bytes": 370,
+      "sha256": "188cfb9eb26b2c711beb1efb46e7f5367028df69bf3e3f2c449119b890e32bb9"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/schedules/03-confirm.json",
+      "bytes": 24390,
+      "sha256": "37a69660b75d4611c0e91b5afb350bfcbb93556dd04e0cfe93d59b614ccd2cdb"
+    },
+    {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/readiness-review-v2.json",
+      "bytes": 2476,
+      "sha256": "10a9c0f1084d4df12e091b146479e933930e4bccfd87dfda866043d1fc4c225e"
+    }
+  ],
+  "measured_operations": [
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-archive-pin-v1/start.json",
+        "bytes": 3203,
+        "sha256": "1aa64997be5cb7fca8ae348e6d9f87da8efc2ea519b1906e225a784b982c5d82"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-archive-pin-v1/receipt.json",
+        "bytes": 1153,
+        "sha256": "f545229ae2738396a409993f1b87c0eee5578e5a712107d7c3922e4be588c459"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-browser-fixture-v1/start.json",
+        "bytes": 3768,
+        "sha256": "750eec258fada34653de0c1259cf0c83fe6f05b44101049e7720a15272b39f52"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-browser-fixture-v1/receipt.json",
+        "bytes": 1166,
+        "sha256": "68f0815bc697fdbaeb0c12bf2a4e55dcee891e32c8f82c7c962207e57b70e59e"
+      },
+      "exit": 1
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-browser-fixture-v2/start.json",
+        "bytes": 3778,
+        "sha256": "e4c4e2ba4974c1b942614e4a5889e116fdbdf3fcafba716111678522764032b1"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-browser-fixture-v2/receipt.json",
+        "bytes": 1163,
+        "sha256": "743dddff3e6f60c21524b64346de61d32b34d6f3fd42b18c3db9c6c522d04cd3"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-confirm-closed-artifacts-v1/start.json",
+        "bytes": 11197,
+        "sha256": "54c480a171035dd3b9c96209b03a38d65610f811ba7c70bda9f70e6b23be8d73"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-confirm-closed-artifacts-v1/receipt.json",
+        "bytes": 1189,
+        "sha256": "0e76d0ce739d34c8cb592a020fc2b3db05f7247d9bcc1286d63bd1136ba18a82"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-device-v1/start.json",
+        "bytes": 4824,
+        "sha256": "b6abeb59ff30030ec003a738e26a35e7ff280147825ef6326765adfbdf208623"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-device-v1/receipt.json",
+        "bytes": 1146,
+        "sha256": "5c81edf03f27d3a4702d526aeb2e1dc55556356e7ff81fbad8043ce354fcbd08"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-export-fixture-v1/start.json",
+        "bytes": 6437,
+        "sha256": "b634cb3fa8a7b2083384378ba1c197e4f3c958c8f083ad11eb90bf8491c17047"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-export-fixture-v1/receipt.json",
+        "bytes": 1159,
+        "sha256": "7109fd448ea0c2744bf0e15f518e6f8d5dce2e0258fe959f8fc192c4fa23aaa3"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-browser-v3/start.json",
+        "bytes": 4590,
+        "sha256": "ca6c4e47230b84cd1aae21c36265d88d7d92c8acd7800d32afdd6c7b4a7eba88"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-browser-v3/receipt.json",
+        "bytes": 1156,
+        "sha256": "e2816ffe0db34a4a922a323edd985b486aa0625d54862ef6e2149dc0927506a0"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-compact-chromium-v1/start.json",
+        "bytes": 11274,
+        "sha256": "c2eb57672a683c091c360fc206ac6c665f8ddc6beaadb469da397e3528f09ef5"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-compact-chromium-v1/receipt.json",
+        "bytes": 1183,
+        "sha256": "f3122027200c8e685923e1955b16c906919e2179cb0979fc4bde9cc63005e49a"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-confirm-reduction-v1/start.json",
+        "bytes": 15560,
+        "sha256": "a2de9de7c7f835827ee9aab5d3febac3674fba8abbaa999519cdb74734773eff"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-confirm-reduction-v1/receipt.json",
+        "bytes": 1184,
+        "sha256": "3205831b41c1d20b336464d970231ce68430fa5c170709b526698b836263e27a"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-confirm-reference-check-v1/start.json",
+        "bytes": 10985,
+        "sha256": "4df67ea0c9fa52e6d6f89f38fca9d59d5701c8c1f528797b9a9dc4627f5fb799"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-confirm-reference-check-v1/receipt.json",
+        "bytes": 1202,
+        "sha256": "748084d60248fc30e53f687f03754904484bd49e0743fdf683dac8b98c258549"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-export-verify-v3/start.json",
+        "bytes": 5328,
+        "sha256": "3e59ad429ee7aec68f27c68e8722e3f6c0b8eedb951e079f6d02d5604bc2a277"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-export-verify-v3/receipt.json",
+        "bytes": 1177,
+        "sha256": "c263db48233389f28bd35ed868c4ca1f0f725a6ac684f38edbdab8d7536cb4c4"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-native-replay-v3/start.json",
+        "bytes": 4490,
+        "sha256": "18e4a0ad26c0cb84cfd6489daa84a934d92e7eb6ec5b052a8a742c9c293699c4"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-native-replay-v3/receipt.json",
+        "bytes": 1183,
+        "sha256": "6ba41a09a6d4d0cbf2a6049b75322ad2b778df4f9e4ac546b579289c056226c7"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-native-suite-v3/start.json",
+        "bytes": 3434,
+        "sha256": "49f8e04e9474f5b80503ad2214ee0fd1f9017bceca7946d8489519d825bfc120"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-native-suite-v3/receipt.json",
+        "bytes": 1177,
+        "sha256": "cb0b02533dd749419a35c50ceb6db8c732be6afb937e48bf5faa4dd6e97917f7"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-native-suite-v4/start.json",
+        "bytes": 3449,
+        "sha256": "1f22da49257d3038c553884d905883edc4a2db149cbbaaa56153807d66cd0f5e"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-native-suite-v4/receipt.json",
+        "bytes": 1180,
+        "sha256": "a69cf5cd379f14716c442436394ca56169dc2f228c82988f1104ed402f01dda9"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publish-v3/start.json",
+        "bytes": 5454,
+        "sha256": "3128357d2d69a6a6e15ebde539db784a46b2aabebf50fad32e43702d25e4e16c"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publish-v3/receipt.json",
+        "bytes": 1159,
+        "sha256": "7900dd7636f9e46051245dd5ef80398438282ba18509f13509909be51094b1d2"
+      },
+      "exit": 1
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publish-v4/start.json",
+        "bytes": 5454,
+        "sha256": "7630a1de33dd374266179d67133f989c7938b7e01b577dbf3c0ec160f9ec43ad"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publish-v4/receipt.json",
+        "bytes": 1157,
+        "sha256": "4297216c6f4b7cf555013235eb64e4ac80c8eba401c2922606142e993e64d792"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publisher-import-green-v1/start.json",
+        "bytes": 3471,
+        "sha256": "70a40d1d34583c1e05ee56001d8be87ece3c2f5234981c35881d4859659f3a45"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publisher-import-green-v1/receipt.json",
+        "bytes": 1205,
+        "sha256": "7749d411efe92a61736e2b8e48b944a6e1bed1ad3325a7e781571dc6bf615a77"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publisher-import-red-v1/start.json",
+        "bytes": 3478,
+        "sha256": "14686e4e48480401985f896947e617da984e2dc4074bdbfbcdebc0351ccba85b"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publisher-import-red-v1/receipt.json",
+        "bytes": 1196,
+        "sha256": "d8f2b4f6b78b5a1b5cdc1f0a9aef15bd702a1a5f9d8f217f9e8608ecc38692d4"
+      },
+      "exit": 5
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publisher-import-red-v2/start.json",
+        "bytes": 3553,
+        "sha256": "489859f3746601fc4d0fe34795261642e74b075dc8cf35931b0d67087e873f2f"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-publisher-import-red-v2/receipt.json",
+        "bytes": 1196,
+        "sha256": "dd148eb635794e9bea91395676f61888dc5a0876105590ba4da54939974763a1"
+      },
+      "exit": 1
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-workspace-v3/start.json",
+        "bytes": 3370,
+        "sha256": "9e4d0a73af02a0493d520b948855bcc1c8a5443d5b75877db0f9b0c4a995bdc7"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-workspace-v3/receipt.json",
+        "bytes": 1165,
+        "sha256": "ad42e8921c874344437d882990b8f1512ceabf22be3dee50f5a24734afacb399"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-workspace-v4/start.json",
+        "bytes": 3370,
+        "sha256": "7f31dbab108901d54d4156ffe44459bbdb4c31c00d44f6e0d45b115676de8196"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-final-workspace-v4/receipt.json",
+        "bytes": 1165,
+        "sha256": "365df34d5ce1344702f1779eea9e9163b58c52a3eb59d37b740365407d07e5be"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-focused-suite-v1/start.json",
+        "bytes": 3387,
+        "sha256": "00e9879b80a087549d0ce730fd47c9bba9b83f9ffe4704321dfdbba1ac6763d6"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-focused-suite-v1/receipt.json",
+        "bytes": 1162,
+        "sha256": "3c7d2a358f7e0ed24b0d73cd1384da43e768277c104fe8d0495ba82c6b6b0307"
+      },
+      "exit": 1
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-focused-suite-v2/start.json",
+        "bytes": 3396,
+        "sha256": "920717e3e25d42286462eadc5e571fabca955a59d8fec63b951c3682cb2a4e4c"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-focused-suite-v2/receipt.json",
+        "bytes": 1160,
+        "sha256": "f60af145cc3549b574ba1f04382401087088ea6a6b161bbdf237a9a5cc94b500"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-historical-curve-proof-v1/start.json",
+        "bytes": 13281,
+        "sha256": "38e825cfc55c404635a3ccab802c792add825c03d3a5c133d48fde48a505acc6"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-historical-curve-proof-v1/receipt.json",
+        "bytes": 1183,
+        "sha256": "78828f45951f8334ec383b1b06d38afa78ce3432a6c2ff4d84a5dd5091f0c4be"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-input-index-v1/start.json",
+        "bytes": 3203,
+        "sha256": "4476292424b8d9391491fe4113d8c3c68480a0f4e0aad941d338a11ad8c4ac2d"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-input-index-v1/receipt.json",
+        "bytes": 1148,
+        "sha256": "bbdff1afa9dbecee59112bede6609af6d7efb88163402d267c42a6bed8ab9faa"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-native-suite-v1/start.json",
+        "bytes": 3383,
+        "sha256": "e2634cf877f3e38beb36c33124d4f3991e39ac39efd3190b0bd9cfa784d5876a"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-native-suite-v1/receipt.json",
+        "bytes": 1163,
+        "sha256": "be024e37e8c899d07da684f595d130021be8ac93df2d78f63aac0d8a430de2f6"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-predecessor-cost-proof-v1/start.json",
+        "bytes": 12257,
+        "sha256": "8bdb2512a139b980064e2339937a0fdab50bb7bda10d076952e5e73b9385cc23"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-predecessor-cost-proof-v1/receipt.json",
+        "bytes": 1182,
+        "sha256": "b18319e5150cda325c2b388585801d1c4805aa881b1ec1c4d1e1a1487cd71dad"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-rehearsal-v1/start.json",
+        "bytes": 3385,
+        "sha256": "14cf4fba97d845b1e6b26e22fb0538670a9174ecf5399b11f587e869ee72293e"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-rehearsal-v1/receipt.json",
+        "bytes": 1147,
+        "sha256": "85ba81dce6fae31897dfa08f2d6530e60c983d58c7a242c68dcf3cdd0d24473a"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-remainder-v1/start.json",
+        "bytes": 3199,
+        "sha256": "27ebc58cdd787ff29974a716099dcd838173a1f1fc1b85357c3c89a11cd2b647"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-remainder-v1/receipt.json",
+        "bytes": 1148,
+        "sha256": "2f66034b75afc79ebf310e2b214b37e83c1f9b9780925dd4a05edc6c3537ea79"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-reviewed-workspace-v2/start.json",
+        "bytes": 3385,
+        "sha256": "f73b8fae713f8a9726cb241fe7573b266cf1b5564516f11f536bfd158a844546"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-reviewed-workspace-v2/receipt.json",
+        "bytes": 1175,
+        "sha256": "74a7ce4441c929eb74168c97d02a9d8c8c76d771803512a3baf3adcba049eba6"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-design-audit-v1/start.json",
+        "bytes": 32817,
+        "sha256": "6eafc20d70fa4880a62a77529fba51bbe6615835e5d0293cc05341c6c4457d7d"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-design-audit-v1/receipt.json",
+        "bytes": 1175,
+        "sha256": "5aadd509a0c9e17ef48fa613277e8c9684462297f6de65cef736cbace692f1f6"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-lock-proof-v1/start.json",
+        "bytes": 31856,
+        "sha256": "1864e880ab7c459508444f4aa9a3074fc6454e8b16820e610af5d7ecd26b3cbe"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-lock-proof-v1/receipt.json",
+        "bytes": 1168,
+        "sha256": "9a1a3887192f93cba1e06080ffa19ed19711e8a21d78ef639a250e7e76074257"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-proof-0001-0006-v1/start.json",
+        "bytes": 17622,
+        "sha256": "b7580527bffe996948ceb7adc4a0463b53c140939129a84f641f51f00341f2e9"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-proof-0001-0006-v1/receipt.json",
+        "bytes": 1183,
+        "sha256": "8c0851b3815cc8ebfab0eaa2c8464f6dfa4230f3b3c4eceb903741733a5e6782"
+      },
+      "exit": 1
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-proof-0001-0006-v2/start.json",
+        "bytes": 17361,
+        "sha256": "ae0858f7b58397ca26a41c4117f5152857a6a7e3fcd23fe0fde019fb412f71f7"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-screen-proof-0001-0006-v2/receipt.json",
+        "bytes": 1183,
+        "sha256": "f8ceb70c15c6190f32f6af6afe3cf84c7d9e555cf479398a07ad41313439d7d1"
+      },
+      "exit": 0
+    },
+    {
+      "start": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-workspace-v1/start.json",
+        "bytes": 3187,
+        "sha256": "6b11b532c8b66f22931f372a3242d10a208767a3c0f05f99eaeca37d98c72ec9"
+      },
+      "receipt": {
+        "path": "runs/e4-joint-calibration-2026-12-10-resume/operations/resume-workspace-v1/receipt.json",
+        "bytes": 1148,
+        "sha256": "47d65c90b5d11dcbbdb6d30ea15fc7e02d650ee17300b5a089ed2b6aafaba9bc"
+      },
+      "exit": 0
+    }
+  ]
+}
