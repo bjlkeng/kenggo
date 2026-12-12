@@ -149,12 +149,13 @@ def _abort(processes):
             raise RuntimeError("CPU worker did not exit after SIGKILL")
 
 
-def run_pool(client, factory, tasks, *, workers, max_batch, timeout_s=240):
+def run_pool(client, factory, tasks, *, workers, max_batch, timeout_s=240, on_result=None):
     """Send each task to one warm worker. Time dispatch through the last result.
 
     The caller owns the single GPU client and supplies a picklable factory. The factory
     receives a synchronous singleton policy client and returns an object with run(task)
     and optional close(). A whole-command timeout must also bound the native GPU forward.
+    on_result(index, row, worker_pid, worker_cpu_s) runs before the next task is dispatched.
     """
     if (type(workers) is not int or type(max_batch) is not int or not 1 <= max_batch <= workers <= 4
             or not isinstance(timeout_s, (float, int)) or not math.isfinite(timeout_s) or timeout_s <= 0):
@@ -196,6 +197,7 @@ def run_pool(client, factory, tasks, *, workers, max_batch, timeout_s=240):
 
         ready = time.monotonic()
         ready_cpu = time.process_time()
+        worker_pids = dict(zip(connections, (p.pid for p in processes), strict=True))
         for channel in connections:
             dispatch(channel)
         while active:
@@ -205,6 +207,8 @@ def run_pool(client, factory, tasks, *, workers, max_batch, timeout_s=240):
             index, row, cpu_s = payload
             if index != active.pop(channel) or not isinstance(row, dict):
                 raise RuntimeError("CPU worker returned an invalid or out-of-order task result")
+            if on_result is not None:
+                on_result(index, row, worker_pids[channel], cpu_s)
             rows[index] = row
             worker_cpu[channel] += cpu_s
             dispatch(channel)

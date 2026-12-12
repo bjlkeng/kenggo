@@ -87,6 +87,9 @@ class JointGameFactory:
     freeze_sha256: str
     slots: list[dict]
 
+    def make_worker(self, catalog, policies, referee):
+        return JointGameWorker(self.run_path, self.freeze_sha256, catalog, policies, referee, human=None)
+
     def __call__(self, client):
         if file_hash(Path(self.run_path) / "freeze.json") != self.freeze_sha256:
             raise ValueError("Game factory received the wrong freeze")
@@ -102,11 +105,12 @@ class JointGameFactory:
         referee = cross.gpu_referee()
         human = None
         try:
-            cross._identity(referee)
-            next(iter(policies.values()))(Game.new())
+            worker = self.make_worker(catalog, policies, referee)
+            worker.warm()
             if any("human" in s["arms"].values() for s in self.slots):
                 human = make_human()
-            return JointGameWorker(self.run_path, self.freeze_sha256, catalog, policies, referee, human=human)
+                worker.human = human
+            return worker
         except BaseException:
             try:
                 if human is not None:
@@ -134,15 +138,22 @@ class JointGameWorker(cross.GameWorker):
         finally:
             super().close()
 
+    def engine_identity(self):
+        return cross._identity(self.referee)
+
+    def warm(self):
+        self.engine_identity()
+        next(iter(self.policies.values()))(Game.new())
+
     def identity(self, slot):
-        identity = super().identity(slot)
+        identity = self.engine_identity()
         identity["human"] = self.human.identity() if "human" in slot["arms"].values() else None
         self.check_identity(slot, identity)
         return identity
 
     @staticmethod
-    def check_identity(slot, identity):
-        cross._check_identity(identity)
+    def check_identity(slot, identity, checkpoint_sha256=cross.CHECKPOINT):
+        cross._check_identity(identity, checkpoint_sha256)
         if "human" in slot["arms"].values():
             check_human_identity(identity["human"])
             engines = identity["human"]["pids"]
@@ -197,7 +208,7 @@ class JointGameWorker(cross.GameWorker):
             cross._verify_search(game, row, settings[component])
 
 
-def _verify_fault_prefix(directory, slot, receipt, referee):
+def _verify_fault_prefix(directory, slot, receipt, referee, worker_type):
     with gzip.open(directory / "game.json.gz", "rb") as stream:
         record = json.load(stream)
     moves, decisions = record["moves"], record["decisions"]
@@ -208,7 +219,7 @@ def _verify_fault_prefix(directory, slot, receipt, referee):
         raise ValueError("A failed game has inconsistent played and attempted decision counts")
     game = Game.new(candidate_color=slot["stronger_color"])
     rngs = {side: random.Random(seed) for side, seed in slot["seeds"].items()}
-    options = JointGameWorker.options_for_game()
+    options = worker_type.options_for_game()
     for ply, (side, action) in enumerate(moves):
         if ply < len(openings):
             if openings[ply] != action:
@@ -218,12 +229,12 @@ def _verify_fault_prefix(directory, slot, receipt, referee):
             expected = (ply, side, action, slot["ranks"][side], slot["arms"][side], game.snapshot)
             if tuple(row[key] for key in ("ply", "color", "action", "rank", "arm", "snapshot")) != expected:
                 raise ValueError("Failed game decision differs from its played prefix")
-            JointGameWorker.verify_choice(slot, game, row, rngs[side], options)
+            worker_type.verify_choice(slot, game, row, rngs[side], options)
         game = game.play(side, action)
     if game.snapshot != record["snapshot"]:
         raise ValueError("Failed game snapshot differs from its actual moves")
     if receipt["identity"] is not None:
-        JointGameWorker.check_identity(slot, receipt["identity"])
+        worker_type.check_identity(slot, receipt["identity"])
     if "native.json" in receipt["artifacts"]:
         with cross.gpu_referee() if referee is None else nullcontext(referee) as checker:
             native = json.loads((directory / "native.json").read_bytes())
@@ -231,13 +242,13 @@ def _verify_fault_prefix(directory, slot, receipt, referee):
                 raise ValueError("Failed game's saved native prefix differs from replay")
 
 
-def verify_joint_game(run_path, slot, freeze_sha256, receipt_sha256, referee=None):
+def verify_joint_game(run_path, slot, freeze_sha256, receipt_sha256, referee=None, *, worker_type=JointGameWorker):
     """Replay frozen move decisions and score proofs from originals, without neural inference."""
     if not receipt_sha256:
         raise ValueError("Joint game replay needs the independently held receipt hash")
-    validate_slot(slot, JointGameWorker.options_for_game())
+    validate_slot(slot, worker_type.options_for_game())
     receipt = cross.verify_game(run_path, slot, freeze_sha256, receipt_sha256,
-                                referee=referee, worker_type=JointGameWorker)
+                                referee=referee, worker_type=worker_type)
     if not receipt["verified"]:
-        _verify_fault_prefix(cross._folder(run_path, slot), slot, receipt, referee)
+        _verify_fault_prefix(cross._folder(run_path, slot), slot, receipt, referee, worker_type)
     return receipt

@@ -1,0 +1,217 @@
+{
+  "schema": "e2_rank_gap_retrain_inputs_v1",
+  "bead": "kenggo-ydo.24",
+  "review_base": "d6d4a550c45dc9ecf09b99267c5eaa4e943293bf",
+  "plan": {
+    "path": "plan/e2_rank_gap_retrain_v1.md",
+    "sha256": "ee54b2ce7b696384a0d95ed971fa86c998402edb68675f1909a1eae15f3af86c"
+  },
+  "original_training_release": {
+    "path": "manifests/e2_own_rank_v1.json",
+    "sha256": "5809bff0d69b8b3130ca69492765f7dfbb57b741167e2865b62b232dc64c0dd4"
+  },
+  "interval_zero": {
+    "lifetime_updates": 156252,
+    "manifest": {
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch00/worker/checkpoints/step-0000156252-4bd3a8bbb53e49759980a9451eb66fe4/manifest.json",
+      "sha256": "89d09295d9779fc2017038f30b823185a7a2eb4d7c200c14e41234159b4459be"
+    },
+    "state": {
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch00/worker/checkpoints/step-0000156252-4bd3a8bbb53e49759980a9451eb66fe4/state.pt",
+      "sha256": "337582c96da065a78facae65c5524e79b8462599427d2e246173e60e413b1840"
+    },
+    "config": {
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch00/config.json",
+      "sha256": "169b5df0ccae0769e24f38403f7ee604e0e280b3d0e63d88aa8aef14448f68b8"
+    },
+    "provenance": {
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch00/provenance.json",
+      "sha256": "c122590605847d0ebdbc80376f4e0d2ba7860d10041f06a0eca004258be0b6f1"
+    }
+  },
+  "baseline": {
+    "lifetime_updates": 250008,
+    "manifest": {
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+      "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+    },
+    "state": {
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/state.pt",
+      "sha256": "a670107864f91603d24f5f7f581721bc300e37cb9cd2e035f9c65dba0f50d7c1"
+    },
+    "config": {
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/config.json",
+      "sha256": "50d5c67d3313c8d34492343b81b5a7223dc2efc7cb7156b4e59d1200df55c83f"
+    },
+    "provenance": {
+      "path": "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/provenance.json",
+      "sha256": "ef9a3403910c4507f7185f5a8a414069191d075e5aa71e84c7859fa1452b7b88"
+    }
+  },
+  "training_sources": {
+    "examples": {
+      "path": "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/examples/manifest.json",
+      "sha256": "5e160f849ce14f4919a4675c72d80db52b53a00f7c1ab316514615c36311d81f"
+    },
+    "history_training": {
+      "path": "runs/e3-history-2026-11-29/preparation/worker/training/manifest.json",
+      "sha256": "aa4900bca158ca92e4403675f4bd6a7472487ec0b2793c7f78aa9b16f0a999e8"
+    },
+    "normalizer": {
+      "path": "runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json",
+      "sha256": "d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754"
+    },
+    "split": {
+      "path": "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/splits/manifest.json",
+      "sha256": "0b0e85933d3dee6119b4db7cfdf4685df0b8e7ff87e7ebc00333cde3dc5e01fa"
+    },
+    "train_monitor": {
+      "path": "runs/e3-history-2026-11-29/preparation/worker/train_monitor/manifest.json",
+      "sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7"
+    },
+    "epoch_validation": {
+      "path": "runs/e3-history-2026-11-29/preparation/worker/epoch_validation/manifest.json",
+      "sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2"
+    }
+  },
+  "additions": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/data/additions.json",
+    "sha256": "0857edfde7b0ad4b696018d6fa477656ab1290d1ab8317b8c38b2909c0c5fffa"
+  },
+  "payload": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/data/supplement.npz",
+    "sha256": "c7cb0358e34689e9241950ecf6011c1bdd03f7ae8171a7d5946f5e7eaf58562a"
+  },
+  "verification": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/verified-additions-v1.json",
+    "sha256": "41934d6fd6046032e2af2be692e53381c1ad699e2d9de6885a5fc9db2d3788e6"
+  },
+  "collections": [
+    {
+      "path": "manifests/e2_rank_gap_collection_v1.json",
+      "sha256": "da9d4e10de21df0b4a2a1d70e04e9a2ad81549cfb79915a104677c0f7fac9827"
+    },
+    {
+      "path": "manifests/e2_rank_gap_followup_v1.json",
+      "sha256": "e782eab4a2d9fbd3a82aab9ecdbd080f94faacbffc94c264f89dd1fadbd49f0d"
+    }
+  ],
+  "source_checkouts": {
+    "training": {
+      "base": "d6d4a550c45dc9ecf09b99267c5eaa4e943293bf",
+      "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+      "commit": "07a277985748a6443f91970a91dadfb618b260f9",
+      "monotonic_s": 2486184.72051972,
+      "parent": "d6d4a550c45dc9ecf09b99267c5eaa4e943293bf",
+      "path": "/home/bojji/.cache/kenggo-gap-retrain-20261212-training-73cc7528ca24",
+      "phase": "training",
+      "plan_sha256": "ee54b2ce7b696384a0d95ed971fa86c998402edb68675f1909a1eae15f3af86c",
+      "tree": "73cc7528ca2474306bb241c285768a1bbda91516",
+      "utc": "2026-12-12T18:40:52.182223+00:00"
+    },
+    "matches": {
+      "base": "d6d4a550c45dc9ecf09b99267c5eaa4e943293bf",
+      "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+      "commit": "741179a75f10d8f8de2f6e6750be033be70c0fe7",
+      "monotonic_s": 2486524.910938198,
+      "parent": "d6d4a550c45dc9ecf09b99267c5eaa4e943293bf",
+      "path": "/home/bojji/.cache/kenggo-gap-retrain-20261212-matches-59cb9e8feca0",
+      "phase": "matches",
+      "plan_sha256": "ee54b2ce7b696384a0d95ed971fa86c998402edb68675f1909a1eae15f3af86c",
+      "tree": "59cb9e8feca0dcdfe740881ec009319e0df59fc6",
+      "utc": "2026-12-12T18:46:32.372642+00:00"
+    }
+  },
+  "original_schedule": {
+    "path": "runs/e4-light-direct-100-2026-12-11/schedule-v1.json",
+    "sha256": "af838f73d20e686773ab9bfb3bee792b1f81d820a77ef02c2251097b8c33fcf6"
+  },
+  "schedule_digest": "d6887bd0d56bd26e75624d3a7d0dc89522174855d4dbd810f9a27d4985570f71",
+  "old_game_release": {
+    "path": "manifests/e4_light_direct_100_v1.json",
+    "sha256": "32f939ea88518c6afdff0492442c7ab986d26748ded59d71bd8fe3e499e4352b"
+  },
+  "old_game_summary": {
+    "path": "runs/e4-light-direct-100-2026-12-11/publication/summary-v1.json",
+    "sha256": "3804585cd322ecacb3b9a1823330dc642e92c2fd34b72cc4e86db575accb3b10"
+  },
+  "gpu_readiness": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/cuda-readiness.json",
+    "sha256": "88098c87d57aa998ed8c19483f1a2b9b97350b53ca01619bebabbab428d66617"
+  },
+  "data_preparation_cost": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/data-preparation.json",
+    "sha256": "e543b8aa25d7324c7e0d9dd7f274248f8d9ca32a4b5ed8b4f4275aa31bd439b7"
+  },
+  "sample": {
+    "old_training_games": 18126,
+    "added_training_games": 87,
+    "training_games": 18213,
+    "added_by_pair": [
+      {
+        "pair": "1k-2k",
+        "stronger_black": 1,
+        "stronger_white": 2
+      },
+      {
+        "pair": "2k-3k",
+        "stronger_black": 5,
+        "stronger_white": 4
+      },
+      {
+        "pair": "3k-4k",
+        "stronger_black": 10,
+        "stronger_white": 10
+      },
+      {
+        "pair": "6k-7k",
+        "stronger_black": 19,
+        "stronger_white": 18
+      },
+      {
+        "pair": "7k-8k",
+        "stronger_black": 3,
+        "stronger_white": 15
+      }
+    ],
+    "training_positions": 4017837,
+    "added_positions": 17840,
+    "held_out_games": 4546,
+    "new_development_excluded": 40
+  },
+  "training": {
+    "sampler_seed": 20261129,
+    "batch": 128,
+    "intervals": 12,
+    "updates_per_interval": 7813,
+    "updates": 93756,
+    "recorded_lr": [
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      0.0003,
+      8.999999999999999e-05,
+      8.999999999999999e-05
+    ],
+    "selection": "interval 12"
+  },
+  "comparison": {
+    "old_and_new_games_each": 2300,
+    "games_per_matchup": 100,
+    "same_rank_human_sl": 12,
+    "adjacent_kenggo": 11,
+    "opening_cohorts": [
+      25,
+      25
+    ],
+    "paired_draws": 20000,
+    "bootstrap_seed": 2026121201,
+    "primary": "Old minus new maximum of the two panel mean absolute target errors"
+  }
+}

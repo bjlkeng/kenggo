@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expanded KGS training and matched light-direct games</title>
+<style>
+:root{color-scheme:light;--ink:#202c33;--muted:#43555e;--line:#d5dedc;--old:#526478;--new:#146d60;--goal:#ab4817}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f6f8f6;font:16px/1.48 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:24px clamp(12px,3vw,34px) 60px}header{border-bottom:2px solid var(--ink);padding:6px 0 15px}
+h1{margin:0;font-size:clamp(27px,4vw,40px);letter-spacing:-.045em;line-height:1.12;max-width:28ch}h2{font-size:23px;line-height:1.2;margin:26px 0 10px}h3{font-size:18px;margin:0 0 12px}p{max-width:89ch;margin:8px 0 10px}nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:12px}
+a{color:#075b58;text-underline-offset:3px}a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b96b2b;outline-offset:2px}
+.finding{font-size:clamp(18px,2vw,23px);max-width:71ch}.muted,small{color:var(--muted)}.table-scroll{max-width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:left}th,td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#e9efeb}.metrics tbody tr:first-child{font-weight:700}
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0}.filter label{font-weight:650}select{max-width:100%;color:inherit;padding:7px 10px;border:1px solid #91a6a1;border-radius:5px;background:white;font:inherit}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:13px;align-items:start}.panel{min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff;padding:13px}.panel h3{margin-bottom:5px}
+.match{border-top:1px solid var(--line);padding:8px 0 7px}.match h4{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 0 4px;font-size:15px}.match h4 small{font-size:12px;font-weight:500}
+.bar-line{display:grid;grid-template-columns:27px 1fr 85px;align-items:center;gap:6px;font-size:12px;font-weight:550;font-variant-numeric:tabular-nums}.bar-line.old{--color:var(--old)}.bar-line.new{--color:var(--new)}
+.track{position:relative;height:18px;background:repeating-linear-gradient(90deg,#d9e1de 0 1px,transparent 1px 25%);border-right:1px solid #d9e1de}.track i{display:block;position:absolute}.fill,.unknown{height:6px;top:8px}.fill{left:0;background:var(--color)}.unknown{background:repeating-linear-gradient(120deg,var(--color) 0 1px,#e7eeeb 1px 4px)}.target{width:2px;top:1px;bottom:1px;background:var(--goal)}.ci{height:4px;top:3px;border:1px solid var(--color);border-bottom:0}.value{text-align:right}
+summary{cursor:pointer;color:#185b54;font-weight:600}.match summary{font-size:12px}.match details{margin-top:3px}.match table{font-size:12px}.match th,.match td{padding:5px}.key{font-size:14px;color:var(--muted)}.method{margin-top:18px}.method p{font-size:14px}.method summary{font-size:15px}.review-actions{padding-left:24px}.review-actions li{margin:5px 0}.history-frame{margin-top:16px}#learning-review{margin:0!important}.history-frame>summary{margin:10px 0}footer{margin-top:20px;border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+@media(max-width:550px){main{padding-top:15px}th,td{padding:5px}.panel{padding:10px}.bar-line{grid-template-columns:24px 1fr 80px}.filter{display:block}.filter select{display:block;margin:4px 0}.table-scroll{font-size:12px}}
+</style>
+</head>
+<body><main>
+<header><h1>Expanded KGS training and matched light-direct games</h1>
+<nav aria-label="Report sections"><a href="#matchups">Matchups</a><a href="#prediction">Human move prediction</a><a href="#source-files">Data files</a></nav></header>
+<section aria-labelledby="result"><h2 id="result">Did the settings move closer to their targets?</h2>
+<p class="finding">__FINDING__</p><p>__OUTCOMES__</p><div class="metrics">__OVERALL__</div>
+<p class="key">Errors and changes are in percentage points (pp). Improvement is old error minus new error. The primary measure uses the larger of the two panel errors.</p></section>
+<section aria-labelledby="matchups"><h2 id="matchups">Scores by matchup</h2>
+<p>Each row compares 100 games per checkpoint. The solid bar shows points secured, hatching adds the unresolved games, and the bracket shows the pointwise 95% score interval. The orange mark is the target. All bars run from 0% to 100%.</p>
+<div class="filter"><label for="match-filter">Show matchups</label><select id="match-filter"><option value="all">All 23 matchups</option><option value="focus">Matchups identified before replay</option><option value="sl">Same-rank Human SL only</option><option value="self">Adjacent settings only</option></select><span id="visible-count" class="key" aria-live="polite"></span></div>
+<div class="panels">__CHART__</div>
+<details class="method"><summary>Scoring, pairing and uncertainty</summary><p>__PROTOCOL__</p><p>__UNCERTAINTY__</p></details>
+<p class="key">__LIMIT__</p></section>
+<section aria-labelledby="prediction"><h2 id="prediction">Prediction on the same human moves</h2>
+<p>__TRAINING__</p>__METRICS__
+<details class="history-frame" id="curve-disclosure"><summary>Inspect 13 checkpoints and earlier learning curves</summary>__LEARNING__</details></section>
+<section><h2>Owner review</h2><ol class="review-actions"><li>Read the primary interval and both panel errors to judge the overall calibration change.</li><li>Choose the matchups identified before replay. Open their counts to check how unresolved games and pair-to-pair variation affect the result.</li><li>Compare the training-monitor and validation losses at interval 12. The learning curves show how the shared starting model reached each checkpoint.</li></ol></section>
+<footer id="source-files"><p>__COSTS__</p><nav aria-label="Exported files"><a href="cells.csv">All matchup statistics</a><a href="games.csv">All 2,300 paired slots</a><a href="report.md">Markdown report</a><a href="manifest.json">Reproducibility manifest</a></nav></footer>
+</main>
+<script>
+(() => {
+  const filter = document.getElementById('match-filter');
+  function filterRows() {
+    let total = 0;
+    for (const panel of document.querySelectorAll('.panel')) {
+      let visible = 0;
+      for (const row of panel.querySelectorAll('.match')) {
+        row.hidden = !(filter.value === 'all' || filter.value === panel.dataset.panel ||
+                       (filter.value === 'focus' && row.dataset.focus === 'true'));
+        if (!row.hidden) visible++;
+      }
+      panel.hidden = visible === 0;
+      total += visible;
+    }
+    document.getElementById('visible-count').textContent = `${total} matchups`;
+  }
+  filter.addEventListener('change', filterRows);
+  filterRows();
+  const currentId = __CURRENT_RUN__;
+  const run = document.getElementById('lr-run');
+  function fitDescription() {
+    if (run.value === currentId) {
+      document.getElementById('lr-curve-note').textContent = 'Thirteen measurements include interval zero. Blue marks the fixed training sample and purple marks the separate 577-game validation sample. The study fixed interval 12 before training. No additional fixed-comparison evaluation was run.';
+    }
+  }
+  for (const id of ['lr-run','lr-model','lr-set','lr-scope']) document.getElementById(id).addEventListener('change', fitDescription);
+  const curves = document.getElementById('curve-disclosure');
+  curves.addEventListener('toggle', () => { if (curves.open) { window.dispatchEvent(new Event('resize')); } });
+  window.addEventListener('resize', () => { setTimeout(fitDescription, 160); });
+  fitDescription();
+})();
+</script></body></html>

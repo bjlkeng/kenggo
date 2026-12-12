@@ -140,7 +140,7 @@ def _progress(directory, stage, game):
               replace=True)
 
 
-def _identity(referee):
+def _identity(referee, checkpoint_sha256=CHECKPOINT):
     if referee.analysis is None:
         OneVisitScorer(referee)(Game.new())
     if referee.native is None:
@@ -149,17 +149,17 @@ def _identity(referee):
         raise ValueError("KataGo did not attest the pinned CUDA FP32 engine")
     processes = {"worker": os.getpid(), "cuda_engine": referee.analysis.process.pid,
                  "native": referee.native.process.pid}
-    identity = {"device": referee.settings["cuda_device_name"], "checkpoint_sha256": CHECKPOINT,
+    identity = {"device": referee.settings["cuda_device_name"], "checkpoint_sha256": checkpoint_sha256,
                 "referee_sha256": PROFILE_SHA256, "pids": processes,
                 "affinities": {name: [list(mask) for mask in affinities(pid)]
                                for name, pid in processes.items()}}
-    _check_identity(identity)
+    _check_identity(identity, checkpoint_sha256)
     return identity
 
 
-def _check_identity(identity):
+def _check_identity(identity, checkpoint_sha256=CHECKPOINT):
     roles = {"worker", "cuda_engine", "native"}
-    if (identity["device"] != DEVICE or identity["checkpoint_sha256"] != CHECKPOINT
+    if (identity["device"] != DEVICE or identity["checkpoint_sha256"] != checkpoint_sha256
             or identity["referee_sha256"] != PROFILE_SHA256 or identity["pids"].keys() != roles
             or identity["affinities"].keys() != roles or len(set(identity["pids"].values())) != len(roles)
             or any(masks != [sorted(AFFINITY)] for masks in identity["affinities"].values())):
