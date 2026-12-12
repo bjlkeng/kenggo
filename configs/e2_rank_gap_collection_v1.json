@@ -1,0 +1,56 @@
+{
+  "schema": "kgs_rank_gap_collection_v1",
+  "bead": "kenggo-ydo.22",
+  "base": "ab4b602bb4b951d4db07aa063a6277dff2812dbd",
+  "approved_start_utc": "2026-12-12T04:47:00+00:00",
+  "source_deadline_utc": "2026-12-12T10:47:00+00:00",
+  "overall_deadline_utc": "2026-12-13T04:47:00+00:00",
+  "pilot": {
+    "pages": 200,
+    "requests": 450
+  },
+  "total": {
+    "pages": 1000,
+    "requests": 2200,
+    "response_bytes": 536870912
+  },
+  "minimum_interval_seconds": 5,
+  "targets": {
+    "6k-7k": 50,
+    "7k-8k": 30,
+    "1k-2k": 20,
+    "2k-3k": 20,
+    "3k-4k": 20,
+    "8k-8k": 40
+  },
+  "pilot_gate": {
+    "minimum_6k_7k_games": 5,
+    "minimum_each_6k_color": 2
+  },
+  "monthly_archives": [
+    {
+      "path": "runs/e1-kgs-audit-2026-11-10-v4/frame.json",
+      "sha256": "e69698029b799a3779bbe460d16daad8ed6c90ffbceac9d80fe3ccb0122cead6"
+    },
+    {
+      "path": "runs/e2-rank-collection-2026-11-15/discovery.json",
+      "sha256": "be3a01ca533a78f580173686247d088332d6b19c14944a73c49285adf2ce9485"
+    },
+    {
+      "path": "runs/e2-rank-continuation-2026-11-15/discovery.json",
+      "sha256": "3925385815e50829921c44433635f4fc7e933667014c50c726af006ef95acca0"
+    },
+    {
+      "path": "runs/e2-validation-gap-2026-11-24/production/worker/source-work/discovery.json",
+      "sha256": "70736a6a1747d90c7b970236c8bd477bf7d92a3c93554cfbbc91c758f58c055c"
+    }
+  ],
+  "training_membership": {
+    "path": "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/splits/train.parquet",
+    "sha256": "61c9b892e0cf75885cace737a1eafb272f0cbe086ab65446d99a8eceb8cf4d63"
+  },
+  "canonical_games": {
+    "path": "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/canonical.parquet",
+    "sha256": "bc03e9145c0ccb690d6b4e8e08a7294f8ff2228a4c6368244ce8f2b949164f63"
+  }
+}
