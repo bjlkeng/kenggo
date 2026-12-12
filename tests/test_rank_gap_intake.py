@@ -2,8 +2,10 @@ from hashlib import sha256
 import json
 import struct
 from pathlib import Path
+import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from kenggo import rank_gap_intake as intake
@@ -165,6 +167,52 @@ class RankGapIntakeTest(unittest.TestCase):
         summary = self.evaluate()
         self.assertEqual(summary["by_pair"]["6k-7k"]["accepted_by_color"], {"B": 25, "W": 0})
         self.assertEqual(summary["reasons"], {"partnership_quota_filled": 1, "color_or_pair_quota_filled": 2})
+
+    def test_followup_uses_alternate_zip_and_carries_partnerships_and_color_counts(self):
+        row = self.game(black="repeatb", white="repeatw")
+        row["archive_key"] = "opponent"
+        prior = [{"status": "accepted", "pair": "6k-7k", "stronger_color": "B",
+                  "groups": ["kgs-handle:repeatb", "kgs-handle:repeatw"]}] * 2
+        prior += [{"status": "accepted", "pair": "7k-8k", "stronger_color": "W",
+                   "groups": [f"old{i}", "oldwhite"]} for i in range(15)]
+        self.game(white_stronger=True, pair=("7k", "8k"), key="opponent")
+        self.game(key="opponent")
+        result = intake.evaluate(self.rows, {"opponent": self.bundle()}, self.history,
+                                 self.root / "new", carried=prior)
+        self.assertEqual(result["accepted_games"], 1)
+        self.assertEqual(result["reasons"], {"partnership_quota_filled": 1, "color_or_pair_quota_filled": 1})
+        self.assertNotEqual(intake._candidate_evidence(row)[1], intake._candidate_evidence(
+            {k: v for k, v in row.items() if k != "archive_key"})[1])
+
+    def test_followup_rejects_an_original_already_seen_under_another_url(self):
+        self.game(black="first", white="second", action=";B[cd];W[dc]")
+        self.assertEqual(self.evaluate()["accepted_games"], 1)
+        past = lines(self.root / "intake/candidates.jsonl")
+        other = self.game(black="first", white="second", action=";B[cd];W[dc]")
+        self.assertNotEqual(other["url"], past[0]["source_url"])
+        result = intake.evaluate([other], {"batch": self.bundle()}, self.history, self.root / "later", carried=past)
+        self.assertEqual(result["accepted_games"], 0)
+        self.assertEqual(result["reasons"], {"duplicate_of_pilot_record": 1})
+
+    def test_followup_verifier_matches_the_saved_application_property_and_archive_fields(self):
+        with patch.object(sys, "path", [str(Path(__file__).resolve().parents[1]/"tools"), *sys.path]):
+            from verify_rank_gap_followup import verify_original_games
+        row = self.game()
+        row.update(archive_key="opponent", viewable="Yes", bundle_url="https://www.gokgs.com/servlet/archives/test.zip")
+        member, data = self.payloads[0]
+        self.payloads[0] = member, data.replace(b"FF[4]", b"FF[4]AP[CGoban:3]")
+        bundles = {"opponent": self.bundle()}
+        summary = intake.evaluate([row], bundles, self.history, self.root/"wave")
+        self.assertEqual(summary["accepted_games"], 1)
+        decisions = lines(self.root/"wave/candidates.jsonl")
+        saved = lines(self.root/"wave/accepted.jsonl")
+        self.assertEqual(saved[0]["record"]["metadata"]["AP"], ["CGoban", "3"])
+        self.assertNotIn("stage_discovered", saved[0]["record"]["archive"])
+        verify_original_games([row], decisions, saved, self.history, bundles)
+        saved[0]["record"]["archive"]["start"] = "changed after replay"
+        saved[0]["canonical_sha256"] = digest(saved[0]["record"])
+        with self.assertRaisesRegex(ValueError, "differs from its canonical"):
+            verify_original_games([row], decisions, saved, self.history, bundles)
 
     def test_expansion_retains_pilot_and_frozen_missing_slot(self):
         for color in (False, True, False, True, False):

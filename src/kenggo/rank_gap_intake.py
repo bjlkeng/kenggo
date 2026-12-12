@@ -143,6 +143,8 @@ def _candidate_evidence(row):
     if type(row["stage_discovered"]) is not bool:
         raise ValueError("Each frozen row must identify its discovery stage")
     archive = {k: row[k] for k in ARCHIVE_FIELDS if k in row}
+    if "archive_key" in row:
+        archive["archive_key"] = row["archive_key"]
     return archive, canonical_data.digest({**archive, "stage_discovered": row["stage_discovered"]})
 
 
@@ -215,7 +217,7 @@ def _counts(rows):
     return by_pair
 
 
-def evaluate(candidates, bundles, history, output, *, previous=None):
+def evaluate(candidates, bundles, history, output, *, previous=None, carried=()):
     """Replay a frozen stage; an expansion must include the unchanged pilot prefix."""
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -254,7 +256,8 @@ def evaluate(candidates, bundles, history, output, *, previous=None):
     decisions = []
     limits = Counter()
     partners = Counter()
-    for row in pilot_rows:
+    earlier = [*carried, *pilot_rows]
+    for row in earlier:
         if row["status"] == "accepted":
             limits[row["pair"], row["stronger_color"]] += 1
             partners[tuple(sorted(row["groups"]))] += 1
@@ -267,7 +270,7 @@ def evaluate(candidates, bundles, history, output, *, previous=None):
             if row["url"] in exposure.source_ids:
                 reasons.append("previous_or_owner_excluded_source")
             if not reasons:
-                ref = bundles.get(row["page_key"].lower())
+                ref = bundles.get(row.get("archive_key", row["page_key"]).lower())
                 if ref is None:
                     reasons.append("no_verified_archive")
                 else:
@@ -278,7 +281,7 @@ def evaluate(candidates, bundles, history, output, *, previous=None):
                         (Path(spool) / str(index)).write_text(canonical_data.encoded(record))
             diagnostic["reasons"] = reasons
             decisions.append(diagnostic)
-        _duplicates(decisions, pilot_rows)
+        _duplicates(decisions, earlier)
         with (output / "accepted.jsonl").open("x") as accepted:
             for record in pilot_records:
                 _new_line(accepted, record)
