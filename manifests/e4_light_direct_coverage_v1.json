@@ -1,0 +1,1746 @@
+{
+  "schema": "light_direct_coverage_v1",
+  "sources": {
+    "manifests/e4_light_direct_100_v1.json": "32f939ea88518c6afdff0492442c7ab986d26748ded59d71bd8fe3e499e4352b",
+    "manifests/e4_light_direct_100_inputs_v1.json": "2a84061360cad34813d7c66af5404138d1583bcaaa6cf29455047b0b382fc7b2",
+    "runs/e4-joint-calibration-2026-12-06/freeze.json": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+    "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1",
+    "runs/e2-own-rank-2026-12-01/assessment-target-rank-16/worker/summary.json": "5e274d263d7a49c4f93eb637a926203a07db7b251ce12dfdf35f77a8504df2ea",
+    "runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/config.json": "50d5c67d3313c8d34492343b81b5a7223dc2efc7cb7156b4e59d1200df55c83f",
+    "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/summary.json": "0c4a3f893f99e9153d2f12809366b027e8fe73ceb31c8c802b70c54cba0b623c",
+    "runs/e3-history-2026-11-29/preparation/worker/training/manifest.json": "aa4900bca158ca92e4403675f4bd6a7472487ec0b2793c7f78aa9b16f0a999e8",
+    "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/examples/manifest.json": "5e160f849ce14f4919a4675c72d80db52b53a00f7c1ab316514615c36311d81f",
+    "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/splits/manifest.json": "0b0e85933d3dee6119b4db7cfdf4685df0b8e7ff87e7ebc00333cde3dc5e01fa",
+    "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/splits/train.parquet": "61c9b892e0cf75885cace737a1eafb272f0cbe086ab65446d99a8eceb8cf4d63",
+    "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/splits/population_development.parquet": "82fe3a2323d29a3d4e317829d50e4cd51e3825443fd5c35ec0cc5e2d13bb83c9",
+    "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/splits/validation_development.parquet": "cabb46117423d83ab26c5662f9f940d9c3e052457374aa2124816b170da14485",
+    "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/canonical.parquet": "bc03e9145c0ccb690d6b4e8e08a7294f8ff2228a4c6368244ce8f2b949164f63",
+    "runs/e2-own-rank-2026-12-01/assessment-target-rank-16/worker/population_development_komi13.json": "e585c336bc082dad3c499822697a6cce5a7917bc264b0efbbcbb19cb871052b1",
+    "runs/e2-own-rank-2026-12-01/assessment-target-rank-16/worker/validation_development_komi13.json": "2e845ad03d91bbddbc24359ca001806f280c5b6833a925d707fdd2226d098703",
+    "reports/e4_light_direct_100_matchups_v1.csv": "44f886b5b840d9ab5e6755743b9ac72594246d3012674c902f85f1e3230f7001",
+    "runs/e4-light-direct-100-2026-12-11/publication/review-v1/games-v1.csv": "833ef59922a3bc81c7156b007874b95077ecaf6526df9511213fd8be4317c116"
+  },
+  "checkpoint_step": 250008,
+  "split_totals": {
+    "train": {
+      "games": 18126,
+      "moves": 3999997
+    },
+    "population_development": {
+      "games": 2245,
+      "moves": 499945
+    },
+    "validation_development": {
+      "games": 2254,
+      "moves": 499991
+    }
+  },
+  "train_by_rank": {
+    "12k": {
+      "all": {
+        "games": 1332,
+        "moves": 190220,
+        "mover_accounts": 141
+      },
+      "6.5": {
+        "games": 445,
+        "moves": 93783,
+        "mover_accounts": 99
+      },
+      "0.5": {
+        "games": 887,
+        "moves": 96437,
+        "mover_accounts": 97
+      }
+    },
+    "11k": {
+      "all": {
+        "games": 1048,
+        "moves": 130640,
+        "mover_accounts": 155
+      },
+      "6.5": {
+        "games": 202,
+        "moves": 38680,
+        "mover_accounts": 98
+      },
+      "0.5": {
+        "games": 846,
+        "moves": 91960,
+        "mover_accounts": 119
+      }
+    },
+    "10k": {
+      "all": {
+        "games": 1354,
+        "moves": 194159,
+        "mover_accounts": 173
+      },
+      "6.5": {
+        "games": 378,
+        "moves": 83981,
+        "mover_accounts": 123
+      },
+      "0.5": {
+        "games": 976,
+        "moves": 110178,
+        "mover_accounts": 123
+      }
+    },
+    "9k": {
+      "all": {
+        "games": 1902,
+        "moves": 268849,
+        "mover_accounts": 228
+      },
+      "6.5": {
+        "games": 500,
+        "moves": 106678,
+        "mover_accounts": 138
+      },
+      "0.5": {
+        "games": 1402,
+        "moves": 162171,
+        "mover_accounts": 171
+      }
+    },
+    "8k": {
+      "all": {
+        "games": 2426,
+        "moves": 346933,
+        "mover_accounts": 304
+      },
+      "6.5": {
+        "games": 566,
+        "moves": 129051,
+        "mover_accounts": 186
+      },
+      "0.5": {
+        "games": 1860,
+        "moves": 217882,
+        "mover_accounts": 248
+      }
+    },
+    "7k": {
+      "all": {
+        "games": 2950,
+        "moves": 420923,
+        "mover_accounts": 332
+      },
+      "6.5": {
+        "games": 799,
+        "moves": 176544,
+        "mover_accounts": 241
+      },
+      "0.5": {
+        "games": 2151,
+        "moves": 244379,
+        "mover_accounts": 262
+      }
+    },
+    "6k": {
+      "all": {
+        "games": 3103,
+        "moves": 429555,
+        "mover_accounts": 458
+      },
+      "6.5": {
+        "games": 864,
+        "moves": 180918,
+        "mover_accounts": 288
+      },
+      "0.5": {
+        "games": 2239,
+        "moves": 248637,
+        "mover_accounts": 378
+      }
+    },
+    "5k": {
+      "all": {
+        "games": 2882,
+        "moves": 422756,
+        "mover_accounts": 439
+      },
+      "6.5": {
+        "games": 894,
+        "moves": 202973,
+        "mover_accounts": 346
+      },
+      "0.5": {
+        "games": 1988,
+        "moves": 219783,
+        "mover_accounts": 261
+      }
+    },
+    "4k": {
+      "all": {
+        "games": 1397,
+        "moves": 197479,
+        "mover_accounts": 376
+      },
+      "6.5": {
+        "games": 387,
+        "moves": 87844,
+        "mover_accounts": 147
+      },
+      "0.5": {
+        "games": 1010,
+        "moves": 109635,
+        "mover_accounts": 316
+      }
+    },
+    "3k": {
+      "all": {
+        "games": 1810,
+        "moves": 249326,
+        "mover_accounts": 434
+      },
+      "6.5": {
+        "games": 510,
+        "moves": 110293,
+        "mover_accounts": 244
+      },
+      "0.5": {
+        "games": 1300,
+        "moves": 139033,
+        "mover_accounts": 333
+      }
+    },
+    "2k": {
+      "all": {
+        "games": 2951,
+        "moves": 399315,
+        "mover_accounts": 478
+      },
+      "6.5": {
+        "games": 759,
+        "moves": 164928,
+        "mover_accounts": 311
+      },
+      "0.5": {
+        "games": 2192,
+        "moves": 234387,
+        "mover_accounts": 358
+      }
+    },
+    "1k": {
+      "all": {
+        "games": 2944,
+        "moves": 407960,
+        "mover_accounts": 451
+      },
+      "6.5": {
+        "games": 915,
+        "moves": 193857,
+        "mover_accounts": 316
+      },
+      "0.5": {
+        "games": 2029,
+        "moves": 214103,
+        "mover_accounts": 328
+      }
+    }
+  },
+  "human_matchups": {
+    "train": {
+      "12k": {
+        "6.5": {
+          "games": 408
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "11k": {
+        "6.5": {
+          "games": 161
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "10k": {
+        "6.5": {
+          "games": 347
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "9k": {
+        "6.5": {
+          "games": 422
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "8k": {
+        "6.5": {
+          "games": 520
+        },
+        "0.5": {
+          "games": 9
+        }
+      },
+      "7k": {
+        "6.5": {
+          "games": 764
+        },
+        "0.5": {
+          "games": 6
+        }
+      },
+      "6k": {
+        "6.5": {
+          "games": 789
+        },
+        "0.5": {
+          "games": 2
+        }
+      },
+      "5k": {
+        "6.5": {
+          "games": 858
+        },
+        "0.5": {
+          "games": 2
+        }
+      },
+      "4k": {
+        "6.5": {
+          "games": 374
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "3k": {
+        "6.5": {
+          "games": 506
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "2k": {
+        "6.5": {
+          "games": 752
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "1k": {
+        "6.5": {
+          "games": 910
+        },
+        "0.5": {
+          "games": 1
+        }
+      },
+      "12k-11k": {
+        "6.5": {
+          "games": 7,
+          "stronger_black": 5,
+          "W_stronger": 5,
+          "stronger_white": 2,
+          "L_stronger": 2
+        },
+        "0.5": {
+          "games": 418,
+          "stronger_white": 417,
+          "L_stronger": 167,
+          "W_stronger": 240,
+          "U_stronger": 11,
+          "stronger_black": 1
+        }
+      },
+      "11k-10k": {
+        "6.5": {
+          "games": 7,
+          "stronger_white": 6,
+          "W_stronger": 3,
+          "stronger_black": 1,
+          "L_stronger": 4
+        },
+        "0.5": {
+          "games": 300,
+          "stronger_white": 300,
+          "W_stronger": 151,
+          "U_stronger": 9,
+          "L_stronger": 140
+        }
+      },
+      "10k-9k": {
+        "6.5": {
+          "games": 6,
+          "stronger_black": 1,
+          "W_stronger": 3,
+          "stronger_white": 5,
+          "L_stronger": 2,
+          "U_stronger": 1
+        },
+        "0.5": {
+          "games": 547,
+          "stronger_white": 547,
+          "W_stronger": 314,
+          "L_stronger": 214,
+          "U_stronger": 19
+        }
+      },
+      "9k-8k": {
+        "6.5": {
+          "games": 22,
+          "stronger_white": 21,
+          "W_stronger": 14,
+          "L_stronger": 7,
+          "U_stronger": 1,
+          "stronger_black": 1
+        },
+        "0.5": {
+          "games": 776,
+          "stronger_white": 774,
+          "W_stronger": 405,
+          "L_stronger": 304,
+          "U_stronger": 67,
+          "stronger_black": 2
+        }
+      },
+      "8k-7k": {
+        "6.5": {
+          "games": 12,
+          "stronger_white": 11,
+          "L_stronger": 5,
+          "U_stronger": 1,
+          "W_stronger": 6,
+          "stronger_black": 1
+        },
+        "0.5": {
+          "games": 971,
+          "stronger_white": 968,
+          "W_stronger": 513,
+          "L_stronger": 391,
+          "U_stronger": 67,
+          "stronger_black": 3
+        }
+      },
+      "7k-6k": {
+        "6.5": {
+          "games": 6,
+          "stronger_white": 5,
+          "W_stronger": 3,
+          "U_stronger": 1,
+          "stronger_black": 1,
+          "L_stronger": 2
+        },
+        "0.5": {
+          "games": 1027,
+          "stronger_white": 1023,
+          "W_stronger": 568,
+          "L_stronger": 401,
+          "U_stronger": 58,
+          "stronger_black": 4
+        }
+      },
+      "6k-5k": {
+        "6.5": {
+          "games": 21,
+          "stronger_white": 19,
+          "L_stronger": 7,
+          "W_stronger": 14,
+          "stronger_black": 2
+        },
+        "0.5": {
+          "games": 1156,
+          "stronger_white": 1132,
+          "L_stronger": 487,
+          "W_stronger": 597,
+          "U_stronger": 72,
+          "stronger_black": 24
+        }
+      },
+      "5k-4k": {
+        "6.5": {
+          "games": 4,
+          "stronger_white": 4,
+          "W_stronger": 3,
+          "L_stronger": 1
+        },
+        "0.5": {
+          "games": 637,
+          "stronger_white": 637,
+          "L_stronger": 245,
+          "W_stronger": 337,
+          "U_stronger": 55
+        }
+      },
+      "4k-3k": {
+        "6.5": {
+          "games": 1,
+          "stronger_white": 1,
+          "L_stronger": 1
+        },
+        "0.5": {
+          "games": 259,
+          "stronger_white": 259,
+          "L_stronger": 109,
+          "W_stronger": 134,
+          "U_stronger": 16
+        }
+      },
+      "3k-2k": {
+        "6.5": {
+          "games": 2,
+          "stronger_black": 1,
+          "W_stronger": 1,
+          "stronger_white": 1,
+          "L_stronger": 1
+        },
+        "0.5": {
+          "games": 1024,
+          "stronger_white": 1024,
+          "L_stronger": 355,
+          "W_stronger": 620,
+          "U_stronger": 49
+        }
+      },
+      "2k-1k": {
+        "6.5": {
+          "games": 1,
+          "stronger_white": 1,
+          "L_stronger": 1
+        },
+        "0.5": {
+          "games": 1162,
+          "stronger_white": 1162,
+          "L_stronger": 398,
+          "W_stronger": 694,
+          "U_stronger": 70
+        }
+      }
+    },
+    "population_development": {
+      "12k": {
+        "6.5": {
+          "games": 21
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "11k": {
+        "6.5": {
+          "games": 14
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "10k": {
+        "6.5": {
+          "games": 22
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "9k": {
+        "6.5": {
+          "games": 60
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "8k": {
+        "6.5": {
+          "games": 109
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "7k": {
+        "6.5": {
+          "games": 137
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "6k": {
+        "6.5": {
+          "games": 173
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "5k": {
+        "6.5": {
+          "games": 91
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "4k": {
+        "6.5": {
+          "games": 88
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "3k": {
+        "6.5": {
+          "games": 59
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "2k": {
+        "6.5": {
+          "games": 139
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "1k": {
+        "6.5": {
+          "games": 79
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "12k-11k": {
+        "6.5": {
+          "games": 2,
+          "stronger_black": 1,
+          "W_stronger": 2,
+          "stronger_white": 1
+        },
+        "0.5": {
+          "games": 16,
+          "stronger_white": 16,
+          "L_stronger": 9,
+          "W_stronger": 7
+        }
+      },
+      "11k-10k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 26,
+          "stronger_white": 26,
+          "W_stronger": 14,
+          "L_stronger": 12
+        }
+      },
+      "10k-9k": {
+        "6.5": {
+          "games": 1,
+          "stronger_black": 1,
+          "W_stronger": 1
+        },
+        "0.5": {
+          "games": 33,
+          "stronger_white": 33,
+          "W_stronger": 14,
+          "L_stronger": 15,
+          "U_stronger": 4
+        }
+      },
+      "9k-8k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 68,
+          "stronger_white": 67,
+          "U_stronger": 4,
+          "L_stronger": 25,
+          "W_stronger": 39,
+          "stronger_black": 1
+        }
+      },
+      "8k-7k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 140,
+          "stronger_white": 140,
+          "W_stronger": 72,
+          "L_stronger": 55,
+          "U_stronger": 13
+        }
+      },
+      "7k-6k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 118,
+          "stronger_white": 118,
+          "L_stronger": 49,
+          "W_stronger": 62,
+          "U_stronger": 7
+        }
+      },
+      "6k-5k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 81,
+          "stronger_white": 81,
+          "L_stronger": 22,
+          "W_stronger": 57,
+          "U_stronger": 2
+        }
+      },
+      "5k-4k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 79,
+          "stronger_white": 79,
+          "L_stronger": 35,
+          "W_stronger": 43,
+          "U_stronger": 1
+        }
+      },
+      "4k-3k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 3,
+          "stronger_white": 3,
+          "W_stronger": 2,
+          "L_stronger": 1
+        }
+      },
+      "3k-2k": {
+        "6.5": {
+          "games": 1,
+          "stronger_white": 1,
+          "L_stronger": 1
+        },
+        "0.5": {
+          "games": 145,
+          "stronger_white": 145,
+          "U_stronger": 17,
+          "W_stronger": 73,
+          "L_stronger": 55
+        }
+      },
+      "2k-1k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 97,
+          "stronger_white": 97,
+          "W_stronger": 44,
+          "L_stronger": 42,
+          "U_stronger": 11
+        }
+      }
+    },
+    "validation_development": {
+      "12k": {
+        "6.5": {
+          "games": 86
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "11k": {
+        "6.5": {
+          "games": 2
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "10k": {
+        "6.5": {
+          "games": 103
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "9k": {
+        "6.5": {
+          "games": 80
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "8k": {
+        "6.5": {
+          "games": 77
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "7k": {
+        "6.5": {
+          "games": 34
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "6k": {
+        "6.5": {
+          "games": 108
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "5k": {
+        "6.5": {
+          "games": 63
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "4k": {
+        "6.5": {
+          "games": 171
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "3k": {
+        "6.5": {
+          "games": 114
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "2k": {
+        "6.5": {
+          "games": 86
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "1k": {
+        "6.5": {
+          "games": 174
+        },
+        "0.5": {
+          "games": 0
+        }
+      },
+      "12k-11k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 28,
+          "stronger_white": 28,
+          "W_stronger": 14,
+          "L_stronger": 13,
+          "U_stronger": 1
+        }
+      },
+      "11k-10k": {
+        "6.5": {
+          "games": 1,
+          "stronger_black": 1,
+          "W_stronger": 1
+        },
+        "0.5": {
+          "games": 45,
+          "stronger_white": 45,
+          "L_stronger": 17,
+          "W_stronger": 23,
+          "U_stronger": 5
+        }
+      },
+      "10k-9k": {
+        "6.5": {
+          "games": 1,
+          "stronger_black": 1,
+          "W_stronger": 1
+        },
+        "0.5": {
+          "games": 79,
+          "stronger_white": 79,
+          "L_stronger": 45,
+          "W_stronger": 31,
+          "U_stronger": 3
+        }
+      },
+      "9k-8k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 110,
+          "stronger_white": 109,
+          "W_stronger": 56,
+          "L_stronger": 45,
+          "U_stronger": 9,
+          "stronger_black": 1
+        }
+      },
+      "8k-7k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 83,
+          "stronger_white": 83,
+          "W_stronger": 48,
+          "L_stronger": 29,
+          "U_stronger": 6
+        }
+      },
+      "7k-6k": {
+        "6.5": {
+          "games": 1,
+          "stronger_white": 1,
+          "W_stronger": 1
+        },
+        "0.5": {
+          "games": 113,
+          "stronger_white": 113,
+          "L_stronger": 55,
+          "W_stronger": 56,
+          "U_stronger": 2
+        }
+      },
+      "6k-5k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 90,
+          "stronger_white": 90,
+          "W_stronger": 48,
+          "L_stronger": 38,
+          "U_stronger": 4
+        }
+      },
+      "5k-4k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 126,
+          "stronger_white": 126,
+          "U_stronger": 13,
+          "W_stronger": 66,
+          "L_stronger": 47
+        }
+      },
+      "4k-3k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 80,
+          "stronger_white": 80,
+          "L_stronger": 30,
+          "W_stronger": 47,
+          "U_stronger": 3
+        }
+      },
+      "3k-2k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 95,
+          "stronger_white": 95,
+          "W_stronger": 51,
+          "L_stronger": 40,
+          "U_stronger": 4
+        }
+      },
+      "2k-1k": {
+        "6.5": {
+          "games": 0
+        },
+        "0.5": {
+          "games": 116,
+          "stronger_white": 116,
+          "W_stronger": 72,
+          "L_stronger": 38,
+          "U_stronger": 6
+        }
+      }
+    }
+  },
+  "fixed_development_6_5": {
+    "population_development": {
+      "10k": {
+        "games": 10,
+        "mover_accounts": 12,
+        "moves": 2522,
+        "top1": 0.4986432103507695
+      },
+      "11k": {
+        "games": 10,
+        "mover_accounts": 12,
+        "moves": 1991,
+        "top1": 0.4694152434589405
+      },
+      "12k": {
+        "games": 13,
+        "mover_accounts": 10,
+        "moves": 2011,
+        "top1": 0.4992505001407042
+      },
+      "1k": {
+        "games": 10,
+        "mover_accounts": 13,
+        "moves": 2595,
+        "top1": 0.47694834624889193
+      },
+      "2k": {
+        "games": 11,
+        "mover_accounts": 14,
+        "moves": 2359,
+        "top1": 0.5088848273741102
+      },
+      "3k": {
+        "games": 10,
+        "mover_accounts": 11,
+        "moves": 2076,
+        "top1": 0.4893517076277537
+      },
+      "4k": {
+        "games": 10,
+        "mover_accounts": 12,
+        "moves": 2320,
+        "top1": 0.5671565339508577
+      },
+      "5k": {
+        "games": 10,
+        "mover_accounts": 12,
+        "moves": 2259,
+        "top1": 0.5200170848274318
+      },
+      "6k": {
+        "games": 10,
+        "mover_accounts": 14,
+        "moves": 2253,
+        "top1": 0.504855793497716
+      },
+      "7k": {
+        "games": 10,
+        "mover_accounts": 15,
+        "moves": 2280,
+        "top1": 0.5287983372051807
+      },
+      "8k": {
+        "games": 10,
+        "mover_accounts": 13,
+        "moves": 2307,
+        "top1": 0.5162442709632682
+      },
+      "9k": {
+        "games": 10,
+        "mover_accounts": 13,
+        "moves": 1969,
+        "top1": 0.47398995882053957
+      }
+    },
+    "validation_development": {
+      "10k": {
+        "games": 11,
+        "mover_accounts": 14,
+        "moves": 2354,
+        "top1": 0.49613769678130715
+      },
+      "11k": {
+        "games": 3,
+        "mover_accounts": 5,
+        "moves": 634,
+        "top1": 0.5176005923728731
+      },
+      "12k": {
+        "games": 12,
+        "mover_accounts": 6,
+        "moves": 2251,
+        "top1": 0.4894803322479533
+      },
+      "1k": {
+        "games": 10,
+        "mover_accounts": 18,
+        "moves": 2373,
+        "top1": 0.5129889217631417
+      },
+      "2k": {
+        "games": 10,
+        "mover_accounts": 12,
+        "moves": 2262,
+        "top1": 0.5117400823837122
+      },
+      "3k": {
+        "games": 10,
+        "mover_accounts": 16,
+        "moves": 2357,
+        "top1": 0.5167877198884158
+      },
+      "4k": {
+        "games": 10,
+        "mover_accounts": 15,
+        "moves": 2114,
+        "top1": 0.5172798098195197
+      },
+      "5k": {
+        "games": 11,
+        "mover_accounts": 12,
+        "moves": 2168,
+        "top1": 0.48316726320705383
+      },
+      "6k": {
+        "games": 10,
+        "mover_accounts": 14,
+        "moves": 2407,
+        "top1": 0.5191241693068263
+      },
+      "7k": {
+        "games": 11,
+        "mover_accounts": 16,
+        "moves": 2309,
+        "top1": 0.5122993802054134
+      },
+      "8k": {
+        "games": 10,
+        "mover_accounts": 10,
+        "moves": 1885,
+        "top1": 0.5146314395912607
+      },
+      "9k": {
+        "games": 10,
+        "mover_accounts": 15,
+        "moves": 1831,
+        "top1": 0.5033863492221374
+      }
+    }
+  },
+  "bootstrap_seed": 17353655190386473152,
+  "training_moves_with_rank_hidden": 399954,
+  "move_rule_weights_per_thousand": {
+    "10k": [
+      [
+        "raw",
+        90
+      ],
+      [
+        "greedy",
+        798
+      ],
+      [
+        "direct5",
+        112
+      ]
+    ],
+    "11k": [
+      [
+        "raw",
+        120
+      ],
+      [
+        "greedy",
+        824
+      ],
+      [
+        "direct5",
+        56
+      ]
+    ],
+    "12k": [
+      [
+        "raw",
+        150
+      ],
+      [
+        "greedy",
+        850
+      ]
+    ],
+    "1k": [
+      [
+        "greedy",
+        300
+      ],
+      [
+        "direct8",
+        700
+      ]
+    ],
+    "2k": [
+      [
+        "greedy",
+        370
+      ],
+      [
+        "direct5",
+        47
+      ],
+      [
+        "direct8",
+        583
+      ]
+    ],
+    "3k": [
+      [
+        "greedy",
+        440
+      ],
+      [
+        "direct5",
+        93
+      ],
+      [
+        "direct8",
+        467
+      ]
+    ],
+    "4k": [
+      [
+        "greedy",
+        510
+      ],
+      [
+        "direct5",
+        140
+      ],
+      [
+        "direct8",
+        350
+      ]
+    ],
+    "5k": [
+      [
+        "greedy",
+        580
+      ],
+      [
+        "direct5",
+        187
+      ],
+      [
+        "direct8",
+        233
+      ]
+    ],
+    "6k": [
+      [
+        "greedy",
+        650
+      ],
+      [
+        "direct5",
+        233
+      ],
+      [
+        "direct8",
+        117
+      ]
+    ],
+    "7k": [
+      [
+        "greedy",
+        720
+      ],
+      [
+        "direct5",
+        280
+      ]
+    ],
+    "8k": [
+      [
+        "raw",
+        30
+      ],
+      [
+        "greedy",
+        746
+      ],
+      [
+        "direct5",
+        224
+      ]
+    ],
+    "9k": [
+      [
+        "raw",
+        60
+      ],
+      [
+        "greedy",
+        772
+      ],
+      [
+        "direct5",
+        168
+      ]
+    ]
+  },
+  "bootstrap_draws": 20000,
+  "match_intervals": [
+    {
+      "panel": "sl",
+      "matchup": "12k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 50,
+        "L": 50,
+        "D": 0,
+        "U": 0
+      },
+      "pointwise_95": [
+        0.4,
+        0.5900000000000001
+      ],
+      "bonferroni_23": [
+        0.35,
+        0.65
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "11k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 51,
+        "L": 48,
+        "D": 0,
+        "U": 1
+      },
+      "pointwise_95": [
+        0.42000000000000004,
+        0.6000000000000001
+      ],
+      "bonferroni_23": [
+        0.37,
+        0.65
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "10k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 58,
+        "L": 42,
+        "D": 0,
+        "U": 0
+      },
+      "pointwise_95": [
+        0.49,
+        0.6699999999999999
+      ],
+      "bonferroni_23": [
+        0.44,
+        0.72
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "9k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 55,
+        "L": 44,
+        "D": 0,
+        "U": 1
+      },
+      "pointwise_95": [
+        0.47,
+        0.64
+      ],
+      "bonferroni_23": [
+        0.42000000000000004,
+        0.682619565217392
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "8k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 60,
+        "L": 40,
+        "D": 0,
+        "U": 0
+      },
+      "pointwise_95": [
+        0.51,
+        0.69
+      ],
+      "bonferroni_23": [
+        0.45999999999999996,
+        0.73
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "7k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 49,
+        "L": 51,
+        "D": 0,
+        "U": 0
+      },
+      "pointwise_95": [
+        0.4,
+        0.59
+      ],
+      "bonferroni_23": [
+        0.33999999999999997,
+        0.64
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "6k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 57,
+        "L": 40,
+        "D": 0,
+        "U": 3
+      },
+      "pointwise_95": [
+        0.47000000000000003,
+        0.69
+      ],
+      "bonferroni_23": [
+        0.42000000000000004,
+        0.74
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "5k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 57,
+        "L": 42,
+        "D": 0,
+        "U": 1
+      },
+      "pointwise_95": [
+        0.48,
+        0.66
+      ],
+      "bonferroni_23": [
+        0.43000000000000005,
+        0.71
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "4k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 54,
+        "L": 45,
+        "D": 0,
+        "U": 1
+      },
+      "pointwise_95": [
+        0.44999999999999996,
+        0.64
+      ],
+      "bonferroni_23": [
+        0.4,
+        0.69
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "3k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 41,
+        "L": 54,
+        "D": 0,
+        "U": 5
+      },
+      "pointwise_95": [
+        0.32999999999999996,
+        0.54
+      ],
+      "bonferroni_23": [
+        0.2873804347826087,
+        0.59
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "2k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 44,
+        "L": 55,
+        "D": 0,
+        "U": 1
+      },
+      "pointwise_95": [
+        0.35,
+        0.54
+      ],
+      "bonferroni_23": [
+        0.3,
+        0.6
+      ]
+    },
+    {
+      "panel": "sl",
+      "matchup": "1k",
+      "target": 0.5,
+      "outcomes": {
+        "W": 48,
+        "L": 49,
+        "D": 0,
+        "U": 3
+      },
+      "pointwise_95": [
+        0.38,
+        0.6100000000000001
+      ],
+      "bonferroni_23": [
+        0.32,
+        0.67
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "12k-11k",
+      "target": 0.5739333049487956,
+      "outcomes": {
+        "W": 56,
+        "L": 42,
+        "D": 0,
+        "U": 2
+      },
+      "pointwise_95": [
+        0.46,
+        0.6799999999999999
+      ],
+      "bonferroni_23": [
+        0.41000000000000003,
+        0.74
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "11k-10k",
+      "target": 0.5771689492677887,
+      "outcomes": {
+        "W": 59,
+        "L": 41,
+        "D": 0,
+        "U": 0
+      },
+      "pointwise_95": [
+        0.49,
+        0.68
+      ],
+      "bonferroni_23": [
+        0.44000000000000006,
+        0.73
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "10k-9k",
+      "target": 0.5806981717103379,
+      "outcomes": {
+        "W": 61,
+        "L": 37,
+        "D": 0,
+        "U": 2
+      },
+      "pointwise_95": [
+        0.51,
+        0.72
+      ],
+      "bonferroni_23": [
+        0.45999999999999996,
+        0.77
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "9k-8k",
+      "target": 0.5845624093669953,
+      "outcomes": {
+        "W": 66,
+        "L": 34,
+        "D": 0,
+        "U": 0
+      },
+      "pointwise_95": [
+        0.5700000000000001,
+        0.74
+      ],
+      "bonferroni_23": [
+        0.52,
+        0.79
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "8k-7k",
+      "target": 0.5888111874478903,
+      "outcomes": {
+        "W": 48,
+        "L": 48,
+        "D": 0,
+        "U": 4
+      },
+      "pointwise_95": [
+        0.39,
+        0.61
+      ],
+      "bonferroni_23": [
+        0.33,
+        0.6599999999999999
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "7k-6k",
+      "target": 0.5935041650260767,
+      "outcomes": {
+        "W": 70,
+        "L": 27,
+        "D": 0,
+        "U": 3
+      },
+      "pointwise_95": [
+        0.61,
+        0.8200000000000001
+      ],
+      "bonferroni_23": [
+        0.55,
+        0.86
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "6k-5k",
+      "target": 0.5987138234767656,
+      "outcomes": {
+        "W": 60,
+        "L": 37,
+        "D": 0,
+        "U": 3
+      },
+      "pointwise_95": [
+        0.52,
+        0.71
+      ],
+      "bonferroni_23": [
+        0.47,
+        0.75
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "5k-4k",
+      "target": 0.6045290406169856,
+      "outcomes": {
+        "W": 56,
+        "L": 39,
+        "D": 0,
+        "U": 5
+      },
+      "pointwise_95": [
+        0.48,
+        0.69
+      ],
+      "bonferroni_23": [
+        0.44,
+        0.74
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "4k-3k",
+      "target": 0.6110599011350534,
+      "outcomes": {
+        "W": 67,
+        "L": 31,
+        "D": 0,
+        "U": 2
+      },
+      "pointwise_95": [
+        0.59,
+        0.77
+      ],
+      "bonferroni_23": [
+        0.54,
+        0.81
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "3k-2k",
+      "target": 0.6184442556158399,
+      "outcomes": {
+        "W": 63,
+        "L": 34,
+        "D": 0,
+        "U": 3
+      },
+      "pointwise_95": [
+        0.54,
+        0.75
+      ],
+      "bonferroni_23": [
+        0.48000000000000004,
+        0.79
+      ]
+    },
+    {
+      "panel": "self",
+      "matchup": "2k-1k",
+      "target": 0.6268567859326571,
+      "outcomes": {
+        "W": 53,
+        "L": 47,
+        "D": 0,
+        "U": 0
+      },
+      "pointwise_95": [
+        0.43000000000000005,
+        0.63
+      ],
+      "bonferroni_23": [
+        0.38,
+        0.6799999999999999
+      ]
+    }
+  ]
+}
