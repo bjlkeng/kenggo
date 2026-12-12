@@ -1,0 +1,1601 @@
+{
+  "schema": "e4_light_direct_100_results_v1",
+  "review_base": "73292e383930d0d41286a03168a4190b21096211",
+  "input_manifest": {
+    "path": "manifests/e4_light_direct_100_inputs_v1.json",
+    "bytes": 2317,
+    "sha256": "2a84061360cad34813d7c66af5404138d1583bcaaa6cf29455047b0b382fc7b2"
+  },
+  "inputs": {
+    "bead": "kenggo-0nb.10",
+    "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+    "bootstrap_replicates": 20000,
+    "checkpoint": {
+      "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+      "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+    },
+    "config_sha256": "524087e99b5186228e421e870fd262f2278a7569fd562165ceb9b27dfb60287b",
+    "controller_sha256": "feaebe360688ce7903b24d58ab9c13150a237fb3d360df28a39afb728ae03fe3",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+    "game_cutoff_utc": "2026-12-12T15:37:00Z",
+    "game_engine": {
+      "commit": "b828951514599b11496f89e60bb6d7c270149dfd",
+      "tree": "91695d22a522bbe9b14f4024f59c636d3a5b9d58"
+    },
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_monitor": {
+      "commit": "32ea101271e779386c6e81c39ab39210b866bc85",
+      "tree": "9681493711b061255c7b96b87c0bb060f2217b81"
+    },
+    "gpu_referee": {
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json",
+      "sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+    },
+    "monotonic_s": 2404501.257973242,
+    "plan_sha256": "29ec2088982064e2303f497a939a33e7620831a1d2e7b186f9c16955eeec1bf5",
+    "policy_batch": 1,
+    "precision": "FP32",
+    "previous_launch_sha256": "d8fdb86c2189e447900f2a9445b57f050e156c52feff476a1350097b7039f8ad",
+    "previous_summary_sha256": "54ef62986e777b9196d66669f4d93d3b4808d09aff9ef284a53e3fa00aa204cf",
+    "schedule": {
+      "cohorts": {
+        "population_development_komi13": 25,
+        "validation_development_komi13": 25
+      },
+      "distinct_player_seeds": 4600,
+      "games": 2300,
+      "method": "direct_light",
+      "opening_first": 23,
+      "opening_last": 72,
+      "overlapping_ids_seeds_or_openings": 0,
+      "pairs_per_matchup": 50,
+      "previous_confirm": 552,
+      "previous_scheduled": 4976,
+      "slots_sha256": "d6887bd0d56bd26e75624d3a7d0dc89522174855d4dbd810f9a27d4985570f71"
+    },
+    "schedule_file_sha256": "af838f73d20e686773ab9bfb3bee792b1f81d820a77ef02c2251097b8c33fcf6",
+    "schema": "e4_light_direct_100_inputs_v1",
+    "utc": "2026-12-11T19:59:28.719674+00:00",
+    "workers": 4
+  },
+  "summary": {
+    "path": "runs/e4-light-direct-100-2026-12-11/publication/summary-v1.json",
+    "bytes": 1038651,
+    "sha256": "3804585cd322ecacb3b9a1823330dc642e92c2fd34b72cc4e86db575accb3b10"
+  },
+  "report": {
+    "path": "reports/e4_light_direct_100_2026-12-11.md",
+    "bytes": 4368,
+    "sha256": "d05af066d40cd8dfbfaf846918c2f29133e59c02277974c22009e4b3cbf4d638"
+  },
+  "publication": [
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/publication/review-v1/cells-v1.csv",
+      "bytes": 6459,
+      "sha256": "44f886b5b840d9ab5e6755743b9ac72594246d3012674c902f85f1e3230f7001"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/publication/review-v1/chart-v1.html",
+      "bytes": 12780,
+      "sha256": "4cb95cc4f7c826caaec55bbfb5dc9de82c9c9dcd578b49e509d36eedd4c3b3b6"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/publication/review-v1/games-v1.csv",
+      "bytes": 685564,
+      "sha256": "833ef59922a3bc81c7156b007874b95077ecaf6526df9511213fd8be4317c116"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/publication/review-v1/review-v1.html",
+      "bytes": 1349314,
+      "sha256": "d9f2d5027b55ccb96eb032a133e209cce5a46891422691755bcc17b9454e743a"
+    }
+  ],
+  "portable_matchup_csv": {
+    "path": "reports/e4_light_direct_100_matchups_v1.csv",
+    "bytes": 6459,
+    "sha256": "44f886b5b840d9ab5e6755743b9ac72594246d3012674c902f85f1e3230f7001"
+  },
+  "independent_export_check": {
+    "path": "runs/e4-light-direct-100-2026-12-11/publication/export-check-v1.json",
+    "bytes": 864,
+    "sha256": "8f1f4947a2bc273632c992eda4c2c00fd64167adfa525b15078eeab5bd3354e0"
+  },
+  "responsive_chart_check": {
+    "path": "runs/e4-light-direct-100-2026-12-11/publication/chart-layout-v3.json",
+    "bytes": 326,
+    "sha256": "8e6d981ec08f2d3588db41c72bb108ce4760c281b14bd747dbff545ade3f1e26"
+  },
+  "validation_notes": [
+    "The first responsive check compared scroll width with window width. The desktop scrollbar accounts for 15 pixels. The final check compares scroll width with content width in exact 390 and 728 pixel viewports.",
+    "Both actual offline pages passed Chromium checks. Hosted HTML preview timed out. The in-thread HTML render succeeded."
+  ],
+  "analysis_sources": [
+    {
+      "path": "tools/light_direct_100/study.py",
+      "bytes": 13137,
+      "sha256": "feaebe360688ce7903b24d58ab9c13150a237fb3d360df28a39afb728ae03fe3"
+    },
+    {
+      "path": "tools/light_direct_100/results.py",
+      "bytes": 9840,
+      "sha256": "2ffa8663493666403c85515ca6a9b55bbc66a4f3ccc9ff5464acf42b4bca9ff7"
+    },
+    {
+      "path": "tools/light_direct_100/publish.py",
+      "bytes": 14891,
+      "sha256": "b0450238012d00528db0ae62a1fa5596d9f868e61df4ff9a00eb351b57bb7125"
+    }
+  ],
+  "reproduce_from_archived_run": [
+    "taskset -c 0-3,6-9 .venv/bin/python tools/light_direct_100/results.py analyze RUN --inputs-sha256 DESIGN_SHA256 --output NEW_SUMMARY",
+    "taskset -c 0-3,6-9 .venv/bin/python tools/light_direct_100/publish.py RUN NEW_SUMMARY NEW_EXPORT_DIR NEW_REPORT --summary-sha256 NEW_SUMMARY_SHA256"
+  ],
+  "browser_checks": [
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/publication/browser-v1.json",
+      "bytes": 464,
+      "sha256": "c50539f416c14452c2ab719214b5401a9b578bb2836cf16a49e6507becab16b4"
+    }
+  ],
+  "service_evidence": [
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/freeze.json",
+      "bytes": 94317,
+      "sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/inputs-v1.json",
+      "bytes": 2317,
+      "sha256": "2a84061360cad34813d7c66af5404138d1583bcaaa6cf29455047b0b382fc7b2"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/schedule-v1.json",
+      "bytes": 112601,
+      "sha256": "af838f73d20e686773ab9bfb3bee792b1f81d820a77ef02c2251097b8c33fcf6"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/launch-request.json",
+      "bytes": 2523,
+      "sha256": "5dc5c112e63d9030f73082d9b0b8cc97ce8135e28b5e1eb754317b9c3e5af052"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/origin.json",
+      "bytes": 2588,
+      "sha256": "09d9a98de161ce4c12f183dbdd7dc60e924b9af4c4f29176dedbbec3ed736713"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/launch-health-v1.json",
+      "bytes": 3930,
+      "sha256": "01365c4e845869cb090606fbf2d3180ded2a7a2534f0016e374fd2c9ba7f274f"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/gpu-preflight.json",
+      "bytes": 3477,
+      "sha256": "3c669dad76c496803d3ec991307caf288afe9ed48413ed294754e2dedce830b0"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/gpu-observations.jsonl",
+      "bytes": 95375,
+      "sha256": "3c466dd44faf7e86164e4f079000b905550255736572ccc3142a4b25a6438aa5"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/service-costs-v1.json",
+      "bytes": 1948,
+      "sha256": "06c777edb9a4797665c4573a6ec999bd704d3841fc9ef4c9b2720299b5d2110f"
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/production-stop.json",
+      "bytes": 349,
+      "sha256": "9ed3e430b7e1b254f7df50dfad30143337bf9f7819891d0652c07cdba9a91375"
+    }
+  ],
+  "auxiliary_receipts": [
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-browser-v1/receipt.json",
+      "bytes": 1146,
+      "sha256": "280a9b7f57a728845ec6575aee0eb868ae421331efd15b2c1bc9cc25b46d1d1a",
+      "exit": 0,
+      "cpu_ns": 1055841000,
+      "wall_s": 6.324834
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-chart-layout-v1/receipt.json",
+      "bytes": 1161,
+      "sha256": "de8ae6fc345afd92110d2d8fa430907eea6770fb641484be040fa08461ad34f9",
+      "exit": 1,
+      "cpu_ns": 434444000,
+      "wall_s": 2.748939
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-chart-layout-v2/receipt.json",
+      "bytes": 1159,
+      "sha256": "c07444143f9eac7c580d0b6a69eb0c5f5c6a598e2d6a8d5c985cef8db3cbc3f9",
+      "exit": 0,
+      "cpu_ns": 804270000,
+      "wall_s": 4.990948
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-chart-layout-v3/receipt.json",
+      "bytes": 1160,
+      "sha256": "788b3840852cc924d948ef504e8abe3f4a7ea37cee25c51f91ff027314bce7f8",
+      "exit": 0,
+      "cpu_ns": 864687000,
+      "wall_s": 6.273136
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-exported-scores-v1/receipt.json",
+      "bytes": 1170,
+      "sha256": "049126486e970ea667601b929c36e9732b51e9a5da9768d0aa55785a40d820f0",
+      "exit": 0,
+      "cpu_ns": 9181005000,
+      "wall_s": 9.181761
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-fixture-browser-v1/receipt.json",
+      "bytes": 1171,
+      "sha256": "533812c9134f34b112da0433751cdd0c9ce8c4a921360198924a3914cf5a7e7e",
+      "exit": 0,
+      "cpu_ns": 1549457000,
+      "wall_s": 6.917538
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-focused-v1/receipt.json",
+      "bytes": 1144,
+      "sha256": "0cc47e721cfd2f40851a5b0c5a260c7d55ea1a89d14678b9eeabfdd3224df801",
+      "exit": 0,
+      "cpu_ns": 359626000,
+      "wall_s": 0.610453
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-native-final-v1/receipt.json",
+      "bytes": 1166,
+      "sha256": "787590a5ff38d8ae151bd9e8a6f01ec03dace8ea96777102e068f9f31e01c794",
+      "exit": 0,
+      "cpu_ns": 381598443000,
+      "wall_s": 1345.584391
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-native-source-v1/receipt.json",
+      "bytes": 1169,
+      "sha256": "5156b7b8ddc51652e62a8c457c03b6f9c8444cb26fe37bb7f65847a535e3a47a",
+      "exit": 0,
+      "cpu_ns": 387699920000,
+      "wall_s": 1398.947355
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-publish-v1/receipt.json",
+      "bytes": 1144,
+      "sha256": "5e67ccaa830f04bd53445f10fe7162ba5ac98c268fcbbbfabbbf8058bebb3a3e",
+      "exit": 0,
+      "cpu_ns": 204338000,
+      "wall_s": 0.204222
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-replay-v1/receipt.json",
+      "bytes": 1155,
+      "sha256": "ad697b4c95c74f73fdefada2a3a23f56d7fadd3ff7872769d5bb6a1dfb50c007",
+      "exit": 0,
+      "cpu_ns": 4510641904000,
+      "wall_s": 1147.48366
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-workspace-final-v1/receipt.json",
+      "bytes": 1170,
+      "sha256": "f0402fd5d06a70e20e0e499a077af055ef55546959436ba99bc3b2a61a81e280",
+      "exit": 0,
+      "cpu_ns": 1431221000,
+      "wall_s": 1.49227
+    },
+    {
+      "path": "runs/e4-light-direct-100-2026-12-11/operations/light100-workspace-v1/receipt.json",
+      "bytes": 1153,
+      "sha256": "540de6eabe681f0cc3de33d081117351c893835d1beca25833d6904e6d8be51f",
+      "exit": 0,
+      "cpu_ns": 1809652000,
+      "wall_s": 1.897003
+    }
+  ],
+  "original_rows_digest": "547c22b28246b7d7b9ce0d7ac642ccca0d2c709aa92da60a73063d2b1028ca92",
+  "verified_games": 2294,
+  "scheduled": 2300,
+  "unresolved_reasons": {
+    "Incomplete pass audit: analysis_no_result_uncertainty": 6,
+    "cleanup_move_budget_exhausted": 29,
+    "cleanup_winner_disagreement": 5
+  },
+  "analysis": {
+    "bootstrap_seed": 17353655190386473152,
+    "cells": [
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 31,
+            "N": 50,
+            "U": 0,
+            "W": 19,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 19,
+            "N": 50,
+            "U": 0,
+            "W": 31,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 50,
+          "N": 100,
+          "U": 0,
+          "W": 50,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.0,
+          0.0
+        ],
+        "edge": "12k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.5,
+          0.5
+        ],
+        "score_interval_95": [
+          0.4,
+          0.5900000000000001
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {}
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 27,
+            "N": 50,
+            "U": 1,
+            "W": 22,
+            "verified": 49
+          },
+          "W": {
+            "D": 0,
+            "L": 21,
+            "N": 50,
+            "U": 0,
+            "W": 29,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 48,
+          "N": 100,
+          "U": 1,
+          "W": 51,
+          "verified": 99
+        },
+        "distance_bounds": [
+          0.010000000000000009,
+          0.020000000000000018
+        ],
+        "edge": "11k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.51,
+          0.52
+        ],
+        "score_interval_95": [
+          0.42000000000000004,
+          0.6000000000000001
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {
+          "Incomplete pass audit: analysis_no_result_uncertainty": 1
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 21,
+            "N": 50,
+            "U": 0,
+            "W": 29,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 21,
+            "N": 50,
+            "U": 0,
+            "W": 29,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 42,
+          "N": 100,
+          "U": 0,
+          "W": 58,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.07999999999999996,
+          0.07999999999999996
+        ],
+        "edge": "10k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.58,
+          0.58
+        ],
+        "score_interval_95": [
+          0.49,
+          0.6699999999999999
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {}
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 18,
+            "N": 50,
+            "U": 1,
+            "W": 31,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 26,
+            "N": 50,
+            "U": 0,
+            "W": 24,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 44,
+          "N": 100,
+          "U": 1,
+          "W": 55,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.050000000000000044,
+          0.06000000000000005
+        ],
+        "edge": "9k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.55,
+          0.56
+        ],
+        "score_interval_95": [
+          0.47,
+          0.64
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 1
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 21,
+            "N": 50,
+            "U": 0,
+            "W": 29,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 19,
+            "N": 50,
+            "U": 0,
+            "W": 31,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 40,
+          "N": 100,
+          "U": 0,
+          "W": 60,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.09999999999999998,
+          0.09999999999999998
+        ],
+        "edge": "8k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.6,
+          0.6
+        ],
+        "score_interval_95": [
+          0.51,
+          0.69
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {}
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 27,
+            "N": 50,
+            "U": 0,
+            "W": 23,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 24,
+            "N": 50,
+            "U": 0,
+            "W": 26,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 51,
+          "N": 100,
+          "U": 0,
+          "W": 49,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.010000000000000009,
+          0.010000000000000009
+        ],
+        "edge": "7k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.49,
+          0.49
+        ],
+        "score_interval_95": [
+          0.4,
+          0.59
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {}
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 24,
+            "N": 50,
+            "U": 2,
+            "W": 24,
+            "verified": 49
+          },
+          "W": {
+            "D": 0,
+            "L": 16,
+            "N": 50,
+            "U": 1,
+            "W": 33,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 40,
+          "N": 100,
+          "U": 3,
+          "W": 57,
+          "verified": 99
+        },
+        "distance_bounds": [
+          0.06999999999999995,
+          0.09999999999999998
+        ],
+        "edge": "6k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.57,
+          0.6
+        ],
+        "score_interval_95": [
+          0.47000000000000003,
+          0.69
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {
+          "Incomplete pass audit: analysis_no_result_uncertainty": 1,
+          "cleanup_move_budget_exhausted": 2
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 22,
+            "N": 50,
+            "U": 1,
+            "W": 27,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 20,
+            "N": 50,
+            "U": 0,
+            "W": 30,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 42,
+          "N": 100,
+          "U": 1,
+          "W": 57,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.06999999999999995,
+          0.07999999999999996
+        ],
+        "edge": "5k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.57,
+          0.58
+        ],
+        "score_interval_95": [
+          0.48,
+          0.66
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 1
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 18,
+            "N": 50,
+            "U": 0,
+            "W": 32,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 27,
+            "N": 50,
+            "U": 1,
+            "W": 22,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 45,
+          "N": 100,
+          "U": 1,
+          "W": 54,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.040000000000000036,
+          0.050000000000000044
+        ],
+        "edge": "4k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.54,
+          0.55
+        ],
+        "score_interval_95": [
+          0.44999999999999996,
+          0.64
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 1
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 32,
+            "N": 50,
+            "U": 3,
+            "W": 15,
+            "verified": 49
+          },
+          "W": {
+            "D": 0,
+            "L": 22,
+            "N": 50,
+            "U": 2,
+            "W": 26,
+            "verified": 48
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 54,
+          "N": 100,
+          "U": 5,
+          "W": 41,
+          "verified": 97
+        },
+        "distance_bounds": [
+          0.040000000000000036,
+          0.09000000000000002
+        ],
+        "edge": "3k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.41,
+          0.45999999999999996
+        ],
+        "score_interval_95": [
+          0.32999999999999996,
+          0.54
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {
+          "Incomplete pass audit: analysis_no_result_uncertainty": 3,
+          "cleanup_move_budget_exhausted": 2
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 27,
+            "N": 50,
+            "U": 1,
+            "W": 22,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 28,
+            "N": 50,
+            "U": 0,
+            "W": 22,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 55,
+          "N": 100,
+          "U": 1,
+          "W": 44,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.04999999999999999,
+          0.06
+        ],
+        "edge": "2k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.44,
+          0.45
+        ],
+        "score_interval_95": [
+          0.35,
+          0.54
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 1
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 17,
+            "N": 50,
+            "U": 2,
+            "W": 31,
+            "verified": 49
+          },
+          "W": {
+            "D": 0,
+            "L": 32,
+            "N": 50,
+            "U": 1,
+            "W": 17,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 49,
+          "N": 100,
+          "U": 3,
+          "W": 48,
+          "verified": 99
+        },
+        "distance_bounds": [
+          0.0,
+          0.020000000000000018
+        ],
+        "edge": "1k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "sl",
+        "score_bounds": [
+          0.48,
+          0.51
+        ],
+        "score_interval_95": [
+          0.38,
+          0.6100000000000001
+        ],
+        "target": 0.5,
+        "unresolved_reasons": {
+          "Incomplete pass audit: analysis_no_result_uncertainty": 1,
+          "cleanup_move_budget_exhausted": 2
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 23,
+            "N": 50,
+            "U": 0,
+            "W": 27,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 19,
+            "N": 50,
+            "U": 2,
+            "W": 29,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 42,
+          "N": 100,
+          "U": 2,
+          "W": 56,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.0,
+          0.013933304948795522
+        ],
+        "edge": "12k-11k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.56,
+          0.5800000000000001
+        ],
+        "score_interval_95": [
+          0.46,
+          0.6799999999999999
+        ],
+        "target": 0.5739333049487956,
+        "unresolved_reasons": {
+          "cleanup_winner_disagreement": 2
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 24,
+            "N": 50,
+            "U": 0,
+            "W": 26,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 17,
+            "N": 50,
+            "U": 0,
+            "W": 33,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 41,
+          "N": 100,
+          "U": 0,
+          "W": 59,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.012831050732211247,
+          0.012831050732211247
+        ],
+        "edge": "11k-10k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.59,
+          0.59
+        ],
+        "score_interval_95": [
+          0.49,
+          0.68
+        ],
+        "target": 0.5771689492677887,
+        "unresolved_reasons": {}
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 19,
+            "N": 50,
+            "U": 0,
+            "W": 31,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 18,
+            "N": 50,
+            "U": 2,
+            "W": 30,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 37,
+          "N": 100,
+          "U": 2,
+          "W": 61,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.029301828289662102,
+          0.04930182828966212
+        ],
+        "edge": "10k-9k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.61,
+          0.63
+        ],
+        "score_interval_95": [
+          0.51,
+          0.72
+        ],
+        "target": 0.5806981717103379,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 1,
+          "cleanup_winner_disagreement": 1
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 11,
+            "N": 50,
+            "U": 0,
+            "W": 39,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 23,
+            "N": 50,
+            "U": 0,
+            "W": 27,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 34,
+          "N": 100,
+          "U": 0,
+          "W": 66,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.0754375906330047,
+          0.0754375906330047
+        ],
+        "edge": "9k-8k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.66,
+          0.66
+        ],
+        "score_interval_95": [
+          0.5700000000000001,
+          0.74
+        ],
+        "target": 0.5845624093669953,
+        "unresolved_reasons": {}
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 26,
+            "N": 50,
+            "U": 0,
+            "W": 24,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 22,
+            "N": 50,
+            "U": 4,
+            "W": 24,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 48,
+          "N": 100,
+          "U": 4,
+          "W": 48,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.06881118744789028,
+          0.10881118744789031
+        ],
+        "edge": "8k-7k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.48,
+          0.52
+        ],
+        "score_interval_95": [
+          0.39,
+          0.61
+        ],
+        "target": 0.5888111874478903,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 3,
+          "cleanup_winner_disagreement": 1
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 13,
+            "N": 50,
+            "U": 2,
+            "W": 35,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 14,
+            "N": 50,
+            "U": 1,
+            "W": 35,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 27,
+          "N": 100,
+          "U": 3,
+          "W": 70,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.10649583497392323,
+          0.13649583497392326
+        ],
+        "edge": "7k-6k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.7,
+          0.73
+        ],
+        "score_interval_95": [
+          0.61,
+          0.8200000000000001
+        ],
+        "target": 0.5935041650260767,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 3
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 15,
+            "N": 50,
+            "U": 2,
+            "W": 33,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 22,
+            "N": 50,
+            "U": 1,
+            "W": 27,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 37,
+          "N": 100,
+          "U": 3,
+          "W": 60,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.0012861765232343725,
+          0.0312861765232344
+        ],
+        "edge": "6k-5k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.6,
+          0.63
+        ],
+        "score_interval_95": [
+          0.52,
+          0.71
+        ],
+        "target": 0.5987138234767656,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 3
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 19,
+            "N": 50,
+            "U": 2,
+            "W": 29,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 20,
+            "N": 50,
+            "U": 3,
+            "W": 27,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 39,
+          "N": 100,
+          "U": 5,
+          "W": 56,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.0,
+          0.04452904061698559
+        ],
+        "edge": "5k-4k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.56,
+          0.6100000000000001
+        ],
+        "score_interval_95": [
+          0.48,
+          0.69
+        ],
+        "target": 0.6045290406169856,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 5
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 14,
+            "N": 50,
+            "U": 1,
+            "W": 35,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 17,
+            "N": 50,
+            "U": 1,
+            "W": 32,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 31,
+          "N": 100,
+          "U": 2,
+          "W": 67,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.058940098864946666,
+          0.07894009886494668
+        ],
+        "edge": "4k-3k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.67,
+          0.6900000000000001
+        ],
+        "score_interval_95": [
+          0.59,
+          0.77
+        ],
+        "target": 0.6110599011350534,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 2
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 15,
+            "N": 50,
+            "U": 1,
+            "W": 34,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 19,
+            "N": 50,
+            "U": 2,
+            "W": 29,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 34,
+          "N": 100,
+          "U": 3,
+          "W": 63,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.011555744384160072,
+          0.0415557443841601
+        ],
+        "edge": "3k-2k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.63,
+          0.66
+        ],
+        "score_interval_95": [
+          0.54,
+          0.75
+        ],
+        "target": 0.6184442556158399,
+        "unresolved_reasons": {
+          "cleanup_move_budget_exhausted": 2,
+          "cleanup_winner_disagreement": 1
+        }
+      },
+      {
+        "by_color": {
+          "B": {
+            "D": 0,
+            "L": 20,
+            "N": 50,
+            "U": 0,
+            "W": 30,
+            "verified": 50
+          },
+          "W": {
+            "D": 0,
+            "L": 27,
+            "N": 50,
+            "U": 0,
+            "W": 23,
+            "verified": 50
+          }
+        },
+        "counts": {
+          "D": 0,
+          "L": 47,
+          "N": 100,
+          "U": 0,
+          "W": 53,
+          "verified": 100
+        },
+        "distance_bounds": [
+          0.09685678593265712,
+          0.09685678593265712
+        ],
+        "edge": "2k-1k",
+        "interval_methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ],
+        "method": "direct_light",
+        "pairs": 50,
+        "panel": "self",
+        "score_bounds": [
+          0.53,
+          0.53
+        ],
+        "score_interval_95": [
+          0.43000000000000005,
+          0.63
+        ],
+        "target": 0.6268567859326571,
+        "unresolved_reasons": {}
+      }
+    ],
+    "cohort_pairs": {
+      "population_development_komi13": 25,
+      "validation_development_komi13": 25
+    },
+    "loss_intervals": {
+      "direct_light": {
+        "minimax": {
+          "endpoint_methods": [
+            "paired_block_bootstrap",
+            "paired_block_bootstrap"
+          ],
+          "pointwise_95": [
+            0.04416666666666669,
+            0.09917600216582607
+          ]
+        },
+        "self": {
+          "endpoint_methods": [
+            "paired_block_bootstrap",
+            "paired_block_bootstrap"
+          ],
+          "pointwise_95": [
+            0.032813686403867164,
+            0.0981798766679519
+          ]
+        },
+        "sl": {
+          "endpoint_methods": [
+            "paired_block_bootstrap",
+            "paired_block_bootstrap"
+          ],
+          "pointwise_95": [
+            0.03500000000000003,
+            0.09166666666666667
+          ]
+        }
+      }
+    },
+    "methods": {
+      "direct_light": {
+        "average_loss": 0.0592793322733699,
+        "eligible": true,
+        "minimax_distance_bounds": [
+          0.04333333333333333,
+          0.06272533121340645
+        ],
+        "minimax_loss": 0.06272533121340645,
+        "panels": {
+          "self": {
+            "counts": {
+              "D": 0,
+              "L": 417,
+              "N": 1100,
+              "U": 24,
+              "W": 659,
+              "verified": 1100
+            },
+            "distance_bounds": [
+              0.04195602707106271,
+              0.06272533121340645
+            ],
+            "worst_distance": 0.06272533121340645
+          },
+          "sl": {
+            "counts": {
+              "D": 0,
+              "L": 560,
+              "N": 1200,
+              "U": 16,
+              "W": 624,
+              "verified": 1194
+            },
+            "distance_bounds": [
+              0.04333333333333333,
+              0.055833333333333346
+            ],
+            "worst_distance": 0.055833333333333346
+          }
+        },
+        "quality_failures": []
+      }
+    },
+    "pairs_per_cell": 50
+  },
+  "costs": {
+    "service_cpu_ns": 77683735964000,
+    "gpu_reservation_us": 20327247943,
+    "game_service_elapsed_us": 20327247943,
+    "metered_auxiliary_cpu_ns": 5297634808000,
+    "metered_local_cpu_ns": 82981370772000,
+    "scope": "Production and recorded CPU-only local jobs include descendants. GPU time is service reservation wall time. Routine inspection, initial preparation, external model review, Git and Beads are outside these measured CPU totals."
+  },
+  "created_utc": "2026-12-12T02:09:52.412901+00:00"
+}

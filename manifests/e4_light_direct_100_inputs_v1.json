@@ -1,0 +1,62 @@
+{
+  "bead": "kenggo-0nb.10",
+  "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+  "bootstrap_replicates": 20000,
+  "checkpoint": {
+    "path": "/home/bojji/code/kenggo/runs/e2-own-rank-2026-12-01/target-rank-16-epoch12/worker/checkpoints/step-0000250008-5f6a5f2664ac4af3aeb3104e14e5dab2/manifest.json",
+    "sha256": "dfab61038b903c5803f9750a1993a133628977ee6ef3f411ee57b5ef568709b1"
+  },
+  "config_sha256": "524087e99b5186228e421e870fd262f2278a7569fd562165ceb9b27dfb60287b",
+  "controller_sha256": "feaebe360688ce7903b24d58ab9c13150a237fb3d360df28a39afb728ae03fe3",
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7,
+    8,
+    9
+  ],
+  "freeze_sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1",
+  "game_cutoff_utc": "2026-12-12T15:37:00Z",
+  "game_engine": {
+    "commit": "b828951514599b11496f89e60bb6d7c270149dfd",
+    "tree": "91695d22a522bbe9b14f4024f59c636d3a5b9d58"
+  },
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "gpu_monitor": {
+    "commit": "32ea101271e779386c6e81c39ab39210b866bc85",
+    "tree": "9681493711b061255c7b96b87c0bb060f2217b81"
+  },
+  "gpu_referee": {
+    "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json",
+    "sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+  },
+  "monotonic_s": 2404501.257973242,
+  "plan_sha256": "29ec2088982064e2303f497a939a33e7620831a1d2e7b186f9c16955eeec1bf5",
+  "policy_batch": 1,
+  "precision": "FP32",
+  "previous_launch_sha256": "d8fdb86c2189e447900f2a9445b57f050e156c52feff476a1350097b7039f8ad",
+  "previous_summary_sha256": "54ef62986e777b9196d66669f4d93d3b4808d09aff9ef284a53e3fa00aa204cf",
+  "schedule": {
+    "cohorts": {
+      "population_development_komi13": 25,
+      "validation_development_komi13": 25
+    },
+    "distinct_player_seeds": 4600,
+    "games": 2300,
+    "method": "direct_light",
+    "opening_first": 23,
+    "opening_last": 72,
+    "overlapping_ids_seeds_or_openings": 0,
+    "pairs_per_matchup": 50,
+    "previous_confirm": 552,
+    "previous_scheduled": 4976,
+    "slots_sha256": "d6887bd0d56bd26e75624d3a7d0dc89522174855d4dbd810f9a27d4985570f71"
+  },
+  "schedule_file_sha256": "af838f73d20e686773ab9bfb3bee792b1f81d820a77ef02c2251097b8c33fcf6",
+  "schema": "e4_light_direct_100_inputs_v1",
+  "utc": "2026-12-11T19:59:28.719674+00:00",
+  "workers": 4
+}
