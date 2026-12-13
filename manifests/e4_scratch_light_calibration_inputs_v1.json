@@ -1,0 +1,868 @@
+{
+  "arm_order": [
+    "incumbent",
+    "soft",
+    "top",
+    "five",
+    "eight"
+  ],
+  "base": "d3836d417a08a98a0abf05dd0462afd991c5513a",
+  "bead": "kenggo-0nb.12",
+  "confirm_assignment_sha256": "f7f8ebaf2c6c812630ac46dab8bdfd29d2110358f6699087fd843879552d2a94",
+  "design_digest": "f4e4ad2e8a3f814ecbd513db83689ba4f6bf5089c38bd7785f0121e28605c015",
+  "earlier_results": {
+    "path": "manifests/e2_rank_gap_scratch_v1.json",
+    "sha256": "35839850ab0148b6a724ecf0fc30e92ec0812ce8918db9e632502ae64ed92205"
+  },
+  "game_cutoff_utc": "2026-12-16T06:33:00Z",
+  "model_and_engines": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+    ],
+    "checkpoint": {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/checkpoints/step-0000093756-49385bb1f214483abacae0081bb7d84a/manifest.json",
+      "sha256": "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95"
+    },
+    "config": {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/config.json",
+      "sha256": "a6fa798eb63fcbb520cbebe584674f718912899ac15381ea4368d12f2d59926e"
+    },
+    "engine_code_sha256": {
+      "src/kenggo/adjudication.py": "1ae8f8519a5905ad3e7a9d22da8961baf57ac264d8fc1adc84e087e2b24dc5f7",
+      "src/kenggo/calibration_matches.py": "7580228c133688c3edd57375ec6e23f68e814742656669f5a4fabee795b93306",
+      "src/kenggo/encoding.py": "3593b76c86ea82adb2b196fc4f9255a38aeaae7af1ec9895931ea8b11de25c5c",
+      "src/kenggo/go.py": "98e6ac605f4295a2c96a4153d4fd41aa5f6a26fee9ce25da6dd02473a70dec6b",
+      "src/kenggo/katago_human.py": "54f37eec09d5830875815b38522142848fe4fe0a6ed614e4dd8f2fcdbbc08537",
+      "src/kenggo/katago_referee.py": "3f8cd8ffb30a6aa3afc0f555af51e85b1462800a5ac95b0da27508043759600f",
+      "src/kenggo/learned_agent.py": "a131e0f8e450d259de0694e9afb984ae2c2ea0484f630db14230c5eb325476b5",
+      "src/kenggo/learner.py": "33f3b5f4198c3641a9e4c1ca35dfde184937b30f357cd123553afb0d034436bf",
+      "src/kenggo/match_sgf.py": "86afe9dee97507db8d539a408fe582251067f44579ceb764c6bb36f8a9404cb2",
+      "src/kenggo/matches.py": "49613de17a1515250e722de0dfe720b9ecea056037a8bd1730d9d53d59306a58",
+      "src/kenggo/rollout_pilot.py": "f256aea69cc01ee185f54c303736867c59aea5cba5c6c71217d310d47c5c5084",
+      "src/kenggo/rollout_search.py": "ed65712fd4e510c5e70eb4df06d65197d3ba7572fb71454995b5fe49380a3f23",
+      "tools/kyu_cross_rank_game.py": "ccb3bdd61c2db798f8fe3c501ad94f3dc40aabf42427d64086642c761dcc08b3",
+      "tools/kyu_gpu_batch.py": "41daab72fe47592f74f300735bf774b8076672ff6eb7f8a20b20ea6823977f0c",
+      "tools/kyu_gpu_engine.py": "f91d4a5a32ea97d437c267380702ed25985dde28344f9f187ea2e5285d7ec1c1",
+      "tools/kyu_gpu_move_probe.py": "8943f07cc88a07a95d38defab27b6b8a878d02835fd61858165478ccf8ff571e",
+      "tools/kyu_joint_evidence.py": "46a65de36de66861767241c70be950da85b87b23869934174aae44c33bc7f122",
+      "tools/kyu_joint_game.py": "ceceb947c0edea0fc10a883ce0dab88cfd952196f3735c4cc7728870894ee99a",
+      "tools/kyu_joint_human.py": "9dbe404b7200413e09f442a0247f70680f4c61724c633d39ae8d911518a71c75",
+      "tools/kyu_joint_schedule.py": "40f43b7226f6e6ffc2c7cb57af38b30945e86dff8e5d444da990a5a19e0e8cc1",
+      "tools/rank_gap_retrain_games.py": "f618c650e00e0d6224026b5eecff75c61ffa7e5b2baa812b0d2a38f7cf058c26",
+      "tools/rank_gap_retrain_gpu.py": "4a8ae022e02777894ecea18e6c32923978c1f19480ef2e1dded0696836717e34"
+    },
+    "examples_sha256": "5e160f849ce14f4919a4675c72d80db52b53a00f7c1ab316514615c36311d81f",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_referee": {
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json",
+      "sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+    },
+    "human_inputs": {
+      "backend": "CUDA",
+      "config_override": "cudaDeviceToUse=0,cudaUseFP16=false",
+      "device": "NVIDIA GeForce RTX 3090",
+      "files": {
+        ".cache/katago-human/b18c384nbt-humanv0.bin.gz": "637746e44f0efe00ad1245a50aa9bbf0716efe364c43965ead97bd6835d84ab5",
+        ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4",
+        ".cache/kyu-selfplay-preflight-engine/cuda-runtime/usr/bin/katago": "7ff543f6bc73a99616bdb98df249133e5f5d30768cbd646e05568b45eab105ea",
+        "configs/katago_human_v1.cfg": "458d11b4559397e29c2e91503bbfafdcb9f15fe79a8edb11a71ad6d07ce76ecb",
+        "manifests/katago_human_profile_v1.json": "f78423b5ba58485a7ffeee38bb7b39fcb7c797083f69c1389112ed1e04863d5b",
+        "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+      },
+      "git_hash": "92ee95c0a4b25fec214da00951ab69e97e207729",
+      "max_visits": 1,
+      "nvidia_tf32_override": "0",
+      "pass_correction": false,
+      "policy": "humanPolicy",
+      "precision": "FP32",
+      "ranks": [
+        "12k",
+        "11k",
+        "10k",
+        "9k",
+        "8k",
+        "7k",
+        "6k",
+        "5k",
+        "4k",
+        "3k",
+        "2k",
+        "1k"
+      ],
+      "schema": "kyu_joint_human_inputs_v1",
+      "source_context": {
+        "byoyomi_period_seconds": 30,
+        "byoyomi_periods": 5,
+        "main_time_seconds": 1200,
+        "opponent_rank": "same_as_profile",
+        "profile_date": "2020-03-01",
+        "source": "KGS"
+      },
+      "temperature": 1,
+      "version": "1.18.1",
+      "visible_devices": "0"
+    },
+    "interval": 12,
+    "lifetime_updates": 93756,
+    "model": {
+      "blocks": 8,
+      "channels": 128,
+      "history": 16,
+      "history_input": 64,
+      "rank_conditioned": true,
+      "target_rank_only": true
+    },
+    "normalizer": {
+      "path": "/home/bojji/code/kenggo/runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json",
+      "sha256": "d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754"
+    },
+    "old_weights_sha256": "fcefcf15d6757f5526b73b41cdfe5e4c4cfed28a6b940090632125f0e5941986",
+    "policy_batch": 1,
+    "precision": "FP32",
+    "provenance": {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/provenance.json",
+      "sha256": "75d3d07e67f7584c2ebeeb84f8e6d8a305351ba4d2b7885d69432ac6761af609"
+    },
+    "selected": {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/training/selected.json",
+      "sha256": "fed92a0946a32b9f0a3d5996fe6ad4d47f79a796a2d71d4f19de83f65a9bc6e2"
+    },
+    "state_sha256": "9a8892aab7a6bc898624f82d3c874adabfef50b2357e1edabc6559dfb3ddde3a",
+    "updates": 93756,
+    "weights_sha256": "21650eb7eaf420e5b8cda37d6e3d96c410fcfc9e62a84f52647ec6d098948866",
+    "workers": 4
+  },
+  "opening_audit": {
+    "available_prefixes": {
+      "population_development_komi13": 136,
+      "validation_development_komi13": 127
+    },
+    "excluded_prior_blocks": 132,
+    "prior_scratch_blocks": 50,
+    "selected_by_stage": {
+      "confirm": {
+        "population_development_komi13": 50,
+        "validation_development_komi13": 50
+      },
+      "screen": {
+        "population_development_komi13": 8,
+        "validation_development_komi13": 8
+      }
+    }
+  },
+  "opening_deck_sha256": "b1269e19c6b1d8ccae42b1c62eac5a7b2be08b268f689e8006eac80cc8102f94",
+  "opening_sources": {
+    "assessments": {
+      "population_development_komi13": {
+        "arrays": {
+          "path": "/home/bojji/code/kenggo/runs/e2-progressive-2026-11-21/tier1-preparation/worker/population_development_komi13/arrays.npz",
+          "sha256": "eeccdd72b864ed0d4e59300d33e955f19e9035c4b69a8771b8c2a2aaff4ef8f1"
+        },
+        "manifest": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/worker/assessments/population_development_komi13/manifest.json",
+          "sha256": "dfb8fdd28568cec8de6c0011c6a7bae0b7959d688f0854da28479b3aa421f305"
+        }
+      },
+      "validation_development_komi13": {
+        "arrays": {
+          "path": "/home/bojji/code/kenggo/runs/e2-progressive-2026-11-21/tier1-preparation/worker/validation_development_komi13/arrays.npz",
+          "sha256": "5544d3c4128f09ccfb70fb83e644bdc8a31fe0b8f1cf7d4a9efd039686cb1f46"
+        },
+        "manifest": {
+          "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/worker/assessments/validation_development_komi13/manifest.json",
+          "sha256": "ff7146b770c85a2926a490ed8e3a145eb647d1aea8d03250d80afe41856ccd16"
+        }
+      }
+    },
+    "development_sample": {
+      "path": "runs/e4-kyu-calibration-2026-12-03/sample.json",
+      "sha256": "e69f3c60db89df903499ad28826b13b67055eaf8fe766242f5024d2840262c69"
+    },
+    "joint_deck": {
+      "path": "runs/e4-joint-calibration-2026-12-06/deck.json",
+      "sha256": "0ddf463723a331a7ea400f371fc0f6997a0f188f9f9f12fe4cf16d97b7aba9bf"
+    },
+    "joint_freeze": {
+      "path": "runs/e4-light-direct-100-2026-12-11/freeze.json",
+      "sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1"
+    },
+    "original_deck": {
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/openings-v1.json",
+      "sha256": "5598beb7e2717730dca9a8a127c62a1719bd5762794519e7937fb5d91938b334"
+    },
+    "prior_joint": {
+      "path": "runs/e4-joint-calibration-2026-12-10-resume/publication/summary-v3.json",
+      "sha256": "54ef62986e777b9196d66669f4d93d3b4808d09aff9ef284a53e3fa00aa204cf"
+    },
+    "scratch_freeze": {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/matches/freeze.json",
+      "sha256": "dfa58dded8188f945eb7db28831549d277cd8cfb7aa8e44f1c6cb9987449f8ca"
+    },
+    "scratch_schedule": {
+      "path": "runs/e4-light-direct-100-2026-12-11/schedule-v1.json",
+      "sha256": "af838f73d20e686773ab9bfb3bee792b1f81d820a77ef02c2251097b8c33fcf6"
+    }
+  },
+  "pairs": {
+    "confirm": 100,
+    "screen": 16
+  },
+  "plan": {
+    "path": "plan/e4_scratch_light_calibration_v1.md",
+    "sha256": "ed50c0d11a68014c74d3321eb5c6d25f7f136915d3aea7ac81def297e5448e62"
+  },
+  "recipes": {
+    "10k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "raw",
+          90
+        ],
+        [
+          "greedy",
+          798
+        ],
+        [
+          "direct5",
+          112
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "11k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "raw",
+          120
+        ],
+        [
+          "greedy",
+          824
+        ],
+        [
+          "direct5",
+          56
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "12k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "raw",
+          150
+        ],
+        [
+          "greedy",
+          850
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "1k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "greedy",
+          300
+        ],
+        [
+          "direct8",
+          700
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "2k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "greedy",
+          370
+        ],
+        [
+          "direct5",
+          47
+        ],
+        [
+          "direct8",
+          583
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "3k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "greedy",
+          440
+        ],
+        [
+          "direct5",
+          93
+        ],
+        [
+          "direct8",
+          467
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "4k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "greedy",
+          510
+        ],
+        [
+          "direct5",
+          140
+        ],
+        [
+          "direct8",
+          350
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "5k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "greedy",
+          580
+        ],
+        [
+          "direct5",
+          187
+        ],
+        [
+          "direct8",
+          233
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "6k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "greedy",
+          650
+        ],
+        [
+          "direct5",
+          233
+        ],
+        [
+          "direct8",
+          117
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "7k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "greedy",
+          720
+        ],
+        [
+          "direct5",
+          280
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "8k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "raw",
+          30
+        ],
+        [
+          "greedy",
+          746
+        ],
+        [
+          "direct5",
+          224
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    },
+    "9k": {
+      "eight": [
+        [
+          "greedy",
+          150
+        ],
+        [
+          "direct8",
+          850
+        ]
+      ],
+      "five": [
+        [
+          "greedy",
+          500
+        ],
+        [
+          "direct5",
+          500
+        ]
+      ],
+      "incumbent": [
+        [
+          "raw",
+          60
+        ],
+        [
+          "greedy",
+          772
+        ],
+        [
+          "direct5",
+          168
+        ]
+      ],
+      "soft": [
+        [
+          "raw",
+          400
+        ],
+        [
+          "greedy",
+          600
+        ]
+      ],
+      "top": [
+        [
+          "greedy",
+          1000
+        ]
+      ]
+    }
+  },
+  "report_cutoff_utc": "2026-12-16T12:33:00Z",
+  "scheduled": {
+    "confirm": 9200,
+    "screen": 10720
+  },
+  "schema": "scratch_light_inputs_v1",
+  "screen_slots_sha256": "a4c0f660fae09dadcdd6d8623c3be5b50f17530ca4de0fe5717d2a2e5a77a69d",
+  "seed_domain": "scratch-light-paired-players-20261213-v1",
+  "target_by_panel_and_edge": {
+    "self/10k-9k": 0.5806981717103379,
+    "self/11k-10k": 0.5771689492677887,
+    "self/12k-11k": 0.5739333049487956,
+    "self/2k-1k": 0.6268567859326571,
+    "self/3k-2k": 0.6184442556158399,
+    "self/4k-3k": 0.6110599011350534,
+    "self/5k-4k": 0.6045290406169856,
+    "self/6k-5k": 0.5987138234767656,
+    "self/7k-6k": 0.5935041650260767,
+    "self/8k-7k": 0.5888111874478903,
+    "self/9k-8k": 0.5845624093669953,
+    "sl/10k": 0.5,
+    "sl/11k": 0.5,
+    "sl/12k": 0.5,
+    "sl/1k": 0.5,
+    "sl/2k": 0.5,
+    "sl/3k": 0.5,
+    "sl/4k": 0.5,
+    "sl/5k": 0.5,
+    "sl/6k": 0.5,
+    "sl/7k": 0.5,
+    "sl/8k": 0.5,
+    "sl/9k": 0.5
+  }
+}

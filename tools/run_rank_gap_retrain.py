@@ -125,7 +125,7 @@ def settled(run, phase):
     result = {"schema": "rank_gap_retrain_service_costs_v1", "phase": phase, "unit": study_for(run).unit(phase),
               "invocation_id": service["InvocationID"], "boot_id": original["boot_id"], "systemd": service,
               "cpu_seconds": int(service["CPUUsageNSec"]) / 1e9, "elapsed_seconds": elapsed,
-              "gpu_reservation_seconds": elapsed, "exit_status": int(service["ExecMainStatus"]),
+              "gpu_reservation_seconds": 0 if phase == "queue" else elapsed, "exit_status": int(service["ExecMainStatus"]),
               "result": service["Result"]}
     output = run / phase / "service-costs.json"
     output.parent.mkdir(exist_ok=True)
