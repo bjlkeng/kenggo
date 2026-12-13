@@ -1,0 +1,680 @@
+{
+  "actual_training_exposure": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/training/interval-12.json",
+    "sha256": "4d7795cae204b082c3508ec09fd937b28a3794d4cbced04aac6c471bb446b689"
+  },
+  "attempted": 2300,
+  "bead": "kenggo-ydo.24",
+  "checkpoint": {
+    "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/checkpoints/step-0000250008-bec2f8a5a3a544d1a3756a2482c28125/manifest.json",
+    "sha256": "2c3d4d4287564332bb8355de4a722d2b1bae23f2285bc4e79a2976badcaa9d39"
+  },
+  "compact_chart_exporter": {
+    "path": "tools/export_rank_gap_scores.py",
+    "sha256": "cf1ef3efaea1cf09d63f9aac56bb3652aa8caf9d71e4eafb147b02d2f180ce74"
+  },
+  "created": {
+    "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+    "monotonic_s": 2514305.969801736,
+    "utc": "2026-12-13T02:29:33.431506+00:00"
+  },
+  "direction": "unclear",
+  "fit_reconciliation": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/fit-audit-12-v1.json",
+    "sha256": "e724982375dc2f5b9523fd51fa8c1b368f3619c12e786e7c950a57eec4817919"
+  },
+  "independent_paired_intervals": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/paired-intervals-v1.json",
+    "sha256": "4726819c91cf9ce9ee86434df2a51025aa295e8be7d07f20ff52a850f9f62898"
+  },
+  "input_manifest": {
+    "path": "manifests/e2_rank_gap_retrain_inputs_v1.json",
+    "sha256": "5f86efd6a092686ab583326a27f5d80c18acf973b8f5ff8dbae20fc33bd658ef"
+  },
+  "match_evidence": {
+    "gpu-preflight.json": {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/matches/gpu-preflight.json",
+      "sha256": "809ff341e84c2fe4a2c2bb48032cec467a51dcc0c436a92141892db37c4548a3"
+    },
+    "origin.json": {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/matches/origin.json",
+      "sha256": "4c57550576fec4bd3a1e01a610486a8f82120c3cf3a22962f258d0d498cc54e9"
+    },
+    "production-stop.json": {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/matches/production-stop.json",
+      "sha256": "d3e9c1cacc26e2adfcdc60c047dbd9c42245c34b2f08b7f86e23298ca75db145"
+    }
+  },
+  "measured_resources": {
+    "chart_suite": {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/native-chart-validation-v1.json",
+      "sha256": "4baf0fbde8042323dec0c94cfa9c3e4c4b74dd31016f4082ff54078bd83bb5e0"
+    },
+    "control_evidence_check_services": [
+      {
+        "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/baseline-audit-costs-v1.json",
+        "sha256": "77ec6b2024fb7c461b84f203cf60fc2db371a9863a99afa86d75c78afca34e7d"
+      },
+      {
+        "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/baseline-audit-costs-v2.json",
+        "sha256": "6d2d5befbd519dcf0eb5cf61b610b0c632175fad522f7db5a42ab349cae13913"
+      }
+    ],
+    "games": {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/matches/service-costs.json",
+      "sha256": "9e7985bf81373f91c4ca33d0aa53ea2da30e1c435d312cca2c75873e2d1967c9"
+    },
+    "gpu_readiness_seconds": 1.2246898291632533,
+    "measured_auxiliary_cpu_seconds": 5854.517712999999,
+    "production_cpu_seconds": 82899.613395,
+    "production_gpu_reservation_seconds": 26498.965152,
+    "scope": "Production CPU is settled systemd cgroup time for training and games, including descendants. GPU reservation is the elapsed duration of each of those two exclusive phases. The separate CUDA readiness probe measures device allocation inside the check. Measured auxiliary CPU includes the full data-preparation, both native-test suites, original-control evidence checks (including failed attempts), and CPU queue services. The queue already covers its preparation, original replay and publication children; it does not include the separate training and match cgroups. Independent reconstruction of the fit and of the paired intervals is reported separately as process CPU time. The separate chart workspace gates, timed chart fixtures and archived-block spot checks also report their own process CPU. Unmetered exploratory chart checks are outside those totals. Routine inspection, the data cross-check, shell gates, review and Git operations are outside this auxiliary total.",
+    "separate_block_check_process_cpu_seconds": 3.784962113,
+    "separate_chart_fixture_process_cpu_seconds": 5.987747913,
+    "separate_chart_gates_process_cpu_seconds": 3.120155867,
+    "separate_fit_reconstruction_process_cpu_seconds": 1.468126335,
+    "separate_paired_reconstruction_process_cpu_seconds": 0.239082022,
+    "training": {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/training/service-costs.json",
+      "sha256": "4145d390913385accc3662110067ae63cc80e4fce508ea0ffe34bf0867dae831"
+    }
+  },
+  "native_verified_games": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/matches/verified.json",
+    "sha256": "75e73c8a65b3436a1da28e8def9a7a6eaef0e9a26cd47d6696d3176268b61e03"
+  },
+  "official_game_freeze": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/matches/freeze.json",
+    "sha256": "a9cbc7e48b26e17f8ade481ec097badaac8e8d0c325bceae0c56f1fbe153f51f"
+  },
+  "operations": [
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/accounting-test-v2.log",
+      "sha256": "a881d8b44251f1f9cb06429fa12d63863cc34fef76e410d13e2fdb491f402890"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/baseline-audit-costs-v1.json",
+      "sha256": "77ec6b2024fb7c461b84f203cf60fc2db371a9863a99afa86d75c78afca34e7d"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/baseline-audit-costs-v2.json",
+      "sha256": "6d2d5befbd519dcf0eb5cf61b610b0c632175fad522f7db5a42ab349cae13913"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/baseline-audit-v1.log",
+      "sha256": "41fbcf8bd37f06bd50c213e7fbeec7183b805731420992cce0b1862a9d809832"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/baseline-audit-v2.log",
+      "sha256": "b29ece55938610d2ca2cb01dc9e5495110dc8a5aa28cec8122d505d08f4007a3"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/baseline-receipts-v1.json",
+      "sha256": "3cd947056e1bacbab5250ec78e4725a7a0e28cdd131fd75644a6337476954c46"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/block-audit-0007-v1.json",
+      "sha256": "eb68f700da2895e5f2238252ec8a60efa49c30053b5fac6545530f98fc6f1f21"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/block-audit-0008-v1.json",
+      "sha256": "9006b618ab2050118968d72c2fd4b4ae461ca4af7ed4769edf585929ea905830"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/block-audit-0014-v1.json",
+      "sha256": "59085d79ef045a37ad5ffab49e1985ec8148576bc76ad09d1cfab3cca72ee13f"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/block-audit-0021-v1.json",
+      "sha256": "c853410c8b6be933564668f7fa1c3116ed4b0ff781aec72929cbef4d674ef569"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/block-audit-0025-v1.json",
+      "sha256": "784ceddc15c8b18acaaf24d9509018e786de866290c5e80b0ba9b03e441fa672"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/browser-binding-preflight-v1.json",
+      "sha256": "914f36d512a3553b45c978bc01fc29d124ffc77b5628ce6253c2673094907909"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/browser-v1.json",
+      "sha256": "c873aade61f46f9a5078960c4ed5cc08173fe590af083d35c64b641a5d819da9"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/chart-source-gates-v1.json",
+      "sha256": "a1259cc9a280b78bf82b83dce563db41e197b082f199b786e2aacba5dd38a0cc"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/chart-source-gates-v1.log",
+      "sha256": "cb38e063f6bbaac27e40b6c3d1291f781d6d225a7b7dbd5c292fda0430e5458d"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-browser-v2.json",
+      "sha256": "e008d08413d5661eb805dc8dddb679fd6720f3b15c31f29608af19336d9f151b"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-browser-v2.log",
+      "sha256": "660b6fd7789fc0acbc8808f03e63763047e218265bbd947720f7acaa80a85914"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-browser-v3.json",
+      "sha256": "e008d08413d5661eb805dc8dddb679fd6720f3b15c31f29608af19336d9f151b"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-browser-v3.log",
+      "sha256": "83dff1cc243b5d90ac550e870d6f2a175fcedd4b21396b86800eba3579abf2c5"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-browser-v4.json",
+      "sha256": "317cde47a145e3f5e2cb4d0da753498257d0b39d69ead166ef9c9df79f8bdc59"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-browser-v4.log",
+      "sha256": "fe9ee5a406b8f1454d042890c9af8ea30918320152d22b1cff7efa263bb4b8eb"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-operation-v2.json",
+      "sha256": "9ec1828f825e6c9d2448aee12a19500800b3289f715350adc66f212e00900c56"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-operation-v3.json",
+      "sha256": "9458c390c26a84f2d4086413447c232c94df92cabbcca6b4be67b86b92068d94"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-operation-v4.json",
+      "sha256": "30bc5193f2040e951ba1574fc96d9e71de4f038018a4d456595266ad33e7e862"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/compact-fixture-preflight-v1.json",
+      "sha256": "74b16174088674153e44ae96383c8a6e5d18efadbcf19713b81d383818a049bb"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/cuda-readiness.json",
+      "sha256": "88098c87d57aa998ed8c19483f1a2b9b97350b53ca01619bebabbab428d66617"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/data-check-time-v1.txt",
+      "sha256": "9a09bf2fd20d06ab32008918c5d4be993c9e1a4b530d006063ca3e0b5d96a18c"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/data-preparation.json",
+      "sha256": "e543b8aa25d7324c7e0d9dd7f274248f8d9ca32a4b5ed8b4f4275aa31bd439b7"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/data-preparation.log",
+      "sha256": "b7a3fcf827e3c262a41ea9f1e9f6e43264924470253918ccd418ebafe89a95bd"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/first-interval-v1.json",
+      "sha256": "1b56aba99125ecfdc3de65f840f83d391cb882258df69d21dc44058d9e46b89c"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/fit-audit-10-v1.json",
+      "sha256": "11d0ecbaa3cd862f642910c257144671f95b6e295bbfd713ea4253f2a0cb2310"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/fit-audit-12-v1.json",
+      "sha256": "e724982375dc2f5b9523fd51fa8c1b368f3619c12e786e7c950a57eec4817919"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/interval-zero-equivalence-v1.json",
+      "sha256": "4a3a198738a02f4c621dccb2a6ab77c327d8d6936d674567cb3264f3ee2063ab"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/live-journals-20261212T221633Z.json",
+      "sha256": "a8566e5a27ba07b1fdc2b586c8a0db366942b5717a1bb717bc8482ba08d94ffa"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/live-journals-20261212T2345Z.json",
+      "sha256": "4a90ff27da7213ed08fc61728680688c1b3d809939bbcb0cf859188e954dd449"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/match-handoff-v1.json",
+      "sha256": "f8164fd514dbba8fc3c7b169462d78fa7501c6fb9f0239d364c5273dc1349c01"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/match-health-20261212T2205Z.json",
+      "sha256": "1a78f3c6f3bd973c3adcfdce25591ad60a9e7bc62ac55aee768c6be8395b985c"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/match-health-20261212T2345Z.json",
+      "sha256": "ad4f3f1a9bb132f53788175730d72d78c2411c423164b5c4dcd487b9e2298872"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/match-health-20261213T0125Z.json",
+      "sha256": "10222425a53bc1e1b11714b611621f1e4c3e7a2f74462111ba387fecba6a9b41"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/match-health-v1.json",
+      "sha256": "fea11a608837ff81492b10503220f687cc482cc1f53a264f86589b90fe7c3b85"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/matches.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/native-chart-v1.log",
+      "sha256": "25fe24e755aaeb26b1b7963f908bf1ca21bc8c3acde12fd38eca6171151851de"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/native-chart-validation-v1.json",
+      "sha256": "4baf0fbde8042323dec0c94cfa9c3e4c4b74dd31016f4082ff54078bd83bb5e0"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/native-costs-v1.json",
+      "sha256": "e02b62aa7df1b4ed4d49c282770221e4fa38440ff9ef3a9d4b4e935292ad47f3"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/native-source-v1.log",
+      "sha256": "ab88175b13bd9ac146ab1245386e7b3d31d766328bbdce4f74c73780473d27c2"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/native-validation-v1.json",
+      "sha256": "c7d4c9a9d8c9d2e86dc110418d0b490784cdd1ee369923d0e5c3605b672933b5"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/paired-audit-fixture-v1.json",
+      "sha256": "e7e533568435be662c6c7ed6784750c9b629ee530766797f9975c44c06c86362"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/paired-intervals-v1.json",
+      "sha256": "4726819c91cf9ce9ee86434df2a51025aa295e8be7d07f20ff52a850f9f62898"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/paired-tests-v1.log",
+      "sha256": "acf1b57a0542005c7ee7cb8d15dbc534b9566900c40421adc5486ef1b3be73bf"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/policy-interop-v1.json",
+      "sha256": "143e970bdb813a712fce7852f927c31b8c9c2e156cc354495d1c84dd1b52b19d"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/prepare-games.json",
+      "sha256": "31f0d98b88b4e384e82f0e4468eb177f3b7e1809947926278775ba5d994fe210"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/prepare-games.log",
+      "sha256": "d7f126a3638940c036c3dcf89bda94941d7b77beb2898a0f74383a3b6de6fd77"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/publish.json",
+      "sha256": "d57f64b06691673408a62d7c020a4175242caff5eb20069692262b567821adbf"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/publish.log",
+      "sha256": "c02116bbd42cc4caa8b8c3096517fcf174e46fa5f8b46cd69257d8ec09d70cd7"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/queue-costs.json",
+      "sha256": "4a7f551586f36db8ec619ddfd428bbe4008195d923d8aef18c76567209c69e6d"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/queue.log",
+      "sha256": "dd3caf0e74d0cf331d977b8468b53698ded4dfb9313e3f9ae4e4efcff0c1288c"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/readiness-review-v1.json",
+      "sha256": "1aca7cc6a497c68f88b9334b8aa3875173ed0a59402a690ea8ac2e58b06dfc60"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/replay-games.json",
+      "sha256": "487efe4a2fa99c9700d3cfd797ad647b986e69ef32fc397044cf9e2dda9a1f33"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/replay-games.log",
+      "sha256": "04e2d3b5c136cb58f6268a32542e28490eea8f4d405da7edfe1c5649e0a6d60e"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/source-gates-v1.log",
+      "sha256": "49b881a2d4144311425e6cefa77dcf43af3222bd010baac47f6041a4b032b908"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/source-matches.json",
+      "sha256": "f8eae9df7111c36ef69144e29dc8675e03766a14f838154c46ae9cbd840abc5b"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/source-training.json",
+      "sha256": "dab96751653fc5e49036c7b72853281a082a00634e994807e59205fe0ddf5d7d"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/started-matches.json",
+      "sha256": "084b1b9d361c699eb188cd027674a6a82e2c3f326e148ad67226e1d60f51b48b"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/started-native-chart-v1.json",
+      "sha256": "dfb1d4333a116cca989fd8a03b4af53a4888de1cef4a5487cabdfc93c03eb165"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/started-queue.json",
+      "sha256": "3051e1663f2a1298418df076c1986449f144095d5af4f2e048a7508ac93dea6f"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/started-training.json",
+      "sha256": "894284a50829618ec92479f08944db82592b2655d45417ced413dde0930b5d27"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/submit-matches.json",
+      "sha256": "f9fac19edbde738b76a1917a3520285c3defd9058395e080429b857e28daa0ef"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/submit-queue.json",
+      "sha256": "d02d4fdedca807624c341a81de0bdea8b0e8b5b6b6083f20a4af15f948943581"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/submit-training.json",
+      "sha256": "1d39a917f7f64ebe6de33db85dc13190157eb18f12734ad41328ddfa320c40bb"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/training-health-20261212T2020Z.json",
+      "sha256": "361f9e587e2967877860837bd04433c942cd8f85efb7220836a8020df6122df7"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/training-health-v1.json",
+      "sha256": "3102744f5872a2705a6008e91081bd83c934fde2a2c08ef3679bd93d5d27b827"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/training-updates-v1.json",
+      "sha256": "75f0948d3cf4c6f43f70857c0d016a0698776e12f2c430ae4d7a9dfbf4803802"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/training.log",
+      "sha256": "5b74a5812368a81ce701f009c6e3ec2ecacf55abba7d3be361fdf0cf8537c50e"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/verified-additions-v1.json",
+      "sha256": "41934d6fd6046032e2af2be692e53381c1ad699e2d9de6885a5fc9db2d3788e6"
+    }
+  ],
+  "original_summary": {
+    "path": "runs/e4-light-direct-100-2026-12-11/publication/summary-v1.json",
+    "sha256": "3804585cd322ecacb3b9a1823330dc642e92c2fd34b72cc4e86db575accb3b10"
+  },
+  "overall": {
+    "balanced": {
+      "improvement": {
+        "bounds": [
+          -0.03422746000015132,
+          -0.006077656413827959
+        ],
+        "interval95": [
+          -0.05049298953705322,
+          0.015664475759242402
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "new": {
+        "bounds": [
+          0.06535698868719786,
+          0.07687214020234934
+        ],
+        "interval95": [
+          0.05989068361378125,
+          0.10280112022475231
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "old": {
+        "bounds": [
+          0.04264468020219802,
+          0.0592793322733699
+        ],
+        "interval95": [
+          0.0401922707879688,
+          0.0873737055509999
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      }
+    },
+    "joint": {
+      "improvement": {
+        "bounds": [
+          -0.046666666666666655,
+          -0.020608002119926902
+        ],
+        "interval95": [
+          -0.06249999999999996,
+          0.017499999999999995
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "new": {
+        "bounds": [
+          0.08333333333333336,
+          0.08999999999999998
+        ],
+        "interval95": [
+          0.06666666666666668,
+          0.1208333333333333
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "old": {
+        "bounds": [
+          0.04333333333333333,
+          0.06272533121340645
+        ],
+        "interval95": [
+          0.04333333333333333,
+          0.09876817563504157
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      }
+    },
+    "self": {
+      "improvement": {
+        "bounds": [
+          -0.021788253333635994,
+          0.015344687172344107
+        ],
+        "interval95": [
+          -0.04988793479596851,
+          0.04108409599599221
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "new": {
+        "bounds": [
+          0.04738064404106235,
+          0.0637442804046987
+        ],
+        "interval95": [
+          0.04193779714125705,
+          0.09850615500240154
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "old": {
+        "bounds": [
+          0.04195602707106271,
+          0.06272533121340645
+        ],
+        "interval95": [
+          0.032287459758548936,
+          0.09755035929235532
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      }
+    },
+    "sl": {
+      "improvement": {
+        "bounds": [
+          -0.046666666666666655,
+          -0.02750000000000001
+        ],
+        "interval95": [
+          -0.0716666666666666,
+          0.011666666666666686
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "new": {
+        "bounds": [
+          0.08333333333333336,
+          0.08999999999999998
+        ],
+        "interval95": [
+          0.06416666666666669,
+          0.1208333333333333
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      },
+      "old": {
+        "bounds": [
+          0.04333333333333333,
+          0.055833333333333346
+        ],
+        "interval95": [
+          0.03500000000000003,
+          0.09166666666666667
+        ],
+        "methods": [
+          "paired_block_bootstrap",
+          "paired_block_bootstrap"
+        ]
+      }
+    }
+  },
+  "portable_cells": {
+    "path": "reports/e2_rank_gap_retrain_matchups_v1.csv",
+    "sha256": "794735eddc40ea3e5236297f1648c2b839dfd6920108bec676ec8300730881ac"
+  },
+  "publications": [
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/publication/review-v1/cells.csv",
+      "sha256": "794735eddc40ea3e5236297f1648c2b839dfd6920108bec676ec8300730881ac"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/publication/review-v1/games.csv",
+      "sha256": "99adcd389cd0fffc94fefaf72179934d0caa48f4d602be44a40c218f4b1a964f"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/publication/review-v1/manifest.json",
+      "sha256": "0cc2f7ccadf8865a0d59de991c818a8fac97b13fe388536a0b5a119cc94776d1"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/publication/review-v1/matched-scores-v1.html",
+      "sha256": "735fd4e1f6176e4961a16364a69c08cef76be8e8d1e5de188445c51b57dd4f17"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/publication/review-v1/report.md",
+      "sha256": "0837a46c2c6c853ced6e4ec3147009e03019ad299ddd8d598b3836ad0fb11751"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/publication/review-v1/review.html",
+      "sha256": "290b0a1d0b0215dd7f41d8aeb8165b929f66f7af9453f08e2eee70d49dd4c4a1"
+    },
+    {
+      "path": "runs/e2-rank-gap-retrain-2026-12-12/publication/review-v1/summary.json",
+      "sha256": "89253abf2c752287340fcbdbe88eff00efeb69ea0c6d3c5ceb731dfbfa57587c"
+    }
+  ],
+  "reproduce": "Use the input manifest, the immutable source checkouts, the archived original services and held-out matchup draws. Reproduce IO-only scoring and reporting with tools/rank_gap_retrain_games.py verify and tools/report_rank_gap_retrain.py using a new output directory. Run tools/export_rank_gap_scores.py on the published directory for the compact chart.",
+  "retained_control_evidence_check": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/operations/baseline-receipts-v1.json",
+    "sha256": "3cd947056e1bacbab5250ec78e4725a7a0e28cdd131fd75644a6337476954c46"
+  },
+  "review_base": "d6d4a550c45dc9ecf09b99267c5eaa4e943293bf",
+  "schema": "e2_rank_gap_retrain_results_v1",
+  "selected": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/training/selected.json",
+    "sha256": "c2bb0ba308d40196e5a9235417d2143107d971ded3902e49ff8b8abfc35dd689"
+  },
+  "training_curve": [
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-00.json",
+      "sha256": "8ab25113031eb88892e278caf5774b646a29c694b7a1ec583bc46fa8207f2aa2"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-01.json",
+      "sha256": "061e695565e3dca676e08dd5b433e1cf1cd4c6b301d7d152674e63ff1385c9e8"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-02.json",
+      "sha256": "8da32d91cfa988d662ab8d355238cccf58cfe80c5e1d8188835dd8a2770c99af"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-03.json",
+      "sha256": "895118291bfca0045e11cc430bfadb548c8407e3674ccca2573861b249f262a6"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-04.json",
+      "sha256": "e826317025ccde366830948ee2d20ae64042ca469722da27aaecf1b8302fcd60"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-05.json",
+      "sha256": "9d3b6bca621f93f4dbc6f9c156f6cc0a917a1a6d48d8353374356058b7dab3f5"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-06.json",
+      "sha256": "e00443c0372bdd17f002448d5a87c1c122e45d234f6354b1e5ec53cb0a2b9480"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-07.json",
+      "sha256": "b55259aa8efc4bfd7ae9a00a69dd186ce07cafd4ddc48f45e0fe1934042f06cd"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-08.json",
+      "sha256": "3987300c7183444928c316b711e9111dba8f3dfe295c4dfa68735ffe5659c17e"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-09.json",
+      "sha256": "0d6480afed353c417a653071924d50349e71d49f9069c8827f3226267df9fab0"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-10.json",
+      "sha256": "a81255aad39fb3f2faa6d3c54edd363fa142501c7903ebc654b577fc4974d8a8"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-11.json",
+      "sha256": "9a8ce7e7388a8ee5c1d7f24bba0d9830b3d5117fa3b19d76bacf8a7e3a349f47"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-retrain-2026-12-12/training/interval-12.json",
+      "sha256": "4d7795cae204b082c3508ec09fd937b28a3794d4cbced04aac6c471bb446b689"
+    }
+  ],
+  "unresolved_reasons": {
+    "Incomplete pass audit: analysis_no_result_uncertainty": 1,
+    "Incomplete pass audit: original_native_phase_mismatch": 2,
+    "Incomplete pass audit: original_native_state_mismatch": 1,
+    "cleanup_move_budget_exhausted": 16,
+    "cleanup_winner_disagreement": 6
+  },
+  "versioned_report": {
+    "path": "reports/e2_rank_gap_retrain_2026-12-12.md",
+    "sha256": "9a705a696adbe6efb5249e4ed27aa7b8ee2297a2e90e70885c1a47e4cbf44b9e"
+  }
+}

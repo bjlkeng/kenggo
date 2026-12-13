@@ -2,6 +2,7 @@ import csv
 from copy import deepcopy
 import json
 from pathlib import Path
+import re
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -12,6 +13,7 @@ import numpy as np
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 import report_rank_gap_retrain as report
+from export_rank_gap_scores import export as export_score_chart
 from kyu_cross_rank_statistics import SCORES
 
 
@@ -190,6 +192,17 @@ class PairedRankReportTest(unittest.TestCase):
                 self.assertEqual(page.count('data-focus="true"'), 6)
                 self.assertIn('id="learning-review"', page)
                 self.assertIn('id="match-filter"', page)
+                compact = export_score_chart(out).read_text()
+                labels = re.findall(r'<span class="value">([^<]+)</span>', compact)
+                scores = [c[arm]["score"]["bounds"] for c in s["cells"] for arm in report.ARMS]
+                self.assertEqual(len(labels), 46)
+                self.assertTrue(any(".5%" in label for label in labels))
+                for label, (low, high) in zip(labels, scores, strict=True):
+                    numbers = [float(x.removesuffix("%")) for x in label.split(" to ")]
+                    self.assertAlmostEqual(numbers[0], 100 * low)
+                    self.assertAlmostEqual(numbers[-1], 100 * high)
+                with self.assertRaises(FileExistsError):
+                    export_score_chart(out)
                 with (out / "games.csv").open() as f:
                     games = list(csv.DictReader(f))
                 self.assertEqual(len(games), 2300)
