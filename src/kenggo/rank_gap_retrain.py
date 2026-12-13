@@ -15,13 +15,14 @@ import numpy as np
 import torch
 
 from kenggo.checkpoints import (file_hash, json_bytes, json_hash, load_checkpoint, read_json,
-                                save_checkpoint, save_json)
+                                save_checkpoint, save_json, seed_all)
 from kenggo.continuation_data import read, reference
 from kenggo.continuation_training import _policy_optimizer, evaluate_epoch
 from kenggo.history_data import load_diagnostic
 from kenggo.history_recipe import RECIPE
 from kenggo.learner import ModelConfig, PopulationModel
 from kenggo.supervised import train_step
+from kenggo.rank_gap_study import SCRATCH
 
 
 ORIGINAL_MANIFEST = "manifests/e2_own_rank_v1.json"
@@ -119,6 +120,21 @@ def _load_weights(checkpoint, config, provenance, device):
         raise ValueError("The saved training state must restore deterministic FP32 and the frozen value head")
     model.register_forward_hook(_cuda_outputs)
     return model, optimizer, state
+
+
+def _fresh_weights(device):
+    seed_all(SEED)
+    torch.use_deterministic_algorithms(True)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.allow_tf32 = False
+    torch.backends.cuda.matmul.allow_tf32 = False
+    model = PopulationModel(MODEL).to(device)
+    optimizer = _policy_optimizer(model, {"learning_rate": 0.0003, "weight_decay": 0.0})
+    if optimizer.state:
+        raise ValueError("Fresh AdamW must have no accumulated moments")
+    model.register_forward_hook(_cuda_outputs)
+    return model, optimizer
 
 
 def _new_games(additions):
@@ -258,7 +274,7 @@ def _configuration(release, original, records, additions_ref, data):
                 "inference_contract": "komi_comparison_v1"}}
 
 
-def _chain(output, resume_pin):
+def _chain(output, resume_pin, start_step=START_STEP):
     paths = sorted(output.glob("interval-*.json"))
     if resume_pin is None:
         if paths:
@@ -274,7 +290,7 @@ def _chain(output, resume_pin):
         manifest = read(checkpoint)
         if (index > INTERVALS or path.name != f"interval-{index:02d}.json" or record["schema"] != VERSION
                 or record["interval"] != index or record["updates"] != index * INTERVAL_UPDATES
-                or record["lifetime_updates"] != START_STEP + index * INTERVAL_UPDATES
+                or record["lifetime_updates"] != start_step + index * INTERVAL_UPDATES
                 or manifest["step"] != record["lifetime_updates"] or record["previous_interval"] != (
                     chain[-1] if chain else None)
                 or not Path(checkpoint["path"]).resolve().is_relative_to(output / "checkpoints")
@@ -320,7 +336,7 @@ def _record(path, value, *, resume=False):
     return {"path": str(path.resolve()), "sha256": pin}
 
 
-def _execute(output, attempt, report, additions_ref, games, chain):
+def _execute(output, attempt, report, additions_ref, games, chain, *, scratch=False):
     from kenggo.rank_gap_training_data import load_training
 
     device, runtime = _cuda()
@@ -332,6 +348,14 @@ def _execute(output, attempt, report, additions_ref, games, chain):
         raise ValueError("The expanded fitting data or original normalizer is inconsistent")
     diagnostics = _diagnostics(original["inputs"], data, games)
     config = _configuration(release, original, records, additions_ref, data)
+    start_step = 0 if scratch else START_STEP
+    if scratch:
+        for key in ("initial_checkpoint", "initial_config", "initial_provenance"):
+            del config["inputs"][key]
+        config.update(purpose="expanded-own-rank-scratch-training", arm="scratch-target-rank-16",
+                      budget_id="kenggo-ydo.25")
+        config["parameters"].update(initialization="seeded_random", initialization_seed=SEED,
+                                    optimizer="fresh AdamW", selection="fixed interval 12 after 93756 updates from zero")
     config_ref = _record(output / "config.json", config, resume=bool(chain))
     provenance = {"version": "experiment_provenance_v1", "inputs": config["inputs"], "source": source,
                   "environment": runtime, "original_intervals": records}
@@ -348,6 +372,9 @@ def _execute(output, attempt, report, additions_ref, games, chain):
             raise ValueError("The restored checkpoint cursor differs from the committed interval")
         initial_examples = cursor["lifetime_examples"] - prev["updates"] * BATCH
         report.update(completed_step=prev["updates"], attempted_step=prev["updates"], last_committed_interval=chain[-1])
+    elif scratch:
+        model, optimizer = _fresh_weights(device)
+        initial_examples = 0
     else:
         model, optimizer, restored = _load_weights(_checkpoint_ref(start), start["config"], start["provenance"], device)
         cursor = restored["progress"]
@@ -373,7 +400,7 @@ def _execute(output, attempt, report, additions_ref, games, chain):
             metrics[field] = evaluate_epoch(model, diagnostics[key], batch_size=BATCH, device=device)
         if any(not tensor.isfinite().all() for tensor in model.state_dict().values()):
             raise ValueError("A nonfinite model cannot be committed")
-        lifetime = START_STEP + updates
+        lifetime = start_step + updates
         checkpoint = save_checkpoint(output / "checkpoints", model, optimizer, step=lifetime,
             config_sha256=config_ref["sha256"], provenance_sha256=provenance_ref["sha256"],
             progress={"schema": VERSION, "interval": interval, "sampler_step": updates,
@@ -393,12 +420,14 @@ def _execute(output, attempt, report, additions_ref, games, chain):
             "selection": config["parameters"]["selection"], "updates": last["updates"],
             "lifetime_updates": last["lifetime_updates"], "checkpoint": last["checkpoint"], "config": config_ref,
             "provenance": provenance_ref, "normalizer": config["inputs"]["normalizer"], "additions": additions_ref,
-            "original_interval_0": _checkpoint_ref(start),
+            **({"initialization": "seeded_random"} if scratch else {"original_interval_0": _checkpoint_ref(start)}),
             "original_interval_12": _checkpoint_ref(records[-1]["checkpoint"]), "intervals": chain}
 
 
-def run(directory, additions_sha256, *, resume_interval_sha256=None):
+def run(directory, additions_sha256, *, resume_interval_sha256=None, scratch=False):
     root = Path(directory).resolve()
+    if scratch != (root.name == SCRATCH.name):
+        raise ValueError("Scratch training requires its own study directory and --from-scratch")
     additions_ref = {"path": str(root / "data" / "additions.json"), "sha256": additions_sha256}
     games = _new_games(read(additions_ref))
     output = root / "training"
@@ -413,7 +442,7 @@ def run(directory, additions_sha256, *, resume_interval_sha256=None):
         attempts = output / "attempts"
         attempts.mkdir(exist_ok=True)
         prior = sorted(attempts.iterdir())
-        chain = _chain(output, resume_interval_sha256)
+        chain = _chain(output, resume_interval_sha256, 0 if scratch else START_STEP)
         if chain and (not prior or any(not (p / "outcome.json").is_file() for p in prior)):
             raise ValueError("An earlier worker lacks its final resource record; explicit recovery needs its costs")
         attempt = attempts / f"{len(prior) + 1:03d}"
@@ -423,7 +452,7 @@ def run(directory, additions_sha256, *, resume_interval_sha256=None):
                   "start_cpu": time.process_time(), "launch_utc": datetime.now(timezone.utc).isoformat()}
         _progress(attempt, report, "preparing")
         try:
-            result = _execute(output, attempt, report, additions_ref, games, chain)
+            result = _execute(output, attempt, report, additions_ref, games, chain, scratch=scratch)
         except BaseException as error:
             report.update(error_type=type(error).__name__, reason=str(error))
             failure = _progress(attempt, report, "failed")
@@ -440,13 +469,15 @@ def main():
     parser.add_argument("run_directory", type=Path)
     parser.add_argument("--additions-sha256", required=True)
     parser.add_argument("--resume-interval-sha256", help="explicit hash of the latest committed interval")
+    parser.add_argument("--from-scratch", action="store_true")
     args = parser.parse_args()
 
     def stop(signum, frame):
         raise InterruptedError("Training worker received a termination request")
 
     signal.signal(signal.SIGTERM, stop)
-    result = run(args.run_directory, args.additions_sha256, resume_interval_sha256=args.resume_interval_sha256)
+    result = run(args.run_directory, args.additions_sha256, resume_interval_sha256=args.resume_interval_sha256,
+                 scratch=args.from_scratch)
     print(f"Selected interval {result['interval']} after {result['updates']} updates", flush=True)
 
 

@@ -15,6 +15,7 @@ from kenggo.encoding import Context, encode
 from kenggo.go import Game
 from kenggo.learned_agent import LearnedArtifacts
 from kenggo.learner import ModelConfig
+from kenggo.rank_gap_study import SCRATCH
 from kenggo.rollout_search import OneVisitScorer
 import kyu_cross_rank_game as cross
 from kyu_cross_rank_runtime import CPUS, clock_identity, process_identity
@@ -69,6 +70,15 @@ def selected_policy(run, selected, old_checkpoint):
             or selected["original_interval_12"]["sha256"] != old_checkpoint["sha256"]
             or selected["additions"] != config["inputs"]["additions"]):
         raise ValueError("Expected the completed fit on the expanded KGS training set")
+    scratch = run.name == SCRATCH.name
+    if scratch:
+        zero = selected["intervals"][0]
+        initial = read_json(ROOT / zero["path"], zero["sha256"])
+        if (initial["lifetime_updates"] != 0 or initial["updates"] != 0
+                or selected.get("initialization") != "seeded_random"
+                or config["parameters"].get("initialization") != "seeded_random"
+                or "initial_checkpoint" in config["inputs"]):
+            raise ValueError("Scratch checkpoint lacks its random initialization at zero updates")
     interval = selected["intervals"][-1]
     last = read_json(ROOT / interval["path"], interval["sha256"])
     if (any(last[k] != selected[k] for k in ("interval", "updates", "lifetime_updates", "checkpoint", "config", "provenance"))
@@ -77,7 +87,7 @@ def selected_policy(run, selected, old_checkpoint):
             or manifest["provenance_sha256"] != refs["provenance"]["sha256"]
             or config["inputs"]["normalizer"]["sha256"] != refs["normalizer"]["sha256"]
             or ModelConfig(**config["parameters"]["model"]) != MODEL
-            or (selected["interval"], selected["updates"], selected["lifetime_updates"]) != (12, 93756, 250008)
+            or (selected["interval"], selected["updates"], selected["lifetime_updates"]) != (12, 93756, 93756 if scratch else 250008)
             or manifest["step"] != selected["lifetime_updates"]):
         raise ValueError("Selected weights, training identity or scheduled update count differ")
     return {**refs, "state_sha256": manifest["sha256"], "weights_sha256": weights,

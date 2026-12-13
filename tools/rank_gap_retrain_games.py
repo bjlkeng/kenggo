@@ -19,6 +19,7 @@ import traceback
 import zlib
 
 import kenggo
+from kenggo.rank_gap_study import SCRATCH, WARM, study_for
 from kenggo.checkpoints import save_json
 from joint_continuation.run import GpuMonitor
 import kyu_cross_rank_game as cross
@@ -83,7 +84,7 @@ def design(run, selected_pin, cutoff):
             or (protocol["workers"], protocol["policy_batch"], protocol["block_size"], protocol["gpu"]) !=
             (4, 1, BLOCK, cross.DEVICE)):
         raise ValueError("GPU engine, search settings, block size or placement differs from the original")
-    selected_ref = {"path": f"runs/{NAME}/training/selected.json", "sha256": selected_pin}
+    selected_ref = {"path": f"runs/{run.name}/training/selected.json", "sha256": selected_pin}
     selected = read(run / "training/selected.json", selected_pin)
     policy = selected_policy(run, selected, old["checkpoint"])
     return ({"schema": "rank_gap_retrain_game_freeze_v1", **OLD_REFS, "selected": selected_ref, **policy,
@@ -123,7 +124,7 @@ def submission(run, pin):
     path = run / "operations/submit-matches.json"
     request = read(path)
     source = read(run / "operations/source-matches.json", request["source_sha256"])
-    if (request["phase"] != "matches" or request["unit"] != UNIT or request["input_sha256"] != pin
+    if (request["phase"] != "matches" or request["unit"] != study_for(run).unit("matches") or request["input_sha256"] != pin
             or source["phase"] != "matches"):
         raise ValueError("Submitted service refers to a different game freeze or source")
     return request, source, fingerprint(path)
@@ -132,11 +133,11 @@ def submission(run, pin):
 def service_origin(run, pin):
     invocation = os.environ.get("INVOCATION_ID")
     proc = process_identity(os.getpid())
-    unit = unit_fields(UNIT)
+    unit = unit_fields(study_for(run).unit("matches"))
     request, source, submitted_pin = submission(run, pin)
     if (Path(source["path"]).resolve() != ROOT or request["argv"][-len(proc["argv"]):] != proc["argv"]
-            or not invocation or unit.get("InvocationID") != invocation or unit.get("Id") != UNIT
-            or proc["cgroup"] != unit.get("ControlGroup") or Path(proc["cgroup"]).name != UNIT
+            or not invocation or unit.get("InvocationID") != invocation or unit.get("Id") != study_for(run).unit("matches")
+            or proc["cgroup"] != unit.get("ControlGroup") or Path(proc["cgroup"]).name != study_for(run).unit("matches")
             or proc["affinity"] != CPUS or unit.get("CPUAffinity") != "0-3 6-9"
             or unit.get("CPUQuotaPerSecUSec") != "4s" or unit.get("CPUAccounting") != "yes"
             or unit.get("Restart") != "no" or unit.get("KillMode") != "control-group"
@@ -359,15 +360,15 @@ def verify(run, pin):
         _, _, submitted_pin = submission(run, pin)
         launched = read(run / "operations/started-matches.json")
         costs = read(matches / "service-costs.json")
-        unit = unit_fields(UNIT)
-        if (launched["request_sha256"] != submitted_pin or costs["phase"] != "matches" or costs["unit"] != UNIT
+        unit = unit_fields(study_for(run).unit("matches"))
+        if (launched["request_sha256"] != submitted_pin or costs["phase"] != "matches" or costs["unit"] != study_for(run).unit("matches")
                 or costs["invocation_id"] != launched["systemd"]["InvocationID"] or costs["boot_id"] != launched["boot_id"]
                 or unit.get("LoadState") != "not-found" and _active_pids(unit)):
             raise ValueError("Original match service has not settled or refers to a different study")
         invocation = costs["invocation_id"]
         origin_path = matches / "origin.json"
         origin = read(origin_path) if origin_path.exists() else None
-        if origin is not None and (origin["freeze_sha256"] != pin or origin["systemd"]["Id"] != UNIT
+        if origin is not None and (origin["freeze_sha256"] != pin or origin["systemd"]["Id"] != study_for(run).unit("matches")
                 or origin["invocation"] != invocation or origin["submitted_sha256"] != submitted_pin
                 or origin["boot_id"] != costs["boot_id"]):
             raise ValueError("Original game process differs from the settled service")
@@ -416,7 +417,7 @@ def main():
     parser.add_argument("--freeze-sha256")
     args = parser.parse_args()
     run = args.run.resolve()
-    if run != (ROOT / "runs").resolve() / NAME or (run / "matches").is_symlink():
+    if run.parent != (ROOT / "runs").resolve() or run.name not in (WARM.name, SCRATCH.name) or (run / "matches").is_symlink():
         parser.error("Use the retraining study's own run directory")
     if args.stage == "prepare" and args.cutoff_utc and re.fullmatch("[0-9a-f]{64}", args.selected_sha256 or ""):
         print(prepare(run, args.selected_sha256, args.cutoff_utc))

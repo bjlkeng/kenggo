@@ -1,0 +1,103 @@
+{
+  "schema": "e2_rank_gap_scratch_inputs_v1",
+  "bead": "kenggo-ydo.25",
+  "review_base": "c9916bdbb3d1004698d97128452d64104380f33b",
+  "plan": {
+    "path": "plan/e2_rank_gap_scratch_v1.md",
+    "sha256": "e67eee9386486172c128e45cff3a809d578b4fcaaf0104e15ef1a5fb024bcd19"
+  },
+  "training_source": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/source-training.json",
+    "sha256": "4de978f88db9da60d65d60ece2487aef4e7d3389f45a5265bba4672b463a7d04"
+  },
+  "warm_input_manifest": {
+    "path": "manifests/e2_rank_gap_retrain_inputs_v1.json",
+    "sha256": "5f86efd6a092686ab583326a27f5d80c18acf973b8f5ff8dbae20fc33bd658ef"
+  },
+  "warm_release": {
+    "path": "manifests/e2_rank_gap_retrain_v1.json",
+    "sha256": "2c7f24cb74c79fea4092054a656c26db3f25b91e12af90052c579be6a40c5dba"
+  },
+  "warm_verified": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/matches/verified.json",
+    "sha256": "75e73c8a65b3436a1da28e8def9a7a6eaef0e9a26cd47d6696d3176268b61e03"
+  },
+  "original_game_release": {
+    "path": "manifests/e4_light_direct_100_v1.json",
+    "sha256": "32f939ea88518c6afdff0492442c7ab986d26748ded59d71bd8fe3e499e4352b"
+  },
+  "original_games": {
+    "path": "runs/e4-light-direct-100-2026-12-11/publication/summary-v1.json",
+    "sha256": "3804585cd322ecacb3b9a1823330dc642e92c2fd34b72cc4e86db575accb3b10"
+  },
+  "shared_schedule": {
+    "path": "runs/e4-light-direct-100-2026-12-11/schedule-v1.json",
+    "sha256": "af838f73d20e686773ab9bfb3bee792b1f81d820a77ef02c2251097b8c33fcf6"
+  },
+  "full_slots_sha256": "d6887bd0d56bd26e75624d3a7d0dc89522174855d4dbd810f9a27d4985570f71",
+  "expanded_data": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/data/additions.json",
+    "sha256": "0857edfde7b0ad4b696018d6fa477656ab1290d1ab8317b8c38b2909c0c5fffa"
+  },
+  "supplement": {
+    "path": "runs/e2-rank-gap-retrain-2026-12-12/data/supplement.npz",
+    "sha256": "c7cb0358e34689e9241950ecf6011c1bdd03f7ae8171a7d5946f5e7eaf58562a"
+  },
+  "training_sources": {
+    "examples": {
+      "path": "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/examples/manifest.json",
+      "sha256": "5e160f849ce14f4919a4675c72d80db52b53a00f7c1ab316514615c36311d81f"
+    },
+    "history_training": {
+      "path": "runs/e3-history-2026-11-29/preparation/worker/training/manifest.json",
+      "sha256": "aa4900bca158ca92e4403675f4bd6a7472487ec0b2793c7f78aa9b16f0a999e8"
+    },
+    "normalizer": {
+      "path": "runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json",
+      "sha256": "d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754"
+    },
+    "split": {
+      "path": "runs/e2-progressive-2026-11-21/tier1-growth/worker/dataset/dataset/splits/manifest.json",
+      "sha256": "0b0e85933d3dee6119b4db7cfdf4685df0b8e7ff87e7ebc00333cde3dc5e01fa"
+    },
+    "train_monitor": {
+      "path": "runs/e3-history-2026-11-29/preparation/worker/train_monitor/manifest.json",
+      "sha256": "71dbea931c7d8cb4c25e240a29315c7af4924f6cf2a70310a2cd429a8ec901e7"
+    },
+    "epoch_validation": {
+      "path": "runs/e3-history-2026-11-29/preparation/worker/epoch_validation/manifest.json",
+      "sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2"
+    }
+  },
+  "training": {
+    "games": 18213,
+    "positions": 4017837,
+    "seed": 20261129,
+    "initial_lifetime_updates": 0,
+    "initial_lifetime_examples": 0,
+    "load_checkpoint": false,
+    "initial_optimizer_state": "empty",
+    "batch": 128,
+    "updates_per_interval": 7813,
+    "intervals": 12,
+    "selected_interval": 12,
+    "value_loss_weight": 0,
+    "device": "RTX 3090 CUDA FP32"
+  },
+  "matches": {
+    "new_games": 2300,
+    "matchups": 23,
+    "games_per_matchup": 100,
+    "comparisons": [
+      "December 12 warm-start fit on the expanded pool",
+      "December 11 original fit"
+    ],
+    "pairing": "Same 50 two-color pairs in every comparison. Use a scratch game once in each comparison.",
+    "paired_draws": 20000,
+    "paired_seed": 2026121201,
+    "cohort_pairs": [
+      25,
+      25
+    ]
+  }
+}

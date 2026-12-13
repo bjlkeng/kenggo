@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 import numpy as np
 
 from kenggo import learning_review
+from kenggo.rank_gap_study import SCRATCH
 from kenggo.match_statistics import _interval, _resample_means
 from kyu_cross_rank_runtime import fingerprint, read
 from kyu_joint_schedule import digest, make_slots
@@ -237,13 +238,17 @@ def training_evidence(selected, inputs):
     history, old = previous_learning(inputs)
     additions = pinned(selected["additions"])
     rows = additions["total_rows"]
+    scratch = selected.get("initialization") == "seeded_random"
+    expanded_control = inputs.get("control") == "warm"
+    expected_control_rows = rows if expanded_control else additions["base_rows"]
+    title = "From-scratch KGS" if scratch else "Expanded KGS"
     if (selected["interval"] != 12 or len(selected["intervals"]) != 13 or rows != 4_017_837
-            or additions["base_rows"] != old["rows"] or len(additions["games"]) != 87 or additions["added_rows"] != 17_840):
+            or expected_control_rows != old["rows"] or len(additions["games"]) != 87 or additions["added_rows"] != 17_840):
         raise ValueError("The selected run must cover the prescribed 12 intervals and all 87 new training games")
     records = [pinned(r) for r in selected["intervals"]]
     blocks, checkpoints = [], []
     for i, r in enumerate(records):
-        if r["interval"] != i or r["updates"] != 7_813 * i or r["lifetime_updates"] != 156_252 + r["updates"]:
+        if r["interval"] != i or r["updates"] != 7_813 * i or r["lifetime_updates"] != (0 if scratch else 156_252) + r["updates"]:
             raise ValueError("Training curve cursors differ from the matched original fit")
         checkpoints.append({"round": i, "sampler_step": r["updates"], "lifetime_updates": r["lifetime_updates"],
                             "training_monitor": r["training_monitor"], "validation": r["validation"]})
@@ -264,11 +269,15 @@ def training_evidence(selected, inputs):
               "presented_examples": sum(b["presented_examples"] for b in blocks), "validation_metrics": checkpoints,
               "training_window": "interval", "selected_sampler_step": last["updates"], "selected_round": 12,
               "selected_lifetime_updates": last["lifetime_updates"], "final_checkpoint": selected["checkpoint"]}
+    description = ("The model started at zero updates with random weights and a fresh optimizer. It used "
+                   "93,756 updates on 4,017,837 positions from 18,213 games. The earlier checkpoints had "
+                   "156,252 more lifetime updates.") if scratch else (
+                   "One target-rank model trained on 4,017,837 positions from 18,213 games. Both checkpoints "
+                   "used the same starting weights and 93,756 updates. The new pool includes 87 further games.")
     current = learning_review.normalize(
-        {"bundle_id": inputs["selected"]["sha256"], "training": {"Expanded KGS": series}, "evaluations": {}},
-        {"title": "Expanded KGS fit and matched game replay", "short": "Expanded KGS", "source": inputs["selected"],
-         "description": "One target-rank model trained on 4,017,837 positions from 18,213 games. Both checkpoints "
-                        "used the same starting weights and 93,756 updates. The new pool includes 87 further games.",
+        {"bundle_id": inputs["selected"]["sha256"], "training": {title: series}, "evaluations": {}},
+        {"title": title + " fit and matched game replay", "short": title, "source": inputs["selected"],
+         "description": description,
          "notes": ["The 52-game training monitor and the separate 577-game validation set use the same positions and "
                    "masks as the old run. Interval 12 was fixed in advance. This run measured no additional final prediction set.",
                    "Rank and clock masks apply during fitting. Value predictions use recorded outcome masks and have zero "
@@ -277,14 +286,14 @@ def training_evidence(selected, inputs):
     history["runs"].append(current)
     matched = {}
     old_selected = next(c for c in old["checkpoints"] if c["step"] == old["selected_step"])
-    new_selected = current["training"]["Expanded KGS"]["checkpoints"][-1]
+    new_selected = current["training"][title]["checkpoints"][-1]
     for key in ("training_monitor", "validation"):
         before, after = old_selected[key], new_selected[key]
         if any(before[k] != after[k] for k in ("diagnostic_sha256", "aggregate_ranks", "weighting", "rows", "policy_count",
                                               "value_count", "evaluated_rows", "excluded_rank_rows")):
             raise ValueError("Both checkpoints require the same fixed diagnostic samples, rank weights and masks")
         matched[key] = {"old": before, "new": after}
-    return history, {"base_rows": additions["base_rows"], "added_rows": additions["added_rows"], "total_rows": rows,
+    return history, {"initialization": "seeded_random" if scratch else "warm_start", "base_rows": additions["base_rows"], "added_rows": additions["added_rows"], "total_rows": rows,
                      "added_games": len(additions["games"]), "updates": last["updates"], "presentations": series["presented_examples"],
                      "added_presentations": sum(r["online_training"]["added_rows"] for r in records[1:]), "matched": matched}
 
@@ -408,7 +417,8 @@ LIMIT = ("This comparison covers two checkpoints from one training seed on previ
 def findings(summary):
     overall = summary["overall"]["joint"]
     old, new = [summary["coverage"][a] for a in ARMS]
-    return [f"The larger panel error went from {span(overall['old']['bounds'], points=True)} to "
+    label = summary.get("arm_description", "")
+    return [label + f"The larger panel error went from {span(overall['old']['bounds'], points=True)} to "
             f"{span(overall['new']['bounds'], points=True)}. Its paired 95% improvement interval is "
             f"{span(overall['improvement']['interval95'], points=True)}. {VERDICTS[summary['verdict']]}",
             f"Of {new['N']:,} games per checkpoint, {old['U']} old and {new['U']} new outcomes were unresolved. "
@@ -417,7 +427,11 @@ def findings(summary):
 
 
 def training_note(data):
-    return (f"Both models used 93,756 updates from the same interval-zero weights, with the same learning rates. "
+    opening = ("The new model began with seeded random weights and empty AdamW state. "
+               "Both fits used the same learning rates for these 93,756 updates. The earlier model had "
+               "156,252 prior updates.") if data.get("initialization") == "seeded_random" else (
+               "Both models used 93,756 updates from the same interval-zero weights, with the same learning rates.")
+    return (opening + " "
             f"The expanded pool contains {data['total_rows']:,} positions from 18,213 games, including {data['added_rows']:,} "
             f"additional positions. The learner saw new positions {data['added_presentations']:,} times in "
             f"{data['presentations']:,} total presentations. The 40 additional 8k development games were held out. "
@@ -463,7 +477,7 @@ def markdown(summary):
         "Errors and changes are in percentage points (pp). Improvement is old error minus new error. "
         "Score change is new score minus old score.", "## Matchups identified before replay",
         markdown_table(CELL_HEADERS, detail_rows(focus)), "## All 23 matchups", markdown_table(CELL_HEADERS, detail_rows(summary["cells"])),
-        PROTOCOL, UNCERTAINTY, LIMIT, "## Prediction on the same human moves", training_note(summary["training"]),
+        PROTOCOL, UNCERTAINTY, summary.get("limitations", LIMIT), "## Prediction on the same human moves", training_note(summary["training"]),
         markdown_table(TRAIN_HEADERS, training_rows(summary["training"])), "## Resource use", cost_note(summary["costs"]),
         "[Offline review and learning curves](review.html) · [Matchup data](cells.csv) · [All paired games](games.csv) · "
         "[Reproducibility manifest](manifest.json)"]) + "\n"
@@ -502,7 +516,7 @@ def render(summary, learning):
     fragment = learning_review.insert("<main></main>", learning).removesuffix("\n<main></main>")
     replacements = {"FINDING": escape(findings(summary)[0]), "OUTCOMES": escape(findings(summary)[1]),
                     "OVERALL": html_table(AGG_HEADERS, overall_rows(summary)), "CHART": chart(summary["cells"]),
-                    "PROTOCOL": escape(PROTOCOL), "UNCERTAINTY": escape(UNCERTAINTY), "LIMIT": escape(LIMIT),
+                    "PROTOCOL": escape(PROTOCOL), "UNCERTAINTY": escape(UNCERTAINTY), "LIMIT": escape(summary.get("limitations", LIMIT)),
                     "TRAINING": escape(training_note(summary["training"])),
                     "METRICS": html_table(TRAIN_HEADERS, training_rows(summary["training"])),
                     "COSTS": escape(cost_note(summary["costs"])), "LEARNING": fragment,
@@ -519,9 +533,17 @@ def render(summary, learning):
 def publish(run, *, output=None, match_costs=None, training_costs=None):
     run = Path(run).resolve()
     output = (output or run / "publication/review-v1").resolve()
+    if run.name == SCRATCH.name:
+        raise ValueError("Use report_rank_gap_scratch.py for both scratch comparisons")
+    if output.exists():
+        raise FileExistsError(output)
+    return publish_comparison(run, output, load_study(run), match_costs=match_costs, training_costs=training_costs)
+
+
+def publish_comparison(run, output, evidence, *, match_costs=None, training_costs=None):
     if output.exists():
         raise FileExistsError(f"The publication path already exists: {output}")
-    summary, slots, old, new, selected, inputs = load_study(run)
+    summary, slots, old, new, selected, inputs = evidence
     learning, summary["training"] = training_evidence(selected, inputs)
     summary["costs"] = {}
     for phase, path in (("training", training_costs), ("matches", match_costs)):
@@ -541,13 +563,17 @@ def publish(run, *, output=None, match_costs=None, training_costs=None):
         (stage / "review.html").write_text(render(summary, learning))
         (stage / "report.md").write_text(markdown(summary))
         (stage / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
-        manifest = {"schema": "rank_gap_retrain_publication_v1", "bead": "kenggo-ydo.24", "inputs": inputs,
-                    "source": [ref(p) for p in (Path(__file__), TEMPLATE, ROOT / "tools/kyu_cross_rank_runtime.py", ROOT / "plan/e2_rank_gap_retrain_v1.md",
+        scratch = selected.get("initialization") == "seeded_random"
+        plan = "plan/e2_rank_gap_scratch_v1.md" if scratch else "plan/e2_rank_gap_retrain_v1.md"
+        reporter = "tools/report_rank_gap_scratch.py" if scratch else "tools/report_rank_gap_retrain.py"
+        manifest = {"schema": "rank_gap_retrain_publication_v1", "bead": "kenggo-ydo.25" if scratch else "kenggo-ydo.24",
+                    "inputs": inputs,
+                    "source": [ref(p) for p in (Path(__file__), TEMPLATE, ROOT / "tools/kyu_cross_rank_runtime.py", ROOT / plan,
                               ROOT / "tools/kyu_joint_schedule.py", ROOT / "tools/kyu_joint_statistics.py",
                               ROOT / "tools/kyu_cross_rank_statistics.py", ROOT / "src/kenggo/match_statistics.py")]
-                              + learning_review.source_pins(),
+                              + learning_review.source_pins() + ([ref(ROOT / reporter)] if scratch else []),
                     "artifacts": [{"path": p.name, "sha256": fingerprint(p)} for p in sorted(stage.iterdir())],
-                    "reproduce": "Use the run directory as the positional argument to tools/report_rank_gap_retrain.py. "
+                    "reproduce": f"Use the run directory as the positional argument to {reporter}. "
                                  "Pass --output with an unused directory to preserve this export."}
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
         stage.rename(output)

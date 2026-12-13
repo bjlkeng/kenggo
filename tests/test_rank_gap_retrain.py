@@ -1,9 +1,7 @@
 import json
 import os
 from pathlib import Path
-import sys
 import tempfile
-import types
 import unittest
 from unittest.mock import patch
 
@@ -72,7 +70,6 @@ class RankGapTrainingTests(unittest.TestCase):
                         "rate": 0.0003 if i <= 10 else 0.0003 * 0.3} for i in range(13)]
             data = TrainingData({"row": np.arange(4)}, {}, ("old-a", "old-b", "new-a", "new-b"),
                                 "1" * 64, ref["sha256"], "2" * 64)
-            loader = types.SimpleNamespace(load_training=lambda base, additions: data)
             device = torch.device("cpu")
             completed_steps = []
             stop = True
@@ -104,7 +101,7 @@ class RankGapTrainingTests(unittest.TestCase):
                 return {"nll": 1. + int(model.weight.item()), "top1": 0.25, "scope": diagnostic}
 
             with (patch.multiple(retrain, BASE_ROWS=2, NEW_ROWS=2, NEW_GAMES=2, INTERVAL_UPDATES=2, BATCH=2),
-                  patch.dict(sys.modules, {"kenggo.rank_gap_training_data": loader}),
+                  patch("kenggo.rank_gap_training_data.load_training", return_value=data),
                   patch.object(retrain, "_cuda", return_value=(device, {"device_name": "test fixture"})),
                   patch.object(retrain, "_source", return_value={"package_sha256": "3" * 64}),
                   patch.object(retrain, "_original_run", return_value=(ref, original, records)),

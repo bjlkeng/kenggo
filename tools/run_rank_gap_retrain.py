@@ -10,13 +10,14 @@ import subprocess
 import sys
 import time
 
+from kenggo.rank_gap_study import SCRATCH, WARM, study_for
 from kyu_cross_rank_runtime import CPUS, clock_identity, create, fingerprint, read
 from kyu_joint_runtime import PROPERTIES, _active_pids, unit_fields
 
 
-NAME = "e2-rank-gap-retrain-2026-12-12"
-BASE = "d6d4a550c45dc9ecf09b99267c5eaa4e943293bf"
-UNITS = {phase: f"kenggo-gap-retrain-{phase}-20261212.service" for phase in ("training", "matches", "queue")}
+NAME = WARM.name
+BASE = WARM.base
+UNITS = {phase: WARM.unit(phase) for phase in ("training", "matches", "queue")}
 SECONDS = 12 * 3600
 
 
@@ -30,15 +31,16 @@ def source_receipt(run, phase):
 
 def snapshot(run, phase, tree):
     root = run.parent.parent
+    study = study_for(run)
     if tree != git(root, "write-tree") or git(root, "branch", "--show-current") != "main":
         raise ValueError("Snapshot requires the specified staged tree on main")
-    subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", BASE, "HEAD"], check=True)
+    subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", study.base, "HEAD"], check=True)
     receipt = source_receipt(run, phase)
     if receipt.exists():
         raise FileExistsError(receipt)
     parent = git(root, "rev-parse", "HEAD")
     commit = git(root, "commit-tree", tree, "-p", parent, "-m", f"KGS {phase} production snapshot")
-    dest = Path.home() / ".cache" / f"kenggo-gap-retrain-20261212-{phase}-{tree[:12]}"
+    dest = Path.home() / ".cache" / f"kenggo-{study.prefix}-{study.date}-{phase}-{tree[:12]}"
     if dest.exists():
         raise FileExistsError(dest)
     subprocess.run(["git", "clone", "--local", "--quiet", "--no-checkout", str(root), str(dest)], check=True)
@@ -47,15 +49,15 @@ def snapshot(run, phase, tree):
         (dest / name).symlink_to(root / name, target_is_directory=True)
     if git(dest, "status", "--porcelain") or git(dest, "rev-parse", "HEAD^{tree}") != tree:
         raise ValueError("Snapshot does not reproduce the staged source")
-    create(receipt, {**clock_identity(), "base": BASE, "parent": parent, "phase": phase, "path": str(dest),
-                     "tree": tree, "commit": commit, "plan_sha256": fingerprint(dest / "plan/e2_rank_gap_retrain_v1.md")})
+    create(receipt, {**clock_identity(), "base": study.base, "parent": parent, "phase": phase, "path": str(dest),
+                     "tree": tree, "commit": commit, "plan_sha256": fingerprint(dest / study.plan)})
     return fingerprint(receipt)
 
 
 def frozen_root(run, phase, pin):
     source = read(source_receipt(run, phase), pin)
     root = Path(source["path"])
-    if (source["base"] != BASE or source["phase"] != phase or git(root, "status", "--porcelain")
+    if (source["base"] != study_for(run).base or source["phase"] != phase or git(root, "status", "--porcelain")
             or git(root, "rev-parse", "HEAD", "HEAD^{tree}").splitlines() != [source["commit"], source["tree"]]
             or (root / "runs").resolve() != run.parent):
         raise ValueError("Source or mounted run directory changed")
@@ -73,7 +75,7 @@ def environment(root):
 
 
 def submit(run, phase, root, source_pin, argv, seconds, input_pin):
-    unit = UNITS[phase]
+    unit = study_for(run).unit(phase)
     ops = run / "operations"
     if unit_fields(unit).get("LoadState") != "not-found":
         raise RuntimeError(f"{unit} already exists")
@@ -105,7 +107,7 @@ def settled(run, phase):
     started = run / "operations" / f"started-{phase}.json"
     if not started.exists():
         return None
-    service = unit_fields(UNITS[phase])
+    service = unit_fields(study_for(run).unit(phase))
     if service.get("LoadState") == "not-found":
         raise RuntimeError(f"The original {phase} unit is unavailable for accounting")
     if service.get("SubState") not in {"exited", "failed", "dead"} or service.get("MainPID") != "0":
@@ -120,7 +122,7 @@ def settled(run, phase):
     if not 0 < begin <= end or not int(service["CPUUsageNSec"]):
         raise ValueError("Incomplete service accounting")
     elapsed = (end - begin) / 1e6
-    result = {"schema": "rank_gap_retrain_service_costs_v1", "phase": phase, "unit": UNITS[phase],
+    result = {"schema": "rank_gap_retrain_service_costs_v1", "phase": phase, "unit": study_for(run).unit(phase),
               "invocation_id": service["InvocationID"], "boot_id": original["boot_id"], "systemd": service,
               "cpu_seconds": int(service["CPUUsageNSec"]) / 1e9, "elapsed_seconds": elapsed,
               "gpu_reservation_seconds": elapsed, "exit_status": int(service["ExecMainStatus"]),
@@ -186,7 +188,8 @@ def finish(run, pin):
            SECONDS, freeze)
     await_settlement(run, "matches")
     auxiliary(run, root, "replay-games", [cpu, game, "verify", run, "--freeze-sha256", freeze], 7200)
-    auxiliary(run, root, "publish", [cpu, root / "tools/report_rank_gap_retrain.py", run], 3600)
+    reporter = "report_rank_gap_scratch.py" if study_for(run) == SCRATCH else "report_rank_gap_retrain.py"
+    auxiliary(run, root, "publish", [cpu, root / "tools" / reporter, run], 3600)
     print("Original games verified and published", flush=True)
 
 
@@ -200,15 +203,15 @@ def main():
     parser.add_argument("--additions-sha256")
     args = parser.parse_args()
     run = args.run.resolve(strict=True)
-    if run.name != NAME or run.parent.name != "runs" or sorted(os.sched_getaffinity(0)) != CPUS:
+    if run.name not in (WARM.name, SCRATCH.name) or run.parent.name != "runs" or sorted(os.sched_getaffinity(0)) != CPUS:
         parser.error("Use the new run and the four reserved physical cores")
     if args.operation == "snapshot":
         if not args.tree or not args.phase:
             parser.error("snapshot needs --phase and --tree")
         print(snapshot(run, args.phase, args.tree))
     elif args.operation == "status":
-        for phase, unit in UNITS.items():
-            info = unit_fields(unit)
+        for phase in UNITS:
+            info = unit_fields(study_for(run).unit(phase))
             print(phase, {k: info.get(k) for k in ("SubState", "MainPID", "InvocationID", "CPUUsageNSec", "Result")})
     elif args.operation == "settle":
         if not args.phase:
@@ -222,6 +225,8 @@ def main():
             parser.error("Training data differs from the requested SHA-256")
         command = [str(root / ".cache/venvs/cuda/bin/python"), "-m", "kenggo.rank_gap_retrain", str(run),
                    "--additions-sha256", args.additions_sha256]
+        if study_for(run) == SCRATCH:
+            command.append("--from-scratch")
         submit(run, "training", root, args.source_sha256, command, SECONDS, args.additions_sha256)
     elif args.operation == "queue-matches":
         root = frozen_root(run, "matches", args.source_sha256)
