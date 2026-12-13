@@ -1,0 +1,819 @@
+{
+  "schema": "e2_rank_gap_scratch_v1",
+  "bead": "kenggo-ydo.25",
+  "review_base": "c9916bdbb3d1004698d97128452d64104380f33b",
+  "created": {
+    "boot_id": "88542a20-d89e-4dc2-b73e-1f6fd7765bc2",
+    "utc": "2026-12-13T12:12:37.586347+00:00",
+    "monotonic_s": 2549290.12464046
+  },
+  "inputs": {
+    "path": "manifests/e2_rank_gap_scratch_inputs_v1.json",
+    "sha256": "c23ebc45d5971af028b1fba42870859c717fc6e15f91e7c7be249fdb0e8f5511"
+  },
+  "actual_sources": [
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/source-matches.json",
+      "sha256": "998ae29a1569894b5feb32fe40c30ca3c5104a6b37801f8f2fc417a977a8c8d2"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/source-training.json",
+      "sha256": "4de978f88db9da60d65d60ece2487aef4e7d3389f45a5265bba4672b463a7d04"
+    }
+  ],
+  "model": {
+    "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/selected.json",
+    "sha256": "fed92a0946a32b9f0a3d5996fe6ad4d47f79a796a2d71d4f19de83f65a9bc6e2"
+  },
+  "scratch_verified": {
+    "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/matches/verified.json",
+    "sha256": "8f73fb7c9bb3dc20e8f51bead7006c450ed259ea7d7685b8119badf202580be7"
+  },
+  "comparisons": {
+    "warm": {
+      "control": "December 12 warm-start fit on the expanded data",
+      "verdict": "unclear",
+      "coverage": {
+        "old": {
+          "N": 2300,
+          "verified": 2296,
+          "W": 1293,
+          "L": 981,
+          "D": 0,
+          "U": 26
+        },
+        "new": {
+          "N": 2300,
+          "verified": 2299,
+          "W": 1200,
+          "L": 1077,
+          "D": 0,
+          "U": 23
+        }
+      },
+      "overall": {
+        "sl": {
+          "old": {
+            "bounds": [
+              0.08333333333333336,
+              0.08999999999999998
+            ],
+            "interval95": [
+              0.06416666666666669,
+              0.1208333333333333
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "new": {
+            "bounds": [
+              0.055000000000000014,
+              0.06000000000000002
+            ],
+            "interval95": [
+              0.04416666666666667,
+              0.09500000000000001
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "improvement": {
+            "bounds": [
+              0.023333333333333338,
+              0.03499999999999997
+            ],
+            "interval95": [
+              -0.017499999999999988,
+              0.06416666666666668
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          }
+        },
+        "self": {
+          "old": {
+            "bounds": [
+              0.04738064404106235,
+              0.0637442804046987
+            ],
+            "interval95": [
+              0.04193779714125705,
+              0.09850615500240154
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "new": {
+            "bounds": [
+              0.05763354721614613,
+              0.07308809267069158
+            ],
+            "interval95": [
+              0.047503966526656546,
+              0.10834869357047258
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "improvement": {
+            "bounds": [
+              -0.02570744862962923,
+              0.0061107331885525765
+            ],
+            "interval95": [
+              -0.05331644128341825,
+              0.03821484818043663
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          }
+        },
+        "balanced": {
+          "old": {
+            "bounds": [
+              0.06535698868719786,
+              0.07687214020234934
+            ],
+            "interval95": [
+              0.05989068361378125,
+              0.10280112022475231
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "new": {
+            "bounds": [
+              0.05631677360807307,
+              0.0665440463353458
+            ],
+            "interval95": [
+              0.051177046087208564,
+              0.09539049051920932
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "improvement": {
+            "bounds": [
+              -0.0011870576481479433,
+              0.020555366594276266
+            ],
+            "interval95": [
+              -0.02426560615420095,
+              0.04184325051211566
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          }
+        },
+        "joint": {
+          "old": {
+            "bounds": [
+              0.08333333333333336,
+              0.08999999999999998
+            ],
+            "interval95": [
+              0.06666666666666668,
+              0.1208333333333333
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "new": {
+            "bounds": [
+              0.05763354721614613,
+              0.07308809267069158
+            ],
+            "interval95": [
+              0.05490138781685396,
+              0.10871370536908395
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "improvement": {
+            "bounds": [
+              0.010245240662641777,
+              0.032366452783853854
+            ],
+            "interval95": [
+              -0.02728864986201658,
+              0.05250000000000002
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/warm/cells.csv",
+          "sha256": "a18ddeae0e868d3d47d5f79c4b5ca340a4b23286b7431b1ed6557f476b41da93"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/warm/games.csv",
+          "sha256": "5648b8d7c832a6e16ae88789f26dceb714323acb725305e14bb3c5979730e282"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/warm/manifest.json",
+          "sha256": "89f4c52cb4e59ff0b6d016a0f79ec1b555984ea9e1ee56420a6bb8475e13cc11"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/warm/matched-scores-v1.html",
+          "sha256": "0d1b6d25f8541ee9add84f9d2232700da360516ecb208453433a93824d50574b"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/warm/report.md",
+          "sha256": "8b2abf73866d8eca6f1418d320e539d324ffa9343ec186e38bd0dbf7da16c2c5"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/warm/review.html",
+          "sha256": "875bb543e7eb6922ea273eae9c5582de76323af5adbf6423f5f8549795337b48"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/warm/summary.json",
+          "sha256": "00ff636c13ec646d64f8277173ba00343d3b40667ee3ff970d2f00a4f80e044a"
+        }
+      ]
+    },
+    "original": {
+      "control": "December 11 checkpoint trained before the KGS additions",
+      "verdict": "unclear",
+      "coverage": {
+        "old": {
+          "N": 2300,
+          "verified": 2294,
+          "W": 1283,
+          "L": 977,
+          "D": 0,
+          "U": 40
+        },
+        "new": {
+          "N": 2300,
+          "verified": 2299,
+          "W": 1200,
+          "L": 1077,
+          "D": 0,
+          "U": 23
+        }
+      },
+      "overall": {
+        "sl": {
+          "old": {
+            "bounds": [
+              0.04333333333333333,
+              0.055833333333333346
+            ],
+            "interval95": [
+              0.03500000000000003,
+              0.09166666666666667
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "new": {
+            "bounds": [
+              0.055000000000000014,
+              0.06000000000000002
+            ],
+            "interval95": [
+              0.04416666666666667,
+              0.09500000000000001
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "improvement": {
+            "bounds": [
+              -0.01666666666666669,
+              0.0008333333333333318
+            ],
+            "interval95": [
+              -0.04499999999999997,
+              0.03416666666666665
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          }
+        },
+        "self": {
+          "old": {
+            "bounds": [
+              0.04195602707106271,
+              0.06272533121340645
+            ],
+            "interval95": [
+              0.032287459758548936,
+              0.09755035929235532
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "new": {
+            "bounds": [
+              0.05763354721614613,
+              0.07308809267069158
+            ],
+            "interval95": [
+              0.047503966526656546,
+              0.10834869357047258
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "improvement": {
+            "bounds": [
+              -0.031132065599628868,
+              0.0050917839972603254
+            ],
+            "interval95": [
+              -0.06076093701590384,
+              0.03632565998913194
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          }
+        },
+        "balanced": {
+          "old": {
+            "bounds": [
+              0.04264468020219802,
+              0.0592793322733699
+            ],
+            "interval95": [
+              0.0401922707879688,
+              0.0873737055509999
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "new": {
+            "bounds": [
+              0.05631677360807307,
+              0.0665440463353458
+            ],
+            "interval95": [
+              0.051177046087208564,
+              0.09539049051920932
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "improvement": {
+            "bounds": [
+              -0.023899366133147783,
+              0.0029625586652968286
+            ],
+            "interval95": [
+              -0.04427325210970464,
+              0.026351685386900862
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          }
+        },
+        "joint": {
+          "old": {
+            "bounds": [
+              0.04333333333333333,
+              0.06272533121340645
+            ],
+            "interval95": [
+              0.04333333333333333,
+              0.09876817563504157
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "new": {
+            "bounds": [
+              0.05763354721614613,
+              0.07308809267069158
+            ],
+            "interval95": [
+              0.05490138781685396,
+              0.10871370536908395
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          },
+          "improvement": {
+            "bounds": [
+              -0.02975475933735825,
+              0.0050917839972603254
+            ],
+            "interval95": [
+              -0.05140313226703767,
+              0.03232496430869682
+            ],
+            "methods": [
+              "paired_block_bootstrap",
+              "paired_block_bootstrap"
+            ]
+          }
+        }
+      },
+      "outputs": [
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/original/cells.csv",
+          "sha256": "6c1a0343a33a2ed872180644fbd9949045ffe91cbf64e76dc5eab421fa423bce"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/original/games.csv",
+          "sha256": "3b0e4f446176d768694f14e3583282a70581e1a794d1ae8d80518fa68bc9536b"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/original/manifest.json",
+          "sha256": "fbf1b69646b0a5d34f79ea8d557e18664de7ce05dea7cfaa96dfd055302cbdbf"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/original/matched-scores-v1.html",
+          "sha256": "1cf45b7ce1b69608045e8d990474e4eec802f75083f1135b60a026478d5b07f0"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/original/report.md",
+          "sha256": "fc37d797432ca3ef6735b9c62cef10a239d447562fa63c1717506cde70abc477"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/original/review.html",
+          "sha256": "d3231098b7a81bb2d5f1a02e25a37835b2ed86a174654ada8de4f155984d5a04"
+        },
+        {
+          "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/original/summary.json",
+          "sha256": "4ffed442fc7684edf3e2d269005dd567ab692ec07cef92e0334c3969b00e08cf"
+        }
+      ]
+    }
+  },
+  "published_manifest": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/publication/review-v1/manifest.json",
+    "sha256": "1c8b3da0255495899065f98bf89313ad3a7f5a064deb8ea414c916cc5830e231"
+  },
+  "report": {
+    "path": "reports/e2_rank_gap_scratch_2026-12-13.md",
+    "sha256": "012d4927b117c2d2e6df15aebfc72ad1ccb4bd4719adf3ff6433fa365e04a680"
+  },
+  "portable_csvs": [
+    {
+      "path": "reports/e2_rank_gap_scratch_original_v1.csv",
+      "sha256": "6c1a0343a33a2ed872180644fbd9949045ffe91cbf64e76dc5eab421fa423bce"
+    },
+    {
+      "path": "reports/e2_rank_gap_scratch_warm_v1.csv",
+      "sha256": "a18ddeae0e868d3d47d5f79c4b5ca340a4b23286b7431b1ed6557f476b41da93"
+    }
+  ],
+  "passed_release_checks": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/release-checks-v1.json",
+    "sha256": "18ba994a228ed0246a8a804c2de583f2c8447713eba830804bf862965d258f14"
+  },
+  "fit_reconciliation": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/fit-audit-12-v1.json",
+    "sha256": "1bbe8ac4686e6ae389cd5efb03aed4116b389e009288703f08e9c2ea1418c6bf"
+  },
+  "initial_state_verification": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/random-start-audit-v1.json",
+    "sha256": "1ef56083d5925a178e2a4cb93cda1d2402b98e673e9069c6257e1f179cc9339e"
+  },
+  "training_curve": [
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-00.json",
+      "sha256": "9a5d7b0085fdcbcea871afc65051ca05db4e568be993265c6154201dcda3c9c8"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-01.json",
+      "sha256": "82ce80710e596f6716a2b8914467e3f0d807436f7b00a47b104cc5e210b585c0"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-02.json",
+      "sha256": "6da35f7dc8f569976f566130212d6f576cb95ae4088e4a9776b8fd38282877e1"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-03.json",
+      "sha256": "bc1761bc597ec87addf69feb602dd8717ee0b75882329f6447b099a1f0c51959"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-04.json",
+      "sha256": "70429b4b6970b7fe530da3dff08536e612215d12845c91a80f1a4063c9a32cbd"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-05.json",
+      "sha256": "bd1b7b5fb7b1edd5b56dcd5887db985ca706fe06c5d87734889abd2cc4522c7e"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-06.json",
+      "sha256": "a80232d09fb14dbf2d1979faecbbaf51349dd352400a9d60522706bd7c1aa3e7"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-07.json",
+      "sha256": "fa4e3ed4f8c5273525e18dd124c0b3fe0785bde8301603779c24b5f4d805c2c7"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-08.json",
+      "sha256": "26794e69d0647cb93fc049a1ac097949bec6197a07b4c8d0958e04878134e69c"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-09.json",
+      "sha256": "85848f97969b54e2709b9de860f8d5113c74f7d4bee6304d4d8b7099c122a71a"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-10.json",
+      "sha256": "e00146b1739e120ceb6d702b975398c1eb38bcddc9825f7600e0970cccd3a476"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-11.json",
+      "sha256": "5d1b4ca4b391ee2a9e473151de64ffea69e91eafe0dc1c493175cad6fcf95a6e"
+    },
+    {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/interval-12.json",
+      "sha256": "fbe6e3f64f35919148b5ddc6442178e91395e8573aa90babb86446ac16e0a21a"
+    }
+  ],
+  "production_costs": {
+    "training": {
+      "cpu_seconds": 6244.88832,
+      "elapsed_seconds": 6317.362017,
+      "gpu_reservation_seconds": 6317.362017,
+      "unit": "kenggo-gap-scratch-training-20261213.service",
+      "invocation_id": "7cde068d46724b1fb579582588909de4",
+      "exit_status": 0,
+      "result": "success"
+    },
+    "matches": {
+      "cpu_seconds": 73273.137969,
+      "elapsed_seconds": 19160.335467,
+      "gpu_reservation_seconds": 19160.335467,
+      "unit": "kenggo-gap-scratch-matches-20261213.service",
+      "invocation_id": "65db5fee90234a3c922cdd847edd3554",
+      "exit_status": 0,
+      "result": "success"
+    }
+  },
+  "queue_cost": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/queue-costs-v1.json",
+    "sha256": "ac187a3044e5df402f3d60c58957d4914b71c76249a10e2c453acf6397a686d6"
+  },
+  "native_costs": [
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/native-source-costs-v1.json",
+      "sha256": "4ced9af748381ab9c96bd5346b7afea69ccdc6fd14a22fd215eca8ef22aad27b"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/native-validation-v2.json",
+      "sha256": "277d3a0bec9d218286f0758efd96eedc3e81bdb0d94dbeaa5b6608a796270b1a"
+    }
+  ],
+  "archive_check": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/signed-archive-check-v1.json",
+    "sha256": "17be4e9f1ff98812e0313a908f97bc021072be6d449d2e7a641b6879795726bb"
+  },
+  "value_head_checkpoint_check": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/frozen-value-head-v1.json",
+    "sha256": "2067aa46662582fed36a228848ca3af6401bb9a95fa06357794b2b0f485aa205"
+  },
+  "validation_curve_page": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/fit-validation-v1.html",
+    "sha256": "02c0fe5c9e0914e63b3ca3a451d8677335e465d2606b9f585e2951e15e7d225e"
+  },
+  "operations": [
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/block-audit-0001-v1.json",
+      "sha256": "a91791374d0e5083d7a31759d2810ac239372e62a41c8b04393cf9c0a3b3123d"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/block-audit-0007-v1.json",
+      "sha256": "efdb9194bb162a73807b6323d25e9ffdeb771b71e29e3acb38e6bdaf2db259d7"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/block-audit-0008-v1.json",
+      "sha256": "b77d575eaecbbf5938a9ec489846b780c57a220d94719b85cbd3928df576f020"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/block-audit-0014-v1.json",
+      "sha256": "7606c4bfba2c4dbe1d77fb409e0dca219df43a1a50c2956bcd5d4c0bf55b2f07"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/block-audit-0015-v1.json",
+      "sha256": "e09fd0ecc5c20573700a70a32d07c444ea609a578ad1ee512c655a2111a25043"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/block-audit-0021-v1.json",
+      "sha256": "356c25591701285e2ed7cd9d4deaff1104a74d0525e5d362bf2d8d47e089c2dd"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/block-audit-0025-v1.json",
+      "sha256": "804a6a476cc92c44256ca218aa150377f2f116418faa0a98c8fa7db34c44695d"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/browser-original-v1.json",
+      "sha256": "5f741d595a5133af35458ab57bc510097d3d6001a0ed9a938d9588bb908fd3ef"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/browser-warm-v1.json",
+      "sha256": "6b7df0a6b4f85b073c4346457aafda8c700680dae37c9d7f7014993e1b77f11d"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/checkpoint-loader-v1.json",
+      "sha256": "aa05688dd536664fecbc51bf6faf14906b8e6c51dc30b1573f47d1a21d31b527"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/control-assignments-v1.json",
+      "sha256": "093f0334113bc05e882526284b5c56cbfc7ed1c2eb6a36a9fb35d29f65ecb75b"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/control-pairing-audit-v1.json",
+      "sha256": "a0fbc21bd109bcb092c0029e80c8d03d5aa8da0c341ade2b92278763fd8aa53d"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/fit-audit-01-v1.json",
+      "sha256": "9d6158edb3caa526f46ff94d7396ee870a1d6594e7115cd76461157964efbf78"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/fit-audit-12-v1.json",
+      "sha256": "1bbe8ac4686e6ae389cd5efb03aed4116b389e009288703f08e9c2ea1418c6bf"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/fit-health-v1.json",
+      "sha256": "d80564a8b67a3facfc28b1482c9ce107326f2eabed8be4bdc828b05286eb8a31"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/frozen-value-head-v1.json",
+      "sha256": "2067aa46662582fed36a228848ca3af6401bb9a95fa06357794b2b0f485aa205"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/game-csv-assignment-fixture-v1.json",
+      "sha256": "3f87d0e76d70167a0a364c5e3b74c7927a4915e53271c45d575699a9e1cf56c9"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/game-journals-0008-0805Z-v1.json",
+      "sha256": "29bccc278b96c6689980cc84ce1f33acf7c7214c8bb5296704df91711b4b8e7f"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/game-journals-0015-0940Z-v1.json",
+      "sha256": "92f5017df08d163efd7219e6edf323d42c64d9cd8d90dda8bcfa16743a44021f"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/game-journals-0022-1105Z-v1.json",
+      "sha256": "2bb3d971a6efa18630279634d8e50add65ca862015fd637823cf82cdd58e9996"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/input-links-and-pins-v1.json",
+      "sha256": "6559133b218010ee8081b5ea4819669337e8f24c3241b6e9fd6a90012abba648"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/match-handoff-v1.json",
+      "sha256": "5866df11943742ec51836050cb70b59f2048ee25809b4a17cdd7c44d4a981aef"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/match-health-20261213T0805Z.json",
+      "sha256": "73409e6fcee0f8f71732ef2d29a29f90664d6959d14ab97b69715733d9bc5cb3"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/match-health-20261213T0940Z.json",
+      "sha256": "1aca1d768cb50b716cb50d9483b2b56f215e1d75de7718b03e74d1530b8ee5f4"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/match-health-20261213T1105Z.json",
+      "sha256": "3cc805beb500cf6567b32fa7575383ca75dbd411ea3e131b1a61876a0d0caf9c"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/match-health-v1.json",
+      "sha256": "c8e8cfeab646e4f89014c8679557905da87fab24881b5fbd653df31d01cccc05"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/native-source-costs-v1.json",
+      "sha256": "4ced9af748381ab9c96bd5346b7afea69ccdc6fd14a22fd215eca8ef22aad27b"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/native-validation-v2.json",
+      "sha256": "277d3a0bec9d218286f0758efd96eedc3e81bdb0d94dbeaa5b6608a796270b1a"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/paired-original-intervals-v1.json",
+      "sha256": "91670b344fce540ba71e0da53cd560a664af0bcb17f234d5c55ca752f374beac"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/paired-warm-intervals-v1.json",
+      "sha256": "71c5fe518728a11926c0f7aab33f554cbab1f9754e25edd16c78dc781319e420"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/portable-check-fixture-v1.json",
+      "sha256": "04b04969e4cdad368e7d9ccfc8f78c197b689047f88adaa70deef59f790e542f"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/prepare-games.json",
+      "sha256": "81ce733d5dd7411e5e0dba58b38a57509762b89d68a22d71f0d5e5c20c0abd2e"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/publish.json",
+      "sha256": "b04349a1c71c7acb14f3acdf63cd23ee8e46629cef53420736cd660ba88aeec0"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/queue-costs-v1.json",
+      "sha256": "ac187a3044e5df402f3d60c58957d4914b71c76249a10e2c453acf6397a686d6"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/queue-handoff-v1.json",
+      "sha256": "d23641598ed43a005c873e525b9800e342611e64a9922dac653376633d978b5a"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/random-start-audit-v1.json",
+      "sha256": "1ef56083d5925a178e2a4cb93cda1d2402b98e673e9069c6257e1f179cc9339e"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/readiness-review-v1.json",
+      "sha256": "9a3ef34f380e9c60c19c5f1fe368c5728d5b20ca9795b1e815b16813a340202a"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/release-checks-v1.json",
+      "sha256": "18ba994a228ed0246a8a804c2de583f2c8447713eba830804bf862965d258f14"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/replay-games.json",
+      "sha256": "a3614e734aaaddf1e1c648e9e7ed885f67664512fb6bad81ea3644e75c8140ec"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/signed-archive-check-v1.json",
+      "sha256": "17be4e9f1ff98812e0313a908f97bc021072be6d449d2e7a641b6879795726bb"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/source-matches.json",
+      "sha256": "998ae29a1569894b5feb32fe40c30ca3c5104a6b37801f8f2fc417a977a8c8d2"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/source-training.json",
+      "sha256": "4de978f88db9da60d65d60ece2487aef4e7d3389f45a5265bba4672b463a7d04"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/started-matches.json",
+      "sha256": "e7ca0a23382f5e8f22932aeaceca16d03dc6f9254dd8347b7329f890d6d864c1"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/started-queue.json",
+      "sha256": "cddb9323c4cdada90a9096de304e12d06e2f6b49cbda4148becb040f1d0c227e"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/started-training.json",
+      "sha256": "0463538be38150e282415540d2c51f4c43e55173f4d84a5e524fdd9c3e5fa567"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/submit-matches.json",
+      "sha256": "20f95cdf6fa6c58bbcad13b4cad3b4bfcd12e3c189fd65435986b8d4e286c3d0"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/submit-queue.json",
+      "sha256": "675321da9ff9d501244b802668132d653e107483f20638ad3d995aa9528c8093"
+    },
+    {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/operations/submit-training.json",
+      "sha256": "be7d2c6bcb13c8abb8b4edd27b603ae464db57b5e80f9301b52dcf2073de64eb"
+    }
+  ],
+  "reproduction": "Use each original source checkout in actual_sources and the saved run evidence. tools/report_rank_gap_scratch.py RUN --output UNUSED_DIRECTORY reconstructs both reports without playing games. The primary comparison uses the warm-start checkpoint. Production totals are shared between comparisons."
+}
