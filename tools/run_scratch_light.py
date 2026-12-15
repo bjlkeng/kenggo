@@ -1,4 +1,4 @@
-"""Run the two stages of the scratch light-policy calibration and verify the original games."""
+"""Run a pinned scratch-policy calibration and verify the original games."""
 
 import argparse
 from functools import partial
@@ -10,9 +10,9 @@ from time import monotonic
 import traceback
 
 from kenggo.checkpoints import save_json
-from kenggo.rank_gap_study import LIGHT
+from kenggo.rank_gap_study import ACTIVE, FINE, LIGHT, placement_for, study_for
 from joint_continuation.run import GpuMonitor
-from kyu_cross_rank_runtime import CPUS, clock_identity, create, fingerprint, read, remaining
+from kyu_cross_rank_runtime import clock_identity, create, fingerprint, read, remaining
 from kyu_gpu_batch import run_pool
 from kyu_joint_evidence import signatures
 from kyu_joint_runtime import unit_fields
@@ -20,8 +20,15 @@ from rank_gap_retrain_games import replay_block, save_result, service_origin, se
 from rank_gap_retrain_gpu import RetrainedFactory, warm
 from run_kyu_joint import Window
 from run_rank_gap_retrain import auxiliary, await_settlement, frozen_root, settled, snapshot, submit
-from scratch_light_study import (BLOCK, GAME_END, REPORT_END, ROOT, STAGE_COUNTS, assignment_digest, choices, load_inputs,
-                                 lock_record, prepare, schedule_record, totals)
+import scratch_light_study
+from scratch_light_study import BLOCK, ROOT, totals
+
+
+def protocol(run):
+    if study_for(run) == FINE:
+        import fine_search_study
+        return fine_search_study
+    return scratch_light_study
 
 
 def dispatch(run, stage, slots, client, monitor, window, origin, broker, preflight_pin, pin, progress):
@@ -47,7 +54,7 @@ def dispatch(run, stage, slots, client, monitor, window, origin, broker, preflig
         create(folder / "plan.json", plan)
         plan_pin = fingerprint(folder / "plan.json")
         update("playing")
-        batch = run_pool(client, RetrainedFactory(str(matches), pin, segment, broker), segment, workers=4,
+        batch = run_pool(client, RetrainedFactory(str(matches), pin, segment, broker), segment, workers=ACTIVE.workers,
                          max_batch=1, timeout_s=max(1, window.left() - 15),
                          on_result=partial(save_result, folder, plan_pin, segment))
         signatures(batch, segment)
@@ -64,14 +71,15 @@ def dispatch(run, stage, slots, client, monitor, window, origin, broker, preflig
 
 
 def play(run, pin):
-    frozen, design, slots = load_inputs(run, pin)
+    study = protocol(run)
+    frozen, design, slots = study.load_inputs(run, pin)
     matches = run / "matches"
     with session_lock(matches):
         origin = service_origin(run, pin)
         create(matches / "origin.json", origin)
         for part in ("blocks", "games"):
             (matches / part).mkdir()
-        window = Window(GAME_END)
+        window = Window(study.GAME_END)
         started = monotonic()
 
         def progress(phase, **details):
@@ -97,22 +105,8 @@ def play(run, pin):
                 run_stage = partial(dispatch, run, client=client, monitor=monitor, window=window, origin=origin,
                                     broker=preflight["broker"], preflight_pin=fingerprint(matches / "gpu-preflight.json"),
                                     pin=pin, progress=progress)
-                rows = run_stage("screen", slots)
-                progress("selecting", **totals(rows))
-                selection = lock_record(design, slots, rows, pin, frozen["screen_schedule_sha256"])
-                lock = run / "selection.json"
-                create(lock, selection)
-                if selection["ladder"] is None:
-                    return stop("no_eligible_ladder")
-                confirm = choices.confirm_slots(design, selection["ladder"])
-                if assignment_digest(confirm) != frozen["confirm_assignment_sha256"]:
-                    raise ValueError("Confirmation player assignments differ from the pre-screen freeze")
-                if {s["id"] for s in slots}.intersection(s["id"] for s in confirm):
-                    raise ValueError("Confirmation overlaps original screening slots")
-                schedule = schedule_record(frozen["design_sha256"], "confirm", confirm, fingerprint(lock))
-                create(run / "schedules/confirm.json", schedule)
-                run_stage("confirm", confirm)
-            stop("schedule_finished")
+                reason = study.play_stages(run, pin, frozen, design, slots, run_stage, progress)
+            stop(reason)
         except BaseException as exc:
             reason = "game_deadline" if window.left() <= 20 else "interrupted"
             stop(reason, error=repr(exc), traceback=traceback.format_exc())
@@ -123,6 +117,10 @@ def play(run, pin):
 
 
 def verification_job(run, pin):
+    if study_for(run) == FINE:
+        from report_fine_search import publish
+        print(publish(run, *protocol(run).verify(run, pin)), flush=True)
+        return
     from report_scratch_light import publish
     from verify_scratch_light import verify
     design, selection, slots, rows = verify(run, pin)
@@ -134,7 +132,7 @@ def launch(run, phase, pin):
     source_pin = freeze["source_sha256"]
     root = frozen_root(run, "matches", source_pin)
     gpu = phase == "matches"
-    seconds = int(remaining(GAME_END if gpu else REPORT_END))
+    seconds = int(remaining(protocol(run).GAME_END if gpu else protocol(run).REPORT_END))
     if seconds <= 20:
         raise ValueError("The original study window has ended")
     if not gpu:
@@ -147,11 +145,11 @@ def launch(run, phase, pin):
 def queue(run, pin):
     frozen = read(run / "matches/freeze.json", pin)
     root = frozen_root(run, "matches", frozen["source_sha256"])
-    if root != ROOT or os.environ.get("INVOCATION_ID") != unit_fields(LIGHT.unit("queue")).get("InvocationID"):
+    if root != ROOT or os.environ.get("INVOCATION_ID") != unit_fields(study_for(run).unit("queue")).get("InvocationID"):
         raise ValueError("Use the submitted CPU queue")
     await_settlement(run, "matches")
     command = [root / ".venv/bin/python", root / "tools/run_scratch_light.py", "verify", run, "--freeze-sha256", pin]
-    timeout = int(remaining(REPORT_END)) - 30
+    timeout = int(remaining(protocol(run).REPORT_END)) - 30
     if timeout <= 0:
         raise ValueError("Reporting window ended after retaining production costs")
     auxiliary(run, root, "replay-and-publish-v1", command, timeout)
@@ -161,15 +159,17 @@ def status(run):
     matches = run / "matches"
     result = {}
     for phase in ("matches", "queue"):
-        unit = unit_fields(LIGHT.unit(phase))
+        unit = unit_fields(study_for(run).unit(phase))
         result[phase] = {k: unit.get(k) for k in ("SubState", "MainPID", "InvocationID", "CPUUsageNSec", "Result")}
     for key in ("progress", "production-stop", "service-costs"):
         path = matches / f"{key}.json"
         if path.exists():
             data = read(path)
             result[key] = {k: v for k, v in data.items() if k not in ("systemd", "traceback")}
-    for stage in STAGE_COUNTS:
+    for stage in protocol(run).STAGE_COUNTS:
         result[stage + "_verified_blocks"] = sum(1 for _ in (matches / "blocks" / stage).glob("*/verified.json"))
+    if study_for(run) == FINE:
+        result["shortlist_exists"] = (run / "shortlist.json").exists()
     result["selection_exists"] = (run / "selection.json").exists()
     result["published"] = (run / "publication-v1/manifest.json").exists()
     print(json.dumps(result, indent=2))
@@ -185,8 +185,10 @@ def main():
     parser.add_argument("--freeze-sha256")
     args = parser.parse_args()
     run = args.run.resolve(strict=True)
-    if run.name != LIGHT.name or run.parent != (ROOT / "runs").resolve() or sorted(os.sched_getaffinity(0)) != CPUS:
-        parser.error("Use this study's own run and four allocated physical cores")
+    if (run.name not in (LIGHT.name, FINE.name) or run.parent != (ROOT / "runs").resolve()
+            or tuple(sorted(os.sched_getaffinity(0))) != placement_for(run).cpus
+            or args.action in ("play", "queue", "verify") and ACTIVE != placement_for(run)):
+        parser.error("Use this study’s own run, service and allocated CPUs")
     if args.action == "snapshot":
         print(snapshot(run, "matches", args.tree))
     elif args.action == "freeze":
@@ -195,7 +197,7 @@ def main():
                                           run, "--source-sha256", args.source_sha256], 1200)
         print(fingerprint(run / "matches/freeze.json"))
     elif args.action == "prepare":
-        print(prepare(run, args.source_sha256))
+        print(protocol(run).prepare(run, args.source_sha256))
     elif args.action == "status":
         status(run)
     elif args.action == "settle":

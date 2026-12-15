@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-from kenggo.rank_gap_study import SCRATCH, WARM, study_for
+from kenggo.rank_gap_study import FINE, SCRATCH, WARM, placement_for, study_for
 from kyu_cross_rank_runtime import CPUS, clock_identity, create, fingerprint, read
 from kyu_joint_runtime import PROPERTIES, _active_pids, unit_fields
 
@@ -85,8 +85,13 @@ def submit(run, phase, root, source_pin, argv, seconds, input_pin):
     env = environment(root)
     if phase == "queue":
         env["CUDA_VISIBLE_DEVICES"] = ""
+    placement = placement_for(run)
+    settings = [s for s in PROPERTIES if not s.startswith(("CPUAffinity=", "CPUQuota="))]
+    settings.extend([f"CPUAffinity={placement.mask}", f"CPUQuota={100 * placement.workers}%"])
+    if study_for(run) == FINE:
+        env["KENGGO_MATCH_STUDY"] = FINE.name
     cmd = ["systemd-run", "--user", "--unit=" + unit, "--working-directory=" + str(run.parent.parent),
-           *["--property=" + value for value in PROPERTIES],
+           *["--property=" + value for value in settings],
            f"--property=RuntimeMaxSec={seconds}s", f"--property=StandardOutput=append:{log}",
            f"--property=StandardError=append:{log}",
            *[f"--setenv={k}={v}" for k, v in env.items()], *argv]
@@ -95,7 +100,7 @@ def submit(run, phase, root, source_pin, argv, seconds, input_pin):
                      "input_sha256": input_pin, "runtime_max_seconds": seconds, "argv": cmd})
     subprocess.run(cmd, check=True)
     service = unit_fields(unit)
-    if (service.get("CPUAffinity") != "0-3 6-9" or service.get("CPUQuotaPerSecUSec") != "4s"
+    if (not placement.matches(service)
             or service.get("NRestarts") != "0" or not service.get("InvocationID")):
         raise RuntimeError(f"Unexpected systemd registration for {unit}")
     create(ops / f"started-{phase}.json", {**clock_identity(), "systemd": service,
@@ -114,7 +119,7 @@ def settled(run, phase):
         return None
     original = read(started)
     if (original["systemd"]["InvocationID"] != service.get("InvocationID") or service["NRestarts"] != "0"
-            or service["CPUAffinity"] != "0-3 6-9" or service["CPUQuotaPerSecUSec"] != "4s"
+            or not placement_for(run).matches(service)
             or _active_pids(service) or original["boot_id"] != clock_identity()["boot_id"]):
         raise ValueError("Cannot settle a different invocation or a live worker")
     begin = int(service["ExecMainStartTimestampMonotonic"])

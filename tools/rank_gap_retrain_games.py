@@ -19,7 +19,7 @@ import traceback
 import zlib
 
 import kenggo
-from kenggo.rank_gap_study import SCRATCH, WARM, study_for
+from kenggo.rank_gap_study import ACTIVE, SCRATCH, WARM, placement_for, study_for
 from kenggo.checkpoints import save_json
 from joint_continuation.run import GpuMonitor
 import kyu_cross_rank_game as cross
@@ -138,8 +138,8 @@ def service_origin(run, pin):
     if (Path(source["path"]).resolve() != ROOT or request["argv"][-len(proc["argv"]):] != proc["argv"]
             or not invocation or unit.get("InvocationID") != invocation or unit.get("Id") != study_for(run).unit("matches")
             or proc["cgroup"] != unit.get("ControlGroup") or Path(proc["cgroup"]).name != study_for(run).unit("matches")
-            or proc["affinity"] != CPUS or unit.get("CPUAffinity") != "0-3 6-9"
-            or unit.get("CPUQuotaPerSecUSec") != "4s" or unit.get("CPUAccounting") != "yes"
+            or ACTIVE != placement_for(run) or proc["affinity"] != list(ACTIVE.cpus)
+            or not ACTIVE.matches(unit) or unit.get("CPUAccounting") != "yes"
             or unit.get("Restart") != "no" or unit.get("KillMode") != "control-group"
             or unit.get("RemainAfterExit") != "yes" or os.environ.get("CUDA_VISIBLE_DEVICES") != "0"
             or os.environ.get("NVIDIA_TF32_OVERRIDE") != "0"):
@@ -237,7 +237,7 @@ def replay_block(matches, folder, slots, offset, pin, invocation, broker, prefli
         except ERRORS as exc:
             results[key] = unresolved(slot, "invalid_signature", error=f"{type(exc).__name__}: {exc}")
     if jobs:
-        with ProcessPoolExecutor(max_workers=min(4, len(jobs)), mp_context=get_context("spawn"),
+        with ProcessPoolExecutor(max_workers=min(ACTIVE.workers, len(jobs)), mp_context=get_context("spawn"),
                                  initializer=init_checker) as pool:
             for row in pool.map(verify_one, jobs):
                 results[row["id"]] = row

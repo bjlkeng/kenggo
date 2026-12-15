@@ -15,10 +15,10 @@ from kenggo.encoding import Context, encode
 from kenggo.go import Game
 from kenggo.learned_agent import LearnedArtifacts
 from kenggo.learner import ModelConfig
-from kenggo.rank_gap_study import SCRATCH
+from kenggo.rank_gap_study import ACTIVE, SCRATCH
 from kenggo.rollout_search import OneVisitScorer
 import kyu_cross_rank_game as cross
-from kyu_cross_rank_runtime import CPUS, clock_identity, process_identity
+from kyu_cross_rank_runtime import clock_identity, process_identity
 from kyu_gpu_engine import gpu_referee
 from kyu_gpu_move_probe import GpuPolicy
 from kyu_joint_game import JointGameFactory, JointGameWorker
@@ -146,9 +146,9 @@ def validate_preflight(data, frozen, pin, origin):
 def warm(frozen, pin, origin):
     if (not torch.cuda.is_available() or torch.cuda.device_count() != 1
             or torch.cuda.get_device_name(0) != cross.DEVICE
-            or sorted(os.sched_getaffinity(0)) != CPUS or os.environ.get("CUDA_VISIBLE_DEVICES") != "0"
+            or sorted(os.sched_getaffinity(0)) != list(ACTIVE.cpus) or os.environ.get("CUDA_VISIBLE_DEVICES") != "0"
             or os.environ.get("NVIDIA_TF32_OVERRIDE") != "0"):
-        raise RuntimeError("Expected one visible RTX 3090 and the four assigned physical cores")
+        raise RuntimeError("Expected one visible RTX 3090 and the assigned CPU set")
     artifacts = LearnedArtifacts(
         checkpoint_manifest=str(ROOT / frozen["checkpoint"]["path"]), checkpoint_sha256=frozen["checkpoint"]["sha256"],
         config_path=str(ROOT / frozen["config"]["path"]), config_sha256=frozen["config"]["sha256"],

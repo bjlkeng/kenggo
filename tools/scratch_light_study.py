@@ -158,3 +158,22 @@ def same_or_create(path, data):
     else:
         create(path, data)
     return fingerprint(path)
+
+
+def play_stages(run, pin, frozen, design, slots, run_stage, progress):
+    rows = run_stage("screen", slots)
+    progress("selecting", **totals(rows))
+    selection = lock_record(design, slots, rows, pin, frozen["screen_schedule_sha256"])
+    lock = run / "selection.json"
+    create(lock, selection)
+    if selection["ladder"] is None:
+        return "no_eligible_ladder"
+    confirm = choices.confirm_slots(design, selection["ladder"])
+    if assignment_digest(confirm) != frozen["confirm_assignment_sha256"]:
+        raise ValueError("Confirmation player assignments differ from the pre-screen freeze")
+    if {s["id"] for s in slots}.intersection(s["id"] for s in confirm):
+        raise ValueError("Confirmation overlaps original screening slots")
+    schedule = schedule_record(frozen["design_sha256"], "confirm", confirm, fingerprint(lock))
+    create(run / "schedules/confirm.json", schedule)
+    run_stage("confirm", confirm)
+    return "schedule_finished"

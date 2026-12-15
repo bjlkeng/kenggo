@@ -6,7 +6,8 @@ from multiprocessing import get_context
 from multiprocessing.util import Finalize
 from pathlib import Path
 
-from kyu_cross_rank_runtime import CPUS, create, fingerprint, read
+from kenggo.rank_gap_study import ACTIVE
+from kyu_cross_rank_runtime import create, fingerprint, read
 from kyu_joint_schedule import make_slots
 
 
@@ -88,7 +89,7 @@ def verify_one(item):
 def signatures(batch, slots):
     expected = [s["id"] for s in slots]
     if ([r["id"] for r in batch["rows"]] != expected or set(map(int, batch["batch_histogram"])) != {1}
-            or batch["worker_affinities"] != [CPUS] * min(4, len(slots))):
+            or batch["worker_affinities"] != [list(ACTIVE.cpus)] * min(ACTIVE.workers, len(slots))):
         raise ValueError("Pool returned a different schedule, affinity or dispatch size")
     return {r["id"]: r["receipt_sha256"] for r in batch["rows"]}
 

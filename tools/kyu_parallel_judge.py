@@ -18,6 +18,7 @@ from sgfmill import sgf
 
 from kenggo.adjudication import adjudicate, adjudicate_empirical, judge_pass
 from kenggo.checkpoints import file_hash, read_json
+from kenggo.rank_gap_study import ACTIVE
 from kenggo.go import Game, PASS, digest
 from kenggo.match_sgf import export_match_sgf, replay_match_sgf
 from kenggo.rollout_pilot import _native_prefix
@@ -29,7 +30,7 @@ from kyu_gpu_route_probe import RANKS, ROOT, sample, save
 RELEASE = ROOT / "manifests/e4_cross_rank_preflight_v1.json"
 RELEASE_SHA256 = "479e2a4ca3157b9b1c13c4c44bf0bd6f9bf5ed1de3b8a6fc76cba40bad99757e"
 BASELINE = Path("runs/e4-cross-rank-preflight-2026-12-05/judge-v1")
-AFFINITY = {0, 1, 2, 3, 6, 7, 8, 9}
+AFFINITY = set(ACTIVE.cpus)
 END_FIELDS = ("kind", "reason", "winner", "white_minus_black_halfpoints")
 
 
@@ -80,7 +81,7 @@ def affinities(pid):
         except ProcessLookupError:
             continue
         if not mask or not set(mask) <= AFFINITY:
-            raise ValueError("Judge worker escaped the four-core CPU assignment")
+            raise ValueError("Judge worker escaped the assigned CPU set")
         masks.add(mask)
     if not masks:
         raise ValueError("Missing live judge process affinity")

@@ -1,5 +1,6 @@
 """Identify the expanded-data studies and their separate production services."""
 from dataclasses import dataclass
+import os
 
 
 @dataclass(frozen=True)
@@ -22,7 +23,33 @@ LIGHT = RankGapStudy("e4-scratch-light-calibration-2026-12-13", "d3836d417a08a98
                      "plan/e4_scratch_light_calibration_v1.md", "scratch-light", "20261213")
 
 
+FINE = RankGapStudy("e4-fine-search-2026-12-15", "4eac673b400f1a1b08fb1111d7ee5fc2509acaab",
+                    "plan/e4_fine_search_v1.md", "fine-search", "20261215")
+
+
+@dataclass(frozen=True)
+class Placement:
+    cpus: tuple[int, ...]
+    mask: str
+    workers: int
+
+    def matches(self, unit):
+        return unit.get("CPUAffinity") == self.mask and unit.get("CPUQuotaPerSecUSec") == f"{self.workers}s"
+
+
+ORIGINAL = Placement((0, 1, 2, 3, 6, 7, 8, 9), "0-3 6-9", 4)
+SIX = Placement(tuple(range(6)), "0-5", 6)
+# Spawned engines and offline replay children must validate the same placement as their controller.
+ACTIVE = SIX if os.environ.get("KENGGO_MATCH_STUDY") == FINE.name else ORIGINAL
+
+
+def placement_for(run):
+    return SIX if run.name == FINE.name else ORIGINAL
+
+
 def study_for(run):
+    if run.name == FINE.name:
+        return FINE
     if run.name == LIGHT.name:
         return LIGHT
     return SCRATCH if run.name == SCRATCH.name else WARM

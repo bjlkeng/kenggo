@@ -1,6 +1,6 @@
 """Reconstruct both calibration stages from the original signed games and native histories."""
 
-from kenggo.rank_gap_study import LIGHT
+from kenggo.rank_gap_study import study_for
 from kyu_cross_rank_runtime import fingerprint, read
 from kyu_joint_runtime import _active_pids, unit_fields
 from rank_gap_retrain_games import replay_block, session_lock, submission
@@ -13,8 +13,8 @@ def original_service(run, pin):
     _, _, submit_pin = submission(run, pin)
     started = read(run / "operations/started-matches.json")
     costs = read(matches / "service-costs.json")
-    service = unit_fields(LIGHT.unit("matches"))
-    if (costs["unit"] != LIGHT.unit("matches") or costs["phase"] != "matches"
+    service = unit_fields(study_for(run).unit("matches"))
+    if (costs["unit"] != study_for(run).unit("matches") or costs["phase"] != "matches"
             or costs["invocation_id"] != started["systemd"]["InvocationID"] or costs["boot_id"] != started["boot_id"]
             or started["request_sha256"] != submit_pin or service.get("LoadState") != "not-found" and _active_pids(service)):
         raise ValueError("Original game service has not settled")

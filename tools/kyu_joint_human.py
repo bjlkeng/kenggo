@@ -99,7 +99,7 @@ def check_human_identity(identity):
 class _HumanOpponent:
     def __init__(self):
         if set(os.sched_getaffinity(0)) != AFFINITY or os.environ.get("CUDA_VISIBLE_DEVICES") != "0":
-            raise ReferenceError("Human SL requires four assigned cores and CUDA_VISIBLE_DEVICES=0")
+            raise ReferenceError("Human SL requires its assigned CPUs and CUDA_VISIBLE_DEVICES=0")
         profile = HumanProfile.load(HUMAN_PROFILE, HUMAN_PROFILE_SHA).data
         for path, field in ((HUMAN_MODEL, "human_model"), (CONFIG, "config")):
             if _file_sha(path) != FILES[path] or profile["artifacts"][field] != FILES[path]:

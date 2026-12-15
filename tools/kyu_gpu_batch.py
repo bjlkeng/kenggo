@@ -15,6 +15,7 @@ import numpy as np
 import torch
 
 from kenggo.matches import _tree_usage
+from kenggo.rank_gap_study import ACTIVE
 
 
 BATCH_WAIT_S = 0.002
@@ -157,9 +158,9 @@ def run_pool(client, factory, tasks, *, workers, max_batch, timeout_s=240, on_re
     and optional close(). A whole-command timeout must also bound the native GPU forward.
     on_result(index, row, worker_pid, worker_cpu_s) runs before the next task is dispatched.
     """
-    if (type(workers) is not int or type(max_batch) is not int or not 1 <= max_batch <= workers <= 4
+    if (type(workers) is not int or type(max_batch) is not int or not 1 <= max_batch <= workers <= ACTIVE.workers
             or not isinstance(timeout_s, (float, int)) or not math.isfinite(timeout_s) or timeout_s <= 0):
-        raise ValueError("Use 1 to 4 CPU workers, a fitting batch size and a finite positive timeout")
+        raise ValueError(f"Use 1 to {ACTIVE.workers} CPU workers, a fitting batch size and a finite positive timeout")
     tasks = list(tasks)
     if not tasks:
         raise ValueError("A timed pool needs at least one task")
