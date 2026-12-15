@@ -1,0 +1,760 @@
+{
+  "base": "d3836d417a08a98a0abf05dd0462afd991c5513a",
+  "bead": "kenggo-0nb.12",
+  "checkpoint": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/training/checkpoints/step-0000093756-49385bb1f214483abacae0081bb7d84a/manifest.json",
+    "sha256": "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95"
+  },
+  "decision": {
+    "all_planned_games_attempted": true,
+    "identical_recipes": false,
+    "reasons": [
+      "The simultaneous lower bound on joint improvement did not exceed zero."
+    ],
+    "recommended": "incumbent",
+    "replay_conflicts": 0,
+    "service_finished": true
+  },
+  "freeze": {
+    "path": "runs/e4-scratch-light-calibration-2026-12-13/matches/freeze.json",
+    "sha256": "f9b8ac9f740e929b1ce6356701d2589b10152b11dd825ac238a29828a09b5cea"
+  },
+  "inputs": {
+    "path": "manifests/e4_scratch_light_calibration_inputs_v1.json",
+    "sha256": "7c58600213cdd044544250172db4bea47c083b91534e432b1dc1b456658219d6"
+  },
+  "match_service": {
+    "path": "runs/e4-scratch-light-calibration-2026-12-13/matches/service-costs.json",
+    "sha256": "c1b12646f9c263557fe89658620a51f73639a9b0ab096ec56dd973d3c8e8dada"
+  },
+  "operations": [
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/archive-final-check-v1.json",
+      "sha256": "febd183565358e841432e9465c0ceb868c230cffda1857ef8f4d732520bc466e"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/assignment-check-v1.json",
+      "sha256": "3eccc35968e6c915c2be450e50da067372302fea68143f8c6c6db5f3b2038de5"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/assignments-v1.json",
+      "sha256": "cf6ea2599139a192574b97d833ef5195ec7e67d6c9a908b2b44b5da77d3d8d73"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/browser-final-check-v1.json",
+      "sha256": "88012f8156ab0dce81296c2b7b5da0c412435215a5a3170e87b92adf676151fe"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/browser-final-v1.json",
+      "sha256": "4dc4f4cad514857ecebb1240d02dc1b60bc4f196206a8093a6eaefe0e88779f3"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/browser-fixture-v1.json",
+      "sha256": "dce7a3f2db802b09f1ec034ba8688b9f488f277aa02613c0bdc4a66c7cf8c4b4"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/chromium-fixture-v1.json",
+      "sha256": "9eff7e9f348567294be2c553d6603ddc46253d715adff97e9389d2da2d83dfda"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/combined-recheck-v1.json",
+      "sha256": "2d4f14bc6c34a997234564b95fd18de66478256d07b362790d4cb6f169b5cf11"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/completed-game-counts-v1.json",
+      "sha256": "d549aacd7ad60cf4165f8ed95492bc55a2067d9f5bb3416e5b9799a4ab391fea"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/completed-game-counts-v2.json",
+      "sha256": "49b251ebd5bc93ff95cb7a227d2441dcd2b90eb9dc228e9a62d0e1cdf7c59b6a"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0001-v1.json",
+      "sha256": "676179b769f3d19e7391fd5c44ffb564096985526f58415f0bb55e7ebcfe9364"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0010-v1.json",
+      "sha256": "65579d45562210445771ddd71c9109554f2b52a803c171339d30c1558afe4bc8"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0022-v1.json",
+      "sha256": "524496f192089ed5424e7cc1b5bf8faa7ce28e4d81f8417c76ea1aeb87a8c85f"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0030-v1.json",
+      "sha256": "f7905965c263fc6ad0f9fa26b497b1f34d8439352e64016f9eeceebeab976235"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0037-v1.json",
+      "sha256": "a0cda080407491efb84fcf3d17ec2229ab80ce625f8778a422a626aca7a98080"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0043-v1.json",
+      "sha256": "777303be3e51c50652bbdcb41dd731d90582dbfbb70a26eb13c44f5b126aba02"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0054-v1.json",
+      "sha256": "7f7c94ce760491f8c2ad5c055226eee87fc6423354d634c1018ffa59d8924b6c"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0066-v1.json",
+      "sha256": "8af8be52fa7b417a984070fa49dfb8d09e5500a7982aa228b7e21d6f84bfad10"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0078-v1.json",
+      "sha256": "a597d5bc1a0abc2775478447b4d2643970a980d56cd0536922cc7119b31a033b"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-block-0090-v1.json",
+      "sha256": "b6be59192fb83348bdf2c421cccc84db7d206f494e247bc7d6e9e2833a284531"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0001-check-v1.json",
+      "sha256": "c9c5d5269d4a830c1cefd00f9ae4eedb4155cff593743f5f0b0f65c66247c3c7"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0010-check-v1.json",
+      "sha256": "b00bc3529c866d64df688e7b5c01680d78d8ba46bee3be63558bb03176515e71"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0022-check-v1.json",
+      "sha256": "cfb3710b61756bd891475b472363c2f8949f69a2b99928ef9378417d1101cebd"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0030-check-v1.json",
+      "sha256": "18dc59adae6be4316dd472d288360eab750a4e468ccd1611f42ad647305a7324"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0037-check-v1.json",
+      "sha256": "cefd0adf3cf744a926f917ecc6c9e4ad69a7988981d5625b4eb7ff83743d3ac7"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0043-check-v1.json",
+      "sha256": "2afe75779a0b709bdbddec61eedff15d3e7a186bf8fd7b8d58c5929fd3d903e7"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0054-check-v1.json",
+      "sha256": "61e888282315997ad1b87ef415a71c2f3fec55ac4a1de4fa701bd4cd452578e0"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0066-check-v1.json",
+      "sha256": "50f1471507cbde7431074a251584a910f3f26b2c92341696dbc4f46e9f6608bc"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0078-check-v1.json",
+      "sha256": "030a35668de01881b5b6bfcbe194088a9055279e18707e504cd9f2eacbaf4112"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-prefix-0090-check-v1.json",
+      "sha256": "53f1b48ac163ae634812a085e5bf7831b3880c0a1e2abca3f5f9a2c330df3290"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-wait-check-0030-v1.json",
+      "sha256": "358489e6a704f9ba5b125bd68a5f01044c466dac567d212410a60603eafd4cf7"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-wait-check-0037-v1.json",
+      "sha256": "1a6b0b146082b0223080aa058849d573f01772fe8ecbe9be2e059c110dd7b0c1"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-wait-check-0043-v1.json",
+      "sha256": "babf21f79af5ca5fa383d129fc5042684b66ef1173fc56c61cb9c88ea9e6b625"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-wait-check-0054-v1.json",
+      "sha256": "b8b94658ce409b43075b2643490068546647772323136e12b23f172f40a175f7"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-wait-check-0066-v1.json",
+      "sha256": "8b55d88b0c16d1fc84d93f8a063a3df0498917130104a3b503aea39e3a951d78"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-wait-check-0078-v1.json",
+      "sha256": "fc9cf9200603ce6cf163150525dc1e9d876ce1081582fa8f34fd2f0bb94c1e4f"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/confirm-wait-check-0090-v1.json",
+      "sha256": "4324f915384e47141b586a3b239035a992c4a5df90cea18acd51385d19c532f1"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/controller-test-v1.json",
+      "sha256": "654949e5fd359745b37867813266b81adeec7036f4514c70e15a873c8bb8d605"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/design-manifest-v1.json",
+      "sha256": "a7409661419abe8d2b3c31f76d39c9fbf2ce0f7068f9a5c3ecbde5fa1f443bca"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/evidence-final-check-v1.json",
+      "sha256": "6d7af7a516d2caf5f2a4d61f133a03c0db484ff0c49f1713c47d7f3fbd7d7608"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/export-audit-v1.json",
+      "sha256": "8eee18f07594eef233ce6a5bb66cdd3bf97ccc19a37b54e5eb40210f1b38aab2"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/first-block-audit-v1.json",
+      "sha256": "150bac1fa855469da4a37a4b2684f46ccf22c0735e38c6a671f96fd454a66669"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/first-originals-check-v1.json",
+      "sha256": "b3bcef75def324feffb79dec1f44135b61cd8c936a291c60ac76161a9aee29b9"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/first-originals-check-v2.json",
+      "sha256": "1918f1d07717b820367c47d1e13062a774398510ebf98a4581c28bc667b10c17"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/first-originals-v1.json",
+      "sha256": "fa3563e6219b279d7c5204425c64b2ae61add885c6aaca2c405f7bcc369a2559"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/first-screen-pair-check-v1.json",
+      "sha256": "9bbe1ab8c9227224e7dd57655e29733dd357c547b918fab512ff213d3a483a68"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/first-screen-pair-grid-v1.json",
+      "sha256": "eefb69e1e9d1ad01e1f3359d3ceed03ac7e618e380febe9405d00790d9087aa1"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/focused-v1.json",
+      "sha256": "836983e013601fcf5a3bff6d208570b18227d5940346eb18077db18549e77520"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/freeze-v1.json",
+      "sha256": "29408fe040537a3386e8c2cf2e2b11ea3c9a8dbf4c151108a118a2c0517e1109"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/launch-health-v1.json",
+      "sha256": "0d365f424199c351eb13333a03f1b3db8ad8d2816b21903d7174f1375d7b05a8"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/lock-smoke-v1.json",
+      "sha256": "d3d1f6166065348d99c4b31a7e22b6dd270c4daa09637aa90e6683d8d4912751"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/locked-assignment-check-v1.json",
+      "sha256": "5f32387d983ac477541d3cfa44b41cc5bf7747bf43e2dc91907650a63f632dfe"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261213T1443Z.json",
+      "sha256": "2909bb02f8cb9d63ebb42c8e3872ab65c64beaf5037a583ef2516eee5e84eaf5"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261213T1710Z.json",
+      "sha256": "04d49df1f9ae0f89e2f887a3bdeed7c0591395984f361297e8953c9fed9521b1"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261213T1940Z.json",
+      "sha256": "e2c02c1e0257f611b243ea05fb3ac59fd2d298d06fb2d23c1bd8225c5456c81d"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261213T2210Z.json",
+      "sha256": "1618879720338adbee459b161e5598a41fa3e8cd2a4bef17e14be01136b70171"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T0040Z.json",
+      "sha256": "e892df59c0fe554cd702b95bc7a95a7ed14f9fcd4b731c849c1012d5890f5af4"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T0310Z.json",
+      "sha256": "ff571a1a633c06345f2872a0edc0603944655c53ce7bd2eb6be6385594f1bc56"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T0544Z.json",
+      "sha256": "2889353c6281dbf9fb97dbaea1fd5709ffe3243edc23a0b996750cfa03794c34"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T0810Z.json",
+      "sha256": "4f7f92556c5f9e5a9578911bf09f9656a8c5e0a36a36202aa16b668eded01051"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T1040Z.json",
+      "sha256": "9db47e9d01f7d627fb7c025b6217bf6292b56ceddbf974f9dd46f88126ce65b1"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T1320Z.json",
+      "sha256": "99e94eeb523aba78affbc75b6d3fd795caa67f47fe3a4848d79803816ec9fa7d"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T1407Z.json",
+      "sha256": "449f3648657bf85281dc492ac062770cda513e5343fa14e3281b123267b41285"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T1615Z.json",
+      "sha256": "11405d4a49fa224c6375bfe29bbfcf29996ef0f7f0918ceb76b5e6a83a2d43f5"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261214T1845Z.json",
+      "sha256": "fe095c3e5f0e0a4f2fdd1b282dcb288796eaecd70a7ccfc698458e566519f808"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261215T0135Z.json",
+      "sha256": "ba3e9a92b5e2d7b9b1398e1b35b17fc8860b78a486578c171a112a738fc71b0f"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261215T0400Z.json",
+      "sha256": "9161e9768a1a51986461f1ae97f98add09fc8ef6c557e1ae6bc0c8817f5b8cfe"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261215T0630Z.json",
+      "sha256": "32708c9210118522b8d46276c25eb026c401477999e12d2d610adb02be20d0ff"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261215T0900Z.json",
+      "sha256": "a520ec03db1edab82d8f41bfa2f338518570df9a4d4a0f07580981bde0549a88"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/match-health-20261215T1130Z.json",
+      "sha256": "b738e966111b3faf507acc4481e1ce694a5d12ab1c7936a64c84648816730910"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/native-request-v1.json",
+      "sha256": "e2f57f157812a263bb86901141c57c438b7074ba5399933a92697b674ab85f87"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/native-request-v2.json",
+      "sha256": "d816cd8a08f5d26d22e6d203a3245dd8c0e4c746221dc4e87d13a8e757f6b15d"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/native-started-v1.json",
+      "sha256": "8f73a30e76c8d29e5fdf1e18d522ca0d69f37e087bb24eb59aa0cc77932f0333"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/native-started-v2.json",
+      "sha256": "c3e2f36237ca9e14c26bab1db96cc1b74a4bdb4e09ace2150b405ebce5e4a702"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/native-validation-v1.json",
+      "sha256": "076629d0e395a56693f0bdf9d02121f224ee477d098c27ce0da26b18a7d39cb1"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/native-validation-v2.json",
+      "sha256": "1f9f05b1bc6e51e3fbbcdcc6821a02ca4219aa9591712120292e5eb9657a50b5"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/paired-final-check-v1.json",
+      "sha256": "edd2680e5162df0890df6642495118f9ac90160172f7ed100cd470f4eb3c54ad"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/paired-final-v1.json",
+      "sha256": "91cd79c3ee8b9ee7aa413aaa7a5fef96777ce97396b3d05781a359b624827888"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/paired-fixture-result-v1.json",
+      "sha256": "0634787d023919c88e8c01f2ff23c72deff03df26fd472fe51cf6b1f673ec8d3"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/paired-fixture-v1.json",
+      "sha256": "6a2096e7422456ea55d11bd7443217db7e3cd85356a670d2739aaf5b908bfaea"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/portable-final-text-fixture-v1.json",
+      "sha256": "47444b4ee56aaba62a5f9de0dc323817fdf22c8f0554a60c4c92e61a7445e757"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/portable-report-fixture-v1.json",
+      "sha256": "c1a3357db00cf6e49f868173f2a75485e10c4413d0bf7c56e92810810673a7c2"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/portable-reservation-regression-v1.json",
+      "sha256": "11ec7d6c0207684e57686de4aba89f7cc89a0fb7eb436cb5e1e14d54848a5517"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/portable-reservation-regression-v2.json",
+      "sha256": "e77d314195b6dc5fb4921edbf0278316f5e2463bfe0ec4dcef1376d306bba50d"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/readiness-review-v1.json",
+      "sha256": "231fd5dcc70e5e50ac3302ace069c56ec257864d0a7e6396f5a80487e1c3bbd0"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/readiness-review-v2.json",
+      "sha256": "8242483a9eff85cb31ec0288b67e45bd94f6a15870e8701408fdf7aabf882b0d"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/replay-and-publish-v1.json",
+      "sha256": "606f095bf3634b206f0735acfb44e5aa7ece4011e65b63b250b1216a0b27868c"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/replay-conflict-green-v1.json",
+      "sha256": "506a56b9af5798e6607d4bfefec8e171a8a85c7e8c4087a37f1ef52499c9feab"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/replay-conflict-red-v1.json",
+      "sha256": "87fd4d9e5cd6e5621331b9fbf6666a5a89e61b3a9cba75f4fada5ded95d7cb08"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/scratch-identity-v1.json",
+      "sha256": "aaeced91f19c60155ccd0c3d76eb8888447ec45b51f225faf7b64d65dcf69d12"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0001-v1.json",
+      "sha256": "9e53be3ad421753c19d9aff98984fa73b9e0057c0212bc54c2b546b6d51fe88c"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0007-v1.json",
+      "sha256": "b39eb9577471df1b46a23ee9bb06c1598b50536d01f283a3a34dc390fb741871"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0019-v1.json",
+      "sha256": "3f66569da070d618cc80341152a43eb69b0cc573af478a9236c2a7c1a60965c9"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0031-v1.json",
+      "sha256": "bcdc2c74432829a966ea8951e41cafc8c2313153f7881af6d09e0ffa76361630"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0043-v1.json",
+      "sha256": "f29960e9e28e282f68222d5026dab60fb6d93689e9bfd5a2108f6ec4c41d3f33"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0055-v1.json",
+      "sha256": "5202dfe286fb7d58218af8ed3b992a67a4317852c56837021617fb3d14146373"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0066-v1.json",
+      "sha256": "30e8c8e56ea65257f9a6e41df9be64215f20f27d099a62b0592576770aee5b85"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0078-v1.json",
+      "sha256": "798ec16f4b433a6a92171d75b25b947eec33c34e24d1b5b7cadf1d80147c70c3"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0089-v1.json",
+      "sha256": "028336bd883e04b16ceeb61e7b3f30d7c712c1e142a38de71d539c9588e528d3"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0100-v1.json",
+      "sha256": "ec98b3fe5e8cd3946c2dc4e7a3a0c7d15a6b957e4ad4c8a76532c1592c6f2383"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0113-v1.json",
+      "sha256": "b8151a1c2e9a976ae9c5c7e322c4c2fae8517517ae571154ab356df4026fd6f0"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-block-0117-v1.json",
+      "sha256": "951ce857c8991285e6486c9336bedd1c30702ae801d21694caa8245cbe4da53a"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0007-check-v1.json",
+      "sha256": "bd5c42575413845804344a9e43d9b3f09103aeaf4aa83cb3701cea4e75a2b288"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0019-check-v1.json",
+      "sha256": "8d3666ace7d8db8f3792fe406ed843e513dfc2de6775c015b385c3daffe77e12"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0031-check-v1.json",
+      "sha256": "b7b56a8407df4b7164ae8586bed839e16315763de3ff51e37064aa34b22da378"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0043-check-v1.json",
+      "sha256": "c5db5d879d55c1e9d54267fcda1752dee6d8d2616be64d52da56772d449f8e27"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0055-check-v1.json",
+      "sha256": "889a6c6a03cd169b3bac88967e52177d0d0ce8cc5b1361c4537e9a27ccddc289"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0066-check-v1.json",
+      "sha256": "9f461ebe7d249768a00b00a074ad91cce48dcbea69838e039c472096b9cc3d7c"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0078-check-v1.json",
+      "sha256": "a9517bfa0321340da21820c96bd10c07e0a241f5e9e0d87bcfd83ed3435709f1"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0089-check-v1.json",
+      "sha256": "50630bbaa9e198ec06c02508ab4223b8b9650108fd0f7bc898084bcc31561a16"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0100-check-v1.json",
+      "sha256": "ac0d7f1c4241a2c61e1208f25f38c5bfeef7bac52dfeaf24ca07bb9c0f16e7c5"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0113-check-v1.json",
+      "sha256": "bea587616343f18fdb9e361acf52a6b53fbb85d9b0ca88714469cc4bf0c5a399"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/screen-prefix-0117-check-v1.json",
+      "sha256": "a88c237979760ba001280e5fd8dbf67d9ad6952406da018464ead99078685919"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/selection-audit-v1.json",
+      "sha256": "5e4b3b42ad297641d80404d4ba9e57a7f9360f7f9f47026b0341f0b008f5c8df"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/selection-check-fixture-v1.json",
+      "sha256": "8691517dfbc3c39a8f34a1a93bf163c5f9b1ebafc41bb35ca9c9dd0a77251bb1"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/selection-lock-audit-v1.json",
+      "sha256": "1f500ce5cb627d327e9c74747b68a820c1f42d7a836c38707bf9fbf6cec47d26"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/selection-lock-software-v1.json",
+      "sha256": "2b8d3cd049588fb1f0c8243443bedac782782b91409265015a6a7ef9b9e2ab13"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/source-matches.json",
+      "sha256": "40ffa5b6d183f8ccd701e63b6c9a5276c9dbbf161394a9a7f17ec60ae6451eec"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/started-matches.json",
+      "sha256": "2580915bad7259a9c05aae03fd7747da607f4f64db7e7fab486bdf9c80fb33ef"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/started-queue.json",
+      "sha256": "e60a08e9bda6a8e7dabcfb58622e0c70b1621433e98a8ec0f3b42a4b3aebc535"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/submit-matches.json",
+      "sha256": "045c749fc31307eac5d1a91843de21e01cb2db559b4ca7e0c23da5bc3acfc2b8"
+    },
+    {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/operations/submit-queue.json",
+      "sha256": "fdfb34df5643c3be5033e294dd4a1ad6f23168c9e47627d85695416c1114b473"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/e4_scratch_light_calibration_2026-12-13.md",
+      "sha256": "4e41a44eb3c3dcd5017487aedbe0cc9d25ed3f0dea3524cdcb91d755c9b48e58"
+    },
+    {
+      "path": "reports/e4_scratch_light_matchups_v1.csv",
+      "sha256": "9fca36e312260272f2d9ad77fb27238b8e4022bb5a905a41a40fc383dad67584"
+    },
+    {
+      "path": "reports/e4_scratch_light_recipes_v1.csv",
+      "sha256": "921ec41deff54d457365048ce22541f32362bc91991977633ede00edc6f20d1a"
+    }
+  ],
+  "preparation_cpu_seconds": {
+    "archive-final-check-v1.json": 8.102634,
+    "assignment-check-v1.json": 2.690913,
+    "browser-final-check-v1.json": 1.348633,
+    "chromium-fixture-v1.json": 2.62974,
+    "combined-recheck-v1.json": 3.2073169999999998,
+    "completed-game-counts-v1.json": 0.257258,
+    "completed-game-counts-v2.json": 0.228654,
+    "confirm-prefix-0001-check-v1.json": 1.617191,
+    "confirm-prefix-0010-check-v1.json": 1.8781169999999998,
+    "confirm-prefix-0022-check-v1.json": 2.3410979999999997,
+    "confirm-prefix-0030-check-v1.json": 2.110683,
+    "confirm-prefix-0037-check-v1.json": 2.426837,
+    "confirm-prefix-0043-check-v1.json": 3.202704,
+    "confirm-prefix-0054-check-v1.json": 3.545051,
+    "confirm-prefix-0066-check-v1.json": 4.027746,
+    "confirm-prefix-0078-check-v1.json": 4.513416,
+    "confirm-prefix-0090-check-v1.json": 4.51544,
+    "confirm-wait-check-0030-v1.json": 0.209972,
+    "confirm-wait-check-0037-v1.json": 0.23270799999999997,
+    "confirm-wait-check-0043-v1.json": 0.289416,
+    "confirm-wait-check-0054-v1.json": 0.430786,
+    "confirm-wait-check-0066-v1.json": 0.500943,
+    "confirm-wait-check-0078-v1.json": 0.529331,
+    "confirm-wait-check-0090-v1.json": 0.649802,
+    "controller-test-v1.json": 1.031065,
+    "design-manifest-v1.json": 2.318102,
+    "evidence-final-check-v1.json": 3.414893,
+    "first-block-audit-v1.json": 1.214073,
+    "first-originals-check-v1.json": 6.493161,
+    "first-originals-check-v2.json": 22.297168000000003,
+    "first-screen-pair-check-v1.json": 1.469067,
+    "focused-v1.json": 3.196303,
+    "freeze-v1.json": 2.520019,
+    "lock-smoke-v1.json": 1.4166059999999998,
+    "locked-assignment-check-v1.json": 3.009894,
+    "paired-final-check-v1.json": 0.45409099999999997,
+    "paired-fixture-v1.json": 0.18037299999999998,
+    "portable-final-text-fixture-v1.json": 3.17206,
+    "portable-report-fixture-v1.json": 3.919532,
+    "portable-reservation-regression-v1.json": 1.105657,
+    "portable-reservation-regression-v2.json": 3.261539,
+    "replay-conflict-green-v1.json": 3.699576,
+    "replay-conflict-red-v1.json": 3.4678860000000005,
+    "scratch-identity-v1.json": 1.2562200000000001,
+    "screen-prefix-0007-check-v1.json": 1.781193,
+    "screen-prefix-0019-check-v1.json": 2.04549,
+    "screen-prefix-0031-check-v1.json": 2.404293,
+    "screen-prefix-0043-check-v1.json": 2.9096309999999996,
+    "screen-prefix-0055-check-v1.json": 3.198991,
+    "screen-prefix-0066-check-v1.json": 3.854012,
+    "screen-prefix-0078-check-v1.json": 4.240499,
+    "screen-prefix-0089-check-v1.json": 4.695588,
+    "screen-prefix-0100-check-v1.json": 4.940185,
+    "screen-prefix-0113-check-v1.json": 5.4767269999999995,
+    "screen-prefix-0117-check-v1.json": 5.40872,
+    "selection-lock-audit-v1.json": 0.270036,
+    "selection-lock-software-v1.json": 1.9000059999999999
+  },
+  "publication": {
+    "path": "runs/e4-scratch-light-calibration-2026-12-13/publication-v1/manifest.json",
+    "sha256": "253ea5c240b5d2a95d680f15ce8e99de9baa15a473349e97916bda6c64944880"
+  },
+  "queue_service": {
+    "path": "runs/e4-scratch-light-calibration-2026-12-13/queue/service-costs.json",
+    "sha256": "935f2425b5954549e3e07ed1f9a8d833d71d452a7fb8cf32b51f3c1a73a84746"
+  },
+  "recommended_recipes_per_1000": {
+    "10k": [
+      [
+        "raw",
+        90
+      ],
+      [
+        "greedy",
+        798
+      ],
+      [
+        "direct5",
+        112
+      ]
+    ],
+    "11k": [
+      [
+        "raw",
+        120
+      ],
+      [
+        "greedy",
+        824
+      ],
+      [
+        "direct5",
+        56
+      ]
+    ],
+    "12k": [
+      [
+        "raw",
+        150
+      ],
+      [
+        "greedy",
+        850
+      ]
+    ],
+    "1k": [
+      [
+        "greedy",
+        300
+      ],
+      [
+        "direct8",
+        700
+      ]
+    ],
+    "2k": [
+      [
+        "greedy",
+        370
+      ],
+      [
+        "direct5",
+        47
+      ],
+      [
+        "direct8",
+        583
+      ]
+    ],
+    "3k": [
+      [
+        "greedy",
+        440
+      ],
+      [
+        "direct5",
+        93
+      ],
+      [
+        "direct8",
+        467
+      ]
+    ],
+    "4k": [
+      [
+        "greedy",
+        510
+      ],
+      [
+        "direct5",
+        140
+      ],
+      [
+        "direct8",
+        350
+      ]
+    ],
+    "5k": [
+      [
+        "greedy",
+        580
+      ],
+      [
+        "direct5",
+        187
+      ],
+      [
+        "direct8",
+        233
+      ]
+    ],
+    "6k": [
+      [
+        "greedy",
+        650
+      ],
+      [
+        "direct5",
+        233
+      ],
+      [
+        "direct8",
+        117
+      ]
+    ],
+    "7k": [
+      [
+        "greedy",
+        720
+      ],
+      [
+        "direct5",
+        280
+      ]
+    ],
+    "8k": [
+      [
+        "raw",
+        30
+      ],
+      [
+        "greedy",
+        746
+      ],
+      [
+        "direct5",
+        224
+      ]
+    ],
+    "9k": [
+      [
+        "raw",
+        60
+      ],
+      [
+        "greedy",
+        772
+      ],
+      [
+        "direct5",
+        168
+      ]
+    ]
+  },
+  "schema": "scratch_light_results_v1"
+}

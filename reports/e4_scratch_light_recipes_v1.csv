@@ -1,0 +1,13 @@
+rank,incumbent_arm,incumbent_recipe_per_1000,locked_arm,locked_recipe_per_1000,recommended_arm,recommended_recipe_per_1000
+12k,incumbent,"[[""raw"", 150], [""greedy"", 850]]",top,"[[""greedy"", 1000]]",incumbent,"[[""raw"", 150], [""greedy"", 850]]"
+11k,incumbent,"[[""raw"", 120], [""greedy"", 824], [""direct5"", 56]]",incumbent,"[[""raw"", 120], [""greedy"", 824], [""direct5"", 56]]",incumbent,"[[""raw"", 120], [""greedy"", 824], [""direct5"", 56]]"
+10k,incumbent,"[[""raw"", 90], [""greedy"", 798], [""direct5"", 112]]",incumbent,"[[""raw"", 90], [""greedy"", 798], [""direct5"", 112]]",incumbent,"[[""raw"", 90], [""greedy"", 798], [""direct5"", 112]]"
+9k,incumbent,"[[""raw"", 60], [""greedy"", 772], [""direct5"", 168]]",incumbent,"[[""raw"", 60], [""greedy"", 772], [""direct5"", 168]]",incumbent,"[[""raw"", 60], [""greedy"", 772], [""direct5"", 168]]"
+8k,incumbent,"[[""raw"", 30], [""greedy"", 746], [""direct5"", 224]]",incumbent,"[[""raw"", 30], [""greedy"", 746], [""direct5"", 224]]",incumbent,"[[""raw"", 30], [""greedy"", 746], [""direct5"", 224]]"
+7k,incumbent,"[[""greedy"", 720], [""direct5"", 280]]",incumbent,"[[""greedy"", 720], [""direct5"", 280]]",incumbent,"[[""greedy"", 720], [""direct5"", 280]]"
+6k,incumbent,"[[""greedy"", 650], [""direct5"", 233], [""direct8"", 117]]",incumbent,"[[""greedy"", 650], [""direct5"", 233], [""direct8"", 117]]",incumbent,"[[""greedy"", 650], [""direct5"", 233], [""direct8"", 117]]"
+5k,incumbent,"[[""greedy"", 580], [""direct5"", 187], [""direct8"", 233]]",incumbent,"[[""greedy"", 580], [""direct5"", 187], [""direct8"", 233]]",incumbent,"[[""greedy"", 580], [""direct5"", 187], [""direct8"", 233]]"
+4k,incumbent,"[[""greedy"", 510], [""direct5"", 140], [""direct8"", 350]]",incumbent,"[[""greedy"", 510], [""direct5"", 140], [""direct8"", 350]]",incumbent,"[[""greedy"", 510], [""direct5"", 140], [""direct8"", 350]]"
+3k,incumbent,"[[""greedy"", 440], [""direct5"", 93], [""direct8"", 467]]",incumbent,"[[""greedy"", 440], [""direct5"", 93], [""direct8"", 467]]",incumbent,"[[""greedy"", 440], [""direct5"", 93], [""direct8"", 467]]"
+2k,incumbent,"[[""greedy"", 370], [""direct5"", 47], [""direct8"", 583]]",incumbent,"[[""greedy"", 370], [""direct5"", 47], [""direct8"", 583]]",incumbent,"[[""greedy"", 370], [""direct5"", 47], [""direct8"", 583]]"
+1k,incumbent,"[[""greedy"", 300], [""direct8"", 700]]",incumbent,"[[""greedy"", 300], [""direct8"", 700]]",incumbent,"[[""greedy"", 300], [""direct8"", 700]]"
