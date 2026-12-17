@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright'
 import {checkGpu} from './gpu.mjs'
+import {scoringBoard} from './scoring-board.ts'
 
 const url = process.env.URL || 'http://127.0.0.1:8031/'
 const browser = await chromium.launch({
@@ -25,6 +26,22 @@ try {
   async function waitMoves(n) {
     await page.waitForFunction(n => document.querySelectorAll('.moves button').length === n, n)
     await page.getByRole('heading', {name: 'Your turn'}).waitFor()
+  }
+  async function openEnding(moves) {
+    await page.evaluate(async moves => {
+      const db = await new Promise(resolve => {
+        const request = indexedDB.open('kenggo')
+        request.onsuccess = () => resolve(request.result)
+      })
+      const tx = db.transaction('games', 'readwrite')
+      const game = {version: 'scratch-93756-v1', human: 'B', seed: 1, style: 'top', rank: '12k',
+        moves: [...moves, 361, 361], resigned: false}
+      tx.objectStore('games').put({id: 'ended', game, rev: 1}, 'ended')
+      await new Promise(resolve => {tx.oncomplete = resolve})
+      db.close()
+      location.hash = 'game/ended'
+    }, moves)
+    await page.getByRole('heading', {name: 'Manual count'}).waitFor()
   }
   await page.goto(url)
   await page.locator('.device.ready').waitFor()
@@ -111,20 +128,7 @@ try {
   await page.getByText('1 game · 0 wins · 1 loss').waitFor()
 
   // Resume a legal two-pass record. The service must replay it before showing the manual count.
-  await page.evaluate(async () => {
-    const db = await new Promise(resolve => {
-      const request = indexedDB.open('kenggo')
-      request.onsuccess = () => resolve(request.result)
-    })
-    const tx = db.transaction('games', 'readwrite')
-    const game = {version: 'scratch-93756-v1', human: 'B', seed: 1, style: 'top', rank: '1k',
-      moves: [0, 2, 1, 19, 360, 20, 361, 361], resigned: false}
-    tx.objectStore('games').put({id: 'ended', game, rev: 1}, 'ended')
-    await new Promise(resolve => {tx.oncomplete = resolve})
-    db.close()
-    location.hash = 'game/ended'
-  })
-  await page.getByRole('heading', {name: 'Manual count'}).waitFor()
+  await openEnding([0, 2, 1, 19, 360, 20])
   await page.getByText('White 10.5').waitFor()
   await point(3, 1)
   await page.getByText('White 8.5').waitFor()
@@ -192,6 +196,37 @@ try {
   await button('Close').click()
   await link('New game').click()
   await page.locator('#rank').waitFor()
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+
+  // Alternating the stones in reading order legally reconstructs the reported position.
+  const stones = color => Array.from(scoringBoard).flatMap((c, i) => c === color ? [i] : [])
+  const white = stones('W')
+  await openEnding(stones('B').flatMap((p, i) => [p, white[i]]))
+  await page.getByText('D6 marked dead').waitFor()
+  await page.getByText('Black 124').waitFor()
+  await page.getByText('White 95.5').waitFor()
+  await point(4, 14)
+  await page.getByText('White 21.5').waitFor()
+  await point(7, 7)
+  await dialog.getByText('G13 · 68 connected points · Neutral').waitFor()
+  await button('White').click()
+  await page.getByText('White 89.5').waitFor()
+  await button('Use count for rank').click()
+  await button('Remove from rank').waitFor()
+  await page.reload()
+  await page.getByText('White 89.5').waitFor()
+  await point(6, 1)
+  assert.equal(await button('White').getAttribute('aria-pressed'), 'true')
+  await button('Black').click()
+  await page.getByText('Black 192').waitFor()
+  await button('Use count for rank').waitFor()
+  await point(7, 7)
+  await button('Neutral').click()
+  await page.getByText('Black 124').waitFor()
+  await point(7, 7)
+  await button('Automatic').click()
+  await button('Reset').click()
+  await page.getByText('White 95.5').waitFor()
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
   assert.deepEqual(errors, [])
   console.log('Play, local rank, manual counts, history deletion, stale tabs, SGF and mobile controls passed.')

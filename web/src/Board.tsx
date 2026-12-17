@@ -88,7 +88,8 @@ export function Board({frame, moves, coords, numbers, confirm, onCoords, onPoint
   const ghost = pending ?? focus
   return <div className="board-column">
     <svg viewBox="0 0 800 800" className="board" role="application"
-      aria-label="19 by 19 Go board. Use arrow keys to move, Enter to play."
+      aria-label={scoring ? '19 by 19 Go board. Use arrows and Enter to mark a group or assign territory.'
+        : '19 by 19 Go board. Use arrow keys to move, Enter to play.'}
       tabIndex={onPoint ? 0 : -1} onKeyDown={key} onBlur={() => setFocus(undefined)}
       onPointerLeave={() => setFocus(undefined)}
       onPointerMove={e => {
@@ -109,7 +110,10 @@ export function Board({frame, moves, coords, numbers, confirm, onCoords, onPoint
         </g>
       })}
       {scoring && Object.entries(scoring.territory).map(([p, owner]) =>
-        <rect key={p} x={cx(+p) - 7} y={cy(+p) - 7} width="14" height="14" fill={owner === 'B' ? '#171717' : 'white'}/>)}
+        <rect key={p} x={cx(+p) - 7} y={cy(+p) - 7} width="14" height="14" fill={owner === 'B' ? '#171717' : 'white'}
+          stroke={scoring.marks.owners[+p] ? '#246858' : 'none'} strokeWidth="2"/>)}
+      {scoring && Object.entries(scoring.marks.owners).map(([p, owner]) => owner === 'neutral' &&
+        <circle key={p} cx={cx(+p)} cy={cy(+p)} r="6" fill="#eabd7e" stroke="#605443" strokeWidth="2.5"/>)}
       {ghost !== undefined && onPoint && <g transform={`translate(${cx(ghost)} ${cy(ghost)})`}>
         {valid(ghost) && !scoring ? <g opacity=".56"><Piece stone={frame.turn}/></g> :
           <circle r="15" fill="none" stroke={scoring ? '#338074' : '#c54929'} strokeWidth="4"/>}

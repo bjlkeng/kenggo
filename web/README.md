@@ -65,10 +65,18 @@ the current model. E5 qualification remains separate.
 The [rules engine](../docs/rules_engine.md) checks every turn, capture, ko and
 pass in untimed 19×19 Japanese games with 6.5 komi. Two passes freeze the board.
 The exact certifier covers a narrow set of positions. For unresolved endings,
-tap dead groups first, then neutral regions. The manual count includes prisoners
-and komi. It stays local and does not assign an SGF winner. Resignation, a
-certified score and a game stopped at a repetition or action limit are separate
-outcomes.
+**Manual count** estimates territory, prisoners and komi. It can suggest a lone
+stone is dead when its last one or two liberties are guarded and it cannot
+reach a friendly stone through empty points. Check the faded stones, especially
+in unsettled positions. The estimate stays local and leaves the SGF unchanged.
+
+- Tap a stone to mark its connected group dead or restore it. A dead stone
+  counts as a prisoner and its intersection can also count as territory.
+- Tap any empty point to assign the connected region to **Black**, **White**
+  or **Neutral**. Choose **Automatic** to undo that assignment. Changing a
+  stone group clears assignments in regions that merge or split.
+- **Reset** replaces all your marks with a fresh estimate. Use it to apply
+  the new count to a game with previously saved marks.
 
 ## Install on the host
 

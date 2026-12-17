@@ -78,7 +78,7 @@ nav [aria-current]::after {content: ''; position: absolute; bottom: -1px; left: 
   gap: var(--gap);
   margin: clamp(26px, 4.5vh, 72px) auto 10px;
 }
-.board {display: block; width: 100%; aspect-ratio: 1; user-select: none; touch-action: manipulation;
+.board {display: block; width: 100%; aspect-ratio: 1; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   background: url('./wood.svg') center / cover, linear-gradient(110deg, #f0c57e, #edbb70 35%, #edbf77 66%, #e8b269);
   border-radius: 9px; box-shadow: inset 0 1px 2px #fff4c1, inset 0 0 0 1px #8f582244,
     0 2px 0 #c4904c, 0 4px 0 #ae7539, 0 7px 10px #50301620, 0 18px 38px -14px #67462842}
@@ -155,6 +155,15 @@ select {width: 100%; appearance: none; padding: 0 42px; font-size: 16px; height:
 .score {padding: 18px 21px}
 .score p {font-size: 14px; margin: 10px 0}
 .score button {color: var(--green); padding: 5px}
+.score .dead-summary {color: var(--green); font-size: 13px; font-weight: 620}
+.totals {padding: 6px 0}
+.totals b {display: flex; align-items: center; gap: 7px; font-size: 16px}
+.totals .stone, .territory-options .stone {width: 18px; height: 18px}
+.score small {color: var(--muted)}
+.territory-options {display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px}
+.territory-options button {height: 48px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px}
+.territory-options button:hover {background: #f5f8f4; border-color: #90ab9f}
+.territory-options [aria-pressed=true] {color: var(--green); background: var(--wash); border-color: var(--green)}
 .rank-count {border-top: 1px solid var(--line); margin-top: 12px}
 .rank-count button {width: 100%; border-radius: 9px; background: var(--wash); padding: 11px; font-size: 14px}
 .rank-count button:enabled:hover {background: #dceae0}
@@ -224,6 +233,7 @@ dialog .row {margin-bottom: 7px}
   .desk {display: flex; flex-direction: column; width: min(96%, 650px); gap: 12px; margin: 16px auto 28px}
   .board-column, .side {width: 100%}
   .side {gap: 13px}
+  .side .score {order: -1}
   .board-foot {margin: 7px 0 0; height: 36px; font-size: 13px}
   .header-inner {height: 62px}
   .device {display: none}

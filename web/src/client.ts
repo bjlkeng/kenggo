@@ -1,6 +1,6 @@
 import {createStore, get, update, values} from 'idb-keyval'
 import {choose, result, type Color, type Game, type Position, type Session, type Settings} from './game.ts'
-import type {Marks} from './count.ts'
+import type {Marks, SavedMarks} from './count.ts'
 
 const store = createStore('kenggo', 'games')
 export interface Saved {
@@ -10,7 +10,7 @@ export interface Saved {
   game: Game
   board: string
   summary: string
-  marks?: Marks
+  marks?: SavedMarks
   rankResult?: {winner: Color, source: 'official' | 'manual'} | null
 }
 export interface Match {

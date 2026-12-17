@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
-import {ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight, Download, Flag, Plus, SkipForward, Undo2} from 'lucide-react'
+import {ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight, CircleMinus, Download, Flag, Plus, RotateCcw, SkipForward, Undo2} from 'lucide-react'
 import {PASS, colorName, notation, other, result, type Color} from './game.ts'
-import {count, mark, unmarked, type Marks} from './count.ts'
+import {count, mark, regionAt, suggest, type Marks} from './count.ts'
 import {download, play, reply, saveCount, type Match} from './client.ts'
 import {Banner, clickStone, Modal, Stone, type Prefs} from './controls.tsx'
 import {Board} from './Board.tsx'
@@ -52,7 +52,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
   const [match, setMatch] = useState(initial)
   const [review, seek] = useState<number>()
   const [resigning, setResigning] = useState(false)
-  const marks = match.saved.marks ?? unmarked
+  const [region, selectRegion] = useState<number>()
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const pending = useRef(false)
@@ -66,10 +66,18 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
   const playing = state.status === 'playing'
   const thinking = playing && state.frame.turn !== human
   const active = live && playing && !thinking && !busy && !error && gpu
-  const scoring = live && state.status === 'unresolved' ? {...count(frame, marks), marks} : undefined
+  const scoring = live && state.status === 'unresolved' ? count(frame, match.saved.marks) : undefined
+  const regionSize = scoring && region !== undefined ? regionAt(frame.board, scoring.marks, region).length : 0
+  const assignment = region !== undefined ? scoring?.marks.owners[region] ?? 'auto' : undefined
   const counted = match.saved.rankResult?.source === 'manual'
   const leader = scoring && scoring.score.B > scoring.score.W ? 'B' : 'W'
   const last = moves[cursor - 1]
+
+  function editCount(point: number) {
+    if (!scoring || pending.current) return
+    if (frame.board[point] === '.') selectRegion(point)
+    else void submit(mark(frame.board, scoring.marks, point))
+  }
 
   async function submit(action: number | 'resign' | 'undo' | Marks, manualWinner?: Color) {
     if (pending.current) return
@@ -113,7 +121,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
     <Board key={cursor + '-' + live} frame={frame} moves={moves.slice(0, cursor)}
       coords={prefs.coords} onCoords={coords} numbers={prefs.numbers} confirm={prefs.confirm}
       scoring={scoring} legal={scoring ? undefined : state.input?.legal}
-      onPoint={scoring && !error ? p => submit(mark(frame.board, marks, p)) : active ? submit : undefined}/>
+      onPoint={scoring && !error ? editCount : active ? submit : undefined}/>
     <aside className="side">
       <div className="panel">
         <Banner title={title} subtitle={subtitle}/>
@@ -130,20 +138,40 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
         <div className="match-info">{game.rank} input<i/>{game.style === 'top' ? 'Top move' : 'Varied'}<i/>Untimed</div>
       </div>
       {scoring && <div className="panel score">
-        <h2>Manual count</h2>
-        <p>Tap dead groups, then neutral regions. The count includes captures and komi. The official result stays unresolved.</p>
-        <div className="row"><b>Black {scoring.score.B}</b><b>White {scoring.score.W}</b>
-          <button disabled={busy || !!error} onClick={() => submit(unmarked)}>Reset</button></div>
+        <div className="row"><h2>Manual count</h2>
+          <button disabled={busy || !!error} onClick={() => submit(suggest(frame.board))}><RotateCcw size={15}/>Reset</button>
+        </div>
+        <p>Tap a stone to mark its group dead or alive. Tap an empty point to assign the whole region.</p>
+        {scoring.marks.dead.length > 0 && <p className="dead-summary">
+          {scoring.marks.dead.length <= 3 ? scoring.marks.dead.map(notation).join(', ') : scoring.marks.dead.length + ' stones'} marked dead
+        </p>}
+        <div className="row totals" aria-live="polite">
+          <b><Stone color="B"/>Black {scoring.score.B}</b><b><Stone color="W"/>White {scoring.score.W}</b>
+        </div>
+        <small>Includes captures and komi. Official result unresolved.</small>
         <div className="rank-count">
           <p aria-live="polite">{leader === human ? 'You lead' : 'KengGo leads'} by {Math.abs(scoring.score.B - scoring.score.W)}.
             {counted && ' Included in your rank until you edit the count.'}</p>
-          <button disabled={busy || !!error} onClick={() => submit(marks, counted ? undefined : leader)}>
+          <button disabled={busy || !!error} onClick={() => submit(scoring.marks, counted ? undefined : leader)}>
             {counted ? 'Remove from rank' : 'Use count for rank'}
           </button>
         </div>
       </div>}
       <RecordPanel match={match} cursor={cursor} seek={n => seek(n === moves.length ? undefined : n)}/>
     </aside>
+    {scoring && region !== undefined && <Modal title="Assign territory" close={() => selectRegion(undefined)}>
+      <p>{notation(region)} · {regionSize} {regionSize === 1 ? 'point' : 'connected points'} · {scoring.territory[region] ? colorName[scoring.territory[region]] : 'Neutral'}</p>
+      <div className="territory-options">
+        {(['B', 'W', 'neutral', 'auto'] as const).map(owner =>
+          <button key={owner} aria-pressed={assignment === owner} onClick={() => {
+            selectRegion(undefined)
+            if (assignment !== owner) void submit(mark(frame.board, scoring.marks, region, owner))
+          }}>
+            {owner === 'neutral' ? <><CircleMinus size={18}/>Neutral</> : owner === 'auto' ? <><RotateCcw size={18}/>Automatic</>
+              : <><Stone color={owner}/>{colorName[owner]}</>}
+          </button>)}
+      </div>
+    </Modal>}
     {resigning && <Modal title="Resign this game?" close={() => setResigning(false)}>
       <p>KengGo will win by resignation. You can still replay the game in History.</p>
       <div className="actions"><button onClick={() => setResigning(false)}>Cancel</button>
