@@ -69,11 +69,11 @@ class Stage:
     summaries: dict
 
 
-def _prepare(slots, receipts, methods):
+def paired_cells(slots, receipts, methods, matchups):
     games, blocks, matches, trials, starts = {}, {}, {}, {}, {}
     for slot in slots:
         panel, edge, color, method = (slot[k] for k in ("panel", "edge", "stronger_color", "method"))
-        if (panel, edge) not in CELLS or color not in COLORS or method not in methods:
+        if (panel, edge) not in matchups or color not in COLORS or method not in methods:
             raise ValueError("Unexpected panel, matchup, color or method")
         opening, cohort = slot["opening"], slot["cohort"]
         block_pin, start_pin = slot["block_sha256"], slot["opening_sha256"]
@@ -106,12 +106,12 @@ def _prepare(slots, receipts, methods):
     order = sorted(blocks)
     if len({block_pin for _, block_pin in blocks.values()}) != len(blocks):
         raise ValueError("An opening block was scheduled under more than one ID")
-    if not blocks or len(games) != len(methods) * len(CELLS) * len(blocks) * 2:
-        raise ValueError("Each scheduled method needs all 23 cells on the same blocks in both colors")
-    values = np.empty((len(order), len(methods), len(CELLS), 2))
+    if not blocks or len(games) != len(methods) * len(matchups) * len(blocks) * 2:
+        raise ValueError(f"Each scheduled method needs all {len(matchups)} cells on the same blocks in both colors")
+    values = np.empty((len(order), len(methods), len(matchups), 2))
     details = []
     for mi, method in enumerate(methods):
-        for ci, (panel, edge) in enumerate(CELLS):
+        for ci, (panel, edge) in enumerate(matchups):
             colors = {color: [games[method, panel, edge, opening, color] for opening in order] for color in COLORS}
             pair_scores = [np.array([SCORES[r["outcome"]] for r in rows]) for rows in colors.values()]
             values[:, mi, ci, :] = (pair_scores[0] + pair_scores[1]) / 2
@@ -119,13 +119,18 @@ def _prepare(slots, receipts, methods):
             scored = counts(rows)
             lo = (scored["W"] + .5 * scored["D"]) / scored["N"]
             hi = lo + scored["U"] / scored["N"]
-            target = TARGETS[ci]
+            target = target_score(panel, edge)
             details.append({"method": method, "panel": panel, "edge": edge, "target": float(target),
                             "pairs": len(order), "counts": scored, "by_color": {k: counts(v) for k, v in colors.items()},
                             "unresolved_reasons": dict(sorted(Counter(r["reason"] for r in rows if r["outcome"] == "U").items())),
                             "score_bounds": [lo, hi],
                             "distance_bounds": [max(0., lo-target, target-hi), max(abs(lo-target), abs(hi-target))]})
 
+    return {o: blocks[o] for o in order}, trials, values, details
+
+
+def _prepare(slots, receipts, methods):
+    blocks, trials, values, details = paired_cells(slots, receipts, methods, CELLS)
     metrics = _distances(values.mean(axis=0))
     summaries = {}
     for mi, method in enumerate(methods):
@@ -148,7 +153,7 @@ def _prepare(slots, receipts, methods):
                              "minimax_distance_bounds": metrics[mi, 2].tolist(),
                              "minimax_loss": float(metrics[mi, 2, 1]),
                              "average_loss": float(metrics[mi, :2, 1].mean())}
-    return Stage(methods, {o: blocks[o] for o in order}, trials, values, details, summaries)
+    return Stage(methods, blocks, trials, values, details, summaries)
 
 
 def _distances(scores):

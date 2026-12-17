@@ -26,6 +26,9 @@ LIGHT = RankGapStudy("e4-scratch-light-calibration-2026-12-13", "d3836d417a08a98
 FINE = RankGapStudy("e4-fine-search-2026-12-15", "4eac673b400f1a1b08fb1111d7ee5fc2509acaab",
                     "plan/e4_fine_search_v1.md", "fine-search", "20261215")
 
+CONFIRM = RankGapStudy("e4-12k-confirmation-2026-12-17", "ee93df2c6796f4508ca0669809a030ca758d308a",
+                       "plan/e4_12k_confirmation_v1.md", "confirm-12k", "20261217")
+
 
 @dataclass(frozen=True)
 class Placement:
@@ -40,14 +43,16 @@ class Placement:
 ORIGINAL = Placement((0, 1, 2, 3, 6, 7, 8, 9), "0-3 6-9", 4)
 SIX = Placement(tuple(range(6)), "0-5", 6)
 # Spawned engines and offline replay children must validate the same placement as their controller.
-ACTIVE = SIX if os.environ.get("KENGGO_MATCH_STUDY") == FINE.name else ORIGINAL
+ACTIVE = SIX if os.environ.get("KENGGO_MATCH_STUDY") in (FINE.name, CONFIRM.name) else ORIGINAL
 
 
 def placement_for(run):
-    return SIX if run.name == FINE.name else ORIGINAL
+    return SIX if run.name in (FINE.name, CONFIRM.name) else ORIGINAL
 
 
 def study_for(run):
+    if run.name == CONFIRM.name:
+        return CONFIRM
     if run.name == FINE.name:
         return FINE
     if run.name == LIGHT.name:

@@ -55,16 +55,20 @@ def base_slots(design, stage):
     return slots
 
 
+def previous_scratch_seeds(prior):
+    previous = [s for stage in prior["pairs"] for s in _base_slots(prior, stage)]
+    scratch = prior["sources"]["joint_freeze"]
+    previous += make_slots(read(ROOT / scratch["path"], scratch["sha256"]), "confirm", ["direct_light"], 50, offset=4)
+    return {v for s in previous for v in s["seeds"].values()}
+
+
 def build_design():
     from fine_openings import build_deck
     prior = read(ROOT / "runs" / LIGHT.name / "design.json", PRIOR_DESIGN)
     design = {**build_deck(), "schema": "fine_search_design_v1", "prior_design_sha256": PRIOR_DESIGN,
               "ranks": list(RANKS), "seed_domain": SEED_DOMAIN, "pairs": PAIRS, "recipes": recipes(prior),
               "changes_per_1000": {r: [0, *steps] for r, steps in STEPS.items()}}
-    previous = [s for stage in prior["pairs"] for s in _base_slots(prior, stage)]
-    scratch = prior["sources"]["joint_freeze"]
-    previous += make_slots(read(ROOT / scratch["path"], scratch["sha256"]), "confirm", ["direct_light"], 50, offset=4)
-    used = {v for s in previous for v in s["seeds"].values()}
+    used = previous_scratch_seeds(prior)
     seeds = [v for stage in PAIRS for s in base_slots(design, stage) for v in s["seeds"].values()]
     if len(seeds) != len(set(seeds)) or used.intersection(seeds):
         raise ValueError("Player seeds overlap across blocks or with earlier scratch games")

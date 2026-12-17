@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-from kenggo.rank_gap_study import FINE, SCRATCH, WARM, placement_for, study_for
+from kenggo.rank_gap_study import CONFIRM, FINE, SCRATCH, WARM, placement_for, study_for
 from kyu_cross_rank_runtime import CPUS, clock_identity, create, fingerprint, read
 from kyu_joint_runtime import PROPERTIES, _active_pids, unit_fields
 
@@ -21,8 +21,8 @@ UNITS = {phase: WARM.unit(phase) for phase in ("training", "matches", "queue")}
 SECONDS = 12 * 3600
 
 
-def git(directory, *args):
-    return subprocess.check_output(["git", "-C", str(directory), *args], text=True).strip()
+def git(directory, *args, env=None):
+    return subprocess.check_output(["git", "-C", str(directory), *args], text=True, env=env).strip()
 
 
 def source_receipt(run, phase):
@@ -43,11 +43,14 @@ def snapshot(run, phase, tree):
     dest = Path.home() / ".cache" / f"kenggo-{study.prefix}-{study.date}-{phase}-{tree[:12]}"
     if dest.exists():
         raise FileExistsError(dest)
-    subprocess.run(["git", "clone", "--local", "--quiet", "--no-checkout", str(root), str(dest)], check=True)
-    git(dest, "checkout", "--quiet", "--detach", commit)
+    # A private staging index belongs only to the source repository.
+    clean_env = {k: v for k, v in os.environ.items() if k != "GIT_INDEX_FILE"}
+    subprocess.run(["git", "clone", "--local", "--quiet", "--no-checkout", str(root), str(dest)],
+                   check=True, env=clean_env)
+    git(dest, "checkout", "--quiet", "--detach", commit, env=clean_env)
     for name in ("runs", ".cache", ".venv"):
         (dest / name).symlink_to(root / name, target_is_directory=True)
-    if git(dest, "status", "--porcelain") or git(dest, "rev-parse", "HEAD^{tree}") != tree:
+    if git(dest, "status", "--porcelain", env=clean_env) or git(dest, "rev-parse", "HEAD^{tree}", env=clean_env) != tree:
         raise ValueError("Snapshot does not reproduce the staged source")
     create(receipt, {**clock_identity(), "base": study.base, "parent": parent, "phase": phase, "path": str(dest),
                      "tree": tree, "commit": commit, "plan_sha256": fingerprint(dest / study.plan)})
@@ -88,8 +91,8 @@ def submit(run, phase, root, source_pin, argv, seconds, input_pin):
     placement = placement_for(run)
     settings = [s for s in PROPERTIES if not s.startswith(("CPUAffinity=", "CPUQuota="))]
     settings.extend([f"CPUAffinity={placement.mask}", f"CPUQuota={100 * placement.workers}%"])
-    if study_for(run) == FINE:
-        env["KENGGO_MATCH_STUDY"] = FINE.name
+    if study_for(run) in (FINE, CONFIRM):
+        env["KENGGO_MATCH_STUDY"] = run.name
     cmd = ["systemd-run", "--user", "--unit=" + unit, "--working-directory=" + str(run.parent.parent),
            *["--property=" + value for value in settings],
            f"--property=RuntimeMaxSec={seconds}s", f"--property=StandardOutput=append:{log}",

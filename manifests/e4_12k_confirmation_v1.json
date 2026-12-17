@@ -1,0 +1,443 @@
+{
+  "base": "ee93df2c6796f4508ca0669809a030ca758d308a",
+  "bead": "kenggo-0nb.14",
+  "checkpoint": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/training/checkpoints/step-0000093756-49385bb1f214483abacae0081bb7d84a/manifest.json",
+    "sha256": "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95"
+  },
+  "costs": {
+    "gpu_reservation_s": 21504.641486,
+    "match_cpu_s": 115960.756832,
+    "metered_cpu_s": 67.61971199999999,
+    "queue_cpu_s": 8312.143192,
+    "suite_cpu_s": 337.469922,
+    "total_measured_cpu_s": 124677.989658
+  },
+  "decision": {
+    "checks": {
+      "replays_agree": true,
+      "self_improves": true,
+      "self_incumbent_coverage": true,
+      "self_locked_coverage": true,
+      "self_near_target": false,
+      "service_complete": true,
+      "sl_improves": true,
+      "sl_incumbent_coverage": true,
+      "sl_locked_coverage": true,
+      "sl_near_target": true
+    },
+    "observed_error_limit": 0.05,
+    "recommendation": "incumbent",
+    "replay_conflicts": 0
+  },
+  "freeze": {
+    "path": "runs/e4-12k-confirmation-2026-12-17/matches/freeze.json",
+    "sha256": "4f3ead7abaeeeee6541e848265dde33f92ec9a6d559197fd325fbd95aea09458"
+  },
+  "inputs": {
+    "path": "manifests/e4_12k_confirmation_inputs_v1.json",
+    "sha256": "dbd2e482e144a160669ab8196f0efd2c08fc3605fdcee9fbf19c15d239ef6774"
+  },
+  "match_service": {
+    "path": "runs/e4-12k-confirmation-2026-12-17/matches/service-costs.json",
+    "sha256": "fce14e72383fcdf486e2c11803a9a114c6b43b0bd65a5fb23bf363b4e8246ae9"
+  },
+  "operations": [
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/browser-final-check-v1.json",
+      "sha256": "43e3722c9e787c04efa38258cf07a627f61d8ebe96c92495a9be970da5797c51"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/browser-final-v1.json",
+      "sha256": "05b49214d7dbb2e274389a66119553da5b2bc328db6c464000e66055dc81cfa5"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/capacity-v1.json",
+      "sha256": "3ccdac5a0d7c5120263c6121d68709789025c2221d3f4e9be9d2907ae122bcd9"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/checker-fixture-archive-v1.json",
+      "sha256": "1f0357e45e5c70779e5cd1e08f2239cdef4b7a80746981126e1dc6720012826c"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/checker-fixture-browser-v1.json",
+      "sha256": "d8bcedc40188f2b30258c0dfff4162d0650d4db693b62d638d05ca0caee77567"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/checker-fixture-pairs-v1.json",
+      "sha256": "d092da7fe69d49bbd21a82e0e7238dd643e77f737dfda967403f0d56bfd240f4"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/checker-fixture-v1.json",
+      "sha256": "530c66e24112fea079febcc2faf2cf5e8493b12d0ae5153cf13484f08e14590c"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-block-0001-v1.json",
+      "sha256": "db4715ac7dab0c8fa304355187b3d9a86c3b99a8d1586648dddfc19a5b72b796"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-block-0013-v1.json",
+      "sha256": "246ab74ccef5570d50aa3aa52bd7c347390850c5a38a32a561fc3cd4e163ebe1"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-block-0026-v1.json",
+      "sha256": "c3dc2d003737040356c6c0542b1bda4ea7b7b013112478e8caf03e39a00576d7"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-block-0039-v1.json",
+      "sha256": "c2f72fe598096d617233530eb0a908086f6f784587b13c0c0f4f1e5747429c77"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-block-0051-v1.json",
+      "sha256": "5cf0b4ec315bdfcfc176efe554d4e25d076035b57f6cd226066045b0b4b3110b"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-block-0053-v1.json",
+      "sha256": "1220ef9570a0fe21731b8f22141d453dc547a473ea7de7b5977638663d54b91b"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-prefix-0001-v1.json",
+      "sha256": "c9cb3d5cb69a7ed1bd14b64276113d502393a0bdf8421df87b41ab22fbc01f4f"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-prefix-0013-v1.json",
+      "sha256": "d7da9fbaf839ba8b0cd0eb37b418e65aecd11f250ed17357bf3b477d50f11d54"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-prefix-0026-v1.json",
+      "sha256": "a11385fe372d4295b5a4b46c8365c2b4134b48f4fe244db2fb740d51cc8b7e86"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-prefix-0039-v1.json",
+      "sha256": "dce4a2dcfb55dc91ce10cee78bcbb6e38bc2f312dd41c9917adbbe073885ade4"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-prefix-0051-v1.json",
+      "sha256": "1979f2217111abe63db7c61bde9bc5899928a3f6465652070f30071d79844ab1"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/confirm-prefix-0053-v1.json",
+      "sha256": "b52a0782b070fb39ce25a85414847d634fff0cab297ee1c2076dd40e6016bf55"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/export-audit-v1.json",
+      "sha256": "d0ab90974074ac7261eda3857c989eb445469e424ac45fe36743eff04c62714e"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/export-check-v1.json",
+      "sha256": "faab3635ea26b31e857de150e8aba5b48d846af515983801dda99becfa6bc2a7"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/fixture-archive-v1.json",
+      "sha256": "a391fcd089a2268038685a6b018cebf513eb1a9fba8cd451f701610a655f70db"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/fixture-browser-v1.json",
+      "sha256": "6fe257c3ceeaa55f26a9fce2e6e6ecdad8b4506cc0bb1b95f816bd308007d8b5"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/fixture-pairs-v1.json",
+      "sha256": "db5f2e002922df22290a7432eecac974239a4d188c921537c59f919270f5f063"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/freeze-v1.json",
+      "sha256": "876d53d0a14467e5ca916179c4416222342c29f427b7294a6a711719d40d7bea"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/initial-placement-v1.json",
+      "sha256": "90a2f406bcb1edc1906e3637837486b8cef90e2722264561123749bf7f78e35a"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/input-validation-v1.json",
+      "sha256": "3eed1162f2d9112820212e285b59c5c2d55e74a2d9f8ea0f36cd62635fee99ad"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/match-health-20261217T1550Z.json",
+      "sha256": "a0c0525c86de707bdcb4b75a80f86ca851e305f5a65678a5f5acb2ed575fa568"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/match-health-20261217T1551Z.json",
+      "sha256": "4202c0a8497909760d54b6d716d1c1128b42770ab250d18653ce27af1e3a00d9"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/match-health-20261217T1720Z.json",
+      "sha256": "149b41591af7ac97a041ba7230350d0c1aeb702f0537ba64681b0a0156dffb9b"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/match-health-20261217T1851Z.json",
+      "sha256": "c83d171b4e5e30a27c92485d2df2358759237df84f3861a6987a3cda12f46ade"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/match-health-20261217T2010Z.json",
+      "sha256": "f6460d40c09f8c692f4b14d0ac53c4be0f36c803f485213ce768f74b4e6a80cf"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/match-health-launch-v1.json",
+      "sha256": "068933e1adc6267e61975bf11529d5f5f4a4407fbd117627cb2d5e66f2cb012a"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/native-request-v1.json",
+      "sha256": "17119534bf9126f37517c8eef5dd6a61c09c5b1cbdc9fa685e7ae9b16aeab37a"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/native-started-v1.json",
+      "sha256": "e39ac239cd6205e84199931af430e57b33dbbcca226afbdb953c6ea63b270da8"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/native-validation-v1.json",
+      "sha256": "4bfdd32aeedd7ff384fbff75c33f3f61ea8451063b60545e5c4296b8f3579caa"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/paired-final-check-v1.json",
+      "sha256": "761c924fdfa3ccae1e305c6ed49caeffbeb5b7d1e36dcb0bcf11bf0500a085dc"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/paired-final-v1.json",
+      "sha256": "b25825bd698189b0b1de6bc9567d6814d25fdf78caeb5c2d297a24f538fcbb0d"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/placement-check-v1.json",
+      "sha256": "c1c7c3ec821b5a17ec037019b5bd02145ddadf5eb5ea3f3574ef1fbcb49c7ea8"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/portable-fixture-v1.json",
+      "sha256": "e41fef865b91cf6d2cefc555070514a947b503748b2c4a09cbab90145ce54b97"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/portable-fixture-v2.json",
+      "sha256": "76bfa24eec6a6c9b4462b08f31e210bd9f04d521670d81b2f2c3a239f2663a82"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/replay-and-publish-v1.json",
+      "sha256": "eb3e9125eb1f7c52f0cea0c8a8dbc72474041edb46a1833d6a780a4184551cb7"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/source-matches.json",
+      "sha256": "9c798ea28b15eb3552c7c64ee97c591a25269f776aff890f11dd44a0db56a11e"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/started-matches.json",
+      "sha256": "b56e24729f1f550bdf204c04d414b0591bc79a4d699c408579fe67f3ccc3d9c6"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/started-queue.json",
+      "sha256": "c2713ae3f0089748df838b0c5a805174fc4f136085e24fdbf39ecf678ad1633b"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/submit-matches.json",
+      "sha256": "aa6ae3660bbf9061c418baae31b47f3c6850bd2ca7f1eb5630d4213930193236"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/submit-queue.json",
+      "sha256": "a336c5bec328ac8b5a670c047bf2d7778567693adf2f09b58a233387e31f8d18"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/synthetic-report-v1.json",
+      "sha256": "811d1dce93603cff858812e8a6205d5f26b60587dad0e073c7ba4697e1b2ac84"
+    },
+    {
+      "path": "runs/e4-12k-confirmation-2026-12-17/operations/targeted-tests-v1.json",
+      "sha256": "565c552d8e650bd17f974192e2ff8f7525fd5db92a879c227e45259cbe330612"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/e4_12k_confirmation_2026-12-17.md",
+      "sha256": "5a3a30996c51aa70ed97f7d747091e407616b17806a989b793d077ca153ae3b8"
+    },
+    {
+      "path": "reports/e4_12k_confirmation_matchups_v1.csv",
+      "sha256": "1f438cd5a826960e9bd6249bea1d566305a9930c1f3ae01f61f0b6b9b6b11361"
+    }
+  ],
+  "preparation_cpu_seconds": {
+    "browser-final-check-v1.json": 1.2541319999999998,
+    "capacity-v1.json": 10.425162,
+    "checker-fixture-archive-v1.json": 1.831907,
+    "checker-fixture-browser-v1.json": 1.302859,
+    "checker-fixture-pairs-v1.json": 0.563211,
+    "checker-fixture-v1.json": 7.929132,
+    "confirm-prefix-0001-v1.json": 1.655268,
+    "confirm-prefix-0013-v1.json": 2.105007,
+    "confirm-prefix-0026-v1.json": 2.6042829999999997,
+    "confirm-prefix-0039-v1.json": 3.045966,
+    "confirm-prefix-0051-v1.json": 3.688067,
+    "confirm-prefix-0053-v1.json": 3.418499,
+    "export-check-v1.json": 3.464784,
+    "freeze-v1.json": 6.351841,
+    "input-validation-v1.json": 6.214945999999999,
+    "paired-final-check-v1.json": 0.306431,
+    "placement-check-v1.json": 1.84366,
+    "portable-fixture-v1.json": 0.18514599999999998,
+    "portable-fixture-v2.json": 0.169231,
+    "synthetic-report-v1.json": 7.6380419999999996,
+    "targeted-tests-v1.json": 1.6221379999999999
+  },
+  "publication": {
+    "path": "runs/e4-12k-confirmation-2026-12-17/publication-v1/manifest.json",
+    "sha256": "4b069185b8764f2e7891240eae7fe6e601b33639c7f72b66b700c48d407b7b8e"
+  },
+  "queue_service": {
+    "path": "runs/e4-12k-confirmation-2026-12-17/queue/service-costs.json",
+    "sha256": "c08553576ca0d9e02635306bf445202872e5c326d19e077d0037f671f680e630"
+  },
+  "recommended_recipes_per_1000": {
+    "10k": [
+      [
+        "raw",
+        90
+      ],
+      [
+        "greedy",
+        798
+      ],
+      [
+        "direct5",
+        112
+      ]
+    ],
+    "11k": [
+      [
+        "raw",
+        120
+      ],
+      [
+        "greedy",
+        824
+      ],
+      [
+        "direct5",
+        56
+      ]
+    ],
+    "12k": [
+      [
+        "raw",
+        150
+      ],
+      [
+        "greedy",
+        850
+      ]
+    ],
+    "1k": [
+      [
+        "greedy",
+        300
+      ],
+      [
+        "direct8",
+        700
+      ]
+    ],
+    "2k": [
+      [
+        "greedy",
+        370
+      ],
+      [
+        "direct5",
+        47
+      ],
+      [
+        "direct8",
+        583
+      ]
+    ],
+    "3k": [
+      [
+        "greedy",
+        440
+      ],
+      [
+        "direct5",
+        93
+      ],
+      [
+        "direct8",
+        467
+      ]
+    ],
+    "4k": [
+      [
+        "greedy",
+        510
+      ],
+      [
+        "direct5",
+        140
+      ],
+      [
+        "direct8",
+        350
+      ]
+    ],
+    "5k": [
+      [
+        "greedy",
+        580
+      ],
+      [
+        "direct5",
+        187
+      ],
+      [
+        "direct8",
+        233
+      ]
+    ],
+    "6k": [
+      [
+        "greedy",
+        650
+      ],
+      [
+        "direct5",
+        233
+      ],
+      [
+        "direct8",
+        117
+      ]
+    ],
+    "7k": [
+      [
+        "greedy",
+        720
+      ],
+      [
+        "direct5",
+        280
+      ]
+    ],
+    "8k": [
+      [
+        "raw",
+        30
+      ],
+      [
+        "greedy",
+        746
+      ],
+      [
+        "direct5",
+        224
+      ]
+    ],
+    "9k": [
+      [
+        "raw",
+        60
+      ],
+      [
+        "greedy",
+        772
+      ],
+      [
+        "direct5",
+        168
+      ]
+    ]
+  },
+  "schema": "confirm_12k_results_v1"
+}

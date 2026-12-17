@@ -1,0 +1,596 @@
+{
+  "base": "ee93df2c6796f4508ca0669809a030ca758d308a",
+  "bead": "kenggo-0nb.14",
+  "design_digest": "ec5f4bf02bf4af083560e3b3f02c2626b5a14d9f42dfe88508399fa3f17a52bc",
+  "game_cutoff_utc": "2026-12-18T06:05:00Z",
+  "model_and_engines": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "checkpoint": {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/checkpoints/step-0000093756-49385bb1f214483abacae0081bb7d84a/manifest.json",
+      "sha256": "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95"
+    },
+    "config": {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/config.json",
+      "sha256": "a6fa798eb63fcbb520cbebe584674f718912899ac15381ea4368d12f2d59926e"
+    },
+    "engine_code_sha256": {
+      "src/kenggo/adjudication.py": "1ae8f8519a5905ad3e7a9d22da8961baf57ac264d8fc1adc84e087e2b24dc5f7",
+      "src/kenggo/calibration_matches.py": "7580228c133688c3edd57375ec6e23f68e814742656669f5a4fabee795b93306",
+      "src/kenggo/encoding.py": "3593b76c86ea82adb2b196fc4f9255a38aeaae7af1ec9895931ea8b11de25c5c",
+      "src/kenggo/go.py": "98e6ac605f4295a2c96a4153d4fd41aa5f6a26fee9ce25da6dd02473a70dec6b",
+      "src/kenggo/katago_human.py": "54f37eec09d5830875815b38522142848fe4fe0a6ed614e4dd8f2fcdbbc08537",
+      "src/kenggo/katago_referee.py": "3f8cd8ffb30a6aa3afc0f555af51e85b1462800a5ac95b0da27508043759600f",
+      "src/kenggo/learned_agent.py": "a131e0f8e450d259de0694e9afb984ae2c2ea0484f630db14230c5eb325476b5",
+      "src/kenggo/learner.py": "33f3b5f4198c3641a9e4c1ca35dfde184937b30f357cd123553afb0d034436bf",
+      "src/kenggo/match_sgf.py": "86afe9dee97507db8d539a408fe582251067f44579ceb764c6bb36f8a9404cb2",
+      "src/kenggo/matches.py": "49613de17a1515250e722de0dfe720b9ecea056037a8bd1730d9d53d59306a58",
+      "src/kenggo/rank_gap_study.py": "a7f5ea67ad4d9b9bfdd32c6c0168533051e36d58f609448a3f74607ffce9cd43",
+      "src/kenggo/rollout_pilot.py": "f256aea69cc01ee185f54c303736867c59aea5cba5c6c71217d310d47c5c5084",
+      "src/kenggo/rollout_search.py": "ed65712fd4e510c5e70eb4df06d65197d3ba7572fb71454995b5fe49380a3f23",
+      "tools/kyu_cross_rank_game.py": "ccb3bdd61c2db798f8fe3c501ad94f3dc40aabf42427d64086642c761dcc08b3",
+      "tools/kyu_gpu_batch.py": "2a7e1c9947e3c3517b4f752fdd7840d7684c8a94043d8cabee9bb20240add023",
+      "tools/kyu_gpu_engine.py": "f91d4a5a32ea97d437c267380702ed25985dde28344f9f187ea2e5285d7ec1c1",
+      "tools/kyu_gpu_move_probe.py": "8943f07cc88a07a95d38defab27b6b8a878d02835fd61858165478ccf8ff571e",
+      "tools/kyu_joint_evidence.py": "74e32df594dd04e5f17140153fad287b584c2ead97179aaadaae1f22e4468755",
+      "tools/kyu_joint_game.py": "ceceb947c0edea0fc10a883ce0dab88cfd952196f3735c4cc7728870894ee99a",
+      "tools/kyu_joint_human.py": "acb1102202eed207d98cf4a6756e03b42f2081cebc0d5b6b52dc1ed66481a6f7",
+      "tools/kyu_joint_schedule.py": "40f43b7226f6e6ffc2c7cb57af38b30945e86dff8e5d444da990a5a19e0e8cc1",
+      "tools/kyu_parallel_judge.py": "68c0cf297d2dd318c3f123089b4de1308056a54263c1eb164234984ba5a1e6eb",
+      "tools/rank_gap_retrain_games.py": "4c35cf162ee26fa9a737d9a311ffeb4bb4bb47f8b010cde85f38e9bf313b0ca0",
+      "tools/rank_gap_retrain_gpu.py": "cb12b5a253b52f3e3266880e4a0dbcb2352522824f102e4c870b6c67c4516891"
+    },
+    "examples_sha256": "5e160f849ce14f4919a4675c72d80db52b53a00f7c1ab316514615c36311d81f",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "gpu_referee": {
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json",
+      "sha256": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+    },
+    "human_inputs": {
+      "backend": "CUDA",
+      "config_override": "cudaDeviceToUse=0,cudaUseFP16=false",
+      "device": "NVIDIA GeForce RTX 3090",
+      "files": {
+        ".cache/katago-human/b18c384nbt-humanv0.bin.gz": "637746e44f0efe00ad1245a50aa9bbf0716efe364c43965ead97bd6835d84ab5",
+        ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz": "3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4",
+        ".cache/kyu-selfplay-preflight-engine/cuda-runtime/usr/bin/katago": "7ff543f6bc73a99616bdb98df249133e5f5d30768cbd646e05568b45eab105ea",
+        "configs/katago_human_v1.cfg": "458d11b4559397e29c2e91503bbfafdcb9f15fe79a8edb11a71ad6d07ce76ecb",
+        "manifests/katago_human_profile_v1.json": "f78423b5ba58485a7ffeee38bb7b39fcb7c797083f69c1389112ed1e04863d5b",
+        "runs/e4-cross-rank-preflight-2026-12-05/engine/profile-v1.json": "ad174588ea75d60a38cdb2991f6569205e8d8dcd5823c0e6284531a5ab04cb0d"
+      },
+      "git_hash": "92ee95c0a4b25fec214da00951ab69e97e207729",
+      "max_visits": 1,
+      "nvidia_tf32_override": "0",
+      "pass_correction": false,
+      "policy": "humanPolicy",
+      "precision": "FP32",
+      "ranks": [
+        "12k",
+        "11k",
+        "10k",
+        "9k",
+        "8k",
+        "7k",
+        "6k",
+        "5k",
+        "4k",
+        "3k",
+        "2k",
+        "1k"
+      ],
+      "schema": "kyu_joint_human_inputs_v1",
+      "source_context": {
+        "byoyomi_period_seconds": 30,
+        "byoyomi_periods": 5,
+        "main_time_seconds": 1200,
+        "opponent_rank": "same_as_profile",
+        "profile_date": "2020-03-01",
+        "source": "KGS"
+      },
+      "temperature": 1,
+      "version": "1.18.1",
+      "visible_devices": "0"
+    },
+    "interval": 12,
+    "lifetime_updates": 93756,
+    "model": {
+      "blocks": 8,
+      "channels": 128,
+      "history": 16,
+      "history_input": 64,
+      "rank_conditioned": true,
+      "target_rank_only": true
+    },
+    "normalizer": {
+      "path": "/home/bojji/code/kenggo/runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json",
+      "sha256": "d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754"
+    },
+    "old_weights_sha256": "fcefcf15d6757f5526b73b41cdfe5e4c4cfed28a6b940090632125f0e5941986",
+    "policy_batch": 1,
+    "precision": "FP32",
+    "provenance": {
+      "path": "/home/bojji/code/kenggo/runs/e2-rank-gap-scratch-2026-12-13/training/provenance.json",
+      "sha256": "75d3d07e67f7584c2ebeeb84f8e6d8a305351ba4d2b7885d69432ac6761af609"
+    },
+    "selected": {
+      "path": "runs/e2-rank-gap-scratch-2026-12-13/training/selected.json",
+      "sha256": "fed92a0946a32b9f0a3d5996fe6ad4d47f79a796a2d71d4f19de83f65a9bc6e2"
+    },
+    "state_sha256": "9a8892aab7a6bc898624f82d3c874adabfef50b2357e1edabc6559dfb3ddde3a",
+    "updates": 93756,
+    "weights_sha256": "21650eb7eaf420e5b8cda37d6e3d96c410fcfc9e62a84f52647ec6d098948866",
+    "workers": 6
+  },
+  "observed_error_limit": 0.05,
+  "one_sided_alpha": 0.025,
+  "opening_audit": {
+    "assessment_prefixes": {
+      "population_development_komi13": 136,
+      "validation_development_komi13": 127
+    },
+    "development_additions": {
+      "population_development_komi13": 911,
+      "validation_development_komi13": 1088
+    },
+    "development_too_short": {
+      "population_development_komi13": 2,
+      "validation_development_komi13": 6
+    },
+    "domain": "fine-search-development-openings-20261215-v1",
+    "excluded_prior_blocks": 769,
+    "excluded_prior_games": 781,
+    "prior_overlap": 0,
+    "prior_scratch_blocks": 50,
+    "prior_scratch_light_blocks": 116,
+    "selected_by_stage": {
+      "confirm": {
+        "population_development_komi13": 300,
+        "validation_development_komi13": 300
+      }
+    },
+    "stopping_prefixes": {
+      "progressive": 26,
+      "scratch": 344
+    },
+    "stopping_too_short": {
+      "progressive": 0,
+      "scratch": 2
+    }
+  },
+  "opening_deck_sha256": "d802c526320829b27dec6fc2cf22ddde0ede2daf8aa41214a7356208fe403357",
+  "pairs": 600,
+  "plan": {
+    "path": "plan/e4_12k_confirmation_v1.md",
+    "sha256": "e08056304e13e26d9a4b609972f965939261bb6f55892554f5be49284e3739e3"
+  },
+  "prior_files": {
+    "design.json": "b6155553a4a66e3f2f9bb65a6f7e86b900812205cd659f78f4817e4d3e9d2e4d",
+    "matches/freeze.json": "5b003cd8d73565e38dab9db47405fea696aa5fec4dbb3c852b8eb0bf6d916b07",
+    "publication-v1/summary.json": "5169a0fc36f27b478e0d17aa8de7264581fed5d9f93faa4fd2546ad4dc6bdac0",
+    "selection.json": "af50048193faae38a95434473270f4650cc2d202bc3aae58bec09d0859b3b7a2"
+  },
+  "prior_release": {
+    "path": "manifests/e4_fine_search_v1.json",
+    "sha256": "0e1f7541f8aef7b689785cf0d2d73e5c2850b7ecad92ea6a72b5e5422c79449a"
+  },
+  "recipes": {
+    "incumbent": {
+      "10k": [
+        [
+          "raw",
+          90
+        ],
+        [
+          "greedy",
+          798
+        ],
+        [
+          "direct5",
+          112
+        ]
+      ],
+      "11k": [
+        [
+          "raw",
+          120
+        ],
+        [
+          "greedy",
+          824
+        ],
+        [
+          "direct5",
+          56
+        ]
+      ],
+      "12k": [
+        [
+          "raw",
+          150
+        ],
+        [
+          "greedy",
+          850
+        ]
+      ],
+      "1k": [
+        [
+          "greedy",
+          300
+        ],
+        [
+          "direct8",
+          700
+        ]
+      ],
+      "2k": [
+        [
+          "greedy",
+          370
+        ],
+        [
+          "direct5",
+          47
+        ],
+        [
+          "direct8",
+          583
+        ]
+      ],
+      "3k": [
+        [
+          "greedy",
+          440
+        ],
+        [
+          "direct5",
+          93
+        ],
+        [
+          "direct8",
+          467
+        ]
+      ],
+      "4k": [
+        [
+          "greedy",
+          510
+        ],
+        [
+          "direct5",
+          140
+        ],
+        [
+          "direct8",
+          350
+        ]
+      ],
+      "5k": [
+        [
+          "greedy",
+          580
+        ],
+        [
+          "direct5",
+          187
+        ],
+        [
+          "direct8",
+          233
+        ]
+      ],
+      "6k": [
+        [
+          "greedy",
+          650
+        ],
+        [
+          "direct5",
+          233
+        ],
+        [
+          "direct8",
+          117
+        ]
+      ],
+      "7k": [
+        [
+          "greedy",
+          720
+        ],
+        [
+          "direct5",
+          280
+        ]
+      ],
+      "8k": [
+        [
+          "raw",
+          30
+        ],
+        [
+          "greedy",
+          746
+        ],
+        [
+          "direct5",
+          224
+        ]
+      ],
+      "9k": [
+        [
+          "raw",
+          60
+        ],
+        [
+          "greedy",
+          772
+        ],
+        [
+          "direct5",
+          168
+        ]
+      ]
+    },
+    "locked": {
+      "10k": [
+        [
+          "raw",
+          90
+        ],
+        [
+          "greedy",
+          798
+        ],
+        [
+          "direct5",
+          112
+        ]
+      ],
+      "11k": [
+        [
+          "raw",
+          120
+        ],
+        [
+          "greedy",
+          824
+        ],
+        [
+          "direct5",
+          56
+        ]
+      ],
+      "12k": [
+        [
+          "raw",
+          150
+        ],
+        [
+          "greedy",
+          750
+        ],
+        [
+          "direct5",
+          100
+        ]
+      ],
+      "1k": [
+        [
+          "greedy",
+          300
+        ],
+        [
+          "direct8",
+          700
+        ]
+      ],
+      "2k": [
+        [
+          "greedy",
+          370
+        ],
+        [
+          "direct5",
+          47
+        ],
+        [
+          "direct8",
+          583
+        ]
+      ],
+      "3k": [
+        [
+          "greedy",
+          440
+        ],
+        [
+          "direct5",
+          93
+        ],
+        [
+          "direct8",
+          467
+        ]
+      ],
+      "4k": [
+        [
+          "greedy",
+          510
+        ],
+        [
+          "direct5",
+          140
+        ],
+        [
+          "direct8",
+          350
+        ]
+      ],
+      "5k": [
+        [
+          "greedy",
+          580
+        ],
+        [
+          "direct5",
+          187
+        ],
+        [
+          "direct8",
+          233
+        ]
+      ],
+      "6k": [
+        [
+          "greedy",
+          650
+        ],
+        [
+          "direct5",
+          233
+        ],
+        [
+          "direct8",
+          117
+        ]
+      ],
+      "7k": [
+        [
+          "greedy",
+          720
+        ],
+        [
+          "direct5",
+          280
+        ]
+      ],
+      "8k": [
+        [
+          "raw",
+          30
+        ],
+        [
+          "greedy",
+          746
+        ],
+        [
+          "direct5",
+          224
+        ]
+      ],
+      "9k": [
+        [
+          "raw",
+          60
+        ],
+        [
+          "greedy",
+          772
+        ],
+        [
+          "direct5",
+          168
+        ]
+      ]
+    }
+  },
+  "report_cutoff_utc": "2026-12-18T10:05:00Z",
+  "resample_seed": 2026121701,
+  "resamples": 20000,
+  "scheduled": {
+    "confirm": 4800
+  },
+  "schema": "confirm_12k_inputs_v1",
+  "seed_audit": {
+    "excluded_seeds": 28888,
+    "overlap": 0,
+    "unique_player_seeds": 4800
+  },
+  "seed_domain": "e4-12k-confirmation-20261217-v1",
+  "slots_sha256": "d754f61d27d54258430a6d2b56163bdd1f32bc538aea021541ef8244f6245079",
+  "sources": {
+    "assessments": {
+      "population_development_komi13": {
+        "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/worker/assessments/population_development_komi13/manifest.json",
+        "sha256": "dfb8fdd28568cec8de6c0011c6a7bae0b7959d688f0854da28479b3aa421f305"
+      },
+      "validation_development_komi13": {
+        "path": "/home/bojji/code/kenggo/runs/e3-history-2026-11-29/preparation/worker/assessments/validation_development_komi13/manifest.json",
+        "sha256": "ff7146b770c85a2926a490ed8e3a145eb647d1aea8d03250d80afe41856ccd16"
+      }
+    },
+    "collection": {
+      "path": "manifests/e2_rank_collection_v1.json",
+      "sha256": "fad0e8fb87a7a18d6eea6c87c950866fe654070aa2e428df31ee1ceb02419234"
+    },
+    "development_sample": {
+      "path": "runs/e4-kyu-calibration-2026-12-03/sample.json",
+      "sha256": "e69f3c60db89df903499ad28826b13b67055eaf8fe766242f5024d2840262c69"
+    },
+    "examples_manifest": {
+      "path": "runs/e2-rank-expansion-2026-11-15/dataset/examples/manifest.json",
+      "sha256": "791187f75dbf26d1d4459db18c1a1d26d860a6ed669594fb2bb4e7fcd7eb9b21"
+    },
+    "exposure": {
+      "path": "runs/e2-rank-expansion-2026-11-15/dataset/exposure.json",
+      "sha256": "76d3a4f462ee1d4eea0f4cfe4f92f1bdcabd4bc3c9c67ae72b92464787ad1687"
+    },
+    "joint_deck": {
+      "path": "runs/e4-joint-calibration-2026-12-06/deck.json",
+      "sha256": "0ddf463723a331a7ea400f371fc0f6997a0f188f9f9f12fe4cf16d97b7aba9bf"
+    },
+    "joint_freeze": {
+      "path": "runs/e4-light-direct-100-2026-12-11/freeze.json",
+      "sha256": "8a40057aacf99b1c91320d50b6e49ece2850d77636dca45991ed641b286503c1"
+    },
+    "original_deck": {
+      "path": "runs/e4-cross-rank-preflight-2026-12-05/openings-v1.json",
+      "sha256": "5598beb7e2717730dca9a8a127c62a1719bd5762794519e7937fb5d91938b334"
+    },
+    "parent_examples": {
+      "path": "runs/e2-data-expansion-2026-11-14/dataset/examples/manifest.json",
+      "sha256": "47300a80fab6f1aeef5fb8ef9014a9cee37a38eae1dedac66292957492406dc8"
+    },
+    "progressive": {
+      "path": "manifests/e2_progressive_training_v1.json",
+      "sha256": "559215eb6573ca50a82bd644a00b6c80a8237d68982343f042b6a4d9bc5da37f"
+    },
+    "scratch_inputs": {
+      "path": "manifests/e2_rank_gap_scratch_inputs_v1.json",
+      "sha256": "c23ebc45d5971af028b1fba42870859c717fc6e15f91e7c7be249fdb0e8f5511"
+    },
+    "scratch_light_design": {
+      "path": "runs/e4-scratch-light-calibration-2026-12-13/design.json",
+      "sha256": "0206f2a0c1315a65ad31e9c61b2b26680573558687ce9ab2452377bb68bdcb87"
+    },
+    "scratch_schedule": {
+      "path": "runs/e4-light-direct-100-2026-12-11/schedule-v1.json",
+      "sha256": "af838f73d20e686773ab9bfb3bee792b1f81d820a77ef02c2251097b8c33fcf6"
+    },
+    "split_manifest": {
+      "path": "runs/e2-rank-expansion-2026-11-15/dataset/splits/manifest.json",
+      "sha256": "e6c699255242c3c59bb3cc224ac07085ccb747dbc61e80211b35193c7446cef0"
+    },
+    "stopping": {
+      "progressive": {
+        "path": "/home/bojji/code/kenggo/runs/e2-progressive-2026-11-21/tier1-preparation-validation-recovery/worker/composite/composite/manifest.json",
+        "sha256": "115399f43d73f71dbb33c36c62d8a8ccec7c593f2cc35ad673a22a355e8988e7"
+      },
+      "scratch": {
+        "path": "runs/e3-history-2026-11-29/preparation/worker/epoch_validation/manifest.json",
+        "sha256": "392d21ee7a9428210c4bb080916c7c717d605e62350221ea1326039ebd1336e2"
+      }
+    }
+  },
+  "targets": {
+    "self/12k-11k": 0.5739333049487956,
+    "sl/12k": 0.5
+  }
+}

@@ -159,10 +159,10 @@ def _candidates(scope, members, examples, first, directory, sgfs):
             yield opening
 
 
-def _deal(streams, excluded):
+def _deal(streams, excluded, pairs=PAIRS):
     seen = {key: {row[key] for row in excluded} for key in IDENTITIES}
     deck = []
-    for stage, count in PAIRS.items():
+    for stage, count in pairs.items():
         for i in range(count):
             scope = SCOPES[i % 2]
             for row in streams[scope]:
@@ -178,8 +178,9 @@ def _deal(streams, excluded):
     return deck
 
 
-def build_deck() -> dict:
+def build_deck(*, pairs=PAIRS, additional=()) -> dict:
     excluded, sources, audit = _exclusions()
+    excluded.extend(additional)
     release = _read(COLLECTION)
     refs = release["artifacts"]
     examples = _read(refs["examples_manifest"])
@@ -210,7 +211,7 @@ def build_deck() -> dict:
         if examples["artifacts"][role][:first] != parent["artifacts"][role]:
             raise ValueError("Earlier shards changed before the November 15 additions")
         streams[scope] = _candidates(scope, members, examples, first, directory, sgfs)
-    deck = _deal(streams, excluded)
+    deck = _deal(streams, excluded, pairs)
     sources.update(collection=COLLECTION, parent_examples=examples["derivation"]["parent_examples"],
                    **{k: refs[k] for k in ("examples_manifest", "split_manifest", "exposure")})
     prior = {k: {row[k] for row in excluded} for k in IDENTITIES}
@@ -218,5 +219,5 @@ def build_deck() -> dict:
                  excluded_prior_games=len(excluded), excluded_prior_blocks=len(prior["d4_sha256"]),
                  prior_overlap=sum(any(row[k] in prior[k] for k in IDENTITIES) for row in deck),
                  selected_by_stage={stage: dict(Counter(r["cohort"] for r in deck if r["stage"] == stage))
-                                    for stage in PAIRS})
+                                    for stage in pairs})
     return {"sources": sources, "opening_audit": audit, "openings": deck, "deck_sha256": digest(deck)}
