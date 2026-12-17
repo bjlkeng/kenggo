@@ -155,11 +155,32 @@ select {width: 100%; appearance: none; padding: 0 42px; font-size: 16px; height:
 .score {padding: 18px 21px}
 .score p {font-size: 14px; margin: 10px 0}
 .score button {color: var(--green); padding: 5px}
+.rank-count {border-top: 1px solid var(--line); margin-top: 12px}
+.rank-count button {width: 100%; border-radius: 9px; background: var(--wash); padding: 11px; font-size: 14px}
+.rank-count button:enabled:hover {background: #dceae0}
 
 /* Saved games and preferences */
 .library {width: min(92%, 840px); margin: 50px auto}
 .library > .row {margin-bottom: 28px}
 .library .row p {margin-top: 5px}
+.rank {display: flex; gap: 32px; align-items: center; padding: 22px 26px; margin-bottom: 20px}
+.rank h2, .level {display: flex; align-items: center; gap: 9px}
+.rank h2 {font-size: 17px}
+.rank .hint {height: 24px; width: 24px}
+.level {margin-top: 3px; flex-wrap: wrap}
+.level strong {font: 800 34px Manrope, sans-serif; letter-spacing: -.05em; color: var(--green)}
+.level span {background: var(--wash); color: var(--green); padding: 4px 9px; border-radius: 25px; font-size: 12px; font-weight: 660}
+.rank p, .range {font-size: 14px; margin-top: 5px}
+.range {flex: 1; margin-left: auto; max-width: 420px; color: var(--muted)}
+.range b {color: var(--ink)}
+.scale {display: flex; gap: 3px; margin: 12px 0 6px}
+.scale span {background: #e8ece6; height: 10px; border-radius: 3px; flex: 1}
+.scale .inside {background: #91c4aa}
+.scale .median {background: var(--green); box-shadow: 0 0 0 1px var(--green)}
+.library .saved-games {margin-bottom: 10px}
+.saved-games button {font-size: 14px; color: #9e4132; padding: 10px 4px}
+.saved-games button:hover {text-decoration: underline}
+.library [role=alert] {margin-bottom: 14px}
 .library-game {display: flex; align-items: center; gap: 18px; margin-bottom: 14px; padding: 0 18px; border-radius: 14px}
 .library-game a {flex: 1; gap: 19px; justify-content: start; padding: 17px 0}
 .library-game a:hover {color: var(--green)}
@@ -167,6 +188,7 @@ select {width: 100%; appearance: none; padding: 0 42px; font-size: 16px; height:
 .mini {width: 86px; background: #eab872; border-radius: 5px; flex-shrink: 0}
 .library-game small, .library-game p {font-size: 13px; font-weight: 480; color: var(--muted)}
 .library-game h2 {margin: 5px 0; letter-spacing: -.02em}
+.library-game .manual {color: var(--green); font-weight: 650; margin-bottom: 3px}
 .blank {padding: 60px 15px}
 .blank h2 {color: var(--ink); margin: 12px 0 8px}
 dialog {padding: 0; width: min(420px, 92%); color: inherit; border-radius: 19px; border: 0; box-shadow: 0 18px 60px #1e292535}
@@ -250,8 +272,13 @@ dialog .row {margin-bottom: 7px}
   .start button {height: 47px}
   .library {margin-top: 25px}
   .library h1 {font-size: 26px}
-  .library .primary {padding: 0 10px; font-size: 13px}
+  .library .primary {padding: 0 10px; font-size: 13px; flex-shrink: 0}
   .library .row p {font-size: 13px}
+  .library > .row:first-child {margin-bottom: 18px}
+  .rank {display: grid; gap: 16px; padding: 16px 19px; margin-bottom: 12px}
+  .range {margin: 0; max-width: none}
+  .saved-games h2 {font-size: 16px}
+  .saved-games button {font-size: 13px; gap: 5px}
   .library-game {gap: 4px; padding: 0 9px 0 12px}
   .library-game a {gap: 12px}
   .library-game h2 {font-size: 16px}

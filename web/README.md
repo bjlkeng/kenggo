@@ -12,11 +12,35 @@ back your last move and the reply. Select a move to review the board.
 
 **History** opens games saved in this browser's IndexedDB. Reload to reconnect.
 Each save checks the previous revision so a stale tab cannot replace a newer game.
-Clearing site data removes your records. Export an SGF to keep a separate copy.
+Export an SGF to keep a separate copy. **Clear history** asks for confirmation
+before deleting all games in this browser and resetting the estimate. Your
+preferences stay the same. If another tab changes the list or a game while you
+decide, the app cancels the deletion and shows the updated list.
+
 Moves and game settings go to the rules service over HTTPS. It holds up to 32
 sessions in memory. Reopening a game rebuilds its full history from the browser.
 There is no server game library. Devices that can access the service can
 download the policy.
+
+## Your KengGo rank estimate
+
+**History** estimates which model level you could beat about half the time.
+Resignations and certified scores count automatically. After two passes with
+no certified winner, check the manual count and choose **Use count for rank**.
+Editing the count or choosing **Remove from rank** withdraws that result.
+Manual results stay in this browser and leave the official result and SGF
+unchanged. Deleting a game also removes its contribution.
+
+The estimate starts with equal weight on each level from 12k to 1k. Each win
+or loss updates those weights using the [project's target win curve](../tools/kyu_joint_statistics.py).
+For player level `k` and opponent level `j`, the assumed win probability is
+`1 / (1 + ((12 + k) / (12 + j))^7)`. The app shows the median and the 5th to
+95th percentiles. Fewer than 10 results earn a **Provisional** label.
+
+The range assumes independent games, stable playing strength and equally strong
+styles and colors at a given level. It measures uncertainty from game results
+only. True strength can fall outside the scale. The model levels have yet to
+be calibrated to human ranks.
 
 ## Model and rules
 
@@ -99,5 +123,5 @@ npm --prefix web run test:browser
 The browser compares every legal move score with the original CUDA model on
 four positions, checks the mask and top choice, and requires a maximum absolute
 difference below 0.001. The same check plays both colors, reopens games, tests
-conflicting tabs and manual counting, downloads SGF, and checks that disabling
-WebGL stops play.
+conflicting tabs, manual counts, rank updates and history deletion, downloads
+SGF, and checks that disabling WebGL stops play.

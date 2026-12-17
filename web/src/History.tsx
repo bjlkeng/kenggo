@@ -1,22 +1,68 @@
 import {useEffect, useState} from 'react'
-import {ChevronRight, Download, History, Plus, Trash2} from 'lucide-react'
+import {ChevronRight, CircleHelp, Download, History, Plus, Trash2} from 'lucide-react'
 import {colorName} from './game.ts'
 import {download, forget, history, type Saved} from './client.ts'
 import {MiniBoard} from './Board.tsx'
 import {Modal} from './controls.tsx'
+import {estimate} from './rank.ts'
+
+function Rank({games}: {games: Saved[]}) {
+  const [info, show] = useState(false)
+  const rank = estimate(games)
+  const n = rank ? rank.wins + rank.losses : 0
+  return <section className="panel rank" aria-label="KengGo rank estimate">
+    <div>
+      <h2>KengGo rank estimate
+        <button className="hint" aria-label="About rank estimates" onClick={() => show(true)}><CircleHelp size={17}/></button>
+      </h2>
+      {rank ? <>
+        <div className="level">
+          <strong>{rank.median}k</strong>
+          {n < 10 && <span>Provisional</span>}
+          {(rank.median === 1 || rank.median === 12) && <span>Scale limit</span>}
+        </div>
+        <p>{n} {n === 1 ? 'game' : 'games'} · {rank.wins} {rank.wins === 1 ? 'win' : 'wins'} · {rank.losses} {rank.losses === 1 ? 'loss' : 'losses'}</p>
+      </> : <p>Unrated · Finish a game to get an estimate. After two passes, select <b>Use count for rank</b> to include your result.</p>}
+    </div>
+    {rank && <div className="range">
+      <div className="row">90% range <b>{rank.weak === rank.strong ? rank.weak + 'k' : rank.weak + 'k to ' + rank.strong + 'k'}</b></div>
+      <div className="scale" aria-hidden>
+        {Array.from({length: 12}, (_, i) => 12 - i).map(k =>
+          <span key={k} className={k === rank.median ? 'median' : k <= rank.weak && k >= rank.strong ? 'inside' : ''}/>)}
+      </div>
+      <div className="row"><small>12k</small><small>Experimental levels</small><small>1k</small></div>
+    </div>}
+    {info && <Modal title="About your estimate" close={() => show(false)}>
+      <p>This estimates which KengGo level you could beat about half the time. The levels are experimental. They haven’t been calibrated to human ranks.</p>
+      <p>Each win or loss updates the estimate based on the opponent level. Both styles and both colors count equally. The scale runs from 12k to 1k, so your strength could fall beyond either end.</p>
+      <p>The 90% range shows uncertainty from your results. It assumes the model levels are accurate. Your estimate is provisional until you have 10 results.</p>
+      <p>Resignations and certified scores count automatically. After two passes, confirm your manual count to include it. Deleting a game removes its result.</p>
+    </Modal>}
+  </section>
+}
 
 export function Library() {
   const [games, setGames] = useState<Saved[]>()
-  const [remove, setRemove] = useState<Saved>()
+  const [remove, setRemove] = useState<Saved | Saved[]>()
   const [error, setError] = useState('')
-  useEffect(() => {
+  function refresh() {
     history().then(setGames).catch(() => setError('Cannot read saved games. Check browser storage permissions.'))
+  }
+  useEffect(() => {
+    refresh()
+    window.addEventListener('focus', refresh)
+    return () => window.removeEventListener('focus', refresh)
   }, [])
   return <main className="library">
     <div className="row">
       <div><h1>History</h1><p>Games saved in this browser</p></div>
       <a className="primary" href="#play"><Plus/>New game</a>
     </div>
+    {games && <Rank games={games}/>}
+    {games && games.length > 0 && <div className="row saved-games">
+      <h2>Saved games ({games.length})</h2>
+      <button onClick={() => setRemove(games)}><Trash2 size={16}/>Clear history</button>
+    </div>}
     {error && <p role="alert">{error}</p>}
     {games?.length === 0 && <div className="panel blank">
       <History size={32}/><h2>No saved games yet</h2>
@@ -30,6 +76,7 @@ export function Library() {
           <div>
             <small>{new Date(updated).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'})}</small>
             <h2>{summary}</h2>
+            {saved.rankResult?.source === 'manual' && <p className="manual">Manual {saved.rankResult.winner === game.human ? 'win' : 'loss'} included in rank</p>}
             <p>You as {colorName[game.human]} · {game.rank} input · {game.style === 'top' ? 'Top move' : 'Varied'} · {game.moves.length} moves</p>
           </div>
           <ChevronRight/>
@@ -41,16 +88,17 @@ export function Library() {
         </div>
       </article>
     })}
-    {remove && <Modal title="Delete saved game?" close={() => setRemove(undefined)}>
-      <p>This will permanently remove the game and its moves from this browser.</p>
+    {remove && <Modal title={Array.isArray(remove) ? 'Clear history?' : 'Delete saved game?'} close={() => setRemove(undefined)}>
+      {Array.isArray(remove)
+        ? <p>This permanently deletes {remove.length === 1 ? 'the saved game' : 'all ' + remove.length + ' saved games'} from this browser, including unfinished games, and resets your rank estimate. Your settings stay the same.</p>
+        : <p>This will permanently remove the game and its moves from this browser and update your rank estimate.</p>}
       <div className="actions"><button onClick={() => setRemove(undefined)}>Cancel</button>
         <button className="danger" onClick={async () => {
           setRemove(undefined)
-          try {
-            await forget(remove)
-            setGames(await history())
-          } catch (e) { setError(String(e)) }
-        }}>Delete game</button>
+          setError('')
+          try { await forget(remove) } catch (e) { setError(String(e)) }
+          refresh()
+        }}>{Array.isArray(remove) ? 'Clear history' : 'Delete game'}</button>
       </div>
     </Modal>}
   </main>

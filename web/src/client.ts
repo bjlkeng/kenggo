@@ -1,5 +1,5 @@
 import {createStore, get, update, values} from 'idb-keyval'
-import {choose, result, type Game, type Position, type Session, type Settings} from './game.ts'
+import {choose, result, type Color, type Game, type Position, type Session, type Settings} from './game.ts'
 import type {Marks} from './count.ts'
 
 const store = createStore('kenggo', 'games')
@@ -11,6 +11,7 @@ export interface Saved {
   board: string
   summary: string
   marks?: Marks
+  rankResult?: {winner: Color, source: 'official' | 'manual'} | null
 }
 export interface Match {
   saved: Saved
@@ -18,19 +19,29 @@ export interface Match {
 }
 
 export const history = () => values<Saved>(store).then(xs => xs.sort((a, b) => b.updated - a.updated))
-export const forget = (saved: Saved) => store('readwrite', objectStore => new Promise<void>((resolve, reject) => {
-  const req = objectStore.get(saved.id)
-  req.onsuccess = () => {
-    if (req.result?.rev !== saved.rev) reject(Error('Game changed in another tab. Refresh your history.'))
-    else objectStore.delete(saved.id)
-  }
-  objectStore.transaction.oncomplete = () => resolve()
-  objectStore.transaction.onabort = () => reject(Error('Unable to delete game.'))
-}))
+export function forget(target: Saved | Saved[]) {
+  const all = Array.isArray(target)
+  const expected = new Map((all ? target : [target]).map(g => [g.id, g.rev]))
+  return store('readwrite', games => new Promise<void>((resolve, reject) => {
+    const req = games.getAll(all ? undefined : target.id)
+    req.onsuccess = () => {
+      const current: Saved[] = req.result
+      if (current.length !== expected.size || current.some(g => expected.get(g.id) !== g.rev)) {
+        reject(Error('History changed in another tab. Nothing was deleted. Check the updated list and try again.'))
+      } else if (all) games.clear()
+      else games.delete(target.id)
+    }
+    games.transaction.oncomplete = () => resolve()
+    games.transaction.onabort = () => reject(Error('Unable to delete saved games.'))
+  }))
+}
 
-async function save(id: string, rev: number, game: Game, state: Session, marks?: Marks) {
+async function save(id: string, rev: number, game: Game, state: Session, marks?: Marks, manualWinner?: Color) {
   const saved: Saved = {
     id, rev: rev + 1, game, updated: Date.now(), board: state.frame.board, summary: result(state), marks,
+    rankResult: state.status === 'resolved' && state.outcome?.winner
+      ? {winner: state.outcome.winner, source: 'official'}
+      : state.status === 'unresolved' && manualWinner ? {winner: manualWinner, source: 'manual'} : null,
   }
   await update<Saved>(id, old => {
     if (old?.rev !== (rev || undefined)) throw Error('Game changed in another tab. Reload to continue.')
@@ -39,8 +50,8 @@ async function save(id: string, rev: number, game: Game, state: Session, marks?:
   return {state, saved}
 }
 
-export function saveCount({saved, state}: Match, marks: Marks) {
-  return save(saved.id, saved.rev, saved.game, state, marks)
+export function saveCount({saved, state}: Match, marks: Marks, manualWinner?: Color) {
+  return save(saved.id, saved.rev, saved.game, state, marks, manualWinner)
 }
 
 async function post(path: string, body: unknown) {

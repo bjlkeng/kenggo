@@ -67,14 +67,16 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
   const thinking = playing && state.frame.turn !== human
   const active = live && playing && !thinking && !busy && !error && gpu
   const scoring = live && state.status === 'unresolved' ? {...count(frame, marks), marks} : undefined
+  const counted = match.saved.rankResult?.source === 'manual'
+  const leader = scoring && scoring.score.B > scoring.score.W ? 'B' : 'W'
   const last = moves[cursor - 1]
 
-  async function submit(action: number | 'resign' | 'undo' | Marks) {
+  async function submit(action: number | 'resign' | 'undo' | Marks, manualWinner?: Color) {
     if (pending.current) return
     pending.current = true
     setBusy(true)
     try {
-      const next = typeof action === 'object' ? await saveCount(match, action) : await play(match, action)
+      const next = typeof action === 'object' ? await saveCount(match, action, manualWinner) : await play(match, action)
       if (sound.current && typeof action === 'number' && action !== PASS) clickStone(state.frame.turn)
       if (action === 'undo') seek(undefined)
       setMatch(next)
@@ -129,9 +131,16 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
       </div>
       {scoring && <div className="panel score">
         <h2>Manual count</h2>
-        <p>Tap dead groups, then any neutral regions. This estimate includes captures and komi. The official result stays unresolved.</p>
+        <p>Tap dead groups, then neutral regions. The count includes captures and komi. The official result stays unresolved.</p>
         <div className="row"><b>Black {scoring.score.B}</b><b>White {scoring.score.W}</b>
-          <button disabled={!!error} onClick={() => submit(unmarked)}>Reset</button></div>
+          <button disabled={busy || !!error} onClick={() => submit(unmarked)}>Reset</button></div>
+        <div className="rank-count">
+          <p aria-live="polite">{leader === human ? 'You lead' : 'KengGo leads'} by {Math.abs(scoring.score.B - scoring.score.W)}.
+            {counted && ' Included in your rank until you edit the count.'}</p>
+          <button disabled={busy || !!error} onClick={() => submit(marks, counted ? undefined : leader)}>
+            {counted ? 'Remove from rank' : 'Use count for rank'}
+          </button>
+        </div>
       </div>}
       <RecordPanel match={match} cursor={cursor} seek={n => seek(n === moves.length ? undefined : n)}/>
     </aside>
