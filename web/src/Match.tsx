@@ -1,0 +1,145 @@
+import {useEffect, useRef, useState} from 'react'
+import {ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight, Download, Flag, Plus, SkipForward, Undo2} from 'lucide-react'
+import {PASS, colorName, notation, other, result, type Color} from './game.ts'
+import {count, mark, unmarked, type Marks} from './count.ts'
+import {download, play, reply, saveCount, type Match} from './client.ts'
+import {Banner, clickStone, Modal, Stone, type Prefs} from './controls.tsx'
+import {Board} from './Board.tsx'
+
+function RecordPanel({match, cursor, seek}: {match: Match, cursor: number, seek: (n: number) => void}) {
+  const [error, setError] = useState('')
+  const list = useRef<HTMLDivElement>(null)
+  const moves = match.saved.game.moves
+  const size = moves.length
+  useEffect(() => {
+    const box = list.current!
+    const selected = box.querySelector<HTMLElement>('[aria-current=true]')
+    if (selected) box.scrollTop = selected.offsetTop - box.clientHeight / 2 + 18
+    else box.scrollTop = 0
+  }, [cursor])
+  return <div className="panel record">
+    <div className="row">
+      <h2>Moves <span>{size}</span></h2>
+      <button className="export" onClick={() => download(match.saved.game).catch(e => setError(e.message))}>
+        <Download size={16}/>SGF
+      </button>
+    </div>
+    {error && <div role="alert">{error}</div>}
+    <div className="moves" ref={list}>
+      {!size && <p>Moves will appear here.</p>}
+      {moves.map((a, i) => <button key={i} onClick={() => seek(i + 1)} aria-current={cursor === i + 1}>
+        <span>{i + 1}</span><Stone color={i % 2 ? 'W' : 'B'}/>{notation(a)}
+      </button>)}
+    </div>
+    <div className="navigation">
+      <button aria-label="First position" disabled={!cursor} onClick={() => seek(0)}><ChevronsLeft/></button>
+      <button aria-label="Previous move" disabled={!cursor} onClick={() => seek(cursor - 1)}><ChevronLeft/></button>
+      <span>{cursor} / {size}</span>
+      <button aria-label="Next move" disabled={cursor === size} onClick={() => seek(cursor + 1)}><ChevronRight/></button>
+      <button aria-label="Last position" disabled={cursor === size} onClick={() => seek(size)}><ChevronsRight/></button>
+    </div>
+  </div>
+}
+
+interface Props {
+  initial: Match
+  prefs: Prefs
+  coords: () => void
+  gpu: boolean
+}
+
+export function MatchView({initial, prefs, coords, gpu}: Props) {
+  const [match, setMatch] = useState(initial)
+  const [review, seek] = useState<number>()
+  const [resigning, setResigning] = useState(false)
+  const marks = match.saved.marks ?? unmarked
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const pending = useRef(false)
+  const sound = useRef(prefs.sound)
+  sound.current = prefs.sound
+  const {saved: {game}, state} = match
+  const {human, moves} = game
+  const cursor = review ?? moves.length
+  const live = cursor === moves.length
+  const frame = live ? state.frame : state.previous[cursor]
+  const playing = state.status === 'playing'
+  const thinking = playing && state.frame.turn !== human
+  const active = live && playing && !thinking && !busy && !error && gpu
+  const scoring = live && state.status === 'unresolved' ? {...count(frame, marks), marks} : undefined
+  const last = moves[cursor - 1]
+
+  async function submit(action: number | 'resign' | 'undo' | Marks) {
+    if (pending.current) return
+    pending.current = true
+    setBusy(true)
+    try {
+      const next = typeof action === 'object' ? await saveCount(match, action) : await play(match, action)
+      if (sound.current && typeof action === 'number' && action !== PASS) clickStone(state.frame.turn)
+      if (action === 'undo') seek(undefined)
+      setMatch(next)
+    } catch (e) {
+      setError(String(e))
+    } finally {
+      pending.current = false
+      setBusy(false)
+    }
+  }
+
+  useEffect(() => {
+    if (!thinking || !gpu || error) return
+    let cancelled = false
+    reply(match).then(action => {
+      if (!cancelled) void submit(action)
+    }).catch(e => { if (!cancelled) setError(e.message) })
+    return () => { cancelled = true }
+  }, [match, gpu, error, thinking])
+
+  const title = !live ? 'Review' : !playing ? 'Game over' : thinking ? 'Thinking…' : 'Your turn'
+  const subtitle = !live ? 'Move ' + cursor + ' of ' + moves.length
+    : !playing ? result(state) : last === PASS ? colorName[other(frame.turn)] + ' passed'
+    : colorName[frame.turn] + ' to play · Move ' + (cursor + 1)
+  function player(c: Color) {
+    const captures = frame.captures[c]
+    return <div className="player">
+      <Stone color={c}/>
+      <div><strong>{c === human ? 'You' : 'KengGo'}</strong>
+        <small>{captures} {captures === 1 ? 'capture' : 'captures'}</small></div>
+    </div>
+  }
+  return <>
+    <Board key={cursor + '-' + live} frame={frame} moves={moves.slice(0, cursor)}
+      coords={prefs.coords} onCoords={coords} numbers={prefs.numbers} confirm={prefs.confirm}
+      scoring={scoring} legal={scoring ? undefined : state.input?.legal}
+      onPoint={scoring && !error ? p => submit(mark(frame.board, marks, p)) : active ? submit : undefined}/>
+    <aside className="side">
+      <div className="panel">
+        <Banner title={title} subtitle={subtitle}/>
+        <div className="players">{player('B')}{player('W')}</div>
+        <div className="actions">
+          {!live ? <button className="primary" onClick={() => seek(undefined)}>Return to game</button>
+          : playing ? <>
+            <button className="primary" disabled={!active} onClick={() => submit(PASS)}><SkipForward/>Pass</button>
+            <button disabled={!active || moves.length < 2} onClick={() => submit('undo')}><Undo2/>Undo</button>
+            <button disabled={!active} onClick={() => setResigning(true)}><Flag/>Resign</button>
+          </> : <a className="primary" href="#play"><Plus/>New game</a>}
+        </div>
+        {error && <div className="fault" role="alert">{error} <button onClick={() => location.reload()}>Reload</button></div>}
+        <div className="match-info">{game.rank} input<i/>{game.style === 'top' ? 'Top move' : 'Varied'}<i/>Untimed</div>
+      </div>
+      {scoring && <div className="panel score">
+        <h2>Manual count</h2>
+        <p>Tap dead groups, then any neutral regions. This estimate includes captures and komi. The official result stays unresolved.</p>
+        <div className="row"><b>Black {scoring.score.B}</b><b>White {scoring.score.W}</b>
+          <button disabled={!!error} onClick={() => submit(unmarked)}>Reset</button></div>
+      </div>}
+      <RecordPanel match={match} cursor={cursor} seek={n => seek(n === moves.length ? undefined : n)}/>
+    </aside>
+    {resigning && <Modal title="Resign this game?" close={() => setResigning(false)}>
+      <p>KengGo will win by resignation. You can still replay the game in History.</p>
+      <div className="actions"><button onClick={() => setResigning(false)}>Cancel</button>
+        <button className="danger" onClick={() => {setResigning(false); void submit('resign')}}>Resign game</button>
+      </div>
+    </Modal>}
+  </>
+}

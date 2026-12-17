@@ -1,0 +1,14 @@
+[Unit]
+Description=KengGo browser play
+
+[Service]
+WorkingDirectory=%h/.local/share/kenggo-play/current
+Environment=PYTHONPATH=src
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=%h/.local/share/kenggo-play/current/web/.venv/bin/python -m uvicorn web.service:app --host 127.0.0.1 --port 8031 --no-access-log
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target
