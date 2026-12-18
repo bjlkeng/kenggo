@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react'
 import {ChevronRight, CircleHelp, Download, History, Plus, Trash2} from 'lucide-react'
-import {colorName} from './game.ts'
+import {colorName, styleName} from './game.ts'
 import {download, forget, history, type Saved} from './client.ts'
 import {MiniBoard} from './Board.tsx'
 import {Modal} from './controls.tsx'
@@ -34,7 +34,7 @@ function Rank({games}: {games: Saved[]}) {
     </div>}
     {info && <Modal title="About your estimate" close={() => show(false)}>
       <p>This estimates which KengGo level you could beat about half the time. The levels are experimental. They haven’t been calibrated to human ranks.</p>
-      <p>Each win or loss updates the estimate based on the opponent level. Both styles and both colors count equally. The scale runs from 12k to 1k, so your strength could fall beyond either end.</p>
+      <p>Each win or loss updates the estimate based on the opponent level. All styles and both colors count equally. The scale runs from 12k to 1k, so your strength could fall beyond either end.</p>
       <p>The 90% range shows uncertainty from your results. It assumes the model levels are accurate. Your estimate is provisional until you have 10 results.</p>
       <p>Resignations and certified scores count automatically. After two passes, confirm your manual count to include it. Deleting a game removes its result.</p>
     </Modal>}
@@ -77,7 +77,7 @@ export function Library() {
             <small>{new Date(updated).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'})}</small>
             <h2>{summary}</h2>
             {saved.rankResult?.source === 'manual' && <p className="manual">Manual {saved.rankResult.winner === game.human ? 'win' : 'loss'} included in rank</p>}
-            <p>You as {colorName[game.human]} · {game.rank} input · {game.style === 'top' ? 'Top move' : 'Varied'} · {game.moves.length} moves</p>
+            <p>You as {colorName[game.human]} · {game.rank} input · {styleName[game.style]} · {game.moves.length} moves</p>
           </div>
           <ChevronRight/>
         </a>

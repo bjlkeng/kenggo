@@ -6,12 +6,13 @@ export UV_PYTHON_INSTALL_DIR="$PWD/.cache/python"
 npm --prefix web ci
 npm --prefix web run build
 OMP_NUM_THREADS=1 uv run --locked python web/export.py
+OMP_NUM_THREADS=1 uv run --locked python -m web.build_search
 
 base="$HOME/.local/share/kenggo-play"
 mkdir -p "$base" "$HOME/.config/systemd/user"
 release=$(mktemp -d "$base/release.XXXXXXXX")
 mkdir -p "$release"/{web,dist,src/kenggo}
-cp -r dist/play "$release/dist/"
+cp -r dist/play dist/kenggo-features "$release/dist/"
 cp web/{service.py,pyproject.toml,uv.lock} "$release/web/"
 cp src/kenggo/{__init__,adjudication,encoding,go,kgs_source,match_sgf,rules_replay,sgf_audit}.py "$release/src/kenggo/"
 uv sync --directory "$release/web" --locked --no-dev --python 3.12.13

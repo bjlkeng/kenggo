@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {choose, notation, PASS, empty, result, type Game} from '../src/game.ts'
+import {bestLead, choose, component, notation, PASS, empty, result, type Game} from '../src/game.ts'
 import {mark, count, unmarked} from '../src/count.ts'
 
 test('coordinates skip I and pass keeps a separate index', () => {
@@ -21,6 +21,38 @@ test('top breaks ties by index, varied is reproducible and can sample pass', () 
   assert.equal(choose(logits, game), PASS)
   logits[PASS] = NaN
   assert.throws(() => choose(logits, game))
+})
+
+test('search follows the seeded level mix and keeps its draw across undo and resume', () => {
+  const game: Game = {human: 'W', style: 'search', version: 'scratch-93756-v1', seed: 1,
+    rank: '6k', moves: [], resigned: false}
+  const modes = (rank: string) => new Set(Array.from({length: 512}, (_, seed) => component({...game, seed, rank})))
+  assert.deepEqual(modes('12k'), new Set(['raw', 'top']))
+  assert.deepEqual(modes('11k'), new Set(['raw', 'top', 5]))
+  assert.deepEqual(modes('6k'), new Set(['top', 5, 8]))
+  assert.deepEqual(modes('1k'), new Set(['top', 8]))
+  assert.equal(component(game), 'top')
+  game.moves.push(72, 288)
+  assert.equal(component(structuredClone(game)), 8)
+  game.moves.length = 0
+  assert.equal(component(game), 'top')
+})
+
+test('search shortlists legal moves including pass, then maximizes the mover’s lead', () => {
+  const game: Game = {human: 'W', style: 'five', version: 'scratch-93756-v1', seed: 1,
+    rank: '12k', moves: [], resigned: false}
+  const logits = Array(362).fill(-Infinity)
+  for (const action of [4, 6, 8, 9, 11, 24, 51, 58]) logits[action] = 1
+  logits[PASS] = 4
+  logits[9] = 2
+  assert.deepEqual(choose(logits, game), [PASS, 9, 4, 6, 8])
+  assert.deepEqual(choose(logits, {...game, style: 'eight'}), [PASS, 9, 4, 6, 8, 11, 24, 51])
+  assert.equal(bestLead('W', [PASS, 9, 4], [1, 2, 2]), 9)
+  assert.equal(bestLead('B', [PASS, 9, 4], [1, 2, 2]), PASS)
+  assert.throws(() => bestLead('B', [1, 2], [3]))
+  assert.throws(() => bestLead('W', [PASS], [NaN]))
+  logits.fill(-Infinity, 0, PASS)
+  assert.deepEqual(choose(logits, game), [PASS])
 })
 
 test('manual count removes entire chains, includes prisoners and lets the player neutralize seki', () => {

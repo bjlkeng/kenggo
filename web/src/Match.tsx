@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react'
 import {ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight, CircleMinus, Download, Flag, Plus, RotateCcw, SkipForward, Undo2} from 'lucide-react'
-import {PASS, colorName, notation, other, result, type Color} from './game.ts'
+import {PASS, colorName, component, notation, other, result, styleName, type Color} from './game.ts'
 import {count, mark, regionAt, suggest, type Marks} from './count.ts'
 import {download, play, reply, saveCount, type Match} from './client.ts'
 import {Banner, clickStone, Modal, Stone, type Prefs} from './controls.tsx'
@@ -105,8 +105,11 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
     return () => { cancelled = true }
   }, [match, gpu, error, thinking])
 
-  const title = !live ? 'Review' : !playing ? 'Game over' : thinking ? 'Thinking…' : 'Your turn'
+  const mode = thinking && component(game)
+  const searching = typeof mode === 'number'
+  const title = !live ? 'Review' : !playing ? 'Game over' : searching ? 'Searching…' : thinking ? 'Thinking…' : 'Your turn'
   const subtitle = !live ? 'Move ' + cursor + ' of ' + moves.length
+    : searching ? 'Comparing up to ' + mode + ' moves'
     : !playing ? result(state) : last === PASS ? colorName[other(frame.turn)] + ' passed'
     : colorName[frame.turn] + ' to play · Move ' + (cursor + 1)
   function player(c: Color) {
@@ -135,7 +138,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
           </> : <a className="primary" href="#play"><Plus/>New game</a>}
         </div>
         {error && <div className="fault" role="alert">{error} <button onClick={() => location.reload()}>Reload</button></div>}
-        <div className="match-info">{game.rank} input<i/>{game.style === 'top' ? 'Top move' : 'Varied'}<i/>Untimed</div>
+        <div className="match-info">{game.rank} input<i/>{styleName[game.style]}<i/>Untimed</div>
       </div>
       {scoring && <div className="panel score">
         <div className="row"><h2>Manual count</h2>

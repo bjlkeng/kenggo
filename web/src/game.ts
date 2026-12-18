@@ -1,5 +1,10 @@
+import recipes from './recipes.json' with {type: 'json'}
+
 export type Color = 'B' | 'W'
-export type Style = 'soft' | 'top'
+export type Style = 'soft' | 'top' | 'search' | 'five' | 'eight'
+export const styleName = {
+  soft: 'Varied', top: 'Top move', search: 'Search by level', five: 'Search 5', eight: 'Search 8',
+}
 export interface Settings {
   human: Color
   rank: string
@@ -66,16 +71,41 @@ function draw(seed: number, index: number) {
   return ((t ^ t >>> 14) >>> 0) / 4294967296
 }
 
-export function choose(logits: number[], game: Game) {
+// Weights per thousand for raw, greedy, direct5 and direct8, in that order.
+export function recipe(style: Style, rank: string) {
+  return recipes[style === 'search' ? rank as keyof typeof recipes : style]
+}
+
+export function component(game: Game) {
+  const [raw, greedy, five] = recipe(game.style, game.rank)
+  const pick = draw(game.seed, 2 * game.moves.length) * 1000
+  if (pick < raw) return 'raw'
+  if (pick < raw + greedy) return 'top'
+  return pick < raw + greedy + five ? 5 : 8
+}
+
+export function choose(logits: number[], game: Game): number | number[] {
   const max = Math.max(...logits)
   if (logits.length !== PASS + 1 || !Number.isFinite(max)) throw Error('Invalid model output')
-  const ply = game.moves.length
-  if (game.style === 'top' || draw(game.seed, 2 * ply) >= 0.4) return logits.indexOf(max)
+  const mode = component(game)
+  if (mode === 'top') return logits.indexOf(max)
+  if (mode !== 'raw') {
+    return logits.flatMap((x, i) => Number.isFinite(x) ? [i] : [])
+      .sort((a, b) => logits[b] - logits[a] || a - b).slice(0, mode)
+  }
   const weights = logits.map(x => Math.exp(x - max))
-  let cut = draw(game.seed, 2 * ply + 1) * weights.reduce((a, b) => a + b)
+  let cut = draw(game.seed, 2 * game.moves.length + 1) * weights.reduce((a, b) => a + b)
   for (let i = 0; i <= PASS; i++) {
     cut -= weights[i]
     if (cut < 0) return i
   }
   return logits.indexOf(max)
+}
+
+export function bestLead(turn: Color, actions: number[], whiteLeads: number[]) {
+  if (!actions.length || actions.length !== whiteLeads.length || !whiteLeads.every(Number.isFinite)) {
+    throw Error('Invalid search scores.')
+  }
+  const best = turn === 'W' ? Math.max(...whiteLeads) : Math.min(...whiteLeads)
+  return actions[whiteLeads.indexOf(best)]
 }

@@ -1,5 +1,6 @@
 import {createStore, get, update, values} from 'idb-keyval'
-import {choose, result, type Color, type Game, type Position, type Session, type Settings} from './game.ts'
+import {bestLead, choose, result, type Color, type Game, type Position, type Session, type Settings} from './game.ts'
+import type {Leaf} from './lead.ts'
 import type {Marks, SavedMarks} from './count.ts'
 
 const store = createStore('kenggo', 'games')
@@ -107,8 +108,10 @@ export async function download(game: Game) {
 const worker = new Worker(new URL('./policy.worker.ts', import.meta.url), {type: 'module'})
 let sequence = 0
 
-function infer(state?: Session) {
-  return new Promise<{renderer: string, logits: number[]}>((resolve, reject) => {
+interface Outputs {renderer: string, logits: number[], leads: number[]}
+
+function infer<K extends keyof Outputs>(field: K, data?: Pick<Session, 'frame' | 'input'> | {leaves: Leaf[]}) {
+  return new Promise<Outputs[K]>((resolve, reject) => {
     const id = ++sequence
     const timer = setTimeout(() => fail('GPU timed out. Reload to try again.'), 90000)
     function cleanup() {
@@ -124,21 +127,29 @@ function infer(state?: Session) {
       if (data.id !== id) return
       cleanup()
       if (data.error) reject(Error(data.error))
-      else resolve(data)
+      else resolve(data[field])
     }
     function failed() {
       fail('Could not run WebGL. Try a browser with GPU acceleration enabled.')
     }
     worker.addEventListener('message', receive)
     worker.addEventListener('error', failed)
-    worker.postMessage({id, frame: state?.frame, input: state?.input})
+    worker.postMessage({id, ...data})
   })
 }
 
-export const ready = () => infer().then(x => x.renderer)
+export const ready = () => infer('renderer')
 export async function reply(match: Match) {
-  const {logits} = await infer(match.state)
-  const move = choose(logits, match.saved.game)
-  if (!match.state.input?.legal[move]) throw Error('Invalid model move.')
+  const {state, saved} = match
+  const logits = await infer('logits', {frame: state.frame, input: state.input})
+  const choice = choose(logits, saved.game)
+  let move
+  if (Array.isArray(choice)) {
+    const {session, ply, frame: {turn}} = state
+    const leaves: Leaf[] = await (await post('search', {session, ply, color: turn, actions: choice})).json()
+    const leads = await infer('leads', {leaves})
+    move = bestLead(turn, choice, leads)
+  } else move = choice
+  if (!state.input?.legal[move]) throw Error('Invalid model move.')
   return move
 }

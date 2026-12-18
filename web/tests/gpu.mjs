@@ -20,27 +20,43 @@ export async function checkGpu(page) {
     }
     const {renderer} = await call({})
     const outputs = []
-    for (const {moves, rank} of references) {
-      const response = await fetch('/api/open', {
-        method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({version: 'scratch-93756-v1', human: 'B', seed: 0, style: 'top', moves, rank, resigned: false})
+    async function post(path, body) {
+      const response = await fetch('/api/' + path, {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
       })
-      const {logits} = await call(await response.json())
-      outputs.push(logits)
+      if (!response.ok) throw Error(path + ' ' + response.status)
+      return response.json()
+    }
+    for (const {moves, rank, actions} of references) {
+      const human = moves.length % 2 ? 'B' : 'W'
+      const root = await post('open', {version: 'scratch-93756-v1', human, seed: 0, style: 'eight', moves, rank, resigned: false})
+      const {logits} = await call(root)
+      async function search(actions) {
+        const leaves = await post('search', {session: root.session, ply: root.ply, color: root.frame.turn, actions})
+        return (await call({leaves})).leads
+      }
+      outputs.push({logits, scores: await search(actions), five: await search(actions.slice(0, 5)), pass: await search([361])})
     }
     gpu.terminate()
     return {renderer, outputs}
   }, {workerUrl, references: oracle.references})
   let worst = 0
-  for (const [i, {logits}] of oracle.references.entries()) {
-    const actual = answers.outputs[i]
+  let leadError = 0
+  for (const [i, {logits, actions, leads, passLead}] of oracle.references.entries()) {
+    const {logits: actual, scores, five, pass} = answers.outputs[i]
     assert.equal(actual.length, 362)
     for (const [j, expected] of logits.entries()) {
       if (expected === null) assert.equal(actual[j], -Infinity)
       else worst = Math.max(worst, Math.abs(actual[j] - expected))
     }
     assert.equal(actual.indexOf(Math.max(...actual)), logits.indexOf(Math.max(...logits.filter(x => x !== null))))
+    assert.deepEqual(actual.map((_, i) => i).sort((a, b) => actual[b] - actual[a]).slice(0, 8), actions)
+    for (const [expected, values] of [[leads, scores], [leads.slice(0, 5), five], [[passLead], pass]]) {
+      assert.equal(values.length, expected.length)
+      leadError = Math.max(leadError, ...values.map((x, j) => Math.abs(x - expected[j])))
+    }
   }
-  console.log('CUDA', oracle.device, 'WebGL', answers.renderer, 'max logit difference', worst)
+  console.log('CUDA', oracle.device, 'WebGL', answers.renderer, 'max logit difference', worst, 'max lead difference', leadError)
   assert.ok(worst < 0.001)
+  assert.ok(leadError < 0.001)
 }

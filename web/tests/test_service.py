@@ -1,11 +1,14 @@
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from unittest import TestCase
+import csv
+import json
 
 from fastapi.testclient import TestClient
 
 from kenggo.go import PASS
 from kenggo.match_sgf import replay_match_sgf
-from web.service import POLICY, app
+from web.service import LEAD, POLICY, app
 
 BASE = dict(version="scratch-93756-v1", rank="6k", style="soft", human="B",
             seed=123, moves=[], resigned=False)
@@ -21,7 +24,7 @@ class PlayTest(TestCase):
         return response.json()
 
     def test_input_and_illegal_replay(self):
-        for change in (dict(rank="1d"), dict(style="search"), dict(version="old"),
+        for change in (dict(rank="1d"), dict(style="unknown"), dict(version="old"),
                        dict(moves=[False]), dict(moves=[362]), dict(moves=[0] * 802)):
             self.assertEqual(self.client.post("/api/open", json=BASE | change).status_code, 422)
         for change in (dict(moves=[PASS, PASS, 0]), dict(moves=[1, 1]), dict(human="W", resigned=True)):
@@ -74,7 +77,66 @@ class PlayTest(TestCase):
             self.assertEqual(game.outcome.winner, "W" if resign else None)
             self.assertEqual(b"RE[W+R]" in response.content, resign)
 
+    def test_search_recipes_match_retained_e4_settings(self):
+        recipes = json.loads(Path("web/src/recipes.json").read_text())
+        with Path("reports/e4_fine_search_recipes_v1.csv").open() as source:
+            for row in csv.DictReader(source):
+                weights = dict(json.loads(row["recommended_recipe_per_1000"]))
+                self.assertEqual(recipes.pop(row["rank"]),
+                                 [weights.get(k, 0) for k in ("raw", "greedy", "direct5", "direct8")])
+        self.assertEqual(recipes, dict(top=[0, 1000, 0, 0], soft=[400, 600, 0, 0],
+                                       five=[0, 500, 500, 0], eight=[0, 150, 0, 850]))
+
+    def test_search_is_bounded_read_only_and_keeps_the_prepass_position(self):
+        root = self.open(style="five", moves=[1, 0, 19, PASS], human="W")
+        request = dict(session=root["session"], ply=4, color="B")
+
+        def search(actions, **changes):
+            return self.client.post("/api/search", json=dict(request, actions=actions) | changes)
+
+        for actions in ([], list(range(9)), [False], [-1], [362]):
+            self.assertEqual(search(actions).status_code, 422)
+        for actions in ([60, 60], [1], [PASS, 19]):
+            self.assertEqual(search(actions).status_code, 409)
+        self.assertEqual(search([60], color="W").status_code, 409)
+        self.assertEqual(search([60], session="expired").status_code, 410)
+        after, before = search([60, PASS]).json()
+        self.assertEqual(search([PASS, 60]).json(), [before, after])
+        self.assertEqual((after["turn"], before["turn"]), ("W", "B"))
+        self.assertIn(22 * 60 + 2, after["ones"])
+        self.assertIn(22 * 19 + 1, before["ones"])
+        self.assertEqual(before["globals"][:2], [1, 0])
+        self.assertEqual(after["globals"][:2], [0, 1])
+        move = self.client.post("/api/move", json=dict(request, action=60)).json()
+        self.assertEqual(move["ply"], 5)
+        self.assertEqual(move["frame"]["captures"], {"B": 1, "W": 0})
+        self.assertEqual(search([72]).status_code, 409)
+
+    def test_search_uses_certified_score_after_a_second_pass(self):
+        black = [i for i in range(181) if i not in (0, 2, 4)]
+        white = [i for i in range(360, 180, -1) if i not in (360, 358)]
+        moves = [a for pair in zip(black, white, strict=True) for a in pair] + [PASS]
+        root = self.open(style="eight", moves=moves)
+        request = dict(session=root["session"], ply=len(moves), color="W")
+        scores = self.client.post("/api/search", json=dict(request, actions=[PASS, 358])).json()
+        self.assertEqual(scores[0], {"whiteLead": 5.5})
+        self.assertEqual(scores[1]["turn"], "B")
+        end = self.client.post("/api/move", json=dict(request, action=PASS)).json()
+        self.assertEqual(end["outcome"]["white_minus_black_halfpoints"], 11)
+
+    def test_search_sgf_identifies_the_selected_policy_and_lead_model(self):
+        for style, rank in (("search", "6k"), ("search", "12k"), ("five", "12k"), ("eight", "1k")):
+            record = dict(BASE, style=style, rank=rank, moves=[60, 300])
+            data = self.client.post("/api/sgf", json=record).content
+            metadata = dict(version=BASE["version"], rank=rank, style=style, human="B", seed=123,
+                            checkpoint=POLICY["checkpoint"], weights=POLICY["sha256"],
+                            normalizer=POLICY["normalizerHash"], backend="webgl2",
+                            search=(style, rank) != ("search", "12k"), recipe="e4-scratch-light-v1",
+                            lead_model=LEAD["model"], lead_weights=LEAD["sha256"])
+            game = replay_match_sgf(data, expected_metadata=metadata)
+            self.assertEqual([m.action for m in game.moves], record["moves"])
+
     def test_no_exposed_source_or_checkpoint(self):
         self.assertEqual(self.client.get("/").status_code, 200)
-        for url in ("/web/service.py", "/state.pt", "/api/openapi.json", "/runs/"):
+        for url in ("/web/service.py", "/state.pt", "/api/openapi.json", "/runs/", "/kenggo-features"):
             self.assertEqual(self.client.get(url).status_code, 404)

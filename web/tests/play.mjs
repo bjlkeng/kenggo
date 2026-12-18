@@ -26,6 +26,7 @@ try {
   async function waitMoves(n) {
     await page.waitForFunction(n => document.querySelectorAll('.moves button').length === n, n)
     await page.getByRole('heading', {name: 'Your turn'}).waitFor()
+    await page.locator('.actions button.primary:enabled').waitFor()
   }
   async function openEnding(moves) {
     await page.evaluate(async moves => {
@@ -87,20 +88,57 @@ try {
   await page.getByText('White wins by resignation').waitFor()
   await page.setViewportSize({width: 390, height: 844})
   await page.locator('header .new').click()
+  const searches = []
+  page.on('request', req => {
+    if (req.url().endsWith('/api/search')) searches.push(req.postDataJSON().actions)
+  })
+  const policy = page.getByLabel('Search policy')
+  await button('Search').click()
+  assert.equal(await policy.inputValue(), 'search')
+  assert.match(await policy.locator('option:checked').innerText(), /35%/)
   await page.locator('#rank').selectOption('12k')
+  await page.getByText('Choose 5 or 8 candidates to search at 12k.').waitFor()
+  await button('Varied').click()
+  await button('Search').click()
+  assert.equal(await policy.inputValue(), 'five')
+  await policy.selectOption('eight')
   await button('White').click()
   const box = await button('Start game').boundingBox()
   assert.ok(box.y + box.height < 844)
+  await page.evaluate(() => {
+    // Seed 1 searches on the first two computer turns.
+    const random = crypto.getRandomValues
+    crypto.getRandomValues = function (array) {
+      if (!(array instanceof Uint32Array) || array.length !== 1) return random.call(this, array)
+      crypto.getRandomValues = random
+      return array.fill(1)
+    }
+  })
   await button('Start game').click()
   await waitMoves(1)
+  assert.deepEqual(searches, [[72, 300, 73, 60, 301, 53, 288, 54]])
+  assert.match(await page.locator('.moves').innerText(), /D4/) // Seventh by policy, best Black lead.
+  assert.match(await page.locator('.match-info').innerText(), /Search 8/)
   await button('Settings').click()
   await page.getByRole('switch', {name: 'Confirm each placement'}).click()
   await button('Close').click()
   await point(10, 10)
   await button('Place at K10').click()
   await waitMoves(3)
+  const searched = await page.locator('.moves').innerText()
+  await button('Undo').click()
+  await waitMoves(1)
+  await page.reload()
+  await waitMoves(1)
+  await point(10, 10)
+  await button('Place at K10').click()
+  await waitMoves(3)
+  assert.equal(await page.locator('.moves').innerText(), searched)
+  assert.equal(searches.length, 3)
+  assert.deepEqual(searches[1], searches[2])
   await link('History').click()
   await page.locator('article').first().waitFor()
+  await page.locator('article').first().getByText(/Search 8/).waitFor()
   assert.equal(await page.locator('article').count(), 2)
   await page.getByText('1 game · 0 wins · 1 loss').waitFor()
   await page.locator('article a').first().click()
@@ -229,7 +267,7 @@ try {
   await page.getByText('White 95.5').waitFor()
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
   assert.deepEqual(errors, [])
-  console.log('Play, local rank, manual counts, history deletion, stale tabs, SGF and mobile controls passed.')
+  console.log('Search, undo, resume, local rank, manual counts, history deletion, stale tabs, SGF and mobile controls passed.')
 } finally {
   await browser.close()
 }

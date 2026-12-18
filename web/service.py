@@ -6,7 +6,9 @@ from secrets import token_urlsafe
 from threading import Lock
 from typing import Annotated, Literal
 import json
+import subprocess
 
+import numpy as np
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
@@ -18,6 +20,7 @@ from kenggo.match_sgf import export_match_sgf
 
 DIST = Path(__file__).resolve().parents[1] / "dist/play"
 POLICY = json.loads((DIST / "policy.json").read_text())
+LEAD = json.loads((DIST / "lead.json").read_text())
 if POLICY["checkpoint"] != "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95":
     raise RuntimeError("Rebuild the browser policy for the selected checkpoint")
 
@@ -30,18 +33,25 @@ class Record(BaseModel):
     version: Literal["scratch-93756-v1"]
     human: Color
     rank: str = Field(pattern=r"^([1-9]|1[0-2])k$")
-    style: Literal["soft", "top"]
+    style: Literal["soft", "top", "search", "five", "eight"]
     seed: int = Field(ge=0, lt=2**32)
     moves: list[Action] = Field(max_length=ACTION_LIMIT + 1)
     resigned: bool
 
 
-class Turn(BaseModel):
+class Root(BaseModel):
     model_config = ConfigDict(strict=True, extra="forbid")
     session: str
     ply: int
     color: Color
+
+
+class Turn(Root):
     action: Action | Literal["resign"]
+
+
+class Search(Root):
+    actions: list[Action] = Field(min_length=1, max_length=8)
 
 
 def finish(game):
@@ -114,14 +124,47 @@ def open_game(record: Record):
             **view(game, record.rank)}
 
 
+def current(turn):
+    if turn.session not in sessions:
+        raise HTTPException(410, "Session expired")
+    game, rank = sessions[turn.session]
+    if turn.ply != len(game.moves):
+        raise HTTPException(409, "Stale move")
+    return game, rank
+
+
+@app.post("/api/search")
+def search(request: Search):
+    """Prepare independent one-move positions. Only /move advances the game."""
+    with lock:
+        game, _ = current(request)
+    if request.color == game.candidate_color or len(set(request.actions)) != len(request.actions):
+        raise HTTPException(409, "Expected distinct computer moves")
+    leaves, actions = [], []
+    for action in request.actions:
+        leaf = game.play(request.color, action)
+        if leaf.status == "pending_adjudication":
+            _, verdict = adjudicate(leaf)
+            if verdict.white_minus_black_halfpoints is not None:
+                leaves.append({"whiteLead": verdict.white_minus_black_halfpoints / 2})
+                continue
+            leaf, action = game, -1  # Evaluate the position before an unresolved second pass.
+        leaves.append({"turn": leaf.position.to_play})
+        actions.append(action)
+    if actions:
+        args = [len(game.moves), *(m.action for m in game.moves), *actions]
+        result = subprocess.run([DIST.parent / "kenggo-features"], input=" ".join(map(str, args)).encode(),
+                                stdout=subprocess.PIPE, check=True, timeout=5)
+        rows = np.frombuffer(result.stdout, dtype=np.float32).reshape(len(actions), 361 * 22 + 19)
+        for leaf, row in zip((item for item in leaves if "turn" in item), rows, strict=True):
+            leaf.update(ones=np.flatnonzero(row[:-19]).tolist(), globals=row[-19:].tolist())
+    return leaves
+
+
 @app.post("/api/move")
 def move(turn: Turn):
     with lock:
-        if turn.session not in sessions:
-            raise HTTPException(410, "Session expired")
-        game, rank = sessions[turn.session]
-        if turn.ply != len(game.moves):
-            raise HTTPException(409, "Stale move")
+        game, rank = current(turn)
         if turn.action == "resign":
             if turn.color != game.candidate_color:
                 raise HTTPException(409, "Only the human player can resign")
@@ -138,6 +181,9 @@ def export(record: Record):
     metadata = {**record.model_dump(exclude={"moves", "resigned"}),
                 "checkpoint": POLICY["checkpoint"], "weights": POLICY["sha256"],
                 "normalizer": POLICY["normalizerHash"], "backend": "webgl2", "search": False}
+    if record.style in ("search", "five", "eight"):
+        metadata.update(search=record.style != "search" or record.rank != "12k",
+                        recipe="e4-scratch-light-v1", lead_model=LEAD["model"], lead_weights=LEAD["sha256"])
     return Response(export_match_sgf(replay(record), metadata=metadata),
                     media_type="application/x-go-sgf")
 

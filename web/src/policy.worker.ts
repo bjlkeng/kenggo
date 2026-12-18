@@ -1,9 +1,13 @@
 import * as tf from '@tensorflow/tfjs-core'
 import {setWebGLContext} from '@tensorflow/tfjs-backend-webgl'
 import {PASS, type Frame, type Input} from './game.ts'
+import {evaluate} from './lead.ts'
 
-const weights: Record<string, tf.Tensor> = {}
+type Weights = Record<string, tf.Tensor>
+let weights: Weights
+let evaluator: Promise<Weights> | undefined
 const digest = 'f2321054ce01431d44ccb6d1b6af251d2a8ded94a6bca24a233918fbc8ea54fc'
+const leadDigest = '7fd288455337ef55549acfa31bee74b4b908bf16caf9a5ad02827583864fee95'
 
 async function load() {
   if (typeof OffscreenCanvas === 'undefined') throw Error('This browser lacks WebGL support in workers.')
@@ -22,7 +26,12 @@ async function load() {
       !tf.env().getBool('WEBGL_RENDER_FLOAT32_ENABLED')) {
     throw Error('This GPU needs WebGL 2 with full precision textures.')
   }
-  const [manifest, file] = await Promise.all([fetch('/policy.json'), fetch('/' + digest + '.bin')])
+  weights = await download('policy', digest)
+  return {gl, renderer}
+}
+
+async function download(model: string, digest: string) {
+  const [manifest, file] = await Promise.all([fetch('/' + model + '.json'), fetch('/' + digest + '.bin')])
   if (!manifest.ok || !file.ok) throw Error('Could not download the model.')
   const {sha256, shapes}: {sha256: string, shapes: Record<string, number[]>} = await manifest.json()
   const data = await file.arrayBuffer()
@@ -30,13 +39,14 @@ async function load() {
   if (sha256 !== digest || Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !== digest) {
     throw Error('The model changed. Reload to get the new version.')
   }
+  const weights: Weights = {}
   let offset = 0
   for (const [name, shape] of Object.entries(shapes)) {
     const size = shape.reduce((a, b) => a * b)
     weights[name] = tf.tensor(new Float32Array(data, offset, size), shape)
     offset += size * 4
   }
-  return {gl, renderer}
+  return weights
 }
 
 function conv(x: tf.Tensor, name: string) {
@@ -91,10 +101,15 @@ function forward(frame: Frame, input: Input) {
 }
 
 const ready = load()
-self.onmessage = async ({data: {id, frame, input}}) => {
+self.onmessage = async ({data: {id, frame, input, leaves}}) => {
   try {
     const {gl, renderer} = await ready
     if (gl.isContextLost()) throw Error('GPU connection lost.')
+    if (leaves) {
+      const leads = await evaluate(() => evaluator ??= download('lead', leadDigest), leaves)
+      if (gl.isContextLost()) throw Error('GPU connection lost.')
+      return self.postMessage({id, leads})
+    }
     if (!input) return self.postMessage({id, renderer})
     const result = tf.tidy(() => forward(frame, input))
     try {
