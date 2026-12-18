@@ -25,9 +25,9 @@ SOURCES = ("tools/report_fine_search.py", "tools/fine_search_design.py", "tools/
            "tools/kyu_joint_schedule.py", "tools/kyu_cross_rank_statistics.py", "src/kenggo/match_statistics.py")
 
 
-def evidence(run, design, locks, stages):
+def evidence(run, design, locks, stages, *, protocol=study):
     pins = {}
-    if stages.keys() != STAGE_COUNTS.keys() or light.load_input(run, "design.json", pins) != design:
+    if stages.keys() != protocol.STAGE_COUNTS.keys() or light.load_input(run, "design.json", pins) != design:
         raise ValueError("Expected the original design and all three stage records")
     frozen = light.load_input(run, "matches/freeze.json", pins)
     costs = light.load_input(run, "matches/service-costs.json", pins)
@@ -44,12 +44,12 @@ def evidence(run, design, locks, stages):
               "stop_sha256": pins.get(terminal), "origin_sha256": pins.get("matches/origin.json")}
     attempted = {p.name for p in (run / "matches/games").glob("*") if p.is_dir()}
     ids, first_pins, lock_pin = set(), {}, None
-    for stage in STAGE_COUNTS:
+    for stage in protocol.STAGE_COUNTS:
         slots, rows = stages[stage]
         schedule = f"schedules/{stage}.json"
         archive = f"matches/verified-{stage}.json"
         if slots or (run / schedule).exists():
-            expected = study.schedule_record(stage, slots, pins["design.json"], lock_pin)
+            expected = protocol.schedule_record(stage, slots, pins["design.json"], lock_pin)
             if light.load_input(run, schedule, pins) != expected or ids.intersection(expected["slots"]):
                 raise ValueError(f"The {stage} schedule differs from the frozen assignments or lock")
         receipts = light.ordered_receipts(slots, rows)
@@ -79,18 +79,19 @@ def evidence(run, design, locks, stages):
     return pins, frozen, costs, stop, attempted
 
 
-def development(stage, slots, rows, lock):
+def development(stage, slots, rows, lock, *, protocol=study):
     if not slots:
         return []
-    final = study.choices.tallies(slots, rows)
-    games = study.choices.PAIRS[stage] * 2
-    if len(final) * games != STAGE_COUNTS[stage] or any(c["counts"]["N"] != games for c in final):
+    choices = protocol.choices
+    final = choices.tallies(slots, rows)
+    games = choices.PAIRS[stage] * 2
+    if len(final) * games != protocol.STAGE_COUNTS[stage] or any(c["counts"]["N"] != games for c in final):
         raise ValueError(f"Wrong number of {stage} cells or games per cell")
     original = (lock or {}).get("cells", [None] * len(final))
     fits = (lock or {}).get("pooled_cells", original)
     table = list(light.screen_csv(final))
     for row, before, fit in zip(table, original, fits, strict=True):
-        if before and (study.choices.key(row) != study.choices.key(before) or study.choices.key(row) != study.choices.key(fit)
+        if before and (choices.key(row) != choices.key(before) or choices.key(row) != choices.key(fit)
                        or before["fitted_loss"] != fit["fitted_loss"]):
             raise ValueError(f"The {stage} cells differ from the original lock")
         row.update(loss_at_lock=before["loss"] if before else None, U_at_lock=before["counts"]["U"] if before else None,
@@ -100,16 +101,16 @@ def development(stage, slots, rows, lock):
     return table
 
 
-def results(design, locks, stages, attempted, stop, costs):
+def results(design, locks, stages, attempted, stop, costs, *, protocol=study):
     counts, tables = {}, {}
-    for stage, planned in STAGE_COUNTS.items():
+    for stage, planned in protocol.STAGE_COUNTS.items():
         slots, rows = stages[stage]
         counts[stage] = {**light.stage_counts(rows), "planned": planned,
                          "attempted": sum(s["id"] in attempted for s in slots),
                          "replay_conflicts": sum(r["reason"] == "conflicting_original_replay" for r in rows)}
         if stage in locks:
             lock = locks[stage]
-            tables[stage] = development(stage, slots, rows, lock)
+            tables[stage] = development(stage, slots, rows, lock, protocol=protocol)
             optimum = (lock or {}).get("screen_optimum", lock or {})
             counts[stage].update(cells=len(tables[stage]), lock_reason=optimum.get("reason"),
                                  locked_minimax_loss=optimum.get("minimax_loss"))
@@ -119,7 +120,7 @@ def results(design, locks, stages, attempted, stop, costs):
     slots, rows = stages["confirm"]
     analysis = light.confirmation(design, ladder, slots, rows) if slots else None
     if analysis:
-        if analysis["cohort_pairs"] != light.COHORTS:
+        if analysis["cohort_pairs"] != dict.fromkeys(light.COHORTS, protocol.choices.PAIRS["confirm"] // 2):
             raise ValueError("Confirmation requires the prescribed pairs in both development cohorts")
         analysis["attempted"] = {m: {p: sum(s["id"] in attempted for s in slots if s["method"] == m and s["panel"] == p)
                                      for p in ("sl", "self")} for m in light.METHODS}
@@ -132,7 +133,8 @@ def results(design, locks, stages, attempted, stop, costs):
     choices = list(light.recipes_csv(design, ladder, decision["recommended"]))
     for row in choices:
         rank = row["rank"]
-        arm = shortlist[rank] if shortlist else None
+        options = shortlist[rank] if shortlist else None
+        arm = options[0] if isinstance(options, list) else options
         row.update(shortlist_arm=arm, shortlist_recipe_per_1000=json.dumps(recipes[rank][arm]) if arm else None,
                    all_recipes_per_1000=json.dumps(recipes[rank], sort_keys=True))
     return {**counts, "shortlist_ladder": shortlist, "locked_ladder": ladder, "changed_ranks": changed,
@@ -254,13 +256,19 @@ def review_page(summary, learning, output):
         + history_section(summary["history"], learning, output))
 
 
-def publish(run, design, shortlist, selection, stages, *, name="publication-v1"):
+def destination(run, name):
     run = Path(run).resolve(strict=True)
     if name in ("", ".", "..") or Path(name).name != name:
         raise ValueError("Use a new publication directory name inside the run")
     output = run / name
     if os.path.lexists(output):
         raise FileExistsError(output)
+    return output
+
+
+def publish(run, design, shortlist, selection, stages, *, name="publication-v1"):
+    output = destination(run, name)
+    run = output.parent
     locks = {"screen": shortlist, "refine": selection}
     pins, frozen, costs, stop, attempted = evidence(run, design, locks, stages)
     prior = paired.pinned(PRIOR)
@@ -270,8 +278,24 @@ def publish(run, design, shortlist, selection, stages, *, name="publication-v1")
     fit["prior_search"] = {"source": PRIOR, "decision": prior["decision"], "overall": prior["confirmation"]["overall"]}
     data, tables = results(design, locks, stages, attempted, stop, costs)
     summary = {"schema": "fine_search_publication_v1", "checkpoint": frozen["checkpoint"], **data, "history": fit}
+    manifest = {"schema": "fine_search_publication_manifest_v1", "bead": "kenggo-0nb.13", "run_inputs": pins,
+                "historical_release": light.RELEASE, "prior_search": PRIOR, "learning_page": fit["source"],
+                "source_commit": frozen.get("source_commit"), "inputs": frozen.get("inputs"),
+                "source": [paired.ref(paired.ROOT / path) for path in SOURCES] + learning_review.source_pins(),
+                "raw_games": "Each attempt is under matches/games/<slot ID>. The three matches/verified-*.json "
+                             "archives record native replay outcomes and original block hashes.",
+                "queue_settlement": {"path_relative_to_run": "queue/service-costs.json",
+                                     "available_after": "The original publication queue exits."},
+                "reproduce": "In the frozen CPU environment, run fine_search_study.verify(run, freeze_pin). "
+                             "Pass the run and unpacked result to report_fine_search.publish with a new name. "
+                             "Compare the artifact hashes."}
+    return write_publication(output, summary, stages, attempted, tables, manifest,
+                             "Search frequency and matchup scores", review_page(summary, learning, output))
+
+
+def write_publication(output, summary, stages, attempted, tables, manifest, title, review):
     analysis = summary["confirmation"]
-    with TemporaryDirectory(dir=run, prefix=".publish-fine-search-") as temp:
+    with TemporaryDirectory(dir=output.parent, prefix=".publish-search-") as temp:
         stage = Path(temp) / "publication"
         stage.mkdir()
         for key, rows in tables.items():
@@ -279,24 +303,13 @@ def publish(run, design, shortlist, selection, stages, *, name="publication-v1")
         light.write_rows(stage / "matchups.csv", light.cells_csv(analysis["cells"] if analysis else []),
                          ["panel", "edge", "target", "pairs"])
         light.write_rows(stage / "recipes.csv", summary["recipes"], ["rank"])
-        games = chain.from_iterable(light.games_csv(*stages[k], attempted) for k in STAGE_COUNTS)
+        games = chain.from_iterable(light.games_csv(*stages[k], attempted) for k in ("screen", "refine", "confirm"))
         light.write_rows(stage / "games.csv", games, ["id", "stage", "method", "panel", "edge", "outcome", "verified", "reason"])
-        (stage / "matched-scores.html").write_text(light.page("Search frequency and matchup scores", light.chart(analysis)
+        (stage / "matched-scores.html").write_text(light.page(title, light.chart(analysis)
             + '<footer><a href="review.html">Full report, move rules and training curves</a></footer>'))
-        (stage / "review.html").write_text(review_page(summary, learning, output))
+        (stage / "review.html").write_text(review)
         (stage / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
-        manifest = {"schema": "fine_search_publication_manifest_v1", "bead": "kenggo-0nb.13", "run_inputs": pins,
-                    "historical_release": light.RELEASE, "prior_search": PRIOR, "learning_page": fit["source"],
-                    "source_commit": frozen.get("source_commit"), "inputs": frozen.get("inputs"),
-                    "source": [paired.ref(paired.ROOT / path) for path in SOURCES] + learning_review.source_pins(),
-                    "artifacts": [{"path": p.name, "sha256": paired.fingerprint(p)} for p in sorted(stage.iterdir())],
-                    "raw_games": "Each attempt is under matches/games/<slot ID>. The three matches/verified-*.json "
-                                 "archives record native replay outcomes and original block hashes.",
-                    "queue_settlement": {"path_relative_to_run": "queue/service-costs.json",
-                                         "available_after": "The original publication queue exits."},
-                    "reproduce": "In the frozen CPU environment, run fine_search_study.verify(run, freeze_pin). "
-                                 "Pass the run and unpacked result to report_fine_search.publish with a new name. "
-                                 "Compare the artifact hashes."}
+        manifest["artifacts"] = [{"path": p.name, "sha256": paired.fingerprint(p)} for p in sorted(stage.iterdir())]
         (stage / "manifest.json").write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n")
         if os.path.lexists(output):
             raise FileExistsError(output)

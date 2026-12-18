@@ -1,6 +1,9 @@
 """Bind the fine calibration to a single model, three schedules and two saved decisions."""
 
+from dataclasses import dataclass
 from pathlib import Path
+from types import ModuleType
+from typing import Callable
 
 from kenggo.rank_gap_study import FINE, LIGHT, SCRATCH, SIX
 import fine_search_design as choices
@@ -63,126 +66,141 @@ def input_manifest(design, screen):
             "game_cutoff_utc": GAME_END, "report_cutoff_utc": REPORT_END}
 
 
-def schedule_record(stage, slots, design_pin, lock_pin=None):
-    if (len(slots) != STAGE_COUNTS[stage] or any(s["stage"] != stage for s in slots)
-            or len({s["id"] for s in slots}) != len(slots) or (stage == "screen") != (lock_pin is None)):
-        raise ValueError("Invalid stage, decision or assignment count")
-    return {"schema": "fine_search_schedule_v1", "stage": stage, "slots": [s["id"] for s in slots],
-            "slots_sha256": digest(slots), "selection_sha256": lock_pin, "design_sha256": design_pin}
+@dataclass(frozen=True)
+class SearchStages:
+    """Keep the same freeze, selection boundaries and replay checks for both search grids."""
+
+    name: str
+    schema: str
+    inputs: str
+    choices: ModuleType
+    manifest: Callable
+
+    def schedule_record(self, stage, slots, design_pin, lock_pin=None):
+        if (len(slots) != self.choices.COUNTS[stage] or any(s["stage"] != stage for s in slots)
+                or len({s["id"] for s in slots}) != len(slots) or (stage == "screen") != (lock_pin is None)):
+            raise ValueError("Invalid stage, decision or assignment count")
+        return {"schema": self.schema + "_schedule_v1", "stage": stage, "slots": [s["id"] for s in slots],
+                "slots_sha256": digest(slots), "selection_sha256": lock_pin, "design_sha256": design_pin}
+
+    def freeze_record(self, run, source_pin, design, screen):
+        if ROOT != frozen_root(run, "matches", source_pin):
+            raise ValueError("Use the registered source tree")
+        source = read(source_receipt(run, "matches"), source_pin)
+        inputs = read(ROOT / self.inputs)
+        if inputs != self.manifest(design, screen) or source["plan_sha256"] != inputs["plan"]["sha256"]:
+            raise ValueError("Model, plan, openings or assignments differ from versioned inputs")
+        return {"schema": self.schema + "_game_freeze_v1", "name": self.name, **inputs["model_and_engines"],
+                "source_sha256": source_pin, "source_commit": source["commit"], "source_tree": source["tree"],
+                "plan_sha256": source["plan_sha256"], "inputs": {"path": self.inputs, "sha256": fingerprint(ROOT / self.inputs)},
+                "assignment_sha256": inputs["assignment_sha256"], "design_sha256": fingerprint(run / "design.json"),
+                "screen_schedule_sha256": fingerprint(run / "schedules/screen.json"),
+                "game_cutoff_utc": inputs["game_cutoff_utc"], "report_cutoff_utc": inputs["report_cutoff_utc"],
+                "scheduled": self.choices.COUNTS, "block_size": BLOCK}
+
+    def prepare(self, run, source_pin):
+        if ROOT != frozen_root(run, "matches", source_pin):
+            raise ValueError("Prepare must use the registered source tree")
+        design = self.choices.build_design()
+        screen = self.choices.stage_slots(design, "screen")
+        (run / "schedules").mkdir()
+        (run / "matches").mkdir()
+        create(run / "design.json", design)
+        create(run / "schedules/screen.json", self.schedule_record("screen", screen, fingerprint(run / "design.json")))
+        freeze = run / "matches/freeze.json"
+        create(freeze, self.freeze_record(run, source_pin, design, screen))
+        return fingerprint(freeze)
+
+    def load_inputs(self, run, pin):
+        frozen = read(run / "matches/freeze.json", pin)
+        design = read(run / "design.json", frozen["design_sha256"])
+        if design != self.choices.build_design():
+            raise ValueError("The original development sample or menu changed")
+        screen = self.choices.stage_slots(design, "screen")
+        schedule = read(run / "schedules/screen.json", frozen["screen_schedule_sha256"])
+        if (schedule != self.schedule_record("screen", screen, frozen["design_sha256"])
+                or frozen != self.freeze_record(run, frozen["source_sha256"], design, screen)):
+            raise ValueError("Search freeze or assignments differ")
+        return frozen, design, screen
+
+    def decision(self, design, previous, shortlist, pin, schedule_pin):
+        result = self.choices.select(design, previous["screen"], refine=previous.get("refine"),
+                                shortlist=shortlist["ladder"] if shortlist else None)
+        return {**result, "freeze_sha256": pin, "schedule_sha256": schedule_pin,
+                "rows_sha256": {stage: digest(rows) for stage, (_, rows) in previous.items()}}
+
+    def next_schedule(self, frozen, design, stage, ladder, lock):
+        slots = self.choices.stage_slots(design, stage, ladder)
+        if assignment_digest(slots) != frozen["assignment_sha256"][stage]:
+            raise ValueError("Players, seeds or positions changed after screening")
+        return slots, self.schedule_record(stage, slots, frozen["design_sha256"], fingerprint(lock))
+
+    def play_stages(self, run, pin, frozen, design, slots, run_stage, progress):
+        previous, shortlist = {}, None
+        for stage, following in (("screen", "refine"), ("refine", "confirm")):
+            rows = run_stage(stage, slots)
+            progress("selecting", stage=stage, **totals(rows))
+            previous[stage] = slots, rows
+            record = self.decision(design, previous, shortlist, pin, fingerprint(run / "schedules" / f"{stage}.json"))
+            lock = run / LOCKS[following]
+            create(lock, record)
+            if record["ladder"] is None:
+                return "no_eligible_ladder"
+            if stage == "screen":
+                shortlist = record
+            slots, schedule = self.next_schedule(frozen, design, following, record["ladder"], lock)
+            create(run / "schedules" / f"{following}.json", schedule)
+        run_stage("confirm", slots)
+        return "schedule_finished"
+
+    def verify(self, run, pin, loaded):
+        matches = run / "matches"
+        frozen, design, slots = loaded
+        with session_lock(matches):
+            service = original_service(run, pin)
+            stages, first, locks = {}, {}, {}
+            ids, complete = set(), True
+            for stage in self.choices.COUNTS:
+                schedule = run / "schedules" / f"{stage}.json"
+                if stage in LOCKS:
+                    lock = run / LOCKS[stage]
+                    slots = []
+                    if lock.exists():
+                        if not complete:
+                            raise ValueError("Selection without a complete development stage")
+                        preceding = "screen" if stage == "refine" else "refine"
+                        record = self.decision(design, first, locks.get("refine"), pin,
+                                          fingerprint(run / "schedules" / f"{preceding}.json"))
+                        if read(lock) != record:
+                            raise ValueError("Original decision differs from development-only reconstruction")
+                        locks[stage] = record
+                    if schedule.exists():
+                        ladder = locks.get(stage, {}).get("ladder")
+                        if not ladder:
+                            raise ValueError("Schedule without a valid preceding decision")
+                        slots, expected = self.next_schedule(frozen, design, stage, ladder, lock)
+                        if read(schedule) != expected:
+                            raise ValueError("Schedule differs from the selected recipes")
+                result = reconstruct(run, stage, slots, pin, frozen, service)
+                stages[stage] = slots, result["rows"]
+                first[stage] = slots, screening_rows_at_lock(result["rows"])
+                ids.update(s["id"] for s in slots)
+                complete &= (len(slots) == result["attempted"] == self.choices.COUNTS[stage]
+                             and result["blocks_complete"] == (len(slots) + BLOCK - 1) // BLOCK)
+            if ({p.name for p in (matches / "blocks").glob("*")} - set(self.choices.COUNTS)
+                    or {p.name for p in (matches / "games").glob("*")} - ids
+                    or service["stop_reason"] == "schedule_finished" and not complete):
+                raise ValueError("Incomplete normal stop or original game outside the admitted schedules")
+        return design, locks.get("refine"), locks.get("confirm"), stages
 
 
-def freeze_record(run, source_pin, design, screen):
-    if ROOT != frozen_root(run, "matches", source_pin):
-        raise ValueError("Use the registered source tree")
-    source = read(source_receipt(run, "matches"), source_pin)
-    inputs = read(ROOT / INPUTS)
-    if inputs != input_manifest(design, screen) or source["plan_sha256"] != inputs["plan"]["sha256"]:
-        raise ValueError("Model, plan, openings or assignments differ from versioned inputs")
-    return {"schema": "fine_search_game_freeze_v1", "name": FINE.name, **inputs["model_and_engines"],
-            "source_sha256": source_pin, "source_commit": source["commit"], "source_tree": source["tree"],
-            "plan_sha256": source["plan_sha256"], "inputs": {"path": INPUTS, "sha256": fingerprint(ROOT / INPUTS)},
-            "assignment_sha256": inputs["assignment_sha256"], "design_sha256": fingerprint(run / "design.json"),
-            "screen_schedule_sha256": fingerprint(run / "schedules/screen.json"),
-            "game_cutoff_utc": GAME_END, "report_cutoff_utc": REPORT_END,
-            "scheduled": STAGE_COUNTS, "block_size": BLOCK}
-
-
-def prepare(run, source_pin):
-    if ROOT != frozen_root(run, "matches", source_pin):
-        raise ValueError("Prepare must use the registered source tree")
-    design = choices.build_design()
-    screen = choices.stage_slots(design, "screen")
-    (run / "schedules").mkdir()
-    (run / "matches").mkdir()
-    create(run / "design.json", design)
-    create(run / "schedules/screen.json", schedule_record("screen", screen, fingerprint(run / "design.json")))
-    freeze = run / "matches/freeze.json"
-    create(freeze, freeze_record(run, source_pin, design, screen))
-    return fingerprint(freeze)
-
-
-def load_inputs(run, pin):
-    frozen = read(run / "matches/freeze.json", pin)
-    design = read(run / "design.json", frozen["design_sha256"])
-    if design != choices.build_design():
-        raise ValueError("The original development sample or menu changed")
-    screen = choices.stage_slots(design, "screen")
-    schedule = read(run / "schedules/screen.json", frozen["screen_schedule_sha256"])
-    if (schedule != schedule_record("screen", screen, frozen["design_sha256"])
-            or frozen != freeze_record(run, frozen["source_sha256"], design, screen)):
-        raise ValueError("Fine search freeze or assignments differ")
-    return frozen, design, screen
-
-
-def decision(design, previous, shortlist, pin, schedule_pin):
-    result = choices.select(design, previous["screen"], refine=previous.get("refine"),
-                            shortlist=shortlist["ladder"] if shortlist else None)
-    return {**result, "freeze_sha256": pin, "schedule_sha256": schedule_pin,
-            "rows_sha256": {stage: digest(rows) for stage, (_, rows) in previous.items()}}
-
-
-def next_schedule(frozen, design, stage, ladder, lock):
-    slots = choices.stage_slots(design, stage, ladder)
-    if assignment_digest(slots) != frozen["assignment_sha256"][stage]:
-        raise ValueError("Players, seeds or positions changed after screening")
-    return slots, schedule_record(stage, slots, frozen["design_sha256"], fingerprint(lock))
-
-
-def play_stages(run, pin, frozen, design, slots, run_stage, progress):
-    previous, shortlist = {}, None
-    for stage, following in (("screen", "refine"), ("refine", "confirm")):
-        rows = run_stage(stage, slots)
-        progress("selecting", stage=stage, **totals(rows))
-        previous[stage] = slots, rows
-        record = decision(design, previous, shortlist, pin, fingerprint(run / "schedules" / f"{stage}.json"))
-        lock = run / LOCKS[following]
-        create(lock, record)
-        if record["ladder"] is None:
-            return "no_eligible_ladder"
-        if stage == "screen":
-            shortlist = record
-        slots, schedule = next_schedule(frozen, design, following, record["ladder"], lock)
-        create(run / "schedules" / f"{following}.json", schedule)
-    run_stage("confirm", slots)
-    return "schedule_finished"
+_stages = SearchStages(FINE.name, "fine_search", INPUTS, choices, input_manifest)
+schedule_record = _stages.schedule_record
+prepare = _stages.prepare
+load_inputs = _stages.load_inputs
+decision = _stages.decision
+play_stages = _stages.play_stages
 
 
 def verify(run, pin):
-    matches = run / "matches"
-    frozen, design, slots = load_inputs(run, pin)
-    with session_lock(matches):
-        service = original_service(run, pin)
-        stages, first, locks = {}, {}, {}
-        ids, complete = set(), True
-        for stage in STAGE_COUNTS:
-            schedule = run / "schedules" / f"{stage}.json"
-            if stage in LOCKS:
-                lock = run / LOCKS[stage]
-                slots = []
-                if lock.exists():
-                    if not complete:
-                        raise ValueError("Selection without a complete development stage")
-                    preceding = "screen" if stage == "refine" else "refine"
-                    record = decision(design, first, locks.get("refine"), pin,
-                                      fingerprint(run / "schedules" / f"{preceding}.json"))
-                    if read(lock) != record:
-                        raise ValueError("Original decision differs from development-only reconstruction")
-                    locks[stage] = record
-                if schedule.exists():
-                    ladder = locks.get(stage, {}).get("ladder")
-                    if not ladder:
-                        raise ValueError("Schedule without a valid preceding decision")
-                    slots, expected = next_schedule(frozen, design, stage, ladder, lock)
-                    if read(schedule) != expected:
-                        raise ValueError("Schedule differs from the selected recipes")
-            result = reconstruct(run, stage, slots, pin, frozen, service)
-            stages[stage] = slots, result["rows"]
-            first[stage] = slots, screening_rows_at_lock(result["rows"])
-            ids.update(s["id"] for s in slots)
-            complete &= (len(slots) == result["attempted"] == STAGE_COUNTS[stage]
-                         and result["blocks_complete"] == (len(slots) + BLOCK - 1) // BLOCK)
-        if ({p.name for p in (matches / "blocks").glob("*")} - set(STAGE_COUNTS)
-                or {p.name for p in (matches / "games").glob("*")} - ids
-                or service["stop_reason"] == "schedule_finished" and not complete):
-            raise ValueError("Incomplete normal stop or original game outside the admitted schedules")
-    return design, locks.get("refine"), locks.get("confirm"), stages
+    return _stages.verify(run, pin, load_inputs(run, pin))

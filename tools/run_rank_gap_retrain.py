@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-from kenggo.rank_gap_study import CONFIRM, FINE, SCRATCH, WARM, placement_for, study_for
+from kenggo.rank_gap_study import PLACEMENTS, SCRATCH, WARM, placement_for, study_for
 from kyu_cross_rank_runtime import CPUS, clock_identity, create, fingerprint, read
 from kyu_joint_runtime import PROPERTIES, _active_pids, unit_fields
 
@@ -91,7 +91,7 @@ def submit(run, phase, root, source_pin, argv, seconds, input_pin):
     placement = placement_for(run)
     settings = [s for s in PROPERTIES if not s.startswith(("CPUAffinity=", "CPUQuota="))]
     settings.extend([f"CPUAffinity={placement.mask}", f"CPUQuota={100 * placement.workers}%"])
-    if study_for(run) in (FINE, CONFIRM):
+    if run.name in PLACEMENTS:
         env["KENGGO_MATCH_STUDY"] = run.name
     cmd = ["systemd-run", "--user", "--unit=" + unit, "--working-directory=" + str(run.parent.parent),
            *["--property=" + value for value in settings],

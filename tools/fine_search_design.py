@@ -39,17 +39,17 @@ def recipes(prior):
     return menu
 
 
-def base_slots(design, stage):
+def base_slots(design, stage, *, pairs=PAIRS, domain=SEED_DOMAIN):
     deck = [o for o in design["openings"] if o["stage"] == stage]
-    if len(deck) != PAIRS[stage]:
+    if len(deck) != pairs[stage]:
         raise ValueError("Wrong opening count")
     # The common scheduler uses one pre-confirmation phase. Namespace each draw separately.
     phase = "confirm" if stage == "confirm" else "screen"
-    protocol = {"controls": [BASE], "candidate_order": [], "seed_domain": [SEED_DOMAIN, stage],
-                "screen_pairs": [0 if stage == "confirm" else PAIRS[stage]], "confirm_pairs": [PAIRS["confirm"]]}
+    protocol = {"controls": [BASE], "candidate_order": [], "seed_domain": [domain, stage],
+                "screen_pairs": [0 if stage == "confirm" else pairs[stage]], "confirm_pairs": [pairs["confirm"]]}
     control = {r: design["recipes"][r][BASE] for r in RANKS}
     inputs = {"openings": [None, None, *deck], "recipes": {BASE: control}, "protocol": protocol}
-    slots = make_slots(inputs, phase, [BASE], PAIRS[stage])
+    slots = make_slots(inputs, phase, [BASE], pairs[stage])
     for s in slots:
         s.update(stage=stage, id=stage + s["id"][len(phase):])
     return slots
@@ -88,13 +88,19 @@ def stage_slots(design, stage, ladder=None):
             raise ValueError("Expected one valid choice per rank for this stage")
         arms = {r: (BASE, ladder[r]) for r in RANKS}
 
+    return expand_slots(design, stage, arms, pairs=PAIRS, domain=SEED_DOMAIN, counts=COUNTS)
+
+
+def expand_slots(design, stage, arms, *, pairs, domain, counts):
+    """Cross all retained development rules, then compare only the two locked ladders."""
+    menu = design["recipes"]
     options = JointGameWorker.options_for_game()
     slots = []
-    for base in base_slots(design, stage):
+    for base in base_slots(design, stage, pairs=pairs, domain=domain):
         strong, weak, side = (base[k] for k in ("stronger", "weaker", "stronger_color"))
         sl = base["panel"] == "sl"
         if stage == "confirm":
-            combos = [(BASE, BASE, None if sl else BASE), ("locked", ladder[strong], None if sl else ladder[weak])]
+            combos = [(BASE, BASE, None if sl else BASE), ("locked", arms[strong][1], None if sl else arms[weak][1])]
         else:
             combos = [(f"c{i}{j}", a, b) for (i, a), (j, b) in
                       product(enumerate(arms[strong]), enumerate((None,) if sl else arms[weak]))]
@@ -104,9 +110,9 @@ def stage_slots(design, stage, ladder=None):
                     "recipes": {side: menu[strong][a], opponent(side): None if sl else menu[weak][b]}}
             validate_slot(slot, options)
             slots.append(slot)
-    if len(slots) != COUNTS[stage] or len({s["id"] for s in slots}) != len(slots):
-        raise ValueError("Repeated or missing fine search assignment")
-    return sorted(slots, key=lambda s: (s["opening"], digest([SEED_DOMAIN, "order", s["id"]])))
+    if len(slots) != counts[stage] or len({s["id"] for s in slots}) != len(slots):
+        raise ValueError("Repeated or missing search assignment")
+    return sorted(slots, key=lambda s: (s["opening"], digest([domain, "order", s["id"]])))
 
 
 def key(row):
@@ -168,14 +174,13 @@ def fit(cells):
     return costs
 
 
-def select(design, screen, *, shortlist=None, refine=None):
-    """Rank alternatives without reading any confirmation evidence."""
-    phase = "screen" if refine is None else "refine"
+def development_cells(schedule, design, screen, shortlist, refine):
+    """Check original assignments before pooling any retained cells across stages."""
     for stage, data, picks in (("screen", screen, None), ("refine", refine, shortlist)):
         if data is None:
             continue
         slots, rows = data
-        if (slots != stage_slots(design, stage, picks) or len(rows) != len(slots)
+        if (slots != schedule(design, stage, picks) or len(rows) != len(slots)
                 or any(r["reason"] == "not_started" for r in rows)):
             raise ValueError("Selection requires the full original development schedule")
     cells = tallies(*(screen if refine is None else refine))
@@ -187,6 +192,13 @@ def select(design, screen, *, shortlist=None, refine=None):
         pooled = [c for c in tallies(screen[0] + refine[0], screen[1] + refine[1]) if key(c) in allowed]
         for c in pooled:
             c["eligible"] = c["eligible"] and allowed[key(c)] and first[key(c)]
+    return cells, pooled
+
+
+def select(design, screen, *, shortlist=None, refine=None):
+    """Rank alternatives without reading any confirmation evidence."""
+    phase = "screen" if refine is None else "refine"
+    cells, pooled = development_cells(stage_slots, design, screen, shortlist, refine)
     costs = fit(pooled)
     best = _best_ladder(RANKS, ARMS, costs)
     if phase == "screen":
