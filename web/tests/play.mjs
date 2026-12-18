@@ -46,6 +46,14 @@ try {
   }
   await page.goto(url)
   await page.locator('.device.ready').waitFor()
+  await page.locator('.device.ready').click()
+  const licenses = page.getByRole('link', {name: 'Software and model licenses'})
+  const notices = await (await page.request.get(new URL(await licenses.getAttribute('href'), url).href)).text()
+  for (const name of ['KataGo Neural Network License', '@tensorflow/tfjs-backend-webgl', 'Matthew Woodcraft',
+    'Florian Loitsch', 'Bjoern Hoehrmann', 'Jerome Froelich', 'Copyright © 2020-2024 Unicode, Inc.']) {
+    assert.ok(notices.includes(name), 'Missing license for ' + name)
+  }
+  await button('Close').click()
   await checkGpu(page)
   assert.equal(await page.locator('#rank option').count(), 12)
   await button('Top move').click()

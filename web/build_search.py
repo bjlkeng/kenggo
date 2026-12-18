@@ -13,12 +13,13 @@ import numpy as np
 from kenggo.checkpoints import read_json
 from tools import build_katago_reference as reference
 from web.export import DIST, PIN, ROOT, SOURCE
+from web.notices import NETWORK, native_notices
 
 
 MODEL = ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz"
 
 
-def build_encoder():
+def build_encoder(model_hash):
     archive = ROOT / ".cache/katago-reference/source.tar.gz"
     reference.fetch_archive(archive, offline=True, evidence={})
     with TemporaryDirectory() as work:
@@ -31,8 +32,7 @@ def build_encoder():
 
             for name in ("nninputs.h", "nninputs.cpp"):
                 (cpp / "neuralnet" / name).write_bytes(read("cpp/neuralnet/" + name))
-            with (DIST / "licenses.txt").open("ab") as licenses:
-                licenses.write(b"\nKataGo\n" + read("LICENSE"))
+            native_notices(cpp, read("LICENSE").decode(), reference.COMMIT, Path(MODEL).name, model_hash)
         subprocess.run([
             "g++", "-std=c++17", "-O2", "-pthread", "-I", cpp,
             ROOT / "web/features.cpp", cpp / "neuralnet/nninputs.cpp",
@@ -97,12 +97,13 @@ def export_lead(files):
     digest = hashlib.sha256(data).hexdigest()
     (DIST / f"{digest}.bin").write_bytes(data)
     (DIST / "lead.json").write_text(json.dumps({
-        "sha256": digest, "model": files[MODEL],
+        "sha256": digest, "model": files[MODEL], "license": NETWORK.read_text(),
         "shapes": {name: t.shape for name, t in tensors.items()},
     }))
     print(f"Lead {digest}  {len(data):,} bytes")
 
 
 if __name__ == "__main__":
-    export_lead(read_json(SOURCE, PIN)["model_and_engines"]["human_inputs"]["files"])
-    build_encoder()
+    files = read_json(SOURCE, PIN)["model_and_engines"]["human_inputs"]["files"]
+    export_lead(files)
+    build_encoder(files[MODEL])

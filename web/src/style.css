@@ -1,16 +1,3 @@
-@font-face {
-  font-family: 'DM Sans';
-  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 1000;
-  font-display: swap;
-}
-@font-face {
-  font-family: Manrope;
-  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 800;
-  font-display: swap;
-}
-
 :root {
   --ink: #192c27;
   --muted: #68736e;
@@ -23,7 +10,7 @@
   --gap: clamp(24px, 3.2vw, 54px);
   color: var(--ink);
   background: #f6f6f1;
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 15px;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
@@ -31,7 +18,7 @@
 * {box-sizing: border-box}
 body, h1, h2, p, fieldset, legend {margin: 0; padding: 0; border: 0}
 body {min-width: 300px}
-h1, h2, .brand {font-family: Manrope, sans-serif; letter-spacing: -.04em; line-height: 1.18}
+h1, h2, .brand {letter-spacing: -.04em; line-height: 1.18}
 h1 {font-size: 30px; font-weight: 780}
 h2 {font-size: 19px; font-weight: 750}
 p {color: var(--muted); line-height: 1.5}
@@ -183,7 +170,7 @@ select {width: 100%; appearance: none; padding: 0 42px; font-size: 16px; height:
 .rank h2 {font-size: 17px}
 .rank .hint {height: 24px; width: 24px}
 .level {margin-top: 3px; flex-wrap: wrap}
-.level strong {font: 800 34px Manrope, sans-serif; letter-spacing: -.05em; color: var(--green)}
+.level strong {font-size: 34px; font-weight: 800; letter-spacing: -.05em; color: var(--green)}
 .level span {background: var(--wash); color: var(--green); padding: 4px 9px; border-radius: 25px; font-size: 12px; font-weight: 660}
 .rank p, .range {font-size: 14px; margin-top: 5px}
 .range {flex: 1; margin-left: auto; max-width: 420px; color: var(--muted)}

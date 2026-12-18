@@ -63,9 +63,10 @@ The [pinned inputs](../manifests/e4_scratch_light_calibration_inputs_v1.json)
 identify the [scratch model](../reports/e2_rank_gap_scratch_2026-12-13.md) trained
 on 18,213 games for 93,756 updates. The export verifies the checkpoint and
 normalizer and writes just the move policy in WebGL tensor order. The browser
-checks its SHA-256 and runs the network in a worker. The service uses the shared
-encoder with the mover's rank, missing clocks, unknown opponent and 16 visible
-actions. The untrained value head is omitted.
+checks its SHA-256 and runs the network in a worker. The service prepares the
+mover's rank, missing clocks, unknown opponent and 16 visible actions with
+Python's standard library. The integration test compares every field to the
+[training encoder](../src/kenggo/encoding.py). The untrained value head is omitted.
 
 12k to 1k are experimental model inputs. Human ranks and distinct strength at
 every level remain unverified. The [screened styles](../plan/e4_scratch_light_calibration_v1.md)
@@ -105,6 +106,50 @@ in unsettled positions. The estimate stays local and leaves the SGF unchanged.
   stone group clears assignments in regions that merge or split.
 - **Reset** replaces all your marks with a fresh estimate. Use it to apply
   the new count to a game with previously saved marks.
+
+## Scoring and third-party licenses
+
+Open **Settings → About the browser model → Software and model licenses**.
+The app serves the notices at `/licenses.txt` and includes the network terms
+in `/lead.json`, which the browser downloads with the weights.
+
+- **Game results** use KengGo's [exact scoring](../src/kenggo/adjudication.py)
+  and [manual counter](src/count.ts). The server uses [sgfmill](https://pypi.org/project/sgfmill/1.1.1/)
+  for board operations and SGF files under its [MIT license](licenses/sgfmill.txt).
+- **Move search** uses our [WebGL implementation](src/lead.ts) of KataGo's
+  lead network. It reuses trained weights from
+  [kata1-b10c128-s1141046784-d204142634](https://katagotraining.org/networks/).
+  The [publisher's network license](https://katagotraining.org/network_license/)
+  allows modification and redistribution with the copyright and permission
+  notices. We include a [local copy](licenses/katago-network.txt).
+- **Position features** use the [pinned KataGo source](https://github.com/lightvector/KataGo/blob/fd0723fdbc0e9d82cf269c9630af8c27c57c07c4/LICENSE)
+  under MIT terms. The build also includes the notices for the SHA-2 code
+  (BSD-3-Clause), [JSON for Modern C++ with Grisu2 and the UTF-8 decoder](https://github.com/nlohmann/json/blob/v3.8.0/README.md#license)
+  (MIT) and Hedley (CC0).
+
+[The release check](notices.py) covers both web lockfiles, including build
+and test dependencies, and checks the installed service packages. A lockfile
+change stops installation until the package terms and bundled components
+have been reviewed. Check the main bundle, worker and native libraries,
+update the notices, then update the reviewed hashes. The UI uses system
+fonts. The Linux service omits NumPy because its wheel bundled libquadmath
+under the LGPL.
+
+The installer checks the Python extension binaries against the reviewed
+CPython 3.12 build on x86-64 Linux. The [service notices](licenses/service.txt)
+include embedded code from Click and Uvicorn, Unicode data in idna and Rust
+dependencies in pydantic-core. To review a new wheel, verify the matching
+[source archive](https://pypi.org/project/pydantic-core/2.50.5/#files)
+against the web lockfile. Run `cargo tree --locked --target x86_64-unknown-linux-gnu -e normal,build`
+in that source tree. Check each crate against its Cargo.lock checksum and
+read its license files and embedded notices. Include the Rust standard
+library for the compiler version recorded in the binary. Update the
+notices and the binary hash together.
+
+This check covers the play app. The separate research and model export
+environments still use NumPy and PyTorch. They stay on the build host.
+System tools, GPU drivers and the rights to the training data are separate
+from the app package review.
 
 ## Install on the host
 
@@ -158,7 +203,7 @@ CUDA_VISIBLE_DEVICES=0 NVIDIA_TF32_OVERRIDE=0 PYTHONPATH=.:tools \
 npm --prefix web run test:browser
 ```
 
-The browser compares every legal move score with the original CUDA model on
+The browser checks the license link and compares every legal move score with the original CUDA model on
 six positions and checks the legal mask and shortlist. It compares five- and
 eight-move batches and passes with KataGo's one-visit CUDA lead estimates.
 Both maximum absolute differences must be below 0.001. The same check plays

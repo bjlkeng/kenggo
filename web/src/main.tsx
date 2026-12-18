@@ -122,10 +122,11 @@ function App() {
         <button className="export" onClick={() => setDialog('device')}>About the browser model</button>
       </> : <>
         <p>KengGo runs on your GPU through WebGL 2. This is the 93,756-step model trained from scratch on 18,213 KGS games. It considers the last 16 moves.</p>
-        <p>The first search downloads an extra 11.9 MB. KataGo estimates the lead on your GPU after each candidate move.</p>
+        <p>Search uses KengGo’s WebGL implementation and KataGo’s trained weights to estimate the lead after each candidate move. The first search downloads an extra 11.9 MB.</p>
+        <p>KengGo’s own rules and territory counter handle the end of the game. Search estimates never decide the final score.</p>
         <p>The rules service checks your moves over Tailscale. Game history is saved in this browser. Clearing site data removes saved games.</p>
         <p className="renderer">{renderer || error || 'Loading…'}</p>
-        <a className="export" href="/licenses.txt" target="_blank" rel="noreferrer">Software licenses</a>
+        <a className="export" href="/licenses.txt" target="_blank" rel="noreferrer">Software and model licenses</a>
       </>}
     </Modal>}
   </div>

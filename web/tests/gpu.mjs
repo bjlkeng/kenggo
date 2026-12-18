@@ -35,7 +35,7 @@ export async function checkGpu(page) {
         const leaves = await post('search', {session: root.session, ply: root.ply, color: root.frame.turn, actions})
         return (await call({leaves})).leads
       }
-      outputs.push({logits, scores: await search(actions), five: await search(actions.slice(0, 5)), pass: await search([361])})
+      outputs.push({input: root.input, logits, scores: await search(actions), five: await search(actions.slice(0, 5)), pass: await search([361])})
     }
     gpu.terminate()
     return {renderer, outputs}
@@ -44,6 +44,7 @@ export async function checkGpu(page) {
   let leadError = 0
   for (const [i, {logits, actions, leads, passLead}] of oracle.references.entries()) {
     const {logits: actual, scores, five, pass} = answers.outputs[i]
+    assert.deepEqual(answers.outputs[i].input, oracle.references[i].inputs)
     assert.equal(actual.length, 362)
     for (const [j, expected] of logits.entries()) {
       if (expected === null) assert.equal(actual[j], -Infinity)

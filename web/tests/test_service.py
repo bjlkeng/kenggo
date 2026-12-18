@@ -1,6 +1,8 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 import csv
 import json
 
@@ -8,6 +10,8 @@ from fastapi.testclient import TestClient
 
 from kenggo.go import PASS
 from kenggo.match_sgf import replay_match_sgf
+from web import notices
+from web.notices import REVIEWED, WEB, check_dependencies
 from web.service import LEAD, POLICY, app
 
 BASE = dict(version="scratch-93756-v1", rank="6k", style="soft", human="B",
@@ -22,6 +26,46 @@ class PlayTest(TestCase):
         response = self.client.post("/api/open", json=BASE | changes)
         self.assertEqual(response.status_code, 200)
         return response.json()
+
+    def test_changes_to_reviewed_packages_or_licenses_stop_installation(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in REVIEWED:
+                (root / name).parent.mkdir(exist_ok=True)
+                (root / name).write_bytes((WEB / name).read_bytes())
+            check_dependencies(root)
+            for name in REVIEWED:
+                with self.subTest(name=name), self.assertRaisesRegex(ValueError, "Review third-party terms"):
+                    (root / name).write_text("{}")
+                    check_dependencies(root)
+                (root / name).write_bytes((WEB / name).read_bytes())
+
+    def test_play_notices_cover_weights_worker_and_native_code(self):
+        text = self.client.get("/licenses.txt").text
+        license_text = Path("web/licenses/katago-network.txt").read_text()
+        self.assertEqual(self.client.get("/lead.json").json()["license"], license_text)
+        self.assertIn(license_text.strip(), text)
+        for credit in (LEAD["model"], "Aaron D. Gifford", "Niels Lohmann", "Evan Nemerson",
+                       "Copyright (c) 2009 Florian Loitsch",
+                       "Copyright (c) 2008-2009 Bjoern Hoehrmann <bjoern@hoehrmann.de>",
+                       "David Bau", "Copyright (C) 2010 by Johannes Baagøe", "@tensorflow/tfjs-core",
+                       "@tensorflow/tfjs-backend-webgl", "Apache License", "Lucide Icons", "Jake Archibald"):
+            with self.subTest(credit=credit):
+                self.assertIn(credit, text)
+        self.assertNotIn("SIL OPEN FONT LICENSE", text)
+
+    def test_service_notices_cover_bundled_code(self):
+        with TemporaryDirectory() as tmp, patch.object(notices, "NOTICES", Path(tmp) / "notices.txt"):
+            notices.service_notices()
+            text = notices.NOTICES.read_text()
+            for credit in ("icu_normalizer-1.5.0", "Copyright © 2020-2024 Unicode, Inc.",
+                           "lru-0.18.5", "Copyright (c) 2016 Jerome Froelich", "PyO3 Project",
+                           "Gregory P. Ward", "Django Software Foundation", "Copyright © 1991-2026 Unicode, Inc."):
+                self.assertIn(credit, text)
+            with patch.dict(notices.REVIEWED_NATIVE, clear=True), self.assertRaisesRegex(
+                ValueError, "Review native"
+            ):
+                notices.service_notices()
 
     def test_input_and_illegal_replay(self):
         for change in (dict(rank="1d"), dict(style="unknown"), dict(version="old"),

@@ -4,15 +4,18 @@ import json
 import time
 import torch
 
-from kenggo.encoding import Context, encode
+from kenggo.encoding import Context, apply_normalizer, encode
 from kenggo.go import Game, PASS
+from kenggo.learned_agent import _normalizer
 from kenggo.rollout_search import OneVisitScorer
 from kyu_gpu_engine import gpu_referee
 from kyu_gpu_move_probe import GpuPolicy
 from web.export import artifacts
 
 start = time.monotonic()
-policy = GpuPolicy(artifacts())
+bundle = artifacts()
+policy = GpuPolicy(bundle)
+normalizer, _, _ = _normalizer(bundle)
 references = []
 games = []
 late = [a for i in range(152) if i not in (40, 52) for a in (i, 360 - i)]
@@ -30,7 +33,11 @@ for rank, moves in [
     scores = [x if legal else None for x, legal in zip(logits[0].tolist(), row["legal"])]
     top = sorted((i for i, x in enumerate(scores) if x is not None), key=lambda i: -scores[i])
     games.append(game)
-    references.append(dict(moves=moves, rank=rank, logits=scores, actions=top[:8]))
+    normalized = apply_normalizer(row, normalizer)
+    inputs = dict(rank=int(row["ranks"][0]), ko=game.position.ko, legal=row["legal"].tolist(),
+                  scalars=normalized["scalars"].tolist(), valid=normalized["scalar_valid"].astype(int).tolist(),
+                  actions=row["history_actions"][-16:].tolist(), colors=row["history_colors"][-16:].tolist())
+    references.append(dict(moves=moves, rank=rank, logits=scores, actions=top[:8], inputs=inputs))
 
 with gpu_referee() as referee:
     lead = OneVisitScorer(referee)

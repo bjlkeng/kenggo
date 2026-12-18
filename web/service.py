@@ -1,5 +1,6 @@
 """Transient rules sessions for local browser games. Run one ASGI worker."""
 
+from array import array
 from collections import OrderedDict
 from pathlib import Path
 from secrets import token_urlsafe
@@ -8,14 +9,13 @@ from typing import Annotated, Literal
 import json
 import subprocess
 
-import numpy as np
 from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from kenggo.adjudication import adjudicate
-from kenggo.encoding import Context, apply_normalizer, encode
-from kenggo.go import ACTION_LIMIT, PASS, Game, IllegalMove
+from kenggo.go import ACTION_LIMIT, PASS, Game, IllegalMove, digest
+from kenggo.kgs_source import RANKS
 from kenggo.match_sgf import export_match_sgf
 
 DIST = Path(__file__).resolve().parents[1] / "dist/play"
@@ -23,6 +23,8 @@ POLICY = json.loads((DIST / "policy.json").read_text())
 LEAD = json.loads((DIST / "lead.json").read_text())
 if POLICY["checkpoint"] != "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95":
     raise RuntimeError("Rebuild the browser policy for the selected checkpoint")
+if digest(POLICY["normalizer"]) != "a43bfd16c04b854d8a97b6db559c7eb2103ee95c76a763b7878430c912b77c72":
+    raise RuntimeError("Expected the fitted scratch-93756 scalar normalizer")
 
 Color = Literal["B", "W"]
 Action = Annotated[int, Field(ge=0, le=PASS)]
@@ -72,20 +74,33 @@ def frame(position):
             "captures": {"B": position.captured_white, "W": position.captured_black}}
 
 
+def policy_input(game, rank):
+    """The untimed browser subset of mover_encoding_v1, checked against the training encoder."""
+    pos = game.position
+    black = pos.to_play == "B"
+    komi = game.komi_halfpoints / 2
+    captures = (pos.captured_white, pos.captured_black)
+    scalars = array("f", [black, -komi if black else komi, *(captures if black else captures[::-1]),
+                          pos.pass_streak, len(game.moves), game.pending_cap is not None, 0, 0] + [0] * 7)
+    normalizer = POLICY["normalizer"]
+    for i in (2, 3, 5):
+        scalars[i] = (scalars[i] - normalizer["mean"][i]) / normalizer["scale"][i]
+    recent = game.recent_moves(16)
+    pad = 16 - len(recent)
+    return {
+        "rank": RANKS.index(rank) + 1, "ko": pos.ko, "legal": game.legal_mask(),
+        "scalars": scalars.tolist(), "valid": [1] * 9 + [0] * 7,
+        "actions": [-1] * pad + [m.action for m in recent],
+        "colors": [0] * pad + [1 if m.color == pos.to_play else -1 for m in recent],
+    }
+
+
 def view(game, rank):
     position = game.position
     data = {"ply": len(game.moves), "frame": frame(position), "status": game.status,
             "cap": game.pending_cap, "outcome": game.outcome}
     if game.status == "playing":
-        context = Context(black_rank=rank) if position.to_play == "B" else Context(white_rank=rank)
-        row = apply_normalizer(encode(game, context, history=64), POLICY["normalizer"])
-        data["input"] = {
-            "rank": int(row["ranks"][0]), "ko": position.ko,
-            "legal": row["legal"].tolist(), "scalars": row["scalars"].tolist(),
-            "valid": row["scalar_valid"].astype(int).tolist(),
-            "actions": row["history_actions"][-16:].tolist(),
-            "colors": row["history_colors"][-16:].tolist(),
-        }
+        data["input"] = policy_input(game, rank)
     return data
 
 
@@ -155,9 +170,13 @@ def search(request: Search):
         args = [len(game.moves), *(m.action for m in game.moves), *actions]
         result = subprocess.run([DIST.parent / "kenggo-features"], input=" ".join(map(str, args)).encode(),
                                 stdout=subprocess.PIPE, check=True, timeout=5)
-        rows = np.frombuffer(result.stdout, dtype=np.float32).reshape(len(actions), 361 * 22 + 19)
-        for leaf, row in zip((item for item in leaves if "turn" in item), rows, strict=True):
-            leaf.update(ones=np.flatnonzero(row[:-19]).tolist(), globals=row[-19:].tolist())
+        width = 361 * 22 + 19
+        values = memoryview(result.stdout).cast("f")
+        if len(values) != len(actions) * width:
+            raise RuntimeError("Invalid position feature count")
+        for i, leaf in enumerate(item for item in leaves if "turn" in item):
+            row = values[i * width:(i + 1) * width]
+            leaf.update(ones=[j for j, value in enumerate(row[:-19]) if value], globals=row[-19:].tolist())
     return leaves
 
 

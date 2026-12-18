@@ -3,7 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export UV_CACHE_DIR="$PWD/.cache/uv"
 export UV_PYTHON_INSTALL_DIR="$PWD/.cache/python"
-npm --prefix web ci
+python3 web/notices.py
+npm --prefix web ci --ignore-scripts
 npm --prefix web run build
 OMP_NUM_THREADS=1 uv run --locked python web/export.py
 OMP_NUM_THREADS=1 uv run --locked python -m web.build_search
@@ -12,10 +13,11 @@ base="$HOME/.local/share/kenggo-play"
 mkdir -p "$base" "$HOME/.config/systemd/user"
 release=$(mktemp -d "$base/release.XXXXXXXX")
 mkdir -p "$release"/{web,dist,src/kenggo}
-cp -r dist/play dist/kenggo-features "$release/dist/"
 cp web/{service.py,pyproject.toml,uv.lock} "$release/web/"
-cp src/kenggo/{__init__,adjudication,encoding,go,kgs_source,match_sgf,rules_replay,sgf_audit}.py "$release/src/kenggo/"
+cp src/kenggo/{__init__,adjudication,go,kgs_source,match_sgf,rules_replay,sgf_audit}.py "$release/src/kenggo/"
 uv sync --directory "$release/web" --locked --no-dev --python 3.12.13
+"$release/web/.venv/bin/python" -I web/notices.py service
+cp -r dist/play dist/kenggo-features "$release/dist/"
 (cd "$release" && PYTHONPATH=src web/.venv/bin/python -c 'import web.service')
 if [[ -L "$base/current" ]]; then
   ln -sfnT "$release" "$base/current"

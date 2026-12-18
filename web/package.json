@@ -4,13 +4,11 @@
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && vite build",
-    "postbuild": "cat node_modules/@fontsource-variable/*/LICENSE node_modules/long/LICENSE >> ../dist/play/licenses.txt",
+    "postbuild": "python3 notices.py browser",
     "test": "node --test tests/*.test.ts",
     "test:browser": "node tests/play.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "5.3.1",
-    "@fontsource-variable/manrope": "5.3.2",
     "@tensorflow/tfjs-backend-webgl": "4.22.0",
     "@tensorflow/tfjs-core": "4.22.0",
     "idb-keyval": "6.3.0",
@@ -23,6 +21,6 @@
     "@types/react-dom": "19.3.0",
     "playwright": "1.66.0",
     "typescript": "7.0.2",
-    "vite": "8.4.4"
+    "vite": "7.3.8"
   }
 }
