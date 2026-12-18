@@ -4,7 +4,7 @@ import {colorName, styleName} from './game.ts'
 import {download, forget, history, type Saved} from './client.ts'
 import {MiniBoard} from './Board.tsx'
 import {Modal} from './controls.tsx'
-import {estimate} from './rank.ts'
+import {estimate, provisionalGames, ratedResult} from './rank.ts'
 
 function Rank({games}: {games: Saved[]}) {
   const [info, show] = useState(false)
@@ -18,7 +18,7 @@ function Rank({games}: {games: Saved[]}) {
       {rank ? <>
         <div className="level">
           <strong>{rank.median}k</strong>
-          {n < 10 && <span>Provisional</span>}
+          {n < provisionalGames && <span>Provisional</span>}
           {(rank.median === 1 || rank.median === 12) && <span>Scale limit</span>}
         </div>
         <p>{n} {n === 1 ? 'game' : 'games'} · {rank.wins} {rank.wins === 1 ? 'win' : 'wins'} · {rank.losses} {rank.losses === 1 ? 'loss' : 'losses'}</p>
@@ -34,9 +34,9 @@ function Rank({games}: {games: Saved[]}) {
     </div>}
     {info && <Modal title="About your estimate" close={() => show(false)}>
       <p>This estimates which KengGo level you could beat about half the time. The levels are experimental. They haven’t been calibrated to human ranks.</p>
-      <p>Each win or loss updates the estimate based on the opponent level. All styles and both colors count equally. The scale runs from 12k to 1k, so your strength could fall beyond either end.</p>
-      <p>The 90% range shows uncertainty from your results. It assumes the model levels are accurate. Your estimate is provisional until you have 10 results.</p>
-      <p>Resignations and certified scores count automatically. After two passes, confirm your manual count to include it. Deleting a game removes its result.</p>
+      <p>Close scores keep a provisional estimate near the levels you played. Larger wins or losses move it further. The margin matters less with each result. From {provisionalGames} games on, only wins, losses and opponent levels count.</p>
+      <p>Resignations count without a point margin. Certified scores count automatically. After two passes, confirm your manual count to include it. Editing the count or deleting a game removes its result.</p>
+      <p>The 90% range shows uncertainty on the 12k to 1k scale. It assumes the levels are accurate and treats both colors and all styles equally. Your strength could fall outside the scale.</p>
     </Modal>}
   </section>
 }
@@ -70,13 +70,15 @@ export function Library() {
     </div>}
     {games?.map(saved => {
       const {game, id, updated, summary, board} = saved
+      const manual = saved.rankResult?.source === 'manual' && ratedResult(saved)
       return <article className="panel library-game" key={id}>
         <a href={'#game/' + id}>
           <MiniBoard board={board}/>
           <div>
             <small>{new Date(updated).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'})}</small>
             <h2>{summary}</h2>
-            {saved.rankResult?.source === 'manual' && <p className="manual">Manual {saved.rankResult.winner === game.human ? 'win' : 'loss'} included in rank</p>}
+            {manual && <p className="manual">Manual {manual.winner === game.human ? 'win' : 'loss'}
+              {manual.margin !== undefined && ` by ${manual.margin} points`} · Included in rank</p>}
             <p>You as {colorName[game.human]} · {game.rank} input · {styleName[game.style]} · {game.moves.length} moves</p>
           </div>
           <ChevronRight/>

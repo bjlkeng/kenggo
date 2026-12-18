@@ -1,31 +1,62 @@
 import type {Saved} from './client.ts'
+import {count} from './count.ts'
 import {other, PASS} from './game.ts'
 
-function winner({game, rankResult, summary}: Saved) {
-  if (rankResult !== undefined) return rankResult?.winner
-  // Older saves only recorded the resignation flag and the displayed score.
-  if (game.resigned) return other(game.human)
+export const provisionalGames = 10
+
+function previousCount({game, board, marks, rankResult}: Saved) {
+  if (!marks || board.length !== PASS || !rankResult) return
+  // Every stone played from the empty board is still present or was captured.
+  const captures = {B: 0, W: 0}
+  game.moves.forEach((move, i) => {
+    if (move !== PASS) captures[i % 2 ? 'B' : 'W']++
+  })
+  for (const stone of board) {
+    if (stone === 'B' || stone === 'W') captures[other(stone)]--
+  }
+  if (captures.B < 0 || captures.W < 0) return
+  const {score} = count({board, captures, turn: game.moves.length % 2 ? 'W' : 'B'}, marks)
+  const lead = score[rankResult.winner] - score[other(rankResult.winner)]
+  if (lead > 0) return lead
+}
+
+export function ratedResult(saved: Saved) {
+  const {game, rankResult, summary} = saved
+  if (rankResult === null) return
+  if (game.resigned) return {winner: other(game.human), margin: undefined}
   if (game.moves.at(-1) !== PASS || game.moves.at(-2) !== PASS) return
-  const side = /^(Black|White) wins by \d+\.5$/.exec(summary)?.[1]
-  if (side) return side === 'Black' ? 'B' : 'W'
+  if (rankResult?.source === 'manual') {
+    return {winner: rankResult.winner, margin: rankResult.margin ?? previousCount(saved)}
+  }
+  const score = /^(Black|White) wins by (\d+\.5)$/.exec(summary)
+  const side = score && (score[1] === 'Black' ? 'B' : 'W')
+  const winner = rankResult?.winner ?? side
+  if (winner) return {winner, margin: rankResult?.margin ?? (score && side === winner ? Number(score[2]) : undefined)}
 }
 
 export function estimate(games: Saved[]) {
+  const results = games.flatMap(saved => {
+    const result = ratedResult(saved)
+    return result ? [{won: result.winner === saved.game.human, margin: result.margin,
+      opponent: Number(saved.game.rank.slice(0, -1))}] : []
+  })
+  if (!results.length) return null
+  const fade = Math.max(0, 1 - results.length / provisionalGames) ** 2
   const logWeights = Array<number>(12).fill(0)
   let wins = 0, losses = 0
-  for (const saved of games) {
-    const side = winner(saved)
-    if (!side) continue
-    const won = side === saved.game.human
-    const opponent = Number(saved.game.rank.slice(0, -1))
+  for (const {won, opponent, margin} of results) {
     if (won) wins++
     else losses++
+    const scored = margin !== undefined && Number.isFinite(margin) && margin > 0
+    const weight = scored ? fade : 0
+    const level = opponent + (won ? -1 : 1) * (scored ? Math.min(margin / 10, 3) : 0)
     for (let k = 1; k <= 12; k++) {
       const p = 1 / (1 + ((12 + k) / (12 + opponent)) ** 7)
-      logWeights[k - 1] += won ? Math.log(p) : Math.log1p(-p)
+      const outcome = won ? Math.log(p) : Math.log1p(-p)
+      const score = -.5 * ((k - level) / 2.5) ** 2
+      logWeights[k - 1] += (1 - weight) * outcome + weight * score
     }
   }
-  if (!wins && !losses) return null
 
   const peak = Math.max(...logWeights)
   const weights = logWeights.map(x => Math.exp(x - peak))

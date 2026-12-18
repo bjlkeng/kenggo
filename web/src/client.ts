@@ -4,6 +4,10 @@ import type {Leaf} from './lead.ts'
 import type {Marks, SavedMarks} from './count.ts'
 
 const store = createStore('kenggo', 'games')
+export interface ScoredWin {
+  winner: Color
+  margin: number
+}
 export interface Saved {
   id: string
   updated: number
@@ -12,7 +16,7 @@ export interface Saved {
   board: string
   summary: string
   marks?: SavedMarks
-  rankResult?: {winner: Color, source: 'official' | 'manual'} | null
+  rankResult?: {winner: Color, source: 'official' | 'manual', margin?: number} | null
 }
 export interface Match {
   saved: Saved
@@ -37,12 +41,13 @@ export function forget(target: Saved | Saved[]) {
   }))
 }
 
-async function save(id: string, rev: number, game: Game, state: Session, marks?: Marks, manualWinner?: Color) {
+async function save(id: string, rev: number, game: Game, state: Session, marks?: Marks, manual?: ScoredWin) {
+  const points = state.outcome?.white_minus_black_halfpoints
   const saved: Saved = {
     id, rev: rev + 1, game, updated: Date.now(), board: state.frame.board, summary: result(state), marks,
     rankResult: state.status === 'resolved' && state.outcome?.winner
-      ? {winner: state.outcome.winner, source: 'official'}
-      : state.status === 'unresolved' && manualWinner ? {winner: manualWinner, source: 'manual'} : null,
+      ? {winner: state.outcome.winner, source: 'official', margin: points == null ? undefined : Math.abs(points) / 2}
+      : state.status === 'unresolved' && manual ? {...manual, source: 'manual'} : null,
   }
   await update<Saved>(id, old => {
     if (old?.rev !== (rev || undefined)) throw Error('Game changed in another tab. Reload to continue.')
@@ -51,8 +56,8 @@ async function save(id: string, rev: number, game: Game, state: Session, marks?:
   return {state, saved}
 }
 
-export function saveCount({saved, state}: Match, marks: Marks, manualWinner?: Color) {
-  return save(saved.id, saved.rev, saved.game, state, marks, manualWinner)
+export function saveCount({saved, state}: Match, marks: Marks, manual?: ScoredWin) {
+  return save(saved.id, saved.rev, saved.game, state, marks, manual)
 }
 
 async function post(path: string, body: unknown) {

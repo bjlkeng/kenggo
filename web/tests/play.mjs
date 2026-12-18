@@ -199,7 +199,7 @@ try {
   await other.getByRole('button', {name: 'Remove from rank'}).waitFor()
   await link('History').click()
   await page.getByText('2 games · 1 win · 1 loss').waitFor()
-  await page.getByText('Manual win included in rank').waitFor()
+  await page.getByText('Manual win by 354.5 points · Included in rank').waitFor()
   await page.setViewportSize({width: 320, height: 610})
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
   await button('Clear history').click()
@@ -274,6 +274,45 @@ try {
   await button('Reset').click()
   await page.getByText('White 95.5').waitFor()
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+
+  // Pre-margin saves, with Black enclosing eight or four points along the top.
+  const pair = []
+  for (const [points, human, rank] of [[8, 'B', '9k'], [4, 'W', '8k']]) {
+    const wall = Array.from({length: points}, (_, i) => 19 + i).concat(points)
+    const moves = [...wall.flatMap((p, i) => [p, 180 + i]), 361, 361]
+    const game = {version: 'scratch-93756-v1', human, rank, seed: 1, style: 'search', moves, resigned: false}
+    const response = await page.request.post(new URL('/api/open', url).href, {data: game})
+    assert.equal(response.status(), 200)
+    const {frame, status} = await response.json()
+    assert.equal(status, 'unresolved')
+    pair.push({id: rank, game, rev: 1, board: frame.board, summary: 'Two passes', updated: Date.now(),
+      marks: {dead: [], owners: {}}, rankResult: {source: 'manual', winner: human}})
+  }
+  await page.evaluate(async games => {
+    const db = await new Promise(resolve => {
+      const request = indexedDB.open('kenggo')
+      request.onsuccess = () => resolve(request.result)
+    })
+    const tx = db.transaction('games', 'readwrite')
+    for (const saved of games) tx.objectStore('games').put(saved, saved.id)
+    await new Promise(resolve => {tx.oncomplete = resolve})
+    db.close()
+  }, pair)
+  await link('History').click()
+  await page.getByText('2 games · 2 wins · 0 losses').waitFor()
+  assert.equal(await page.locator('.level strong').innerText(), '8k')
+  await page.getByText('11k to 4k').waitFor()
+  await page.getByText('Manual win by 1.5 points · Included in rank').waitFor()
+  await page.getByText('Manual win by 2.5 points · Included in rank').waitFor()
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+  await button('About rank estimates').click()
+  await dialog.getByText(/From 10 games on/).waitFor()
+  await button('Close').click()
+  await page.getByText(/Manual win by 1.5 points/).click()
+  await button('Remove from rank').click()
+  await button('Use count for rank').waitFor()
+  await link('History').click()
+  await page.getByText('1 game · 1 win · 0 losses').waitFor()
   assert.deepEqual(errors, [])
   console.log('Search, undo, resume, local rank, manual counts, history deletion, stale tabs, SGF and mobile controls passed.')
 } finally {

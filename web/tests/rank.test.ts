@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {empty, PASS, type Color} from '../src/game.ts'
 import type {Saved} from '../src/client.ts'
-import {estimate} from '../src/rank.ts'
+import {estimate, ratedResult} from '../src/rank.ts'
 
 function game(winner: Color, rank = '6k', human: Color = 'B'): Saved {
   return {
@@ -11,6 +11,70 @@ function game(winner: Color, rank = '6k', human: Color = 'B'): Saved {
     summary: 'Two passes', rankResult: {winner, source: 'manual'},
   }
 }
+
+function scored(rank: string, margin: number, human: Color = 'B'): Saved {
+  const winner = margin > 0 ? human : human === 'B' ? 'W' : 'B'
+  return {...game(winner, rank, human), rankResult: {winner, source: 'manual', margin: Math.abs(margin)}}
+}
+
+test('two close wins at 9k and 8k stay near those levels with a broad range', () => {
+  const close = [scored('9k', 1.5), scored('8k', 2.5, 'W')]
+  const rank = estimate(close)!
+  assert.deepEqual([rank.median, rank.weak, rank.strong], [8, 11, 4])
+  assert.equal(rank.wins, 2)
+  assert.deepEqual(rank, estimate([...close].reverse()))
+  const big = estimate([scored('9k', 30.5), scored('8k', 30.5)])!
+  assert.ok(big.median < rank.median)
+  assert.deepEqual(big, estimate([scored('9k', 300.5), scored('8k', 500.5)]))
+  const losses = estimate([scored('9k', -1.5), scored('8k', -2.5, 'W')])!
+  assert.ok(losses.median > rank.median)
+  assert.ok(estimate([scored('9k', -30.5), scored('8k', -30.5)])!.median > losses.median)
+})
+
+test('the score adjustment fades as results accumulate and ends at ten counted games', () => {
+  const repeated = (n: number, margin: number) => estimate(Array(n).fill(scored('8k', margin)))!
+  const gap = (n: number) => repeated(n, .5).median - repeated(n, 30.5).median
+  assert.ok(gap(2) > gap(7))
+  for (const n of [10, 11, 50]) {
+    assert.deepEqual(repeated(n, .5), repeated(n, 30.5))
+    assert.deepEqual(repeated(n, .5), estimate(Array(n).fill(game('B', '8k'))))
+  }
+  const pair = [scored('9k', 1.5), scored('8k', 2.5)]
+  const excluded = {...game('W'), rankResult: null}
+  assert.deepEqual(estimate([...pair, ...Array(30).fill(excluded)]), estimate(pair))
+})
+
+test('older confirmed marks recover prisoners, passes and komi without rewriting the saved game', () => {
+  const old = game('W', '8k', 'W')
+  old.game.moves = [1, 0, 19, PASS, PASS]
+  old.board = '.B' + '.'.repeat(17) + 'B' + '.'.repeat(341)
+  old.marks = {dead: [], neutral: [2]}
+  const copy = structuredClone(old)
+  // One captured white stone and its empty point give Black 2. White has 6.5 komi.
+  assert.deepEqual(ratedResult(old), {winner: 'W', margin: 4.5})
+  assert.deepEqual(old, copy)
+  assert.deepEqual(ratedResult({...old, marks: {dead: [], owners: {2: 'neutral'}}}), ratedResult(old))
+  assert.equal(ratedResult({...old, rankResult: null}), undefined)
+  assert.equal(ratedResult({...old, marks: undefined})?.margin, undefined)
+  assert.equal(ratedResult({...old, rankResult: {winner: 'B', source: 'manual'}})?.margin, undefined)
+  const black = game('B')
+  black.game.moves = [0, 1, PASS, 19, PASS, PASS]
+  black.board = old.board.replaceAll('B', 'W')
+  black.rankResult = {winner: 'W', source: 'manual'}
+  black.marks = {dead: [], owners: {2: 'neutral'}}
+  assert.deepEqual(ratedResult(black), {winner: 'W', margin: 8.5})
+})
+
+test('certified scores use points, and resignations never acquire a margin', () => {
+  const old = {...game('B'), rankResult: undefined, summary: 'Black wins by 2.5'}
+  assert.deepEqual(ratedResult(old), {winner: 'B', margin: 2.5})
+  assert.deepEqual(ratedResult({...old, rankResult: {winner: 'B', source: 'official'}}), ratedResult(old))
+  const score = {...old, rankResult: {winner: 'B', source: 'official', margin: 2.5} as const}
+  assert.deepEqual(estimate([score]), estimate([scored('6k', 2.5)]))
+  const resignation = {...score, game: {...score.game, moves: [180], resigned: true}}
+  assert.deepEqual(ratedResult(resignation), {winner: 'W', margin: undefined})
+  assert.deepEqual(estimate([resignation]), estimate([game('W')]))
+})
 
 test('unconfirmed counts, unfinished games and play limits leave the player unrated', () => {
   const saved = game('W')

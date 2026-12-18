@@ -52,6 +52,24 @@ For player level `k` and opponent level `j`, the assumed win probability is
 `1 / (1 + ((12 + k) / (12 + j))^7)`. The app shows the median and the 5th to
 95th percentiles. Fewer than 10 results earn a **Provisional** label.
 
+During that provisional period, close scores keep the estimate near the
+opponent's level. The app treats each 10 points as one level, up to three
+levels in either direction. This is a heuristic for KengGo. For example,
+wins by 1.5 points at 9k and 2.5 points at 8k give 8k with a 90% range
+of 11k to 4k.
+
+For each scored game, the app blends a bell curve centered on that adjusted
+level (standard deviation 2.5 levels) with the win or loss probability.
+It combines their log weights so each game counts once. The score weight
+is `max(0, 1 - n / 10)^2` for `n` included results. At 10 games the score
+weight is zero. Resignations and results without a reliable score always
+use the win curve alone.
+
+New results save the point margin locally. For older counts the app uses
+the saved marks and board. Each side's captures equal the opponent's stone
+placements minus the opponent's surviving stones. Passes place no stones.
+The app uses the recovered score only if it agrees with the confirmed winner.
+
 The range assumes independent games, stable playing strength and equally strong
 styles and colors at a given level. It measures uncertainty from game results
 only. True strength can fall outside the scale. The model levels have yet to
