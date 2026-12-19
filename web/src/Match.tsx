@@ -2,7 +2,8 @@ import {useEffect, useRef, useState} from 'react'
 import {ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight, CircleMinus, Download, Flag, Plus, RotateCcw, SkipForward, Undo2} from 'lucide-react'
 import {PASS, colorName, component, notation, other, result, styleName, type Color} from './game.ts'
 import {count, mark, regionAt, suggest, type Marks} from './count.ts'
-import {download, play, reply, saveCount, type Match, type ScoredWin} from './client.ts'
+import {download, play, reply, saveCount, setOfficialRank, type Match, type ScoredWin} from './client.ts'
+import {ratedResult} from './rank.ts'
 import {Banner, clickStone, Modal, Stone, type Prefs} from './controls.tsx'
 import {Board} from './Board.tsx'
 
@@ -69,7 +70,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
   const scoring = live && state.status === 'unresolved' ? count(frame, match.saved.marks) : undefined
   const regionSize = scoring && region !== undefined ? regionAt(frame.board, scoring.marks, region).length : 0
   const assignment = region !== undefined ? scoring?.marks.owners[region] ?? 'auto' : undefined
-  const counted = match.saved.rankResult?.source === 'manual'
+  const counted = !!ratedResult(match.saved)
   const leader = scoring && scoring.score.B > scoring.score.W ? 'B' : 'W'
   const margin = scoring ? Math.abs(scoring.score.B - scoring.score.W) : 0
   const last = moves[cursor - 1]
@@ -80,12 +81,13 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
     else void submit(mark(frame.board, scoring.marks, point))
   }
 
-  async function submit(action: number | 'resign' | 'undo' | Marks, manual?: ScoredWin) {
+  async function submit(action: number | 'resign' | 'undo' | 'rank' | Marks, manual?: ScoredWin) {
     if (pending.current) return
     pending.current = true
     setBusy(true)
     try {
-      const next = typeof action === 'object' ? await saveCount(match, action, manual) : await play(match, action)
+      const next = action === 'rank' ? await setOfficialRank(match, !counted)
+        : typeof action === 'object' ? await saveCount(match, action, manual) : await play(match, action)
       if (sound.current && typeof action === 'number' && action !== PASS) clickStone(state.frame.turn)
       if (action === 'undo') seek(undefined)
       setMatch(next)
@@ -136,7 +138,13 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
             <button className="primary" disabled={!active} onClick={() => submit(PASS)}><SkipForward/>Pass</button>
             <button disabled={!active || moves.length < 2} onClick={() => submit('undo')}><Undo2/>Undo</button>
             <button disabled={!active} onClick={() => setResigning(true)}><Flag/>Resign</button>
-          </> : <a className="primary" href="#play"><Plus/>New game</a>}
+          </> : <>
+            <a className="primary" href="#play"><Plus/>New game</a>
+            {state.status === 'resolved' && state.outcome?.winner &&
+              <button disabled={busy || !!error} onClick={() => submit('rank')}>
+                {counted ? 'Remove from rank' : 'Use game for rank'}
+              </button>}
+          </>}
         </div>
         {error && <div className="fault" role="alert">{error} <button onClick={() => location.reload()}>Reload</button></div>}
         <div className="match-info">{game.rank} input<i/>{styleName[game.style]}<i/>Untimed</div>
@@ -177,7 +185,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
       </div>
     </Modal>}
     {resigning && <Modal title="Resign this game?" close={() => setResigning(false)}>
-      <p>KengGo will win by resignation. You can still replay the game in History.</p>
+      <p>KengGo will win by resignation. Afterward, you can choose whether to include the loss in your rank.</p>
       <div className="actions"><button onClick={() => setResigning(false)}>Cancel</button>
         <button className="danger" onClick={() => {setResigning(false); void submit('resign')}}>Resign game</button>
       </div>

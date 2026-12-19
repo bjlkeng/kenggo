@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {ChevronRight, CircleHelp, Download, History, Plus, Trash2} from 'lucide-react'
+import {ChevronRight, CircleCheck, CircleHelp, CircleMinus, Download, History, Plus, Trash2} from 'lucide-react'
 import {colorName, styleName} from './game.ts'
 import {download, forget, history, type Saved} from './client.ts'
 import {MiniBoard} from './Board.tsx'
@@ -22,7 +22,7 @@ function Rank({games}: {games: Saved[]}) {
           {(rank.median === 1 || rank.median === 12) && <span>Scale limit</span>}
         </div>
         <p>{n} {n === 1 ? 'game' : 'games'} · {rank.wins} {rank.wins === 1 ? 'win' : 'wins'} · {rank.losses} {rank.losses === 1 ? 'loss' : 'losses'}</p>
-      </> : <p>Unrated · Finish a game to get an estimate. After two passes, select <b>Use count for rank</b> to include your result.</p>}
+      </> : <p>Unrated · Open a finished game and include its result to get an estimate.</p>}
     </div>
     {rank && <div className="range">
       <div className="row">90% range <b>{rank.weak === rank.strong ? rank.weak + 'k' : rank.weak + 'k to ' + rank.strong + 'k'}</b></div>
@@ -35,7 +35,8 @@ function Rank({games}: {games: Saved[]}) {
     {info && <Modal title="About your estimate" close={() => show(false)}>
       <p>This estimates which KengGo level you could beat about half the time. The levels are experimental. They haven’t been calibrated to human ranks.</p>
       <p>Close scores keep a provisional estimate near the levels you played. Larger wins or losses move it further. The margin matters less with each result. From {provisionalGames} games on, only wins, losses and opponent levels count.</p>
-      <p>Resignations count without a point margin. Certified scores count automatically. After two passes, confirm your manual count to include it. Editing the count or deleting a game removes its result.</p>
+      <p>After resigning, choose <b>Use game for rank</b> to count the loss without a point margin. For a manual score, choose <b>Use count for rank</b>. Certified scores count automatically.</p>
+      <p>Open a counted game and choose <b>Remove from rank</b> to leave it out. Editing a manual count or deleting a game also removes its result.</p>
       <p>The 90% range shows uncertainty on the 12k to 1k scale. It assumes the levels are accurate and treats both colors and all styles equally. Your strength could fall outside the scale.</p>
     </Modal>}
   </section>
@@ -70,16 +71,22 @@ export function Library() {
     </div>}
     {games?.map(saved => {
       const {game, id, updated, summary, board} = saved
-      const manual = saved.rankResult?.source === 'manual' && ratedResult(saved)
+      const rated = ratedResult(saved)
+      const manual = saved.rankResult?.source === 'manual' && rated
       return <article className="panel library-game" key={id}>
         <a href={'#game/' + id}>
           <MiniBoard board={board}/>
           <div>
             <small>{new Date(updated).toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'})}</small>
-            <h2>{summary}</h2>
+            <div className="game-result">
+              <h2>{summary}</h2>
+              {rated
+                ? <span className="included"><CircleCheck size={14}/>Included in rank</span>
+                : <span><CircleMinus size={14}/>Not included in rank</span>}
+            </div>
             {manual && <p className="manual">Manual {manual.winner === game.human ? 'win' : 'loss'}
-              {manual.margin !== undefined && ` by ${manual.margin} points`} · Included in rank</p>}
-            <p>You as {colorName[game.human]} · {game.rank} input · {styleName[game.style]} · {game.moves.length} moves</p>
+              {manual.margin !== undefined && ` by ${manual.margin} points`}</p>}
+            <p>You as {colorName[game.human]} · {game.rank} input · {styleName[game.style]} · {game.moves.length} {game.moves.length === 1 ? 'move' : 'moves'}</p>
           </div>
           <ChevronRight/>
         </a>

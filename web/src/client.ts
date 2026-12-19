@@ -1,6 +1,7 @@
 import {createStore, get, update, values} from 'idb-keyval'
 import {bestLead, choose, result, type Color, type Game, type Settings} from './game.ts'
 import {replay, type LocalState} from './rules.ts'
+import {officialRankResult} from './rank.ts'
 import {exportSgf} from './sgf.ts'
 import {assets, saveFile, type Assets} from './assets.ts'
 import PolicyWorker from './policy.worker.ts?worker&inline'
@@ -44,13 +45,10 @@ export function forget(target: Saved | Saved[]) {
   }))
 }
 
-async function save(id: string, rev: number, game: Game, state: LocalState, marks?: Marks, manual?: ScoredWin) {
-  const points = state.outcome?.white_minus_black_halfpoints
+async function save(id: string, rev: number, game: Game, state: LocalState,
+                    rankResult = officialRankResult(state), marks?: Marks) {
   const saved: Saved = {
-    id, rev: rev + 1, game, updated: Date.now(), board: state.frame.board, summary: result(state), marks,
-    rankResult: state.status === 'resolved' && state.outcome?.winner
-      ? {winner: state.outcome.winner, source: 'official', margin: points == null ? undefined : Math.abs(points) / 2}
-      : state.status === 'unresolved' && manual ? {...manual, source: 'manual'} : null,
+    id, rev: rev + 1, game, updated: Date.now(), board: state.frame.board, summary: result(state), marks, rankResult,
   }
   await update<Saved>(id, old => {
     if (old?.rev !== (rev || undefined)) throw Error('Game changed in another tab. Reload to continue.')
@@ -60,7 +58,12 @@ async function save(id: string, rev: number, game: Game, state: LocalState, mark
 }
 
 export function saveCount({saved, state}: Match, marks: Marks, manual?: ScoredWin) {
-  return save(saved.id, saved.rev, saved.game, state, marks, manual)
+  return save(saved.id, saved.rev, saved.game, state,
+    state.status === 'unresolved' && manual ? {...manual, source: 'manual'} : null, marks)
+}
+
+export function setOfficialRank({saved, state}: Match, include: boolean) {
+  return save(saved.id, saved.rev, saved.game, state, officialRankResult(state, include))
 }
 
 export async function start(settings: Settings, first?: number) {

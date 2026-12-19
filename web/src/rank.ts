@@ -1,8 +1,14 @@
 import type {Saved} from './client.ts'
 import {count} from './count.ts'
-import {other, PASS} from './game.ts'
+import {other, PASS, type Position} from './game.ts'
 
 export const provisionalGames = 10
+
+export function officialRankResult({status, outcome}: Position, include = outcome?.kind === 'score'): Saved['rankResult'] {
+  if (!include || status !== 'resolved' || !outcome?.winner) return null
+  const points = outcome.white_minus_black_halfpoints
+  return {winner: outcome.winner, source: 'official', margin: points == null ? undefined : Math.abs(points) / 2}
+}
 
 function previousCount({game, board, marks, rankResult}: Saved) {
   if (!marks || board.length !== PASS || !rankResult) return

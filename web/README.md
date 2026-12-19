@@ -49,11 +49,15 @@ the app. Anyone with the HTML file has both sets of model weights.
 ## Your KengGo rank estimate
 
 **History** estimates which model level you could beat about half the time.
-Resignations and certified scores count automatically. After two passes with
-no certified winner, check the manual count and choose **Use count for rank**.
-Editing the count or choosing **Remove from rank** withdraws that result.
-Manual results stay in this browser and leave the official result and SGF
-unchanged. Deleting a game also removes its contribution.
+Each saved game shows **Included in rank** or **Not included in rank**.
+After resigning, choose **Use game for rank** to include the loss. After
+two passes with no certified winner, check the manual count and choose
+**Use count for rank**. Certified scores count automatically.
+
+Earlier games keep their ranking status. Open a finished game to change
+your choice. **Remove from rank** keeps the game in History. Editing a
+manual count or deleting the game also withdraws its result. These choices
+stay in this browser and leave the official result and SGF unchanged.
 
 The estimate starts with equal weight on each level from 12k to 1k. Each win
 or loss updates those weights using the [project's target win curve](../tools/kyu_joint_statistics.py).
