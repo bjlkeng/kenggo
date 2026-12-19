@@ -1,7 +1,11 @@
 import * as tf from '@tensorflow/tfjs-core'
 import {setWebGLContext} from '@tensorflow/tfjs-backend-webgl'
-import {PASS, type Frame, type Input} from './game.ts'
+import {PASS, type Frame, type Game, type Input} from './game.ts'
 import {evaluate} from './lead.ts'
+import type {Assets, Binary, Model} from './assets.ts'
+import {replay} from './rules.ts'
+import {policyInput} from './inputs.ts'
+import {loadEncoder} from './features.ts'
 
 type Weights = Record<string, tf.Tensor>
 let weights: Weights
@@ -9,7 +13,7 @@ let evaluator: Promise<Weights> | undefined
 const digest = 'f2321054ce01431d44ccb6d1b6af251d2a8ded94a6bca24a233918fbc8ea54fc'
 const leadDigest = '7fd288455337ef55549acfa31bee74b4b908bf16caf9a5ad02827583864fee95'
 
-async function load() {
+async function load(assets: Assets) {
   if (typeof OffscreenCanvas === 'undefined') throw Error('This browser lacks WebGL support in workers.')
   const gl = new OffscreenCanvas(1, 1).getContext('webgl2', {
     failIfMajorPerformanceCaveat: true, antialias: false, depth: false,
@@ -26,19 +30,27 @@ async function load() {
       !tf.env().getBool('WEBGL_RENDER_FLOAT32_ENABLED')) {
     throw Error('This GPU needs WebGL 2 with full precision textures.')
   }
-  weights = await download('policy', digest)
-  return {gl, renderer}
+  weights = await loadWeights(assets.policy, digest)
+  const encode = await loadEncoder(await decode(assets.features))
+  return {gl, renderer, encode, policy: assets.policy, lead: assets.lead}
 }
 
-async function download(model: string, digest: string) {
-  const [manifest, file] = await Promise.all([fetch('/' + model + '.json'), fetch('/' + digest + '.bin')])
-  if (!manifest.ok || !file.ok) throw Error('Could not download the model.')
-  const {sha256, shapes}: {sha256: string, shapes: Record<string, number[]>} = await manifest.json()
-  const data = await file.arrayBuffer()
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', data))
-  if (sha256 !== digest || Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !== digest) {
-    throw Error('The model changed. Reload to get the new version.')
+async function decode(binary: Binary) {
+  const raw = atob(binary.data)
+  binary.data = ''
+  const bytes = new Uint8Array(raw.length)
+  for (let i = 0; i < bytes.length; i++) bytes[i] = raw.charCodeAt(i)
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))
+  if (Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !== binary.sha256) {
+    throw Error('This copy of KengGo is damaged. Download a fresh copy.')
   }
+  return bytes.buffer
+}
+
+async function loadWeights(model: Model, digest: string) {
+  if (model.sha256 !== digest) throw Error('Unexpected model version.')
+  const {shapes} = model
+  const data = await decode(model)
   const weights: Weights = {}
   let offset = 0
   for (const [name, shape] of Object.entries(shapes)) {
@@ -100,23 +112,29 @@ function forward(frame: Frame, input: Input) {
   return tf.concat([tf.reshape(points, [PASS]), tf.reshape(pass, [1])])
 }
 
-const ready = load()
-self.onmessage = async ({data: {id, frame, input, leaves}}) => {
+let ready: ReturnType<typeof load>
+interface Request {id: number, game?: Game, actions?: number[], assets?: Assets}
+
+self.onmessage = async ({data: {id, game, actions, assets}}: MessageEvent<Request>) => {
   try {
-    const {gl, renderer} = await ready
+    if (assets) ready ??= load(assets)
+    const {gl, renderer, encode, policy, lead} = await ready
     if (gl.isContextLost()) throw Error('GPU connection lost.')
-    if (leaves) {
-      const leads = await evaluate(() => evaluator ??= download('lead', leadDigest), leaves)
+    if (!game) return self.postMessage({id, renderer})
+    const state = replay(game)
+    if (actions) {
+      const leaves = encode(game, state, actions)
+      const leads = await evaluate(() => evaluator ??= loadWeights(lead, leadDigest), leaves)
       if (gl.isContextLost()) throw Error('GPU connection lost.')
       return self.postMessage({id, leads})
     }
-    if (!input) return self.postMessage({id, renderer})
-    const result = tf.tidy(() => forward(frame, input))
+    const input = policyInput(game, state, policy.normalizer)
+    const result = tf.tidy(() => forward(state.frame, input))
     try {
       const values = await result.data()
       if (gl.isContextLost()) throw Error('GPU connection lost.')
       const logits = Array.from(values, (x, i) => input.legal[i] ? x : -Infinity)
-      self.postMessage({id, logits})
+      self.postMessage({id, logits, input})
     } finally {
       result.dispose()
     }

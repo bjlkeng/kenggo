@@ -1,9 +1,19 @@
 # Play KengGo
 
-Open the HTTPS address printed by Tailscale Serve on a device in your tailnet.
-Use a browser with hardware acceleration, WebGL 2, 32-bit float textures and WebGL
-in workers. The first visit downloads a 9.7 MB policy. The first reply can take
-longer while the GPU prepares its shaders. The app has no CPU inference fallback.
+Open `KengGo.html` directly in a browser. This single file (about 30 MB)
+includes the board, both models, rules, search, scoring, SGF export and
+licenses. It works from disk with networking disabled from the start.
+
+You can also open the private Tailscale address. This keeps your existing
+browser history at that address. Under **Settings → About the browser model**,
+wait for **Ready offline** before disconnecting. The browser can then reopen
+the same address offline. Choose **Save offline copy** to keep the standalone
+file even if the browser evicts its cache. The file has separate game history.
+File access and storage can vary across browsers, especially on phones.
+
+Use a browser with IndexedDB, hardware acceleration, WebGL 2, 32-bit float
+textures and WebGL in workers. The first reply may take longer while the GPU
+prepares its shaders. The app has no CPU inference fallback.
 
 Choose Black, White or Random, a model level and a style. Press **Start game**.
 As Black you can also click an intersection to start. Use **Settings** to confirm
@@ -21,21 +31,20 @@ chance of searching on each computer turn.
 - **5 candidates** searches on 50% of turns. **8 candidates** searches on
   85%. Both take the top move on other turns.
 
-The first search downloads an extra 11.9 MB for KataGo's lead model. Both
-networks run on your browser GPU. **Searching…** appears when KengGo compares
-moves. Some turns can take longer, especially on the first use.
+The 9.7 MB move policy and 11.9 MB lead model run on your browser GPU.
+**Searching…** appears when KengGo compares moves. Some turns can take longer,
+especially on the first use.
 
-**History** opens games saved in this browser's IndexedDB. Reload to reconnect.
+**History** opens games saved in this browser's IndexedDB. Reload to resume.
 Each save checks the previous revision so a stale tab cannot replace a newer game.
 Export an SGF to keep a separate copy. **Clear history** asks for confirmation
 before deleting all games in this browser and resetting the estimate. Your
 preferences stay the same. If another tab changes the list or a game while you
 decide, the app cancels the deletion and shows the updated list.
 
-Moves, search candidates and settings go to the rules service over HTTPS. It holds up to 32
-sessions in memory. Reopening a game rebuilds its full history from the browser.
-There is no server game library. Devices that can access the service can
-download both models.
+All gameplay stays on the device. Opening a saved game replays every move
+locally. The hosted version requests static files to load, cache and update
+the app. Anyone with the HTML file has both sets of model weights.
 
 ## Your KengGo rank estimate
 
@@ -81,9 +90,9 @@ The [pinned inputs](../manifests/e4_scratch_light_calibration_inputs_v1.json)
 identify the [scratch model](../reports/e2_rank_gap_scratch_2026-12-13.md) trained
 on 18,213 games for 93,756 updates. The export verifies the checkpoint and
 normalizer and writes just the move policy in WebGL tensor order. The browser
-checks its SHA-256 and runs the network in a worker. The service prepares the
-mover's rank, missing clocks, unknown opponent and 16 visible actions with
-Python's standard library. The integration test compares every field to the
+checks its SHA-256 and runs the network in a worker. The [input encoder](src/inputs.ts)
+prepares the mover's rank, missing clocks, unknown opponent and 16 visible
+actions. The integration test compares every field to the
 [training encoder](../src/kenggo/encoding.py). The untrained value head is omitted.
 
 12k to 1k are experimental model inputs. Human ranks and distinct strength at
@@ -94,8 +103,9 @@ otherwise. **By level** mixes these actions with search according to the
 [recipe table](src/recipes.json). Each row gives counts per thousand for
 sampling, top move, five candidates and eight candidates, in that order.
 
-Search looks one move ahead. The service checks each candidate against the
-full history and builds KataGo V7 features. The browser scores each resulting
+Search looks one move ahead. The worker checks each candidate against the
+full history and [builds KataGo V7 features](src/features.ts) in WebAssembly.
+The browser scores each resulting
 position once with the pinned KataGo b10c128 network and chooses the best
 lead for the mover. A tie goes to the higher policy score, then the lower
 action index. Pass is eligible. A second pass uses the exact score if
@@ -109,8 +119,9 @@ draws. Its random stream differs from the research runner's. GPU rounding can
 affect close choices. Replay uses saved actions. This is a play interface for
 the current model. E5 qualification remains separate.
 
-The [rules engine](../docs/rules_engine.md) checks every turn, capture, ko and
-pass in untimed 19×19 Japanese games with 6.5 komi. Two passes freeze the board.
+The [browser rules](src/rules.ts) follow the [research rules](../docs/rules_engine.md)
+for turns, captures, simple ko, repetition and move limits in untimed 19×19
+Japanese games with 6.5 komi. Two passes freeze the board.
 The exact certifier covers a narrow set of positions. For unresolved endings,
 **Manual count** estimates territory, prisoners and komi. It can suggest a lone
 stone is dead when its last one or two liberties are guarded and it cannot
@@ -128,12 +139,12 @@ in unsettled positions. The estimate stays local and leaves the SGF unchanged.
 ## Scoring and third-party licenses
 
 Open **Settings → About the browser model → Software and model licenses**.
-The app serves the notices at `/licenses.txt` and includes the network terms
-in `/lead.json`, which the browser downloads with the weights.
+The standalone file includes the full notices. The hosted version also
+publishes them at `/licenses.txt`.
 
-- **Game results** use KengGo's [exact scoring](../src/kenggo/adjudication.py)
-  and [manual counter](src/count.ts). The server uses [sgfmill](https://pypi.org/project/sgfmill/1.1.1/)
-  for board operations and SGF files under its [MIT license](licenses/sgfmill.txt).
+- **Game results** use KengGo's [exact scoring](src/rules.ts) and [manual
+  counter](src/count.ts). The [SGF writer](src/sgf.ts) records only official
+  results. Its files can be replayed by the Python research tools.
 - **Move search** uses our [WebGL implementation](src/lead.ts) of KataGo's
   lead network. It reuses trained weights from
   [kata1-b10c128-s1141046784-d204142634](https://katagotraining.org/networks/).
@@ -145,86 +156,90 @@ in `/lead.json`, which the browser downloads with the weights.
   (BSD-3-Clause), [JSON for Modern C++ with Grisu2 and the UTF-8 decoder](https://github.com/nlohmann/json/blob/v3.8.0/README.md#license)
   (MIT) and Hedley (CC0).
 
-[The release check](notices.py) covers both web lockfiles, including build
-and test dependencies, and checks the installed service packages. A lockfile
-change stops installation until the package terms and bundled components
-have been reviewed. Check the main bundle, worker and native libraries,
-update the notices, then update the reviewed hashes. The UI uses system
-fonts. The Linux service omits NumPy because its wheel bundled libquadmath
-under the LGPL.
+The [release check](notices.py) covers the npm lockfile, including build
+and test packages, and the model grant. A change to those files stops the
+build until the licenses and bundled components have been reviewed.
+The [WebAssembly build](wasm.py) checks the compiler archive and writes
+the linker's input list to `.cache/play/serverless/linked.tsv`. The release
+includes Emscripten, musl and LLVM runtime notices. Review the main bundle,
+worker and compiled components before changing a pin.
 
-The installer checks the Python extension binaries against the reviewed
-CPython 3.12 build on x86-64 Linux. The [service notices](licenses/service.txt)
-include embedded code from Click and Uvicorn, Unicode data in idna and Rust
-dependencies in pydantic-core. To review a new wheel, verify the matching
-[source archive](https://pypi.org/project/pydantic-core/2.50.5/#files)
-against the web lockfile. Run `cargo tree --locked --target x86_64-unknown-linux-gnu -e normal,build`
-in that source tree. Check each crate against its Cargo.lock checksum and
-read its license files and embedded notices. Include the Rust standard
-library for the compiler version recorded in the binary. Update the
-notices and the binary hash together.
+The Python research tools, training data and compiler stay on the build
+machine. The game needs no Python installation or native executable.
 
-This check covers the play app. The separate research and model export
-environments still use NumPy and PyTorch. They stay on the build host.
-System tools, GPU drivers and the rights to the training data are separate
-from the app package review.
+## Build a standalone copy
 
-## Install on the host
-
-From the repository root, use the [Linux workspace](../docs/workspace.md), Node
-24 with npm, g++ with C++17, systemd user services and an authenticated
-Tailscale node. The export needs the original local training artifacts under `runs/` from the
-pinned inputs, the compressed b10c128 model under `.cache/katago-referee/`
-and the [verified source archive](../docs/rules_engine.md#reproduce-validation)
-at `.cache/katago-reference/source.tar.gz`. Git does not contain the weights.
+Use the [Linux workspace](../docs/workspace.md) on x86-64, Node 24 with npm
+and curl. The export needs the original local training artifacts under
+`runs/` from the pinned inputs, the compressed b10c128 model under
+`.cache/katago-referee/` and the [verified source archive](../docs/rules_engine.md#reproduce-validation)
+at `.cache/katago-reference/source.tar.gz`. The first build fetches the
+pinned Emscripten 4.0.23 archive into `.cache/play/serverless/`.
+Git does not contain the weights. From the repository root, run
 
 ```bash
-bash web/install.sh
-systemctl --user status kenggo-play.service
+bash web/install.sh --build-only
+```
+
+Open `dist/standalone/KengGo.html`. Only that file needs to move to another
+device. The rest of `dist/standalone/` supports optional static HTTPS hosting.
+The files in `dist/play/` are build inputs.
+
+## Optional private hosting
+
+Running `bash web/install.sh` also publishes the four static files under
+`~/.local/share/kenggo-play/site`. The installer switches the site to a new
+directory after the checks pass. Existing games use the same IndexedDB
+store when opened at the same address. Reload after the updated offline
+copy finishes installing to switch versions.
+
+For direct Tailscale file delivery, serve the site directory at the private
+HTTPS port. On Linux this requires root. Use an unused port or the existing
+KengGo route. Keep the same port to retain browser history.
+
+```bash
+sudo tailscale serve --bg --https=8443 "$HOME/.local/share/kenggo-play/site"
 tailscale serve status
 ```
 
-The installer builds into ignored `dist/play`, prepares a private release under
-`~/.local/share/kenggo-play`, and starts the service on `127.0.0.1:8031`.
-Run a single worker since it owns live sessions. User lingering keeps the
-service available across logouts. Check that port 8443 is free on first setup,
-then add the tailnet route.
+If the Tailscale operator lacks permission to serve directories, the following
+alternative uses a loopback-only static file host from the Python standard
+library. It replaces the old game service on port 8031. The existing
+8443-to-8031 Tailscale route can stay in place. Only set up the route
+on the first installation.
 
 ```bash
+bash web/install.sh --file-host
 tailscale serve --bg --https=8443 http://127.0.0.1:8031
 tailscale serve status
 ```
 
-Rerun the installer to update the app. Existing players can reload to resume.
-To stop just this app and remove its route, run the following.
-
-```bash
-tailscale serve --https=8443 off
-systemctl --user disable --now kenggo-play.service
-```
+To remove just this route use `tailscale serve --https=8443 off` with the
+same privileges used to create it. If using the local file host, also run
+`systemctl --user disable --now kenggo-static.service`. Cached and downloaded
+copies can still play.
 
 ## Verify a build
 
-Run these after installation. The rules tests use the generated policy manifest.
+The installer checks TypeScript, runs the Node and package tests and replays
+browser-generated SGFs with the Python match reader. The feature tests
+compare raw WebAssembly output to digests from the pinned native helper.
 The browser checks need the [CUDA environment](../docs/gpu_workspace.md),
-Chromium and GPU-backed WebGL. Set `CHROME` to an installed Chromium executable
-or install the matching browser with `(cd web && npx playwright install chromium)`.
-Set `URL` to the tailnet address to test HTTPS. The default is the local service.
+Chromium and GPU-backed WebGL. Set `CHROME` to the Chromium executable or
+install it with `(cd web && npx playwright install chromium)`.
 
 ```bash
-uv sync --project web --locked
-PYTHONPATH=src web/.venv/bin/python -m unittest discover -s web/tests -v
-npm --prefix web test
-mkdir -p .cache/play
 CUDA_VISIBLE_DEVICES=0 NVIDIA_TF32_OVERRIDE=0 PYTHONPATH=.:tools \
   .cache/venvs/cuda/bin/python web/tests/oracle.py > .cache/play/oracle.json
 npm --prefix web run test:browser
+URL='https://your-host.your-tailnet.ts.net:8443/' npm --prefix web run test:browser
 ```
 
-The browser checks the license link and compares every legal move score with the original CUDA model on
-six positions and checks the legal mask and shortlist. It compares five- and
-eight-move batches and passes with KataGo's one-visit CUDA lead estimates.
-Both maximum absolute differences must be below 0.001. The same check plays
-both colors, verifies a search that changes the top choice, reopens games, tests
-conflicting tabs, manual counts, rank updates and history deletion, downloads
-SGF, and checks that disabling WebGL stops play.
+The first browser run opens the file with networking disabled. The HTTPS
+run waits for offline storage, disconnects, reloads and verifies the
+download against the built file. Both runs compare the inputs, legal moves,
+scores and shortlists on six positions with the CUDA models. The maximum
+absolute difference must be below 0.001 for policy logits and lead estimates.
+The tests also play both colors, search, undo and resume, exercise scoring,
+history, rank, conflicting tabs and SGF downloads at desktop and phone widths,
+and check that disabling WebGL stops play.

@@ -1,7 +1,6 @@
 """Check the reviewed play dependencies and assemble notices for the release."""
 
 from hashlib import sha256
-from importlib.metadata import distributions
 from pathlib import Path
 import json
 import sys
@@ -10,19 +9,11 @@ import sys
 WEB = Path(__file__).resolve().parent
 NOTICES = WEB.parent / "dist/play/licenses.txt"
 NETWORK = WEB / "licenses/katago-network.txt"
-PERMISSIVE = {"Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MIT", "PSF-2.0"}
+PERMISSIVE = {"Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MIT"}
 
-# Review bundled code too. The previous NumPy wheel included LGPL libquadmath.
 REVIEWED = {
     "package-lock.json": "326fa45279d81d833d574316a2cd50870631ce9e11d7e72052e69caa4d12b28c",
-    "uv.lock": "cf54fe9e75717d03087b78b58a263b0ebcc2cf4c3ff12feac97e0f7bf96fadb7",
     "licenses/katago-network.txt": "df70dbe5dbbd09390f1f90880fff5fabc581b55790b3c058639ecd16a22532d4",
-    "licenses/service.txt": "56221665e990983a9e62c0f138f68d64283b401328db9ac3f5e5347a3112224d",
-    "licenses/sgfmill.txt": "b112a71d7305a4ecb72b9bc09e0fc72667c47fc142c88d96b44851d9e1dec648",
-}
-REVIEWED_NATIVE = {
-    "pydantic_core/_pydantic_core.cpython-312-x86_64-linux-gnu.so":
-        "5a4a3db332322933011ec4f09f465550a5688d0a57a96ddcfb9eef0818a9f9ed",
 }
 
 
@@ -93,33 +84,9 @@ def native_notices(cpp, license_text, revision, model, model_hash):
     )
 
 
-def service_notices():
-    native = {}
-    for package in sorted(distributions(), key=lambda p: p.name):
-        license_id = package.metadata.get("License-Expression") or package.metadata.get("License")
-        if license_id not in PERMISSIVE:
-            raise ValueError(f"Unapproved license for {package.name}: {license_id}")
-        files = []
-        for f in package.files:
-            if f.name.lower().startswith(("license", "licence", "notice", "copying")):
-                files.append(package.locate_file(f))
-            if f.suffix in (".so", ".a", ".pyd", ".dll", ".dylib") or ".so." in f.name:
-                native[str(f)] = sha256(package.locate_file(f).read_bytes()).hexdigest()
-        if package.name == "sgfmill":
-            files.append(WEB / "licenses/sgfmill.txt")
-        if not files:
-            raise ValueError(f"Missing license text for {package.name}")
-        append(f"## {package.name} {package.version} ({license_id})", *(f.read_text() for f in files))
-    if native != REVIEWED_NATIVE:
-        raise ValueError("Review native libraries and their bundled dependencies before deploying")
-    append((WEB / "licenses/service.txt").read_text())
-
-
 if __name__ == "__main__":
     check_dependencies()
     if sys.argv[1:] == ["browser"]:
         browser_notices()
-    elif sys.argv[1:] == ["service"]:
-        service_notices()
     elif sys.argv[1:]:
-        raise SystemExit("Expected browser or service")
+        raise SystemExit("Expected browser")

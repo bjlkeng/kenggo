@@ -1,0 +1,73 @@
+"""Package the complete game as one HTML file plus optional static hosting files."""
+
+from base64 import b64encode
+from hashlib import sha256
+from pathlib import Path
+import json
+import shutil
+
+from kenggo.go import digest
+from web.notices import check_dependencies, WEB, NOTICES
+
+
+DIST = NOTICES.parent
+OUTPUT = DIST.parent / "standalone"
+
+
+def binary(path: Path):
+    data = path.read_bytes()
+    return {"data": b64encode(data).decode(), "sha256": sha256(data).hexdigest()}
+
+
+def weights(name, expected):
+    manifest = json.loads((DIST / f"{name}.json").read_text())
+    file = binary(DIST / f"{expected}.bin")
+    if manifest["sha256"] != expected or file["sha256"] != expected:
+        raise ValueError(f"Unexpected {name} weights")
+    return manifest | file
+
+
+def page():
+    check_dependencies()
+    policy = weights("policy", "f2321054ce01431d44ccb6d1b6af251d2a8ded94a6bca24a233918fbc8ea54fc")
+    lead = weights("lead", "7fd288455337ef55549acfa31bee74b4b908bf16caf9a5ad02827583864fee95")
+    if (policy["checkpoint"] != "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95" or
+            digest(policy["normalizer"]) != "a43bfd16c04b854d8a97b6db559c7eb2103ee95c76a763b7878430c912b77c72"):
+        raise ValueError("Expected the scratch-93756 checkpoint and fitted scalar normalizer")
+    assets = dict(policy=policy, lead=lead, features=binary(DIST / "features.wasm"), licenses=NOTICES.read_text())
+    embedded = json.dumps(assets, separators=(",", ":")).replace("<", "\\u003c")
+    script, = (DIST / "assets").glob("*.js")
+    styles, = (DIST / "assets").glob("*.css")
+    js = script.read_text().replace("</script", "<\\/script")
+    pin = b64encode(sha256(js.encode()).digest()).decode()
+    csp = (f"default-src 'none'; script-src 'sha256-{pin}' 'wasm-unsafe-eval'; worker-src blob: 'self'; "
+           "style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'")
+    html = (DIST / "index.html").read_text()
+    substitutions = {
+        '<title>': f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n    <title>',
+        '/mark.svg': 'data:image/svg+xml;base64,' + binary(DIST / "mark.svg")["data"],
+        f'<script type="module" crossorigin src="/assets/{script.name}"></script>':
+            f'<script type="module">{js}</script>',
+        f'<link rel="stylesheet" crossorigin href="/assets/{styles.name}">': f'<style>{styles.read_text()}</style>',
+        '<body>': f'<body>\n    <script type="application/json" id="assets">{embedded}</script>',
+    }
+    for key, value in substitutions.items():
+        if html.count(key) != 1:
+            raise ValueError(f"Unexpected build output for {key}")
+        html = html.replace(key, value)
+    return html.encode()
+
+
+def bundle():
+    html = page()
+    revision = sha256(html).hexdigest()
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    for name in ("index.html", "KengGo.html"):
+        (OUTPUT / name).write_bytes(html)
+    shutil.copyfile(NOTICES, OUTPUT / "licenses.txt")
+    (OUTPUT / "sw.js").write_text((WEB / "sw.js").read_text().replace("BUILD_HASH", revision))
+    print(f"KengGo.html {revision}  {len(html):,} bytes")
+
+
+if __name__ == "__main__":
+    bundle()

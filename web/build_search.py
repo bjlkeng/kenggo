@@ -5,7 +5,6 @@ from tempfile import TemporaryDirectory
 import gzip
 import hashlib
 import json
-import subprocess
 import tarfile
 
 import numpy as np
@@ -14,6 +13,7 @@ from kenggo.checkpoints import read_json
 from tools import build_katago_reference as reference
 from web.export import DIST, PIN, ROOT, SOURCE
 from web.notices import NETWORK, native_notices
+from web.wasm import build_wasm
 
 
 MODEL = ".cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz"
@@ -33,11 +33,7 @@ def build_encoder(model_hash):
             for name in ("nninputs.h", "nninputs.cpp"):
                 (cpp / "neuralnet" / name).write_bytes(read("cpp/neuralnet/" + name))
             native_notices(cpp, read("LICENSE").decode(), reference.COMMIT, Path(MODEL).name, model_hash)
-        subprocess.run([
-            "g++", "-std=c++17", "-O2", "-pthread", "-I", cpp,
-            ROOT / "web/features.cpp", cpp / "neuralnet/nninputs.cpp",
-            *(cpp / name for name in reference.SOURCES), "-o", DIST.parent / "kenggo-features",
-        ], check=True, timeout=reference.MAX_BUILD_SECONDS)
+        build_wasm(cpp)
 
 
 def export_lead(files):

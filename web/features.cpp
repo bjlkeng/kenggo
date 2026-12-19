@@ -1,37 +1,42 @@
 #include "neuralnet/nninputs.h"
-#include <iostream>
+
+static constexpr int spatial = 361 * NNInputs::NUM_FEATURES_SPATIAL_V7;
+static int actions[800 + 8];
+static float rows[8][spatial + NNInputs::NUM_FEATURES_GLOBAL_V7];
 
 static Loc point(int action) {
   return action == 361 ? Board::PASS_LOC : Location::getLoc(action % 19, action / 19, 19);
 }
 
-int main() {
+extern "C" int* moves() {
   Board::initHash();
+  return actions;
+}
+
+extern "C" float* encode(int count, int candidates) {
+  if (count < 0 || count > 800 || candidates < 1 || candidates > 8) return nullptr;
   Board board(19, 19);
   Rules rules(Rules::KO_SIMPLE, Rules::SCORING_TERRITORY, Rules::TAX_SEKI,
               false, false, Rules::WHB_ZERO, false, 6.5f);
   Player turn = P_BLACK;
   BoardHistory history(board, turn, rules, 0, BoardHistoryModes());
-  int count, action;
-  if (!(std::cin >> count) || count < 0 || count > 800) return 1;
   for (int i = 0; i < count; i++) {
-    if (!(std::cin >> action) || action < 0 || action > 361 ||
-        !history.makeBoardMoveTolerant(board, point(action), turn, false)) return 1;
+    int action = actions[i];
+    if (action < 0 || action > 361 ||
+        !history.makeBoardMoveTolerant(board, point(action), turn, false)) return nullptr;
     turn = getOpp(turn);
   }
-  while (std::cin >> action) {
+  for (int i = 0; i < candidates; i++) {
     Board leaf(board);
     BoardHistory branch(history);
     Player next = turn;
+    int action = actions[count + i];
     if (action != -1) {
       if (action < 0 || action > 361 ||
-          !branch.makeBoardMoveTolerant(leaf, point(action), turn, false)) return 1;
+          !branch.makeBoardMoveTolerant(leaf, point(action), turn, false)) return nullptr;
       next = getOpp(turn);
     }
-    float spatial[361 * NNInputs::NUM_FEATURES_SPATIAL_V7], global[NNInputs::NUM_FEATURES_GLOBAL_V7];
-    NNInputs::fillRowV7(leaf, branch, next, MiscNNInputParams(), 19, 19, true, spatial, global);
-    std::cout.write(reinterpret_cast<const char*>(spatial), sizeof(spatial));
-    std::cout.write(reinterpret_cast<const char*>(global), sizeof(global));
+    NNInputs::fillRowV7(leaf, branch, next, MiscNNInputParams(), 19, 19, true, rows[i], rows[i] + spatial);
   }
-  return std::cout && std::cin.eof() ? 0 : 1;
+  return rows[0];
 }

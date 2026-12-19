@@ -1,6 +1,9 @@
 import {createStore, get, update, values} from 'idb-keyval'
-import {bestLead, choose, result, type Color, type Game, type Position, type Session, type Settings} from './game.ts'
-import type {Leaf} from './lead.ts'
+import {bestLead, choose, result, type Color, type Game, type Settings} from './game.ts'
+import {replay, type LocalState} from './rules.ts'
+import {exportSgf} from './sgf.ts'
+import {assets, saveFile, type Assets} from './assets.ts'
+import PolicyWorker from './policy.worker.ts?worker&inline'
 import type {Marks, SavedMarks} from './count.ts'
 
 const store = createStore('kenggo', 'games')
@@ -20,7 +23,7 @@ export interface Saved {
 }
 export interface Match {
   saved: Saved
-  state: Session
+  state: LocalState
 }
 
 export const history = () => values<Saved>(store).then(xs => xs.sort((a, b) => b.updated - a.updated))
@@ -41,7 +44,7 @@ export function forget(target: Saved | Saved[]) {
   }))
 }
 
-async function save(id: string, rev: number, game: Game, state: Session, marks?: Marks, manual?: ScoredWin) {
+async function save(id: string, rev: number, game: Game, state: LocalState, marks?: Marks, manual?: ScoredWin) {
   const points = state.outcome?.white_minus_black_halfpoints
   const saved: Saved = {
     id, rev: rev + 1, game, updated: Date.now(), board: state.frame.board, summary: result(state), marks,
@@ -60,62 +63,39 @@ export function saveCount({saved, state}: Match, marks: Marks, manual?: ScoredWi
   return save(saved.id, saved.rev, saved.game, state, marks, manual)
 }
 
-async function post(path: string, body: unknown) {
-  const response = await fetch('/api/' + path, {
-    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
-    signal: AbortSignal.timeout(20000),
-  })
-  if (response.status === 410) throw Error('Session expired. Reload to resume your saved game.')
-  if (!response.ok) throw Error('Could not verify the position. Reload your saved game.')
-  return response
-}
-
-const open = async (game: Game): Promise<Session> => (await post('open', game)).json()
-
 export async function start(settings: Settings, first?: number) {
   const game: Game = {
     ...settings, version: 'scratch-93756-v1', seed: crypto.getRandomValues(new Uint32Array(1))[0],
     moves: first === undefined ? [] : [first], resigned: false,
   }
-  return save(crypto.randomUUID(), 0, game, await open(game))
+  return save(crypto.randomUUID(), 0, game, replay(game))
 }
 
 export async function resume(id: string): Promise<Match> {
   const saved = await get<Saved>(id, store)
   if (!saved) throw Error('This game is not in this browser’s history.')
-  return {saved, state: await open(saved.game)}
+  return {saved, state: replay(saved.game)}
 }
 
-export async function play({saved, state}: Match, action: number | 'resign' | 'undo') {
+export async function play({saved}: Match, action: number | 'resign' | 'undo') {
   const game = {...saved.game}
-  if (action === 'undo') {
-    game.moves = game.moves.slice(0, -2)
-    return save(saved.id, saved.rev, game, await open(game))
-  }
-  const reply: Position = await (await post('move', {
-    session: state.session, ply: state.ply, color: state.frame.turn, action,
-  })).json()
-  if (action === 'resign') game.resigned = true
+  if (action === 'undo') game.moves = game.moves.slice(0, -2)
+  else if (action === 'resign') game.resigned = true
   else game.moves = [...game.moves, action]
-  const previous = game.resigned ? state.previous : [...state.previous, state.frame]
-  return save(saved.id, saved.rev, game, {...reply, session: state.session, previous})
+  return save(saved.id, saved.rev, game, replay(game))
 }
 
 export async function download(game: Game) {
-  const url = URL.createObjectURL(await (await post('sgf', game)).blob())
-  const link = document.createElement('a')
-  link.href = url
-  link.download = 'KengGo-' + game.rank + '-' + game.seed + '.sgf'
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 30000)
+  const sgf = await exportSgf(game, replay(game), assets.policy, assets.lead)
+  saveFile(new Blob([sgf], {type: 'application/x-go-sgf'}), 'KengGo-' + game.rank + '-' + game.seed + '.sgf')
 }
 
-const worker = new Worker(new URL('./policy.worker.ts', import.meta.url), {type: 'module'})
+const worker = new PolicyWorker()
 let sequence = 0
 
 interface Outputs {renderer: string, logits: number[], leads: number[]}
 
-function infer<K extends keyof Outputs>(field: K, data?: Pick<Session, 'frame' | 'input'> | {leaves: Leaf[]}) {
+function infer<K extends keyof Outputs>(field: K, data?: {game: Game, actions?: number[]} | {assets: Assets}) {
   return new Promise<Outputs[K]>((resolve, reject) => {
     const id = ++sequence
     const timer = setTimeout(() => fail('GPU timed out. Reload to try again.'), 90000)
@@ -143,18 +123,17 @@ function infer<K extends keyof Outputs>(field: K, data?: Pick<Session, 'frame' |
   })
 }
 
-export const ready = () => infer('renderer')
-export async function reply(match: Match) {
-  const {state, saved} = match
-  const logits = await infer('logits', {frame: state.frame, input: state.input})
-  const choice = choose(logits, saved.game)
-  let move
-  if (Array.isArray(choice)) {
-    const {session, ply, frame: {turn}} = state
-    const leaves: Leaf[] = await (await post('search', {session, ply, color: turn, actions: choice})).json()
-    const leads = await infer('leads', {leaves})
-    move = bestLead(turn, choice, leads)
-  } else move = choice
-  if (!state.input?.legal[move]) throw Error('Invalid model move.')
+export function ready() {
+  const renderer = infer('renderer', {assets})
+  assets.policy.data = assets.lead.data = assets.features.data = ''
+  return renderer
+}
+
+export async function reply({state, saved: {game}}: Match) {
+  const choice = choose(await infer('logits', {game}), game)
+  const move = Array.isArray(choice)
+    ? bestLead(state.frame.turn, choice, await infer('leads', {game, actions: choice}))
+    : choice
+  if (!state.legal[move]) throw Error('Invalid model move.')
   return move
 }

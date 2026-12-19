@@ -40,11 +40,6 @@ export interface Position {
     kind: 'score' | 'resignation' | 'unresolved'
     white_minus_black_halfpoints: number | null
   }
-  input?: Input
-}
-export interface Session extends Position {
-  session: string
-  previous: Frame[]
 }
 
 export const PASS = 361

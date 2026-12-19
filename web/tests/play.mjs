@@ -3,19 +3,40 @@ import {readFile} from 'node:fs/promises'
 import {chromium} from 'playwright'
 import {checkGpu} from './gpu.mjs'
 import {scoringBoard} from './scoring-board.ts'
+import {replay} from '../src/rules.ts'
 
-const url = process.env.URL || 'http://127.0.0.1:8031/'
+const standalone = new URL('../../dist/standalone/KengGo.html', import.meta.url)
+const url = process.env.URL || standalone.href
+const local = url.startsWith('file:')
 const browser = await chromium.launch({
   channel: 'chromium', executablePath: process.env.CHROME,
   args: ['--enable-gpu', '--disable-software-rasterizer', '--enable-features=Vulkan',
     '--use-angle=vulkan', '--disable-vulkan-surface', '--ignore-gpu-blocklist'],
 })
 try {
-  const context = await browser.newContext({viewport: {width: 1440, height: 900}})
+  const context = await browser.newContext({viewport: {width: 1440, height: 900}, offline: local})
   const page = await context.newPage()
   const errors = []
+  const searches = []
+  await page.exposeFunction('recordSearch', actions => searches.push(actions))
+  await page.addInitScript(() => {
+    window.Worker = class extends Worker {
+      postMessage(request, ...args) {
+        if (request.assets) window.modelWorker = this
+        if (request.id > 0 && request.actions) window.recordSearch(request.actions)
+        super.postMessage(request, ...args)
+      }
+    }
+  })
   page.on('pageerror', e => errors.push(e.message))
-  page.on('request', request => assert.equal(new URL(request.url()).origin, new URL(url).origin))
+  context.on('request', request => {
+    const target = new URL(request.url())
+    if (target.protocol === 'blob:' || target.protocol === 'data:') return
+    if (request.method() !== 'GET' || target.origin !== new URL(url).origin ||
+        (local ? target.pathname !== standalone.pathname : !['/', '/licenses.txt', '/KengGo.html', '/sw.js'].includes(target.pathname))) {
+      errors.push(request.method() + ' ' + target.href)
+    }
+  })
   const button = name => page.getByRole('button', {name, exact: true})
   const link = name => page.getByRole('link', {name, exact: true})
   async function point(x, y) {
@@ -46,11 +67,29 @@ try {
   }
   await page.goto(url)
   await page.locator('.device.ready').waitFor()
+  if (!local) {
+    await page.waitForFunction(() => navigator.serviceWorker.controller)
+    await context.setOffline(true)
+    assert.ok((await page.reload()).fromServiceWorker())
+    await page.locator('.device.ready').waitFor()
+  }
   await page.locator('.device.ready').click()
+  await page.getByText(local ? 'Standalone copy' : 'Ready offline', {exact: true}).waitFor()
+  if (!local) {
+    const download = page.waitForEvent('download')
+    await button('Save offline copy').click()
+    const copy = await download
+    assert.match(copy.url(), /^blob:/)
+    assert.ok((await readFile(await copy.path())).equals(await readFile(standalone)))
+  }
   const licenses = page.getByRole('link', {name: 'Software and model licenses'})
-  const notices = await (await page.request.get(new URL(await licenses.getAttribute('href'), url).href)).text()
-  for (const name of ['KataGo Neural Network License', '@tensorflow/tfjs-backend-webgl', 'Matthew Woodcraft',
-    'Florian Loitsch', 'Bjoern Hoehrmann', 'Jerome Froelich', 'Copyright © 2020-2024 Unicode, Inc.']) {
+  const popup = page.waitForEvent('popup')
+  await licenses.click()
+  const licensePage = await popup
+  const notices = await licensePage.locator('body').innerText()
+  await licensePage.close()
+  for (const name of ['KataGo Neural Network License', '@tensorflow/tfjs-backend-webgl', 'Emscripten',
+    'Florian Loitsch', 'Bjoern Hoehrmann', 'musl', 'LLVM']) {
     assert.ok(notices.includes(name), 'Missing license for ' + name)
   }
   await button('Close').click()
@@ -96,10 +135,6 @@ try {
   await page.getByText('White wins by resignation').waitFor()
   await page.setViewportSize({width: 390, height: 844})
   await page.locator('header .new').click()
-  const searches = []
-  page.on('request', req => {
-    if (req.url().endsWith('/api/search')) searches.push(req.postDataJSON().actions)
-  })
   const policy = page.getByLabel('Search policy')
   await button('Search').click()
   assert.equal(await policy.inputValue(), 'search')
@@ -153,7 +188,7 @@ try {
   await waitMoves(3)
   await page.getByText('12k input', {exact: false}).first().waitFor()
 
-  // A second tab cannot overwrite a newer revision, even if its server session is still valid.
+  // A second tab cannot overwrite a newer revision.
   const stale = await page.context().newPage()
   await stale.goto(page.url())
   await stale.locator('.device.ready').waitFor()
@@ -173,7 +208,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('article').length === 1)
   await page.getByText('1 game · 0 wins · 1 loss').waitFor()
 
-  // Resume a legal two-pass record. The service must replay it before showing the manual count.
+  // Resume a legal two-pass record and check its manual count.
   await openEnding([0, 2, 1, 19, 360, 20])
   await page.getByText('White 10.5').waitFor()
   await point(3, 1)
@@ -281,9 +316,7 @@ try {
     const wall = Array.from({length: points}, (_, i) => 19 + i).concat(points)
     const moves = [...wall.flatMap((p, i) => [p, 180 + i]), 361, 361]
     const game = {version: 'scratch-93756-v1', human, rank, seed: 1, style: 'search', moves, resigned: false}
-    const response = await page.request.post(new URL('/api/open', url).href, {data: game})
-    assert.equal(response.status(), 200)
-    const {frame, status} = await response.json()
+    const {frame, status} = replay(game)
     assert.equal(status, 'unresolved')
     pair.push({id: rank, game, rev: 1, board: frame.board, summary: 'Two passes', updated: Date.now(),
       marks: {dead: [], owners: {}}, rankResult: {source: 'manual', winner: human}})

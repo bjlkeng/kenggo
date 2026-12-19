@@ -7,6 +7,7 @@ import {Board} from './Board.tsx'
 import {defaults, Modal, Preferences, Setup, clickStone, enableSound, type Prefs} from './controls.tsx'
 import {Library} from './History.tsx'
 import {MatchView} from './Match.tsx'
+import {icon, licenses, local, prepareOffline, saveCopy} from './assets.ts'
 import './style.css'
 
 function initialPrefs(): Prefs {
@@ -39,7 +40,7 @@ function Desk({gpu, prefs, coords}: DeskProps) {
       if (first !== undefined && prefs.sound) clickStone('B')
       location.hash = 'game/' + saved.id
     } catch (e) {
-      setError('Could not start a saved game. Check your connection and browser storage. ' + String(e))
+      setError('Could not start a saved game. Check your browser storage. ' + String(e))
       setStarting(false)
     }
   }
@@ -68,12 +69,14 @@ function App() {
   const [hash, setHash] = useState(location.hash)
   const [renderer, setRenderer] = useState('')
   const [error, setError] = useState('')
+  const [offline, setOffline] = useState<'loading' | 'ready' | 'unavailable'>('loading')
   const [dialog, setDialog] = useState<'device' | 'preferences'>()
   const [prefs, setPrefs] = useState(initialPrefs)
   const library = hash === '#history'
   const id = hash.startsWith('#game/') ? hash.slice(6) : ''
   useEffect(() => {
     ready().then(setRenderer).catch(e => setError(e.message))
+    if (!local) prepareOffline().then(() => setOffline('ready'), () => setOffline('unavailable'))
     const change = () => {
       setHash(location.hash)
       setDialog(undefined)
@@ -96,7 +99,7 @@ function App() {
   return <div onPointerDownCapture={() => prefs.sound && enableSound()}>
     <header>
       <div className="header-inner">
-        <a className="brand" href="#play"><img src="/mark.svg" alt=""/>KengGo</a>
+        <a className="brand" href="#play"><img src={icon} alt=""/>KengGo</a>
         <nav>
           <a href={id ? hash : '#play'} aria-current={!library ? 'page' : undefined}><LayoutGrid/>Play</a>
           <a href="#history" aria-current={library ? 'page' : undefined}><History/>History</a>
@@ -121,12 +124,16 @@ function App() {
         <Preferences prefs={prefs} toggle={toggle}/>
         <button className="export" onClick={() => setDialog('device')}>About the browser model</button>
       </> : <>
-        <p>KengGo runs on your GPU through WebGL 2. This is the 93,756-step model trained from scratch on 18,213 KGS games. It considers the last 16 moves.</p>
-        <p>Search uses KengGo’s WebGL implementation and KataGo’s trained weights to estimate the lead after each candidate move. The first search downloads an extra 11.9 MB.</p>
-        <p>KengGo’s own rules and territory counter handle the end of the game. Search estimates never decide the final score.</p>
-        <p>The rules service checks your moves over Tailscale. Game history is saved in this browser. Clearing site data removes saved games.</p>
+        <p><strong>{local ? 'Standalone copy' : offline === 'ready' ? 'Ready offline'
+          : offline === 'loading' ? 'Preparing offline play…' : 'Offline cache unavailable. Save a copy for offline play.'}</strong></p>
+        <p>All play stays on this device. Both models run on your GPU with WebGL 2. KengGo trained for 93,756 steps on 18,213 KGS games and considers the last 16 moves.</p>
+        <p>Search uses KataGo’s input encoder and trained weights to compare moves. KengGo checks legality and counts the final score.</p>
+        <p>This browser saves your games. Clearing site data removes them. A downloaded copy has its own history.</p>
         <p className="renderer">{renderer || error || 'Loading…'}</p>
-        <a className="export" href="/licenses.txt" target="_blank" rel="noreferrer">Software and model licenses</a>
+        {!local && (offline === 'ready'
+          ? <button className="export" onClick={() => saveCopy().catch(() => setOffline('unavailable'))}>Save offline copy</button>
+          : <a className="export" href="./KengGo.html" download="KengGo.html">Save offline copy</a>)}
+        <a className="export" href={licenses} target="_blank" rel="noreferrer">Software and model licenses</a>
       </>}
     </Modal>}
   </div>

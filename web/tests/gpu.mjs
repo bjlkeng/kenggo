@@ -3,43 +3,37 @@ import {readFile} from 'node:fs/promises'
 
 export async function checkGpu(page) {
   const oracle = JSON.parse(await readFile(new URL('../../.cache/play/oracle.json', import.meta.url)))
-  const workerUrl = page.workers().find(w => w.url().includes('policy.worker')).url()
-  const answers = await page.evaluate(async ({workerUrl, references}) => {
-    const gpu = new Worker(workerUrl)
+  const answers = await page.evaluate(async references => {
+    const gpu = window.modelWorker
+    let sequence = 0
     function call(data) {
       return new Promise((resolve, reject) => {
+        const id = --sequence
         const timeout = setTimeout(() => reject(Error('GPU timeout')), 60000)
-        gpu.onerror = e => reject(Error(e.message))
-        gpu.onmessage = ({data}) => {
+        function receive({data}) {
+          if (data.id !== id) return
+          gpu.removeEventListener('message', receive)
           clearTimeout(timeout)
           if (data.error) reject(Error(data.error))
           else resolve(data)
         }
-        gpu.postMessage(data)
+        gpu.addEventListener('message', receive)
+        gpu.postMessage({...data, id})
       })
     }
     const {renderer} = await call({})
     const outputs = []
-    async function post(path, body) {
-      const response = await fetch('/api/' + path, {
-        method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
-      })
-      if (!response.ok) throw Error(path + ' ' + response.status)
-      return response.json()
-    }
     for (const {moves, rank, actions} of references) {
       const human = moves.length % 2 ? 'B' : 'W'
-      const root = await post('open', {version: 'scratch-93756-v1', human, seed: 0, style: 'eight', moves, rank, resigned: false})
-      const {logits} = await call(root)
+      const game = {version: 'scratch-93756-v1', human, seed: 0, style: 'eight', moves, rank, resigned: false}
+      const {logits, input} = await call({game})
       async function search(actions) {
-        const leaves = await post('search', {session: root.session, ply: root.ply, color: root.frame.turn, actions})
-        return (await call({leaves})).leads
+        return (await call({game, actions})).leads
       }
-      outputs.push({input: root.input, logits, scores: await search(actions), five: await search(actions.slice(0, 5)), pass: await search([361])})
+      outputs.push({input, logits, scores: await search(actions), five: await search(actions.slice(0, 5)), pass: await search([361])})
     }
-    gpu.terminate()
     return {renderer, outputs}
-  }, {workerUrl, references: oracle.references})
+  }, oracle.references)
   let worst = 0
   let leadError = 0
   for (const [i, {logits, actions, leads, passLead}] of oracle.references.entries()) {

@@ -3,7 +3,7 @@ import type {Color} from './game.ts'
 
 interface Features {
   turn: Color
-  ones: number[]
+  spatial: Float32Array
   globals: number[]
 }
 export type Leaf = Features | {whiteLead: number}
@@ -12,9 +12,7 @@ type Weights = Record<string, tf.Tensor>
 function forward(w: Weights, rows: Features[]) {
   const n = rows.length
   const spatial = new Float32Array(n * 361 * 22)
-  rows.forEach(({ones}, i) => {
-    for (const p of ones) spatial[i * 361 * 22 + p] = 1
-  })
+  rows.forEach((row, i) => spatial.set(row.spatial, i * 361 * 22))
 
   function conv(x: tf.Tensor, name: string) {
     return tf.conv2d(x as tf.Tensor4D, w[name] as tf.Tensor4D, 1, 'same')

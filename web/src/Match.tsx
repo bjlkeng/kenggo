@@ -124,7 +124,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
   return <>
     <Board key={cursor + '-' + live} frame={frame} moves={moves.slice(0, cursor)}
       coords={prefs.coords} onCoords={coords} numbers={prefs.numbers} confirm={prefs.confirm}
-      scoring={scoring} legal={scoring ? undefined : state.input?.legal}
+      scoring={scoring} legal={scoring ? undefined : state.legal}
       onPoint={scoring && !error ? editCount : active ? submit : undefined}/>
     <aside className="side">
       <div className="panel">
