@@ -159,12 +159,12 @@ def _candidates(scope, members, examples, first, directory, sgfs):
             yield opening
 
 
-def _deal(streams, excluded, pairs=PAIRS):
+def _deal(streams, excluded, pairs=PAIRS, *, population_only=()):
     seen = {key: {row[key] for row in excluded} for key in IDENTITIES}
     deck = []
     for stage, count in pairs.items():
         for i in range(count):
-            scope = SCOPES[i % 2]
+            scope = SCOPES[0 if stage in population_only else i % 2]
             for row in streams[scope]:
                 if row["cohort"] != scope:
                     raise ValueError("Wrong development cohort")
@@ -178,7 +178,7 @@ def _deal(streams, excluded, pairs=PAIRS):
     return deck
 
 
-def build_deck(*, pairs=PAIRS, additional=()) -> dict:
+def build_deck(*, pairs=PAIRS, additional=(), population_only=()) -> dict:
     excluded, sources, audit = _exclusions()
     excluded.extend(additional)
     release = _read(COLLECTION)
@@ -211,7 +211,7 @@ def build_deck(*, pairs=PAIRS, additional=()) -> dict:
         if examples["artifacts"][role][:first] != parent["artifacts"][role]:
             raise ValueError("Earlier shards changed before the November 15 additions")
         streams[scope] = _candidates(scope, members, examples, first, directory, sgfs)
-    deck = _deal(streams, excluded, pairs)
+    deck = _deal(streams, excluded, pairs, population_only=population_only)
     sources.update(collection=COLLECTION, parent_examples=examples["derivation"]["parent_examples"],
                    **{k: refs[k] for k in ("examples_manifest", "split_manifest", "exposure")})
     prior = {k: {row[k] for row in excluded} for k in IDENTITIES}

@@ -293,7 +293,7 @@ def publish(run, design, shortlist, selection, stages, *, name="publication-v1")
                              "Search frequency and matchup scores", review_page(summary, learning, output))
 
 
-def write_publication(output, summary, stages, attempted, tables, manifest, title, review):
+def write_publication(output, summary, stages, attempted, tables, manifest, title, review, *, chart=light.chart):
     analysis = summary["confirmation"]
     with TemporaryDirectory(dir=output.parent, prefix=".publish-search-") as temp:
         stage = Path(temp) / "publication"
@@ -305,7 +305,7 @@ def write_publication(output, summary, stages, attempted, tables, manifest, titl
         light.write_rows(stage / "recipes.csv", summary["recipes"], ["rank"])
         games = chain.from_iterable(light.games_csv(*stages[k], attempted) for k in ("screen", "refine", "confirm"))
         light.write_rows(stage / "games.csv", games, ["id", "stage", "method", "panel", "edge", "outcome", "verified", "reason"])
-        (stage / "matched-scores.html").write_text(light.page(title, light.chart(analysis)
+        (stage / "matched-scores.html").write_text(light.page(title, chart(analysis)
             + '<footer><a href="review.html">Full report, move rules and training curves</a></footer>'))
         (stage / "review.html").write_text(review)
         (stage / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")

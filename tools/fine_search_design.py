@@ -91,12 +91,14 @@ def stage_slots(design, stage, ladder=None):
     return expand_slots(design, stage, arms, pairs=PAIRS, domain=SEED_DOMAIN, counts=COUNTS)
 
 
-def expand_slots(design, stage, arms, *, pairs, domain, counts):
+def expand_slots(design, stage, arms, *, pairs, domain, counts, matchups=CELLS):
     """Cross all retained development rules, then compare only the two locked ladders."""
     menu = design["recipes"]
     options = JointGameWorker.options_for_game()
     slots = []
     for base in base_slots(design, stage, pairs=pairs, domain=domain):
+        if (base["panel"], base["edge"]) not in matchups:
+            continue
         strong, weak, side = (base[k] for k in ("stronger", "weaker", "stronger_color"))
         sl = base["panel"] == "sl"
         if stage == "confirm":

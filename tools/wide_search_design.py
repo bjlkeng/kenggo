@@ -129,7 +129,7 @@ def _slopes(rows):
     return (left, Fraction()) if left * xy >= right * zy else (Fraction(), right)
 
 
-def fit(cells, menu):
+def fit(cells, menu, *, include_basis_points=False):
     effects = _strength_changes(menu)
     groups = defaultdict(list)
     for cell in cells:
@@ -161,6 +161,8 @@ def fit(cells, menu):
             estimate = (n["N"] * y + 100 * line) / (n["N"] + 100)
             loss = abs(estimate - Fraction(cell["target"])) + Fraction(n["U"], 2 * n["N"])
             costs[key(cell)] = Fraction(round(1000 * loss), 1000)
+            if include_basis_points:
+                cell["fitted_score_bp"] = round(10_000 * estimate)
             cell.update(fitted_loss=float(costs[key(cell)]), fitted_score=float(estimate),
                         slope_per_100_searches=float(a * 100), slope_per_100_samples=float(-b * 100))
     return costs

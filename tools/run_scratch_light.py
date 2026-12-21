@@ -10,7 +10,7 @@ from time import monotonic
 import traceback
 
 from kenggo.checkpoints import save_json
-from kenggo.rank_gap_study import ACTIVE, CONFIRM, FINE, LIGHT, WIDE, placement_for, study_for
+from kenggo.rank_gap_study import ACTIVE, CONFIRM, FINE, LIGHT, STEP, WIDE, placement_for, study_for
 from joint_continuation.run import GpuMonitor
 from kyu_cross_rank_runtime import clock_identity, create, fingerprint, read, remaining
 from kyu_gpu_batch import run_pool
@@ -25,6 +25,9 @@ from scratch_light_study import BLOCK, ROOT, totals
 
 
 def protocol(run):
+    if study_for(run) == STEP:
+        import step_tune_study
+        return step_tune_study
     if study_for(run) == WIDE:
         import wide_search_study
         return wide_search_study
@@ -123,6 +126,10 @@ def play(run, pin):
 
 
 def verification_job(run, pin):
+    if study_for(run) == STEP:
+        from report_step_tune import publish
+        print(publish(run, *protocol(run).verify(run, pin)), flush=True)
+        return
     if study_for(run) == WIDE:
         from report_wide_search import publish
         print(publish(run, *protocol(run).verify(run, pin)), flush=True)
@@ -182,7 +189,7 @@ def status(run):
             result[key] = {k: v for k, v in data.items() if k not in ("systemd", "traceback")}
     for stage in protocol(run).STAGE_COUNTS:
         result[stage + "_verified_blocks"] = sum(1 for _ in (matches / "blocks" / stage).glob("*/verified.json"))
-    if study_for(run) in (FINE, WIDE):
+    if study_for(run) in (FINE, WIDE, STEP):
         result["shortlist_exists"] = (run / "shortlist.json").exists()
     if study_for(run) != CONFIRM:
         result["selection_exists"] = (run / "selection.json").exists()
@@ -200,7 +207,7 @@ def main():
     parser.add_argument("--freeze-sha256")
     args = parser.parse_args()
     run = args.run.resolve(strict=True)
-    if (run.name not in (LIGHT.name, FINE.name, CONFIRM.name, WIDE.name) or run.parent != (ROOT / "runs").resolve()
+    if (run.name not in (LIGHT.name, FINE.name, CONFIRM.name, WIDE.name, STEP.name) or run.parent != (ROOT / "runs").resolve()
             or tuple(sorted(os.sched_getaffinity(0))) != placement_for(run).cpus
             or args.action in ("play", "queue", "verify") and ACTIVE != placement_for(run)):
         parser.error("Use this study’s own run, service and allocated CPUs")

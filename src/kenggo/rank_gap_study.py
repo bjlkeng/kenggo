@@ -32,6 +32,9 @@ CONFIRM = RankGapStudy("e4-12k-confirmation-2026-12-17", "ee93df2c6796f4508ca066
 WIDE = RankGapStudy("e4-wide-search-2026-12-18", "e74856a0ed5c9dfdcc182fcce8cb77abb775e4f6",
                     "plan/e4_wide_search_v1.md", "wide-search", "20261218")
 
+STEP = RankGapStudy("e4-step-tune-2026-12-21", "12c10a83964418f53fa0376ca863258d1f7b1bed",
+                    "plan/e4_step_tune_v1.md", "step-tune", "20261221")
+
 
 @dataclass(frozen=True)
 class Placement:
@@ -46,7 +49,7 @@ class Placement:
 ORIGINAL = Placement((0, 1, 2, 3, 6, 7, 8, 9), "0-3 6-9", 4)
 SIX = Placement(tuple(range(6)), "0-5", 6)
 TEN = Placement(tuple(range(10)), "0-9", 10)
-PLACEMENTS = {FINE.name: SIX, CONFIRM.name: SIX, WIDE.name: TEN}
+PLACEMENTS = {FINE.name: SIX, CONFIRM.name: SIX, WIDE.name: TEN, STEP.name: TEN}
 # Spawned engines and offline replay children must validate the same placement as their controller.
 ACTIVE = PLACEMENTS.get(os.environ.get("KENGGO_MATCH_STUDY"), ORIGINAL)
 
@@ -56,6 +59,8 @@ def placement_for(run):
 
 
 def study_for(run):
+    if run.name == STEP.name:
+        return STEP
     if run.name == WIDE.name:
         return WIDE
     if run.name == CONFIRM.name:
