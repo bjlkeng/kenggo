@@ -22,7 +22,7 @@ function Rank({games}: {games: Saved[]}) {
           {(rank.median === 1 || rank.median === 12) && <span>Scale limit</span>}
         </div>
         <p>{n} {n === 1 ? 'game' : 'games'} · {rank.wins} {rank.wins === 1 ? 'win' : 'wins'} · {rank.losses} {rank.losses === 1 ? 'loss' : 'losses'}</p>
-      </> : <p>Unrated · Open a finished game and include its result to get an estimate.</p>}
+      </> : <p>Unrated · No games count toward your rank yet.</p>}
     </div>
     {rank && <div className="range">
       <div className="row">90% range <b>{rank.weak === rank.strong ? rank.weak + 'k' : rank.weak + 'k to ' + rank.strong + 'k'}</b></div>
@@ -35,7 +35,7 @@ function Rank({games}: {games: Saved[]}) {
     {info && <Modal title="About your estimate" close={() => show(false)}>
       <p>This estimates which KengGo level you could beat about half the time. The levels are experimental. They haven’t been calibrated to human ranks.</p>
       <p>Close scores keep a provisional estimate near the levels you played. Larger wins or losses move it further. The margin matters less with each result. From {provisionalGames} games on, only wins, losses and opponent levels count.</p>
-      <p>After resigning, choose <b>Use game for rank</b> to count the loss without a point margin. For a manual score, choose <b>Use count for rank</b>. Certified scores count automatically.</p>
+      <p>Certified scores and resignations count automatically. Resigning counts as a loss without a point margin. For a manual score, choose <b>Use count for rank</b>.</p>
       <p>Open a counted game and choose <b>Remove from rank</b> to leave it out. Editing a manual count or deleting a game also removes its result.</p>
       <p>The 90% range shows uncertainty on the 12k to 1k scale. It assumes the levels are accurate and treats both colors and all styles equally. Your strength could fall outside the scale.</p>
     </Modal>}

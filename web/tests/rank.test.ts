@@ -77,20 +77,19 @@ test('certified scores use points, and resignations never acquire a margin', () 
   assert.deepEqual(estimate([resignation]), estimate([game('W')]))
 })
 
-test('new resignations require consent, while older counted losses can be removed and restored', () => {
+test('resignations count by default and can be removed and restored for either color', () => {
   for (const human of ['B', 'W'] as const) {
     const winner = human === 'B' ? 'W' : 'B'
     const saved = game(winner, '7k', human)
     saved.game = {...saved.game, moves: human === 'B' ? [] : [180], resigned: true}
     const state = replay(saved.game)
-    const optIn = officialRankResult(state, true)
-    assert.deepEqual(optIn, {winner, source: 'official', margin: undefined})
-    const included = {...saved, rankResult: optIn}
+    const included = {...saved, rankResult: officialRankResult(state)}
+    assert.deepEqual(included.rankResult, {winner, source: 'official', margin: undefined})
     const older = {...saved, rankResult: undefined}
-    assert.equal(estimate([{...saved, rankResult: officialRankResult(state)}]), null)
     assert.equal(estimate([included])?.losses, 1)
     assert.deepEqual(estimate([older]), estimate([included]))
-    assert.equal(estimate([{...older, rankResult: officialRankResult(state, false)}]), null)
+    assert.equal(estimate([{...saved, rankResult: officialRankResult(state, false)}]), null)
+    assert.deepEqual(officialRankResult(state, true), included.rankResult)
     assert.deepEqual(ratedResult(included), {winner, margin: undefined})
   }
 })
@@ -98,7 +97,9 @@ test('new resignations require consent, while older counted losses can be remove
 test('official rank choices preserve certified points and cannot rate an unfinished or unresolved game', () => {
   const saved = game('B')
   for (const moves of [[], [PASS], [PASS, PASS]]) {
-    assert.equal(officialRankResult(replay({...saved.game, moves}), true), null)
+    const state = replay({...saved.game, moves})
+    assert.equal(officialRankResult(state), null)
+    assert.equal(officialRankResult(state, true), null)
   }
   const moves = Array.from({length: PASS}, (_, p) => p).flatMap(p => p < 14 && p % 2 === 0 ? [] : [p, PASS])
   saved.game.moves = [...moves, PASS]

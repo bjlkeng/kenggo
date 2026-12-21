@@ -185,7 +185,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
       </div>
     </Modal>}
     {resigning && <Modal title="Resign this game?" close={() => setResigning(false)}>
-      <p>KengGo will win by resignation. Afterward, you can choose whether to include the loss in your rank.</p>
+      <p>This loss will count toward your rank. You can choose <b>Remove from rank</b> after the game.</p>
       <div className="actions"><button onClick={() => setResigning(false)}>Cancel</button>
         <button className="danger" onClick={() => {setResigning(false); void submit('resign')}}>Resign game</button>
       </div>
