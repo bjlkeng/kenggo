@@ -42,7 +42,7 @@ interface SetupProps {
 export function Setup({start, color, setColor, rank, setRank, style, setStyle, disabled}: SetupProps) {
   const [info, show] = useState(false)
   const searching = style !== 'soft' && style !== 'top'
-  const [, , five, eight] = recipe('search', rank)
+  const [, , five, eight] = recipe('wide', rank)
   const rate = (five + eight) / 10
   const colors = [['B', 'Black'], ['W', 'White'], ['random', 'Random']] as const
   return <aside className="panel setup">
@@ -76,22 +76,20 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
         <div className="styles">
           <button aria-pressed={style === 'soft'} onClick={() => setStyle('soft')}><Shuffle/>Varied</button>
           <button aria-label="Top move" aria-pressed={style === 'top'} onClick={() => setStyle('top')}><Target/><span>Top<span className="long"> move</span></span></button>
-          <button aria-pressed={searching} onClick={() => !searching && setStyle(rate ? 'search' : 'five')}><GitFork/>Search</button>
+          <button aria-pressed={searching} onClick={() => !searching && setStyle('wide')}><GitFork/>Search</button>
         </div>
         {!searching && <p className="hint-text">{style === 'soft' ? 'Mixes likely moves for variety.' : 'Always plays the most likely move.'}</p>}
       </fieldset>
       {searching && <section className="search-settings">
         <div className="select">
           <select aria-label="Search policy" value={style} onChange={e => setStyle(e.target.value as Style)}>
-            <option value="search">By level · {rate ? rate + '% of turns' : 'off at 12k'}</option>
+            <option value="wide">By level · {rate}% of turns</option>
             <option value="five">5 candidates · 50% of turns</option>
             <option value="eight">8 candidates · 85% of turns</option>
           </select>
           <ChevronDown size={18}/>
         </div>
-        {style === 'search' && !rate
-          ? <p>Choose 5 or 8 candidates to search at 12k.</p>
-          : <p className="hint-text">Compares the estimated score after each move.</p>}
+        <p className="hint-text">Compares the estimated score after each move.</p>
       </section>}
       <div className="start">
         <button className="primary" disabled={disabled} onClick={() => start({
@@ -104,7 +102,7 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
       <p>Each level changes the rank input to KengGo’s move model. The labels range from 12k to 1k. They describe the games the model learned from. Human playing strength at each level has yet to be verified.</p>
       <p>Top move plays the most likely legal move. Varied samples from the model on 40% of turns and takes the top move otherwise.</p>
       <p>Search compares the score after each of KengGo’s top 5 or 8 moves. The percentage is the chance of searching on each turn. Other turns use the top move or a sample.</p>
-      <p>By level follows the tested mix for each level. At 12k that mix skips search, so Search starts with 5 candidates. You can choose either fixed option at any level.</p>
+      <p>By level is the default. Search runs on 10% of turns at 12k and 80% at 1k. You can choose either fixed option at any level.</p>
     </Modal>}
   </aside>
 }

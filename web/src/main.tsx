@@ -25,7 +25,7 @@ interface DeskProps {
 function Desk({gpu, prefs, coords}: DeskProps) {
   const [color, setColor] = useState<Color | 'random'>('B')
   const [rank, setRank] = useState('6k')
-  const [style, setStyle] = useState<Style>('soft')
+  const [style, setStyle] = useState<Style>('wide')
   const [error, setError] = useState('')
   const [starting, setStarting] = useState(false)
   const active = useRef(true)

@@ -24,10 +24,12 @@ back your last move and the reply. Select a move to review the board.
 legal moves. Pick a policy under **Playing style**. The percentage is the
 chance of searching on each computer turn.
 
-- **By level** follows the [retained settings](../reports/e4_fine_search_2026-12-15.md).
-  At 6k it checks five candidates on 23.3% of turns and eight on 11.7%.
-  The [12k setting](../reports/e4_12k_confirmation_2026-12-17.md) skips search.
-  Selecting Search at 12k starts with five candidates.
+- **By level** is the default for new games. It uses the
+  [proposal](../reports/e4_wide_search_recipes_v1.csv) from the
+  [joint study](../reports/e4_wide_search_2026-12-18.md) that the owner chose
+  for play. At 6k it samples on 5% of turns, plays the top move on 52%,
+  checks five candidates on 31.3% and checks eight on 11.7%. At 12k it
+  checks five candidates on 10% of turns.
 - **5 candidates** searches on 50% of turns. **8 candidates** searches on
   85%. Both take the top move on other turns.
 
@@ -107,7 +109,10 @@ every level remain unverified. The [screened styles](../plan/e4_scratch_light_ca
 include **Top move**, which takes the highest legal score. **Varied** samples
 the legal policy at temperature one on 40% of turns and takes the top move
 otherwise. **By level** mixes these actions with search according to the
-[recipe table](src/recipes.json). Each row gives counts per thousand for
+[selected settings](src/wide.json). These match the study’s
+`locked_recipe_per_1000` column. The study kept the previous rules under
+its stricter statistical test. The choice for play allows uneven steps and
+uses Human SL as a rough benchmark. Each row gives counts per thousand for
 sampling, top move, five candidates and eight candidates, in that order.
 
 Search looks one move ahead. The worker checks each candidate against the
@@ -121,6 +126,9 @@ limit uses its resulting position for the estimate. These estimates only
 guide move choice.
 
 The `scratch-93756-v1` record includes the actual moves, color, input, style and seed.
+New By level games save `wide` and export `e4-wide-locked-v1` in the SGF.
+Earlier games saved as `search` show **Original by level** and keep the
+[original settings](src/recipes.json) when resumed, undone or exported.
 The browser uses Mulberry32 indexed by move number for the style and sample
 draws. Its random stream differs from the research runner's. GPU rounding can
 affect close choices. Replay uses saved actions. This is a play interface for

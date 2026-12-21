@@ -54,7 +54,8 @@ export async function exportSgf(
     human, rank, style, seed, version, checkpoint: policy.checkpoint, weights: policy.sha256,
     normalizer: policy.normalizerHash, backend: 'webgl2', search: five + eight > 0,
     ...(style === 'soft' || style === 'top' ? {} : {
-      recipe: 'e4-scratch-light-v1', lead_model: lead.model, lead_weights: lead.sha256,
+      recipe: style === 'wide' ? 'e4-wide-locked-v1' : 'e4-scratch-light-v1',
+      lead_model: lead.model, lead_weights: lead.sha256,
     }),
   }
   const envelope = {schema: 'match_sgf_v1', rules, context: 'untimed', candidate_color: human, metadata}

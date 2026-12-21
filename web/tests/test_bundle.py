@@ -63,6 +63,16 @@ class BundleTest(TestCase):
                 self.assertIn(credit, text)
         self.assertNotIn("SIL OPEN FONT LICENSE", text)
 
+    def test_default_matches_the_owner_selected_proposal(self):
+        profiles = json.loads(Path("web/src/wide.json").read_text())
+        self.assertEqual(set(profiles), {f"{k}k" for k in range(1, 13)})
+        with Path("reports/e4_wide_search_recipes_v1.csv").open() as source:
+            for row in csv.DictReader(source):
+                weights = dict(json.loads(row["locked_recipe_per_1000"]))
+                self.assertEqual(profiles.pop(row["rank"]),
+                                 [weights.get(k, 0) for k in ("raw", "greedy", "direct5", "direct8")])
+        self.assertFalse(profiles)
+
     def test_search_recipes_match_retained_e4_settings(self):
         recipes = json.loads(Path("web/src/recipes.json").read_text())
         with Path("reports/e4_fine_search_recipes_v1.csv").open() as source:

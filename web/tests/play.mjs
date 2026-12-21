@@ -41,6 +41,14 @@ try {
   const link = name => page.getByRole('link', {name, exact: true})
   const gameRow = title => page.getByRole('article').filter({has: page.getByRole('heading', {name: title, exact: true})})
   const checkRank = (row, included) => row.getByText(included ? 'Included in rank' : 'Not included in rank', {exact: true}).waitFor()
+  const seedOne = () => page.evaluate(() => {
+    const random = crypto.getRandomValues
+    crypto.getRandomValues = function (array) {
+      if (!(array instanceof Uint32Array) || array.length !== 1) return random.call(this, array)
+      crypto.getRandomValues = random
+      return array.fill(1)
+    }
+  })
   async function point(x, y) {
     const board = page.locator('.board')
     const box = await board.boundingBox()
@@ -99,6 +107,9 @@ try {
   await button('Close').click()
   await checkGpu(page)
   assert.equal(await page.locator('#rank option').count(), 12)
+  const policy = page.getByLabel('Search policy')
+  assert.equal(await button('Search').getAttribute('aria-pressed'), 'true')
+  assert.equal(await policy.inputValue(), 'wide')
   await button('Top move').click()
   await button('Start game').click()
   await waitMoves(0)
@@ -157,28 +168,19 @@ try {
   await button('Remove from rank').waitFor()
   await page.setViewportSize({width: 390, height: 844})
   await page.locator('header .new').click()
-  const policy = page.getByLabel('Search policy')
-  await button('Search').click()
-  assert.equal(await policy.inputValue(), 'search')
-  assert.match(await policy.locator('option:checked').innerText(), /35%/)
+  assert.equal(await policy.inputValue(), 'wide')
+  assert.match(await policy.locator('option:checked').innerText(), /43%/)
   await page.locator('#rank').selectOption('12k')
-  await page.getByText('Choose 5 or 8 candidates to search at 12k.').waitFor()
+  assert.match(await policy.locator('option:checked').innerText(), /10%/)
   await button('Varied').click()
   await button('Search').click()
-  assert.equal(await policy.inputValue(), 'five')
+  assert.equal(await policy.inputValue(), 'wide')
+  await policy.selectOption('five')
   await policy.selectOption('eight')
   await button('White').click()
   const box = await button('Start game').boundingBox()
   assert.ok(box.y + box.height < 844)
-  await page.evaluate(() => {
-    // Seed 1 searches on the first two computer turns.
-    const random = crypto.getRandomValues
-    crypto.getRandomValues = function (array) {
-      if (!(array instanceof Uint32Array) || array.length !== 1) return random.call(this, array)
-      crypto.getRandomValues = random
-      return array.fill(1)
-    }
-  })
+  await seedOne()
   await button('Start game').click()
   await waitMoves(1)
   assert.deepEqual(searches, [[72, 300, 73, 60, 301, 53, 288, 54]])
@@ -404,6 +406,20 @@ try {
   await link('History').click()
   await checkRank(legacy, false)
   await page.getByText('1 game · 1 win · 0 losses').waitFor()
+  await link('Play').click()
+  await button('White').click()
+  await seedOne()
+  await button('Start game').click()
+  await waitMoves(1)
+  assert.equal(searches.at(-1).length, 5)
+  await page.reload()
+  await waitMoves(1)
+  const current = page.waitForEvent('download')
+  await button('SGF').click()
+  const sgf = await readFile(await (await current).path(), 'utf8')
+  const {metadata} = JSON.parse(atob(sgf.match(/KGM\[([^\]]+)\]/)[1]))
+  assert.equal(metadata.style, 'wide')
+  assert.equal(metadata.recipe, 'e4-wide-locked-v1')
   assert.deepEqual(errors, [])
   console.log('Rank labels, automatic resignation losses, removal and restoration, legacy results, scoring, search, undo, resume, deletion, stale tabs, SGF and mobile controls passed.')
 } finally {

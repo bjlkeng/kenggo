@@ -38,6 +38,17 @@ test('search follows the seeded level mix and keeps its draw across undo and res
   assert.equal(component(game), 'top')
 })
 
+test('the new level mix keeps earlier games on their own seeded choices', () => {
+  const game: Game = {human: 'W', style: 'wide', version: 'scratch-93756-v1', seed: 1,
+    rank: '6k', moves: [], resigned: false}
+  assert.equal(component(game), 5)
+  assert.equal(component({...game, style: 'search'}), 'top')
+  const modes = (rank: string) => new Set(Array.from({length: 512}, (_, seed) => component({...game, seed, rank})))
+  assert.deepEqual(modes('12k'), new Set(['raw', 'top', 5]))
+  assert.deepEqual(modes('6k'), new Set(['raw', 'top', 5, 8]))
+  assert.deepEqual(modes('1k'), new Set(['raw', 'top', 8]))
+})
+
 test('search shortlists legal moves including pass, then maximizes the mover’s lead', () => {
   const game: Game = {human: 'W', style: 'five', version: 'scratch-93756-v1', seed: 1,
     rank: '12k', moves: [], resigned: false}
