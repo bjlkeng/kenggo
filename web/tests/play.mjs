@@ -51,21 +51,23 @@ try {
     await page.getByRole('heading', {name: 'Your turn'}).waitFor()
     await page.locator('.actions button.primary:enabled').waitFor()
   }
-  async function openEnding(moves) {
+  async function finishByPassing(moves) {
     await page.evaluate(async moves => {
       const db = await new Promise(resolve => {
         const request = indexedDB.open('kenggo')
         request.onsuccess = () => resolve(request.result)
       })
       const tx = db.transaction('games', 'readwrite')
-      const game = {version: 'scratch-93756-v1', human: 'B', seed: 1, style: 'top', rank: '12k',
-        moves: [...moves, 361, 361], resigned: false}
-      tx.objectStore('games').put({id: 'ended', game, rev: 1}, 'ended')
+      const game = {version: 'scratch-93756-v1', human: moves.length % 2 ? 'B' : 'W', seed: 1, style: 'top', rank: '12k',
+        moves: [...moves, 361], resigned: false}
+      tx.objectStore('games').put({id: 'ended', game, rev: 1, rankResult: null}, 'ended')
       await new Promise(resolve => {tx.oncomplete = resolve})
       db.close()
       location.hash = 'game/ended'
     }, moves)
+    await button('Pass').click()
     await page.getByRole('heading', {name: 'Manual count'}).waitFor()
+    assert.equal(await button('Remove from rank').count(), 1)
   }
   await page.goto(url)
   await page.locator('.device.ready').waitFor()
@@ -232,23 +234,22 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('article').length === 1)
   await page.getByText('1 game · 0 wins · 1 loss').waitFor()
 
-  // Resume a legal two-pass record and check its manual count.
-  await openEnding([0, 2, 1, 19, 360, 20])
+  await finishByPassing([0, 2, 1, 19, 360, 20, 180])
   await page.getByText('White 10.5').waitFor()
+  await link('History').click()
+  await checkRank(gameRow('Two passes'), true)
+  await gameRow('Two passes').getByText('Manual loss by 10.5 points').waitFor()
+  await page.getByText('2 games · 0 wins · 2 losses').waitFor()
+  await page.getByText('Two passes').click()
   await point(3, 1)
   await page.getByText('White 8.5').waitFor()
   await page.reload()
   await page.getByText('White 8.5').waitFor()
   await link('History').click()
-  await checkRank(gameRow('Two passes'), false)
-  await page.getByText('1 game · 0 wins · 1 loss').waitFor()
+  await gameRow('Two passes').getByText('Manual loss by 7.5 points').waitFor()
   await page.getByText('Two passes').click()
-  await button('Use count for rank').click()
-  await button('Remove from rank').waitFor()
   await point(1, 2)
   await page.getByText(/You lead by/).waitFor()
-  await button('Use count for rank').click()
-  await button('Remove from rank').waitFor()
   await page.reload()
   await button('Remove from rank').waitFor()
   const manual = page.waitForEvent('download')
@@ -259,7 +260,7 @@ try {
   await other.getByRole('button', {name: 'Remove from rank'}).waitFor()
   await link('History').click()
   await page.getByText('2 games · 1 win · 1 loss').waitFor()
-  await gameRow('Two passes').getByText('Manual win by 354.5 points').waitFor()
+  await gameRow('Two passes').getByText('Manual win by 353.5 points').waitFor()
   await checkRank(gameRow('Two passes'), true)
   await page.setViewportSize({width: 320, height: 610})
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
@@ -311,7 +312,7 @@ try {
   // Alternating the stones in reading order legally reconstructs the reported position.
   const stones = color => Array.from(scoringBoard).flatMap((c, i) => c === color ? [i] : [])
   const white = stones('W')
-  await openEnding(stones('B').flatMap((p, i) => [p, white[i]]))
+  await finishByPassing(stones('B').flatMap((p, i) => [p, white[i]]))
   await page.getByText('D6 marked dead').waitFor()
   await page.getByText('Black 124').waitFor()
   await page.getByText('White 95.5').waitFor()
@@ -321,10 +322,13 @@ try {
   await dialog.getByText('G13 · 68 connected points · Neutral').waitFor()
   await button('White').click()
   await page.getByText('White 89.5').waitFor()
-  await button('Use count for rank').click()
-  await button('Remove from rank').waitFor()
   await page.reload()
   await page.getByText('White 89.5').waitFor()
+  await link('History').click()
+  await gameRow('Two passes').getByText('Manual loss by 34.5 points').waitFor()
+  await page.getByText('Two passes').click()
+  await button('Remove from rank').click()
+  await button('Use count for rank').waitFor()
   await point(6, 1)
   assert.equal(await button('White').getAttribute('aria-pressed'), 'true')
   await button('Black').click()
@@ -337,6 +341,14 @@ try {
   await button('Automatic').click()
   await button('Reset').click()
   await page.getByText('White 95.5').waitFor()
+  await page.reload()
+  await button('Use count for rank').click()
+  await button('Remove from rank').waitFor()
+  await link('History').click()
+  await gameRow('Two passes').getByText('Manual loss by 28.5 points').waitFor()
+  await page.getByText('Two passes').click()
+  await button('Remove from rank').click()
+  await button('Use count for rank').waitFor()
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
 
   // Pre-margin saves, with Black enclosing eight or four points along the top.

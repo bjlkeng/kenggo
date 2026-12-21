@@ -100,5 +100,6 @@ export function count(frame: Frame, saved?: SavedMarks) {
     score[color] += region.length
     for (const q of region) territory[q] = color
   }
-  return {score, territory, marks}
+  const leader: Color = score.B > score.W ? 'B' : 'W'
+  return {score, territory, marks, leader, margin: Math.abs(score.B - score.W)}
 }

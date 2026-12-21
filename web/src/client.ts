@@ -5,13 +5,9 @@ import {officialRankResult} from './rank.ts'
 import {exportSgf} from './sgf.ts'
 import {assets, saveFile, type Assets} from './assets.ts'
 import PolicyWorker from './policy.worker.ts?worker&inline'
-import type {Marks, SavedMarks} from './count.ts'
+import {count, type SavedMarks} from './count.ts'
 
 const store = createStore('kenggo', 'games')
-export interface ScoredWin {
-  winner: Color
-  margin: number
-}
 export interface Saved {
   id: string
   updated: number
@@ -45,10 +41,14 @@ export function forget(target: Saved | Saved[]) {
   }))
 }
 
-async function save(id: string, rev: number, game: Game, state: LocalState,
-                    rankResult = officialRankResult(state), marks?: Marks) {
+async function save(id: string, rev: number, game: Game, state: LocalState, include = true, marks?: SavedMarks) {
+  const scoring = state.status === 'unresolved' ? count(state.frame, marks) : undefined
   const saved: Saved = {
-    id, rev: rev + 1, game, updated: Date.now(), board: state.frame.board, summary: result(state), marks, rankResult,
+    id, rev: rev + 1, game, updated: Date.now(), board: state.frame.board, summary: result(state),
+    marks: scoring?.marks,
+    rankResult: scoring && include
+      ? {winner: scoring.leader, margin: scoring.margin, source: 'manual'}
+      : officialRankResult(state, include),
   }
   await update<Saved>(id, old => {
     if (old?.rev !== (rev || undefined)) throw Error('Game changed in another tab. Reload to continue.')
@@ -57,13 +57,8 @@ async function save(id: string, rev: number, game: Game, state: LocalState,
   return {state, saved}
 }
 
-export function saveCount({saved, state}: Match, marks: Marks, manual?: ScoredWin) {
-  return save(saved.id, saved.rev, saved.game, state,
-    state.status === 'unresolved' && manual ? {...manual, source: 'manual'} : null, marks)
-}
-
-export function setOfficialRank({saved, state}: Match, include: boolean) {
-  return save(saved.id, saved.rev, saved.game, state, officialRankResult(state, include))
+export function saveRank({saved, state}: Match, include: boolean, marks = saved.marks) {
+  return save(saved.id, saved.rev, saved.game, state, include, marks)
 }
 
 export async function start(settings: Settings, first?: number) {

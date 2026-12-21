@@ -35,8 +35,8 @@ function Rank({games}: {games: Saved[]}) {
     {info && <Modal title="About your estimate" close={() => show(false)}>
       <p>This estimates which KengGo level you could beat about half the time. The levels are experimental. They haven’t been calibrated to human ranks.</p>
       <p>Close scores keep a provisional estimate near the levels you played. Larger wins or losses move it further. The margin matters less with each result. From {provisionalGames} games on, only wins, losses and opponent levels count.</p>
-      <p>Certified scores and resignations count automatically. Resigning counts as a loss without a point margin. For a manual score, choose <b>Use count for rank</b>.</p>
-      <p>Open a counted game and choose <b>Remove from rank</b> to leave it out. Editing a manual count or deleting a game also removes its result.</p>
+      <p>Scores and resignations count automatically. A resignation counts as a loss without a point margin. After two passes, check the manual count. Corrections update your rank.</p>
+      <p>Choose <b>Remove from rank</b> to leave a game out, even if you edit the score later. To include it again, choose <b>Use count for rank</b> or <b>Use game for rank</b>.</p>
       <p>The 90% range shows uncertainty on the 12k to 1k scale. It assumes the levels are accurate and treats both colors and all styles equally. Your strength could fall outside the scale.</p>
     </Modal>}
   </section>

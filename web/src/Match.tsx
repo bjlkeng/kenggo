@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react'
 import {ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight, CircleMinus, Download, Flag, Plus, RotateCcw, SkipForward, Undo2} from 'lucide-react'
 import {PASS, colorName, component, notation, other, result, styleName, type Color} from './game.ts'
 import {count, mark, regionAt, suggest, type Marks} from './count.ts'
-import {download, play, reply, saveCount, setOfficialRank, type Match, type ScoredWin} from './client.ts'
+import {download, play, reply, saveRank, type Match} from './client.ts'
 import {ratedResult} from './rank.ts'
 import {Banner, clickStone, Modal, Stone, type Prefs} from './controls.tsx'
 import {Board} from './Board.tsx'
@@ -71,8 +71,6 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
   const regionSize = scoring && region !== undefined ? regionAt(frame.board, scoring.marks, region).length : 0
   const assignment = region !== undefined ? scoring?.marks.owners[region] ?? 'auto' : undefined
   const counted = !!ratedResult(match.saved)
-  const leader = scoring && scoring.score.B > scoring.score.W ? 'B' : 'W'
-  const margin = scoring ? Math.abs(scoring.score.B - scoring.score.W) : 0
   const last = moves[cursor - 1]
 
   function editCount(point: number) {
@@ -81,13 +79,13 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
     else void submit(mark(frame.board, scoring.marks, point))
   }
 
-  async function submit(action: number | 'resign' | 'undo' | 'rank' | Marks, manual?: ScoredWin) {
+  async function submit(action: number | 'resign' | 'undo' | 'rank' | Marks) {
     if (pending.current) return
     pending.current = true
     setBusy(true)
     try {
-      const next = action === 'rank' ? await setOfficialRank(match, !counted)
-        : typeof action === 'object' ? await saveCount(match, action, manual) : await play(match, action)
+      const next = action === 'rank' ? await saveRank(match, !counted)
+        : typeof action === 'object' ? await saveRank(match, counted, action) : await play(match, action)
       if (sound.current && typeof action === 'number' && action !== PASS) clickStone(state.frame.turn)
       if (action === 'undo') seek(undefined)
       setMatch(next)
@@ -162,9 +160,9 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
         </div>
         <small>Includes captures and komi. Official result unresolved.</small>
         <div className="rank-count">
-          <p aria-live="polite">{leader === human ? 'You lead' : 'KengGo leads'} by {margin}.
-            {counted && ' Included in your rank until you edit the count.'}</p>
-          <button disabled={busy || !!error} onClick={() => submit(scoring.marks, counted ? undefined : {winner: leader, margin})}>
+          <p aria-live="polite">{scoring.leader === human ? 'You lead' : 'KengGo leads'} by {scoring.margin}.
+            {counted ? ' Included in your rank. Edits update this result.' : ' Not included in your rank.'}</p>
+          <button disabled={busy || !!error} onClick={() => submit('rank')}>
             {counted ? 'Remove from rank' : 'Use count for rank'}
           </button>
         </div>

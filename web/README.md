@@ -50,15 +50,17 @@ the app. Anyone with the HTML file has both sets of model weights.
 
 **History** estimates which model level you could beat about half the time.
 Each saved game shows **Included in rank** or **Not included in rank**.
-Certified scores and resignations count automatically. Resigning counts as
-a loss without a point margin. After two passes with no certified winner,
-check the manual count and choose **Use count for rank**.
+Scores and resignations count automatically. Resigning counts as a loss
+without a point margin. After two passes with no certified winner, the
+estimate uses the displayed manual count. Check the suggested dead stones
+and territory. Correcting or resetting the count updates the same result.
 
 Earlier games keep their ranking status. Open a finished game to change
-your choice. **Remove from rank** keeps the game in History. Choose **Use
-game for rank** to restore a resignation or certified score. Editing a
-manual count or deleting the game also withdraws its result. These choices
-stay in this browser and leave the official result and SGF unchanged.
+your choice. **Remove from rank** keeps the game in History and leaves it
+out of your estimate even after edits. Choose **Use count for rank** to
+restore the current manual score or **Use game for rank** to restore a
+resignation or certified score. These choices stay in this browser and
+leave the official result and SGF unchanged.
 
 The estimate starts with equal weight on each level from 12k to 1k. Each win
 or loss updates those weights using the [project's target win curve](../tools/kyu_joint_statistics.py).

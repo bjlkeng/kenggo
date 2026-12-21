@@ -14,6 +14,7 @@ test('a lone intruder at D6 no longer cancels the two White regions it touches',
   const estimate = count(frame)
   assert.deepEqual(estimate.marks.dead, [d6])
   assert.deepEqual(estimate.score, {B: 124, W: 95.5})
+  assert.deepEqual([estimate.leader, estimate.margin], ['B', 28.5])
   assert.equal(estimate.territory[centre], 'W')
   assert.equal(estimate.territory[d6], 'W')
   assert.equal(estimate.territory[lower], 'W')
@@ -29,7 +30,9 @@ test('a stone with an escape route is left alive, and both colors use the same t
   assert.deepEqual(escape.marks.dead, [])
   assert.equal(escape.territory[centre], undefined)
   const reversed = board.replace(/[BW]/g, c => c === 'B' ? 'W' : 'B')
-  assert.deepEqual(count({...frame, board: reversed}).score, {B: 89, W: 130.5})
+  const swapped = count({...frame, board: reversed})
+  assert.deepEqual(swapped.score, {B: 89, W: 130.5})
+  assert.deepEqual([swapped.leader, swapped.margin], ['W', 41.5])
 })
 
 test('shared liberties and open boards do not trigger automatic removal', () => {
