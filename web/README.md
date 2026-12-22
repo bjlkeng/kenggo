@@ -208,6 +208,23 @@ each contains both networks. Keep the checkpoint and other build inputs
 private. The [KGS research-use record](../reports/e1_kgs_admission_2026-11-11.md)
 does not establish permission to distribute the trained policy publicly.
 
+## GitHub Pages
+
+The public address is `https://kenggo.bjlkeng.io/` once DNS and HTTPS are
+ready. Saved games and rank estimates stay in the browser at the address
+where you played. The private site and the public site have separate histories.
+
+1. In [Pages settings](https://github.com/bjlkeng/kenggo/settings/pages),
+   select **Deploy from a branch**, `gh-pages`, `/ (root)`. Save
+   `kenggo.bjlkeng.io` as the custom domain.
+2. In DNS for `bjlkeng.io`, point the `kenggo` CNAME to `bjlkeng.github.io`.
+   Enable **Enforce HTTPS** when GitHub issues the certificate.
+3. To republish, verify the frozen copy above. Update only `index.html`,
+   `KengGo.html`, `licenses.txt` and `sw.js` from its `dist/standalone/`
+   in the root of `gh-pages`. Keep the empty `.nojekyll` file and the
+   `CNAME` file containing `kenggo.bjlkeng.io`. Push to `gh-pages` and
+   compare the four served files with the frozen checksums.
+
 ## Build a standalone copy
 
 Use the [Linux workspace](../docs/workspace.md) on x86-64, Node 24 with npm
@@ -216,7 +233,7 @@ and curl. The export needs the original local training artifacts under
 `.cache/katago-referee/` and the [verified source archive](../docs/rules_engine.md#reproduce-validation)
 at `.cache/katago-reference/source.tar.gz`. The first build fetches the
 pinned Emscripten 4.0.23 archive into `.cache/play/serverless/`.
-Git does not contain the weights. From the repository root, run
+The training checkpoint stays outside Git. From the repository root, run
 
 ```bash
 bash web/install.sh --build-only
