@@ -1,0 +1,31 @@
+# KengGo browser play v1, frozen 2026-12-22
+# App commit 1c03add885d7325f67ee12c6abf7a6482732b398
+# scratch-93756-v1, style tuned, SGF recipe e4-step-tune-v1
+# By level uses recommended_recipe_per_1000 for 12k through 1k.
+#
+# Static site
+3f1f72597ec2ce3949c06f3f5d60cf5264a3ce329e78b6a34bb559094e7d1337  dist/standalone/index.html
+3f1f72597ec2ce3949c06f3f5d60cf5264a3ce329e78b6a34bb559094e7d1337  dist/standalone/KengGo.html
+33f4d57fc4a0ef3212e5315f92c4055935f118b91c552d1fe8472ad75704e4d1  dist/standalone/licenses.txt
+41b819a06ce13f750eb9cc1e00581dcfca33dc9930c16cd20370c8b3eae95659  dist/standalone/sw.js
+#
+# Browser weights, metadata and board encoder
+f2321054ce01431d44ccb6d1b6af251d2a8ded94a6bca24a233918fbc8ea54fc  dist/play/f2321054ce01431d44ccb6d1b6af251d2a8ded94a6bca24a233918fbc8ea54fc.bin
+1fa159653d8de5239d7c138c34aeb5f6c6c09aa117c4debcc6ea550b0379baf1  dist/play/policy.json
+7fd288455337ef55549acfa31bee74b4b908bf16caf9a5ad02827583864fee95  dist/play/7fd288455337ef55549acfa31bee74b4b908bf16caf9a5ad02827583864fee95.bin
+e69ac304fb0883501da34193ae6fc42e92bb10be42c7cb9ff490d489e3a9e382  dist/play/lead.json
+f6c5243d2a00ddcc2601db666baad64c9a2193b9fe8055e8da57f7b1044b854a  dist/play/features.wasm
+#
+# Local training checkpoint and search model inputs
+73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95  runs/e2-rank-gap-scratch-2026-12-13/training/checkpoints/step-0000093756-49385bb1f214483abacae0081bb7d84a/manifest.json
+9a8892aab7a6bc898624f82d3c874adabfef50b2357e1edabc6559dfb3ddde3a  runs/e2-rank-gap-scratch-2026-12-13/training/checkpoints/step-0000093756-49385bb1f214483abacae0081bb7d84a/state.pt
+a6fa798eb63fcbb520cbebe584674f718912899ac15381ea4368d12f2d59926e  runs/e2-rank-gap-scratch-2026-12-13/training/config.json
+75d3d07e67f7584c2ebeeb84f8e6d8a305351ba4d2b7885d69432ac6761af609  runs/e2-rank-gap-scratch-2026-12-13/training/provenance.json
+d37b62b401c6df8c4a8d75a9b581f44052a310c0d7e8af9f773bc2eb800d6754  runs/e2-komi-expansion-2026-11-16/dataset/normalizer.json
+3d8a24697ba25fe4da39af4c2b6bd405907b0ad8295322f5a550fa2d8fe4a2f4  .cache/katago-referee/kata1-b10c128-s1141046784-d204142634.txt.gz
+df70dbe5dbbd09390f1f90880fff5fabc581b55790b3c058639ecd16a22532d4  web/licenses/katago-network.txt
+#
+# Experiment records and calibration
+7c58600213cdd044544250172db4bea47c083b91534e432b1dc1b456658219d6  manifests/e4_scratch_light_calibration_inputs_v1.json
+77237c4abfe4446ab5be6e0cb85ef0ed598e0d8b87931cdafba761b45cdbe06a  manifests/e4_step_tune_v1.json
+0b2c4fba2600a74fd2651a4a9af269f6fbe379f1dfc6752950c3b0c6a3875e14  reports/e4_step_tune_recipes_v1.csv

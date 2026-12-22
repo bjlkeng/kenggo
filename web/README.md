@@ -185,6 +185,29 @@ worker and compiled components before changing a pin.
 The Python research tools, training data and compiler stay on the build
 machine. The game needs no Python installation or native executable.
 
+## Frozen browser build of 22 December 2026
+
+[Browser play v1](../manifests/e5_browser_play_v1.sha256) pins the app at
+`1c03add885d7325f67ee12c6abf7a6482732b398`, the 93,756-step checkpoint,
+both browser networks and the [12 level settings](../reports/e4_step_tune_recipes_v1.csv).
+It uses the `recommended_recipe_per_1000` column, saved style `tuned` and
+SGF recipe `e4-step-tune-v1`. Keep these identifiers tied to this calibration
+when adding future versions.
+
+The build machine holds a read-only copy outside the working tree. From the
+repository root, verify the 19 files against the versioned checksums with
+
+```bash
+lock="$PWD/manifests/e5_browser_play_v1.sha256"
+(cd "$HOME/.local/share/kenggo/frozen/play-v1" && sha256sum --strict --check "$lock")
+```
+
+Only the four files in the copy's `dist/standalone/` belong on a static
+host. They total 60,196,951 bytes. The two HTML files are identical and
+each contains both networks. Keep the checkpoint and other build inputs
+private. The [KGS research-use record](../reports/e1_kgs_admission_2026-11-11.md)
+does not establish permission to distribute the trained policy publicly.
+
 ## Build a standalone copy
 
 Use the [Linux workspace](../docs/workspace.md) on x86-64, Node 24 with npm
