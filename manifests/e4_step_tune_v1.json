@@ -1,0 +1,714 @@
+{
+  "author_checks": [
+    {
+      "path": ".cache/step-tune-20261221-ops/browser.cjs",
+      "sha256": "d3d15367a900f88dc860d488d5d523ead4740273343e1417c782468d0b39d3f5"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/capacity.py",
+      "sha256": "3b95a911b2930a744d6a3e1c5bdfb65a0300c97b39a63606512e2bae10f8d6d3"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/check_archive.py",
+      "sha256": "729b2462af6da461bd3b362c7b2333ca5a0ccd20a28c97a97bbc9c8890607a28"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/closed_blocks.py",
+      "sha256": "87671798c98f999f7c99a75b327a17e88add0f294eb2434b79c31148de9f8b38"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/flow.py",
+      "sha256": "4112273df6c6255c2d205986854bb1c5598ef0cbfa4c1d966456d6060cad7fa4"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/health.py",
+      "sha256": "f46daa9183353630979f192b46c6fe9d82a2c2b535aa6d4ac538a4885d66d93c"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/inputs.py",
+      "sha256": "1b4e3ecd1fb7bb1bd10654fb70d987682bc95e6547ed77649819e4f217c7950c"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/launch_check.py",
+      "sha256": "6bfa6b07f45df152d7dc21730d73ccfe789adc779b465de3ab2a14f1dc517842"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/lock_audit.py",
+      "sha256": "78f38b883afd77f2b391c18e293984d70e45676eecdf1507150eb8fc6af0c03f"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/meter.py",
+      "sha256": "0463f4926225b1e887caebc8068958e4d7b74e5ad3a737043c05857f49cf9c72"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/native-v2.py",
+      "sha256": "479018a1971050acccc5e858d0e489f4dc2fad3872575916bfbe79e1fdde16e5"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/pace.py",
+      "sha256": "a0d00da6b3d6c97b35af3d3eca54de574d565acec83693810a9bdf7e8720b7af"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/paired_check.py",
+      "sha256": "7a54bdf67d598cdd6566dac04cd000155db6901f8b5d8f8ff667206ed0543aee"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/pin.py",
+      "sha256": "af5098374d9ca41650ec61087ddf13580eb2758b85baf32ab39aa84e0ae0ec3a"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/portable_text.py",
+      "sha256": "c16f8278934bec7eab69a84faa92e35a8ef3eaebb9a22d9aabee95eba8e628b4"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/prepare_probe.py",
+      "sha256": "861b3542b576c38bfaf0415bc01e6c93ae4d3521ecf777ccb41432a92f334f7f"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/probe.py",
+      "sha256": "c19a397dc70f7688959b25a283af2c11539bc6673410e5cbd236951bca2ebe19"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/release.py",
+      "sha256": "b19123fb9324374a0f7da2178935a0c16d5186913236b87435dc1b8edb9e878d"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/settle_native.py",
+      "sha256": "dba35c7977d8a74635496e9d263ab19e5b44a11f27e65b0ea6539ae75c1f4867"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/start_native.py",
+      "sha256": "065e3ec636073a965d782046a5bc80bdb869733c6a6daa63d9be6ea991833cb4"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/surplus.py",
+      "sha256": "d9a8dfa76b9be207e1d70432a33923c86a6e875c6a0cd7f451cb0e7f0e815886"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/test_text.py",
+      "sha256": "8bb923423ec3469bff805d50b7dd49383be03b93e0f98bda79d0c81ab396974f"
+    },
+    {
+      "path": ".cache/step-tune-20261221-ops/verify_portable.py",
+      "sha256": "b6deb96383295813e2fa80ad9bd537883633cd57d655b2035f9dd3364f3dda4a"
+    }
+  ],
+  "base": "12c10a83964418f53fa0376ca863258d1f7b1bed",
+  "bead": "kenggo-0nb.16",
+  "checkpoint": {
+    "path": "runs/e2-rank-gap-scratch-2026-12-13/training/checkpoints/step-0000093756-49385bb1f214483abacae0081bb7d84a/manifest.json",
+    "sha256": "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95"
+  },
+  "costs": {
+    "gpu_reservation_s": 98419.020179,
+    "match_cpu_s": 844860.014242,
+    "metered_cpu_s": 142.153289,
+    "placement_test_cpu_s": 94.281311,
+    "probe_gpu_s": 18.29725,
+    "queue_cpu_s": 47887.586851,
+    "suite_cpu_s": 433.737293,
+    "total_measured_cpu_s": 893417.7729859999,
+    "total_measured_gpu_s": 98437.317429
+  },
+  "decision": {
+    "bands_bp": {
+      "self": [
+        5500,
+        7000
+      ],
+      "sl": [
+        4000,
+        6000
+      ]
+    },
+    "change": [
+      "4k"
+    ],
+    "checks": {
+      "4k": {
+        "4k-3k_in_band": true,
+        "4k-3k_incumbent_coverage": true,
+        "4k-3k_locked_coverage": true,
+        "4k_in_band": true,
+        "4k_incumbent_coverage": true,
+        "4k_locked_coverage": true,
+        "5k-4k_in_band": true,
+        "5k-4k_incumbent_coverage": true,
+        "5k-4k_locked_coverage": true,
+        "complete": true,
+        "correct_direction": true,
+        "paired_reduction": true,
+        "replays_agree": true,
+        "smoother": true
+      },
+      "6k": {
+        "6k-5k_in_band": true,
+        "6k-5k_incumbent_coverage": true,
+        "6k-5k_locked_coverage": true,
+        "6k_in_band": true,
+        "6k_incumbent_coverage": true,
+        "6k_locked_coverage": true,
+        "7k-6k_in_band": false,
+        "7k-6k_incumbent_coverage": true,
+        "7k-6k_locked_coverage": true,
+        "complete": true,
+        "correct_direction": true,
+        "paired_reduction": false,
+        "replays_agree": true,
+        "smoother": true
+      }
+    },
+    "min_size_drop": 0.02,
+    "replay_conflicts": 0
+  },
+  "freeze": {
+    "path": "runs/e4-step-tune-2026-12-21/matches/freeze.json",
+    "sha256": "ca6fc3c247022b00d6b5b4070d327e0d02e700b19975918f00b8e8b15e0654f1"
+  },
+  "inputs": {
+    "path": "manifests/e4_step_tune_inputs_v1.json",
+    "sha256": "d973d43e30794edd04d3e19f1771d54f7485b822cd3d428a1b366ab05135faa6"
+  },
+  "match_service": {
+    "path": "runs/e4-step-tune-2026-12-21/matches/service-costs.json",
+    "sha256": "06e51953df17b1b7341f900b08a9520695a87517fdc9c68f96ea978963de4f2e"
+  },
+  "operations": [
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/available-openings-v1.json",
+      "sha256": "1598f1ea07c141966c28b8182a2f6819308ebd4b49fba6817e07bc7528e637c9"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/browser-final-check-v1.json",
+      "sha256": "dd230fe9603391d626e28f0ac776b38f39eb9183f83d3fd9690d94ce41881207"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/browser-final-v1.json",
+      "sha256": "ef0bb5d6e884fd055a5b590adba6937164a878adf82ac3d04ea34eba75157ecd"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/browser-fixture-v1.json",
+      "sha256": "78e3f53032cbbf1e207c4f3762142758715adce477e8de39f089d685743c3fd7"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0002-check-v1.json",
+      "sha256": "60ed2fb506c6920ffcfbe77ac17b2595dd4b091efc0d5db5fdaf86f54167aae1"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0002-v1.json",
+      "sha256": "97cfcb7c2df8e423dcc8c7cb3d0f4d063af42a6e05c710d11d46d139e45616de"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0019-check-v1.json",
+      "sha256": "97c9e89b87558c682a78e60fbabd45d88d3c73ff5d760008ad2d3b2adba47735"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0019-v1.json",
+      "sha256": "618c7745a9fbfc67052b3a69642324499eae6240b10d79152447465ee8bbc5fe"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0037-check-v1.json",
+      "sha256": "32b92aacc924e2eb8996b536759f61ee26aaadc17e292ca1417c4880a860462b"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0037-v1.json",
+      "sha256": "755c53f87cf2335671591af76fb8ab886b1238409608affae0b9c23a178600b9"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0054-check-v1.json",
+      "sha256": "edc570e4170b2c504edc2e3f76e341787d93ecbf47edff34065b2b069a396d81"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0054-v1.json",
+      "sha256": "e320e254854229f72d2fac3b7e5c6dfed048d3b765f0c43786b3cf003ff78945"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0072-check-v1.json",
+      "sha256": "1acefc88f6b538568d189e7f8960c60ad8beae877dcbe2c73f7ef9b71a2f2aa5"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0072-v1.json",
+      "sha256": "f5597dc9a18803a42dbfde53a4726fb35f23d01a41cc35e219e240e92b4f0bdb"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0089-check-v1.json",
+      "sha256": "68565763dd257fc5b5c04b6e9cc75d0b8ed4151be22d4ac0dae6595c3c8847e1"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0089-v1.json",
+      "sha256": "d943f4de3ce180e10820915ba01fcc508cf28894e7d01a2d3b0992afa5bfbbb1"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0107-check-v1.json",
+      "sha256": "6f87ceb691a062f0d62869821a7f66e58f8be5fc9898a49f01b812db9b9b9929"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0107-v1.json",
+      "sha256": "7fea074f4b20b10580e319a84a5d5004eb3b8177a3406e51607998ab68b81fc0"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0126-check-v1.json",
+      "sha256": "3d341470bf3702cfefe740ccf539f7b7979523e2648955bb0817339ab87c4505"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/confirm-prefix-0126-v1.json",
+      "sha256": "46c3be9a0b1cf45e905e32db089bb83279eee12b484cf928fa9999908c06f4a8"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/deck-check-v1.json",
+      "sha256": "7d4f0c4f8d032427b9cb0176aa6c7b317d49a90bd0e702d703f43bcc638cd35a"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/export-audit-v1.json",
+      "sha256": "3a9cdca174cc8887705b480ffb7668e9da3e55753cd2f11c8ab981031b387f52"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/export-check-v1.json",
+      "sha256": "cb96fa6341e6cc276c1e4968ace4dc1d0b27393b84a470ecb7d3a30440f7c3e2"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/fixture-export-v1.json",
+      "sha256": "9ac90193a7e8db4af2f4ccbdaed14a584e65fcad9de9211108668165f1ad33f1"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/fixture-lock-refine-v1.json",
+      "sha256": "f76b8afa0ba2f9e4468710fd88b9c399fa5b457a38a14f08a9051f63df67f409"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/fixture-lock-screen-v1.json",
+      "sha256": "1abcc3d9c61da7214402cf1c22ad26d301123f9341eaf8fbc386f7940982e769"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/fixture-paired-v1.json",
+      "sha256": "dd05dcbf2711a7dfe1a25457b864b39f13bb85f06abc8148837cc7d1966db033"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/flow-v1.json",
+      "sha256": "7dfbd089bc32ad43c7a909f6a065bc68235071e5ea64fd88db6ddcf6f2fb4559"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/freeze-v1.json",
+      "sha256": "6be9ec1071a8ce7e263cca201986ea374c59993e781fad66baaff8920cdd1997"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/inputs-v1.json",
+      "sha256": "f7fada903847e77c4829223a5ce3caca10df93f487d03f434c146f1a19433da4"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/launch-health-v1.json",
+      "sha256": "00f325987e9b3a6fba87a1a9303267e31206f0c9f1d9e5fe2896d8cb0590bf2a"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/launch-inspection-check-v1.json",
+      "sha256": "b2209ed2f768fc2dc9692d6ca9a6f9eff34777bd1bdc3d48ffeb0d557cc00734"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/launch-inspection-v1.json",
+      "sha256": "e8089acaf539e0334031832285528354b53e79121d4605a9e1a789060170ae4f"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/lock-refine-check-v1.json",
+      "sha256": "d85ce1c48c9cf44a532d70d069175edc67cb7882c08dec3a8ab4b8b223653f52"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/lock-refine-v1.json",
+      "sha256": "4ba2ac949b76c3f688d5614f4c7f4b699c8e5a44df388b631ee64bd3337ce7ec"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/lock-screen-check-v1.json",
+      "sha256": "bcf91d1b4e333dbc38acc1da062ecd98181990a5a62161a4271a90643f0c6044"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/lock-screen-v1.json",
+      "sha256": "a09ac829d180f1801e35a8d767f1248d8bed2efc4cb11d85100d2e4b305c5fdd"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/native-request-v1.json",
+      "sha256": "eb36ff357288035e7190c8838b8e6dbbe8994204dc7ac50da221847576d61605"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/native-started-v1.json",
+      "sha256": "b070d958555310f76b00a832675b849d15d123e4f25cf8e5d1e81195ae33ba70"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/native-validation-v1.json",
+      "sha256": "d93a8181b7193e32ab88d42e2197899087e0995c4c33225be0ae6fa8d182d663"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/paired-final-check-v1.json",
+      "sha256": "b1e3a2498b2c3d78294d40cede31a1483f9598e31605372ac3209d2004c929b0"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/paired-final-v1.json",
+      "sha256": "b1904852a257196b50dfe12060d27dfa54bccbc99b0c64cc65c447a221fdd1f0"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/portable-fixture-v1.json",
+      "sha256": "78c11c94d8181f573a5b4c3a0f12d28d98a5939c1a878597664adc9b3cb0e4c0"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/portable-text-final-v1.json",
+      "sha256": "611db80c0c98a54b5347ec679bc77824c56ee8f2b64ca32e38df4226a50b5438"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/prepare-probe-v1.json",
+      "sha256": "11a6f73524a430431698fc37d7d0cf5dca2340d0539009e021dc8b965052abeb"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/probe-input-v1.json",
+      "sha256": "1def52538b216e427461fdbe145b1a3dc141006e9c02d4e1edbe817d3fcd9373"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/probe-result-v1.json",
+      "sha256": "0e3675ad403a07411b20f504d228e396186b743f08f04b54ca14b9100e7d2e4e"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/refine-prefix-0002-check-v1.json",
+      "sha256": "e392818fe6241624c9472c74ad1b09f979bc6c8851c01311ba0f733ff52eab76"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/refine-prefix-0002-v1.json",
+      "sha256": "a2ed96a0433d7d14bdeb6ff1cf72f80cedaf9b56bba63bb5ab8c34edf0c16bfe"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/refine-prefix-0018-check-v1.json",
+      "sha256": "001291067590b731ae813fcdcf0169e47a4eb5bdd768abfefe0dbfb0d989b381"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/refine-prefix-0018-v1.json",
+      "sha256": "10c5294c2bb3780a02b87c07586674f27c2fbeceae6e6c69b816ab708b91e7b9"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/refine-prefix-0029-check-v1.json",
+      "sha256": "48a5414933327102012a82a0d12b5fb2fed15ed6c9334303267e40649d90b9ca"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/refine-prefix-0029-v1.json",
+      "sha256": "8160a5a157b25a4b5f0d6aa8e9397937da5b2ee20ceaf12894ae82eaa792de35"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/replay-and-publish-v1.json",
+      "sha256": "71e6364b73438e45a938fa69fb6d6eee96172663dce00f138bf7846e043b0908"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/report-red-v1.json",
+      "sha256": "582ac7a662393a725cdb8e927acbacaa7c396cd58e9369924140a5befa09fe71"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/screen-prefix-0008-check-v1.json",
+      "sha256": "4d83f6c39b4ebeed7e7e3f455dd0798ef7ac6bcc5bac7edbf3f511dca117ce1f"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/screen-prefix-0008-v1.json",
+      "sha256": "f5d2d7173ab1889b9732627b27e4e0b7858ade54af177e414cf1995b4b7d3a3d"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/screen-prefix-0025-check-v1.json",
+      "sha256": "5a96999cca284e1627ca3e6853d638301593089f432727d35e979bb3e6eae49d"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/screen-prefix-0025-v1.json",
+      "sha256": "176a3b05579ec1d61720c6ae84730d5991c841fd5fc216c94b13d9a8b9a19d77"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/screen-prefix-0038-check-v1.json",
+      "sha256": "d18c94d8c5a654d06c69a8227ad98defd2c39a22f205ef56149172aed68c3afa"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/screen-prefix-0038-v1.json",
+      "sha256": "4befe178590edefbe96209035901aa1c7160a3d4a54c9fb179a837cf8d3e0f9e"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/selection-red-v1.json",
+      "sha256": "3ec51355d0978a51739efdf8081a9af7d34e554fe6d3e4e373208d6e2c4b981a"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/source-matches.json",
+      "sha256": "bc9e68c0c52fc7dd7367ecd11c502896ca3438cc06953d0426c4b755024218a9"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/started-matches.json",
+      "sha256": "22aa0876d66d1a8c93b84c4936d692e8885cff7c4c498c5ffb04cac4f147f240"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/started-probe.json",
+      "sha256": "4a6324fe7b1319dd6174b1dca47db2cc8e59dd32598044c0a3530547e4f6459b"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/started-queue.json",
+      "sha256": "5574a64338577e2c9d1a903333007a74f1a9c5cab34b8b4caba28cadbe7d5277"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/submit-matches.json",
+      "sha256": "5093f6931f94441423cc6301e165924d9ca27a38f4d1bbf4e5c88b3def3bb576"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/submit-probe.json",
+      "sha256": "01cdcf09ef6ec424ea8faffa82cc7293c454c474e710a1cf136292f43c4e8645"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/submit-queue.json",
+      "sha256": "bc7fa808eb4e55662ff68396f81863a4715f4ea75014f8a41de6c2f625e0b321"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/surplus-openings-v1.json",
+      "sha256": "9eeff7aa15ab05c82cdffc6924c68b8a6664d3b8675efea6f9d0db0975612394"
+    },
+    {
+      "path": "runs/e4-step-tune-2026-12-21/operations/unit-v1.json",
+      "sha256": "3614ccc19d85f6547a74b993a762d2ebfa0c67fc6372b099b1b5d810126d6022"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "reports/e4_step_tune_2026-12-21.md",
+      "sha256": "857ed6b50c0f0cff9367cb25ed13cfcccac5e48c2c48ca116c794928004ced9f"
+    },
+    {
+      "path": "reports/e4_step_tune_recipes_v1.csv",
+      "sha256": "0b2c4fba2600a74fd2651a4a9af269f6fbe379f1dfc6752950c3b0c6a3875e14"
+    },
+    {
+      "path": "reports/e4_step_tune_matchups_v1.csv",
+      "sha256": "6e10c5e09fb01566ea4835f1342a9fa68ad2afd9bd75251795a405299fe79cfc"
+    }
+  ],
+  "preparation_cpu_seconds": {
+    "available-openings-v1.json": 7.1576569999999995,
+    "browser-final-check-v1.json": 1.200907,
+    "browser-fixture-v1.json": 1.218007,
+    "confirm-prefix-0002-check-v1.json": 2.741013,
+    "confirm-prefix-0019-check-v1.json": 3.59003,
+    "confirm-prefix-0037-check-v1.json": 4.3708350000000005,
+    "confirm-prefix-0054-check-v1.json": 4.998798,
+    "confirm-prefix-0072-check-v1.json": 6.2322429999999995,
+    "confirm-prefix-0089-check-v1.json": 6.647001,
+    "confirm-prefix-0107-check-v1.json": 7.485728999999999,
+    "confirm-prefix-0126-check-v1.json": 6.511515,
+    "deck-check-v1.json": 7.828253,
+    "export-check-v1.json": 8.926639999999999,
+    "fixture-export-v1.json": 2.430514,
+    "fixture-lock-refine-v1.json": 0.227437,
+    "fixture-lock-screen-v1.json": 0.136242,
+    "fixture-paired-v1.json": 0.518752,
+    "flow-v1.json": 14.743919,
+    "freeze-v1.json": 8.910585999999999,
+    "inputs-v1.json": 8.712932,
+    "launch-inspection-check-v1.json": 1.540205,
+    "lock-refine-check-v1.json": 0.803833,
+    "lock-screen-check-v1.json": 0.6416209999999999,
+    "paired-final-check-v1.json": 0.550959,
+    "portable-fixture-v1.json": 0.040393,
+    "portable-text-final-v1.json": 0.041506999999999995,
+    "prepare-probe-v1.json": 1.27838,
+    "refine-prefix-0002-check-v1.json": 2.065268,
+    "refine-prefix-0018-check-v1.json": 2.138431,
+    "refine-prefix-0029-check-v1.json": 2.603758,
+    "report-red-v1.json": 2.442864,
+    "screen-prefix-0008-check-v1.json": 2.084909,
+    "screen-prefix-0025-check-v1.json": 3.074252,
+    "screen-prefix-0038-check-v1.json": 3.803537,
+    "selection-red-v1.json": 2.433493,
+    "surplus-openings-v1.json": 7.2898119999999995,
+    "unit-v1.json": 4.731057
+  },
+  "probe_service": {
+    "path": "runs/e4-step-tune-2026-12-21/probe/service-costs.json",
+    "sha256": "bef23bf224e0af49fb792d94c7a5fa398e86f6f00614cf51a0c27ee2d2d649fa"
+  },
+  "publication": {
+    "path": "runs/e4-step-tune-2026-12-21/publication-v1/manifest.json",
+    "sha256": "cb0001c49e853445eeef5ec8f16a097e46d23134b2a64a59bdbc4126f01fe70c"
+  },
+  "queue_service": {
+    "path": "runs/e4-step-tune-2026-12-21/queue/service-costs.json",
+    "sha256": "f0101dd9e8814a817ce54d0c5528d08854dc08fd5b6ab044e53d66ab1e717bec"
+  },
+  "recommended_recipes_per_1000": {
+    "10k": [
+      [
+        "raw",
+        90
+      ],
+      [
+        "greedy",
+        748
+      ],
+      [
+        "direct5",
+        162
+      ]
+    ],
+    "11k": [
+      [
+        "raw",
+        160
+      ],
+      [
+        "greedy",
+        744
+      ],
+      [
+        "direct5",
+        96
+      ]
+    ],
+    "12k": [
+      [
+        "raw",
+        100
+      ],
+      [
+        "greedy",
+        800
+      ],
+      [
+        "direct5",
+        100
+      ]
+    ],
+    "1k": [
+      [
+        "raw",
+        20
+      ],
+      [
+        "greedy",
+        180
+      ],
+      [
+        "direct8",
+        800
+      ]
+    ],
+    "2k": [
+      [
+        "raw",
+        50
+      ],
+      [
+        "greedy",
+        220
+      ],
+      [
+        "direct5",
+        47
+      ],
+      [
+        "direct8",
+        683
+      ]
+    ],
+    "3k": [
+      [
+        "greedy",
+        440
+      ],
+      [
+        "direct5",
+        93
+      ],
+      [
+        "direct8",
+        467
+      ]
+    ],
+    "4k": [
+      [
+        "raw",
+        60
+      ],
+      [
+        "greedy",
+        410
+      ],
+      [
+        "direct5",
+        180
+      ],
+      [
+        "direct8",
+        350
+      ]
+    ],
+    "5k": [
+      [
+        "greedy",
+        580
+      ],
+      [
+        "direct5",
+        187
+      ],
+      [
+        "direct8",
+        233
+      ]
+    ],
+    "6k": [
+      [
+        "raw",
+        50
+      ],
+      [
+        "greedy",
+        520
+      ],
+      [
+        "direct5",
+        313
+      ],
+      [
+        "direct8",
+        117
+      ]
+    ],
+    "7k": [
+      [
+        "raw",
+        20
+      ],
+      [
+        "greedy",
+        700
+      ],
+      [
+        "direct5",
+        280
+      ]
+    ],
+    "8k": [
+      [
+        "raw",
+        30
+      ],
+      [
+        "greedy",
+        746
+      ],
+      [
+        "direct5",
+        224
+      ]
+    ],
+    "9k": [
+      [
+        "raw",
+        60
+      ],
+      [
+        "greedy",
+        772
+      ],
+      [
+        "direct5",
+        168
+      ]
+    ]
+  },
+  "schema": "step_tune_results_v1",
+  "unsuccessful_metered_checks": [
+    "report-red-v1.json",
+    "selection-red-v1.json"
+  ]
+}
