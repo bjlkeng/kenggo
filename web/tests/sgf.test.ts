@@ -36,9 +36,10 @@ test('export rejects a different move count, resignation or conflicting score ev
 })
 
 test('the match envelope distinguishes direct play and every search recipe, including 12k', async () => {
-  for (const [style, rank, search] of [
+  for (const [style, rank, search, recipe = 'e4-scratch-light-v1'] of [
     ['top', '6k', false], ['soft', '1k', false], ['search', '6k', true],
     ['search', '12k', false], ['five', '12k', true], ['eight', '1k', true],
+    ['wide', '4k', true, 'e4-wide-locked-v1'], ['tuned', '4k', true, 'e4-step-tune-v1'],
   ] as const) {
     const {envelope} = await exported({human: 'W', style, rank})
     assert.deepEqual(envelope, {
@@ -46,7 +47,7 @@ test('the match envelope distinguishes direct play and every search recipe, incl
       metadata: {
         human: 'W', rank, style, version: game.version, seed: game.seed, backend: 'webgl2',
         checkpoint: 'checkpoint', weights: 'policy', normalizer: 'normalizer', search,
-        ...(search || style === 'search' ? {recipe: 'e4-scratch-light-v1', lead_model: 'model', lead_weights: 'lead'} : {}),
+        ...(search || style === 'search' ? {recipe, lead_model: 'model', lead_weights: 'lead'} : {}),
       },
     })
   }

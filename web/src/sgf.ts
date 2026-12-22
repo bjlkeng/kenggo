@@ -3,6 +3,10 @@ import type {LocalState} from './rules.ts'
 
 const rules = 'kgs_japanese_certified_v1'
 const method = 'singleton_eyes_v1'
+const searchRecipe = {
+  tuned: 'e4-step-tune-v1', wide: 'e4-wide-locked-v1',
+  search: 'e4-scratch-light-v1', five: 'e4-scratch-light-v1', eight: 'e4-scratch-light-v1',
+}
 const utf8 = new TextEncoder()
 
 // Python hashes the sorted, compact action record before the ending is attached.
@@ -54,7 +58,7 @@ export async function exportSgf(
     human, rank, style, seed, version, checkpoint: policy.checkpoint, weights: policy.sha256,
     normalizer: policy.normalizerHash, backend: 'webgl2', search: five + eight > 0,
     ...(style === 'soft' || style === 'top' ? {} : {
-      recipe: style === 'wide' ? 'e4-wide-locked-v1' : 'e4-scratch-light-v1',
+      recipe: searchRecipe[style],
       lead_model: lead.model, lead_weights: lead.sha256,
     }),
   }

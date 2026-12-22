@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {ArrowRight, ChartNoAxesColumn, Check, ChevronDown, CircleHelp, GitFork, HardDrive, Shuffle, Target, X} from 'lucide-react'
-import {recipe, type Color, type Settings, type Style} from './game.ts'
+import {defaultStyle, recipe, type Color, type Settings, type Style} from './game.ts'
 
 export function Modal({title, close, children}: {title: string, close: () => void, children: ReactNode}) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -42,7 +42,7 @@ interface SetupProps {
 export function Setup({start, color, setColor, rank, setRank, style, setStyle, disabled}: SetupProps) {
   const [info, show] = useState(false)
   const searching = style !== 'soft' && style !== 'top'
-  const [, , five, eight] = recipe('wide', rank)
+  const [, , five, eight] = recipe(defaultStyle, rank)
   const rate = (five + eight) / 10
   const colors = [['B', 'Black'], ['W', 'White'], ['random', 'Random']] as const
   return <aside className="panel setup">
@@ -76,14 +76,14 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
         <div className="styles">
           <button aria-pressed={style === 'soft'} onClick={() => setStyle('soft')}><Shuffle/>Varied</button>
           <button aria-label="Top move" aria-pressed={style === 'top'} onClick={() => setStyle('top')}><Target/><span>Top<span className="long"> move</span></span></button>
-          <button aria-pressed={searching} onClick={() => !searching && setStyle('wide')}><GitFork/>Search</button>
+          <button aria-pressed={searching} onClick={() => !searching && setStyle(defaultStyle)}><GitFork/>Search</button>
         </div>
         {!searching && <p className="hint-text">{style === 'soft' ? 'Mixes likely moves for variety.' : 'Always plays the most likely move.'}</p>}
       </fieldset>
       {searching && <section className="search-settings">
         <div className="select">
           <select aria-label="Search policy" value={style} onChange={e => setStyle(e.target.value as Style)}>
-            <option value="wide">By level · {rate}% of turns</option>
+            <option value={defaultStyle}>By level · {rate}% of turns</option>
             <option value="five">5 candidates · 50% of turns</option>
             <option value="eight">8 candidates · 85% of turns</option>
           </select>

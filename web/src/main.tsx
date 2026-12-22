@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {History, LayoutGrid, Plus, Settings as Gear, Volume2, VolumeX} from 'lucide-react'
-import {empty, type Color, type Settings, type Style} from './game.ts'
+import {defaultStyle, empty, type Color, type Settings, type Style} from './game.ts'
 import {ready, resume, start, type Match} from './client.ts'
 import {Board} from './Board.tsx'
 import {defaults, Modal, Preferences, Setup, clickStone, enableSound, type Prefs} from './controls.tsx'
@@ -25,7 +25,7 @@ interface DeskProps {
 function Desk({gpu, prefs, coords}: DeskProps) {
   const [color, setColor] = useState<Color | 'random'>('B')
   const [rank, setRank] = useState('6k')
-  const [style, setStyle] = useState<Style>('wide')
+  const [style, setStyle] = useState<Style>(defaultStyle)
   const [error, setError] = useState('')
   const [starting, setStarting] = useState(false)
   const active = useRef(true)

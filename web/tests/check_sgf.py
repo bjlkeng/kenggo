@@ -24,7 +24,8 @@ def examples():
                     rank="6k", moves=[], resigned=False)
         yield base, "playing"
         for style, rank in (("top", "1k"), ("soft", "1k"), ("search", "6k"),
-                            ("search", "12k"), ("wide", "12k"), ("wide", "6k"), ("five", "12k"), ("eight", "1k")):
+                            ("search", "12k"), ("wide", "12k"), ("wide", "6k"), ("wide", "4k"),
+                            ("tuned", "4k"), ("tuned", "6k"), ("five", "12k"), ("eight", "1k")):
             yield dict(base, style=style, rank=rank, moves=[0, 342, 18, 360, PASS]), "playing"
         moves = [1, 0, 19, PASS] if human == "B" else [1, 0, 19]
         yield dict(base, moves=moves, resigned=True), "resolved"
@@ -58,9 +59,10 @@ def check():
         metadata = {k: record[k] for k in ("human", "rank", "style", "seed", "version")}
         metadata.update(checkpoint="checkpoint", weights="policy", normalizer="normalizer",
                         backend="webgl2", search=False)
-        if record["style"] in ("search", "wide", "five", "eight"):
+        if record["style"] in ("search", "wide", "tuned", "five", "eight"):
+            versions = {"tuned": "e4-step-tune-v1", "wide": "e4-wide-locked-v1"}
             metadata.update(search=(record["style"], record["rank"]) != ("search", "12k"),
-                            recipe="e4-wide-locked-v1" if record["style"] == "wide" else "e4-scratch-light-v1",
+                            recipe=versions.get(record["style"], "e4-scratch-light-v1"),
                             lead_model="model", lead_weights="lead")
         game = replay_match_sgf(json.loads(line).encode(), expected_metadata=metadata)
         assert game.candidate_color == record["human"] and game.status == status

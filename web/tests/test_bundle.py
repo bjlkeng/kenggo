@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 import csv
 import json
+import subprocess
 
 from web.bundle import DIST, OUTPUT
 from web.notices import NOTICES, REVIEWED, WEB, check_dependencies
@@ -63,7 +64,21 @@ class BundleTest(TestCase):
                 self.assertIn(credit, text)
         self.assertNotIn("SIL OPEN FONT LICENSE", text)
 
-    def test_default_matches_the_owner_selected_proposal(self):
+    def test_default_matches_the_recommended_step_settings_at_every_level(self):
+        program = """
+          import {defaultStyle, recipe} from './web/src/game.ts'
+          const ranks = Array.from({length: 12}, (_, i) => (i + 1) + 'k')
+          console.log(JSON.stringify(Object.fromEntries(ranks.map(rank => [rank, recipe(defaultStyle, rank)]))))
+        """
+        profiles = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", program]))
+        with Path("reports/e4_step_tune_recipes_v1.csv").open() as source:
+            for row in csv.DictReader(source):
+                weights = dict(json.loads(row["recommended_recipe_per_1000"]))
+                self.assertEqual(profiles.pop(row["rank"]),
+                                 [weights.get(k, 0) for k in ("raw", "greedy", "direct5", "direct8")])
+        self.assertFalse(profiles)
+
+    def test_saved_wide_games_match_the_owner_selected_proposal(self):
         profiles = json.loads(Path("web/src/wide.json").read_text())
         self.assertEqual(set(profiles), {f"{k}k" for k in range(1, 13)})
         with Path("reports/e4_wide_search_recipes_v1.csv").open() as source:

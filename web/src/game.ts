@@ -2,11 +2,12 @@ import wide from './wide.json' with {type: 'json'}
 import recipes from './recipes.json' with {type: 'json'}
 
 export type Color = 'B' | 'W'
-export type Style = 'soft' | 'top' | 'wide' | 'search' | 'five' | 'eight'
+export const defaultStyle = 'tuned'
 export const styleName = {
-  soft: 'Varied', top: 'Top move', wide: 'Search by level',
+  soft: 'Varied', top: 'Top move', tuned: 'Search by level', wide: 'Previous by level',
   search: 'Original by level', five: 'Search 5', eight: 'Search 8',
 }
+export type Style = keyof typeof styleName
 export interface Settings {
   human: Color
   rank: string
@@ -69,7 +70,10 @@ function draw(seed: number, index: number) {
 }
 
 // Weights per thousand for raw, greedy, direct5 and direct8, in that order.
+const tuned = {...wide, '4k': [60, 410, 180, 350]}
+
 export function recipe(style: Style, rank: string) {
+  if (style === 'tuned') return tuned[rank as keyof typeof tuned]
   if (style === 'wide') return wide[rank as keyof typeof wide]
   return recipes[style === 'search' ? rank as keyof typeof recipes : style]
 }
