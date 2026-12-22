@@ -1,4 +1,4 @@
-const cacheName = 'kenggo-play-3f1f72597ec2ce3949c06f3f5d60cf5264a3ce329e78b6a34bb559094e7d1337'
+const cacheName = 'kenggo-play-4558c6205f5fb5d4072a3353258582b036c133fbf6f9a35d2f03c3978ba279a1'
 const root = self.registration.scope
 const notices = new URL('licenses.txt', root).href
 
