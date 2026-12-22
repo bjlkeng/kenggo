@@ -1,11 +1,12 @@
 import {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {History, LayoutGrid, Plus, Settings as Gear, Volume2, VolumeX} from 'lucide-react'
+import {CircleHelp, Download, ExternalLink, History, Info, LayoutGrid, Plus, Settings as Gear, Volume2, VolumeX} from 'lucide-react'
 import {defaultStyle, empty, type Color, type Settings, type Style} from './game.ts'
 import {ready, resume, start, type Match} from './client.ts'
 import {Board} from './Board.tsx'
 import {defaults, Modal, Preferences, Setup, clickStone, enableSound, type Prefs} from './controls.tsx'
 import {Library} from './History.tsx'
+import {Help} from './Help.tsx'
 import {MatchView} from './Match.tsx'
 import {icon, licenses, local, prepareOffline, saveCopy} from './assets.ts'
 import './style.css'
@@ -70,7 +71,7 @@ function App() {
   const [renderer, setRenderer] = useState('')
   const [error, setError] = useState('')
   const [offline, setOffline] = useState<'loading' | 'ready' | 'unavailable'>('loading')
-  const [dialog, setDialog] = useState<'device' | 'preferences'>()
+  const [dialog, setDialog] = useState<'device' | 'preferences' | 'help'>()
   const [prefs, setPrefs] = useState(initialPrefs)
   const library = hash === '#history'
   const id = hash.startsWith('#game/') ? hash.slice(6) : ''
@@ -99,15 +100,18 @@ function App() {
   return <div onPointerDownCapture={() => prefs.sound && enableSound()}>
     <header>
       <div className="header-inner">
-        <a className="brand" href="#play"><img src={icon} alt=""/>KengGo</a>
+        <a className="brand" href="#play" aria-label="KengGo"><img src={icon} alt=""/><span>KengGo</span></a>
         <nav>
           <a href={id ? hash : '#play'} aria-current={!library ? 'page' : undefined}><LayoutGrid/>Play</a>
           <a href="#history" aria-current={library ? 'page' : undefined}><History/>History</a>
         </nav>
         <span className="spacer"/>
         {id && <a className="new" href="#play" aria-label="New game"><Plus/><span>New game</span></a>}
-        <button className={'device ' + (renderer ? 'ready' : '')} onClick={() => setDialog('device')}>
-          <b/>{renderer ? 'WebGL ready' : error ? 'GPU unavailable' : 'Loading model…'}
+        <button className="help-link" aria-haspopup="dialog" onClick={() => setDialog('help')}>
+          <CircleHelp size={17}/>Help
+        </button>
+        <button className={'device ' + (renderer ? 'ready' : '')} aria-haspopup="dialog" onClick={() => setDialog('device')}>
+          <Info size={17}/>About
         </button>
         <button className="icon" aria-label="Sound" aria-pressed={prefs.sound} title="Sound" onClick={() => toggle('sound')}>
           {prefs.sound ? <Volume2/> : <VolumeX/>}
@@ -119,22 +123,34 @@ function App() {
     {library ? <Library/> : <main className="desk">
       {id ? <SavedGame key={id} id={id} {...props}/> : <Desk {...props}/>}
     </main>}
-    {dialog && <Modal title={dialog === 'device' ? 'Browser model' : 'Settings'} close={() => setDialog(undefined)}>
-      {dialog === 'preferences' ? <>
+    {dialog && <Modal title={{device: 'About KengGo', preferences: 'Settings', help: 'How to play'}[dialog]} close={() => setDialog(undefined)}>
+      {dialog === 'help' ? <Help/> : dialog === 'preferences' ? <>
         <Preferences prefs={prefs} toggle={toggle}/>
-        <button className="export" onClick={() => setDialog('device')}>About the browser model</button>
-      </> : <>
-        <p><strong>{local ? 'Standalone copy' : offline === 'ready' ? 'Ready offline'
-          : offline === 'loading' ? 'Preparing offline play…' : 'Offline cache unavailable. Save a copy for offline play.'}</strong></p>
-        <p>All play stays on this device. Both models run on your GPU with WebGL 2. KengGo trained for 93,756 steps on 18,213 KGS games and considers the last 16 moves.</p>
-        <p>Search uses KataGo’s input encoder and trained weights to compare moves. KengGo checks legality and counts the final score.</p>
-        <p>This browser saves your games. Clearing site data removes them. A downloaded copy has its own history.</p>
-        <p className="renderer">{renderer || error || 'Loading…'}</p>
-        {!local && (offline === 'ready'
-          ? <button className="export" onClick={() => saveCopy().catch(() => setOffline('unavailable'))}>Save offline copy</button>
-          : <a className="export" href="./KengGo.html" download="KengGo.html">Save offline copy</a>)}
-        <a className="export" href={licenses} target="_blank" rel="noreferrer">Software and model licenses</a>
-      </>}
+        <button className="export" onClick={() => setDialog('device')}>About KengGo</button>
+      </> : <div className="about">
+        <p>KengGo is an open-source experiment in teaching a computer to play Go like a person. It learned to predict moves from 18,213 games on the KGS Go Server.</p>
+        <p>Try <strong>12k</strong> for an easier game and work toward <strong>1k</strong> for a tougher one. These levels are approximate. They haven’t been verified against human ranks.</p>
+        <h3>How KengGo plays</h3>
+        <p>KengGo looks at the board and the last 16 moves to predict what a player at your chosen level might do. With <strong>Search</strong> on, it sometimes uses a second model from KataGo to compare five or eight possible moves.</p>
+        <div className="about-links">
+          <a href="https://github.com/bjlkeng/kenggo" target="_blank" rel="noreferrer">View on GitHub <ExternalLink size={14}/></a>
+          <a href={licenses} target="_blank" rel="noreferrer">Software and model licenses <ExternalLink size={14}/></a>
+        </div>
+        <h3>Playing on this device</h3>
+        <p>Your browser uses your graphics card to choose moves. Games stay on your device. Clearing site data erases your games. A downloaded copy has its own history.</p>
+        <div className="offline">
+          <strong>{local ? 'Standalone copy' : offline === 'ready' ? 'Ready offline'
+            : offline === 'loading' ? 'Preparing offline play…' : 'Offline cache unavailable'}</strong>
+          {!local && (offline === 'ready'
+            ? <button className="export" onClick={() => saveCopy().catch(() => setOffline('unavailable'))}><Download size={16}/>Save offline copy</button>
+            : <a className="export" href="./KengGo.html" download="KengGo.html"><Download size={16}/>Save offline copy</a>)}
+        </div>
+        <details>
+          <summary>Model and device details</summary>
+          <p>The move model trained for 93,756 steps. Both models run locally with WebGL 2. KengGo checks legal moves and counts the score.</p>
+          <p className="renderer">{renderer || error || 'Loading model…'}</p>
+        </details>
+      </div>}
     </Modal>}
   </div>
 }

@@ -52,10 +52,8 @@ nav [aria-current], nav a:hover {color: var(--green)}
 nav [aria-current]::after {content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: var(--green); border-radius: 3px 3px 0 0}
 .new {margin-right: 16px; padding: 10px 15px; height: 38px; font-size: 14px; color: var(--green); background: var(--wash); border-radius: 9px}
 .new:hover {background: #dceae0}
-.device {font-size: 13px; color: #65746e; font-weight: 510; padding-right: 21px; margin-right: 11px; border-right: 1px solid var(--line); height: 24px}
-.device b {height: 7px; width: 7px; border-radius: 50%; background: #d98d46}
-.device.ready b {background: #3a946d; box-shadow: 0 0 0 3px #e3f2e7}
-.device:hover {color: var(--green)}
+.device, .help-link {font-size: 14px; color: #45534e; height: 40px; padding: 0 10px; border-radius: 8px; gap: 6px}
+.device:hover, .help-link:hover {background: var(--wash); color: var(--green)}
 
 .desk {
   width: min(94%, var(--width) + var(--gap) + var(--side));
@@ -90,7 +88,13 @@ legend, .label {font-weight: 660; margin-bottom: 11px; letter-spacing: -.01em}
 .hint {color: #85928b}
 .hint:hover {color: var(--green)}
 .colors, .styles {display: flex; gap: 9px}
-.options fieldset {min-width: 0}
+.options fieldset, .playing-style {min-width: 0}
+.playing-style .label {justify-content: space-between}
+.advanced {gap: 3px; color: var(--green); font-size: 13px; margin-block: -8px; padding: 8px 0 8px 4px}
+.advanced:hover {text-decoration: underline}
+.advanced[aria-expanded=true] svg {transform: rotate(180deg)}
+.current-style {display: flex; align-items: center; gap: 9px; color: var(--green); background: var(--wash); border-radius: 10px;
+  font-size: 14px; font-weight: 630; padding: 0 14px; height: 45px}
 .styles button {gap: 5px; white-space: nowrap}
 .styles button:nth-child(2) {flex-grow: 1.2}
 .search-settings {grid-column: 1 / -1; margin-top: -10px; min-width: 0}
@@ -193,6 +197,11 @@ select {width: 100%; appearance: none; padding: 0 42px; font-size: 16px; height:
 .game-result {display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; margin: 5px 0}
 .game-result span {display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted)}
 .game-result .included {color: var(--green); background: var(--wash); border-radius: 20px; padding: 3px 8px}
+.saved-style {margin-top: 3px}
+.saved-style strong {font-weight: 620; color: #45534e}
+.game-actions {display: flex; align-items: center}
+.rank-action {color: var(--green); border: 1px solid var(--line); padding: 9px 12px; font-size: 13px; border-radius: 9px; margin-right: 8px}
+.rank-action:hover {background: var(--wash)}
 .library-game .manual {color: var(--green); font-weight: 650; margin-bottom: 3px}
 .blank {padding: 60px 15px}
 .blank h2 {color: var(--ink); margin: 12px 0 8px}
@@ -201,6 +210,26 @@ dialog::backdrop {background: #122e2960; backdrop-filter: blur(3px)}
 dialog section {padding: 22px 26px 26px}
 dialog p, dialog .actions {margin: 15px 0 0}
 dialog .row {margin-bottom: 7px}
+dialog:has(.about, .help) {width: min(510px, 94%)}
+dialog:has(.help) {scroll-padding-top: 62px}
+dialog:has(.help) section > .row {position: sticky; top: 0; margin-top: -10px; padding-block: 10px; background: white}
+.help p {color: #465a52; font-size: 14px; line-height: 1.55; margin-top: 10px}
+.help > p {font-size: 15px; margin: 0 0 18px}
+.help details {border-top: 1px solid var(--line)}
+.help details[open] {padding-bottom: 18px}
+.help summary {cursor: pointer; font-weight: 640; color: var(--green); padding: 14px 0}
+.help summary:hover {text-decoration: underline}
+.help summary + p {margin-top: 0}
+.about p {color: #465a52; margin-top: 9px}
+.about h3 {font-size: 15px; margin: 19px 0 0}
+.about-links, .offline {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 14px}
+.about-links {margin-top: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line)}
+.about-links a {min-height: 36px; gap: 5px; color: var(--green); font-size: 14px}
+.about-links a:hover {text-decoration: underline}
+.offline {background: var(--wash); border-radius: 9px; margin-top: 13px; padding: 5px 10px; color: var(--green); font-size: 13px}
+.offline strong {padding: 8px}
+.about details {margin-top: 14px; font-size: 13px}
+.about summary {cursor: pointer; color: var(--green); font-weight: 600; padding-block: 4px}
 .renderer {overflow-wrap: anywhere; font-size: 13px; background: var(--wash); padding: 10px; border-radius: 8px}
 .switch {width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-top: 1px solid var(--line)}
 .switch span {border-radius: 30px; width: 39px; height: 23px; padding: 3px; background: #c1c9c4}
@@ -224,7 +253,6 @@ dialog .row {margin-bottom: 7px}
 @media (max-width: 1000px) {
   .header-inner {width: 94%}
   nav {margin-left: 24px}
-  .device {padding-right: 12px}
 }
 @media (max-width: 900px) {
   .desk {display: flex; flex-direction: column; width: min(96%, 650px); gap: 12px; margin: 16px auto 28px}
@@ -233,7 +261,7 @@ dialog .row {margin-bottom: 7px}
   .side .score {order: -1}
   .board-foot {margin: 7px 0 0; height: 36px; font-size: 13px}
   .header-inner {height: 62px}
-  .device {display: none}
+  .device, .help-link {padding: 0 6px}
   .new {margin-right: 0}
   .banner, .setup .banner {height: 83px; padding: 0 20px}
   .banner h1 {font-size: 24px}
@@ -249,14 +277,21 @@ dialog .row {margin-bottom: 7px}
   .moves {height: 165px}
   .panel {border-radius: 14px}
 }
+@media (max-width: 760px) {
+  .new span, .device svg, .help-link svg {display: none}
+  .library-game {display: block}
+  .library-game a {padding-block: 14px}
+  .game-actions {border-top: 1px solid var(--line); padding: 5px 0; justify-content: flex-end; gap: 6px}
+  .rank-action {margin-right: auto; border: 0; padding: 10px 4px}
+  .new {width: 32px; padding: 0; height: 34px}
+}
 @media (max-width: 625px) {
   .header-inner {gap: 1px}
   .brand {gap: 6px; font-size: 20px}
   .brand img {width: 30px}
   nav {margin-left: clamp(13px, 5vw, 30px); gap: 12px}
   nav a {font-size: 14px; padding: 0 2px}
-  nav svg, .new span {display: none}
-  .new {width: 32px; padding: 0; height: 34px}
+  nav svg {display: none}
   .icon {width: 34px; height: 36px}
   .icon svg {width: 19px}
   .desk {margin-top: 13px; width: 96%}
@@ -270,7 +305,9 @@ dialog .row {margin-bottom: 7px}
   .options:has(.search-settings) .colors button {height: 48px}
   .options {grid-template-columns: 32% 1fr; column-gap: 14px; row-gap: 15px; padding: 15px}
   .options > fieldset:first-child, .start {grid-column: 1 / -1}
-  .options > div:not(.start) {grid-column: 1}
+  .playing-style {grid-column: 2}
+  .current-style {justify-content: center; font-size: 13px; padding: 0 6px; gap: 5px}
+  .advanced {font-size: 12px; padding-left: 0; gap: 1px}
   .options .label, .options legend {font-size: 13px; white-space: nowrap}
   .options .label {height: 17px; gap: 4px}
   .hint-text {display: none}
@@ -297,8 +334,16 @@ dialog .row {margin-bottom: 7px}
   .library-game h2 {font-size: 16px}
   .library-game small, .library-game p {font-size: 12px}
   .library-game .mini {width: 63px}
-  .library-game div:last-child {display: grid; gap: 4px}
   .library-game a > svg:last-child {display: none}
+}
+@media (max-width: 480px) {
+  .brand span {display: none}
+  .device, .help-link {padding: 0 5px}
+  nav {margin-left: 10px}
+}
+@media (max-width: 410px) {
+  .header-inner > .icon[aria-label=Sound] {display: none}
+  .device, .help-link {padding: 0 4px}
 }
 @media (max-width: 385px) {
   .brand {font-size: 18px}
@@ -315,7 +360,8 @@ dialog .row {margin-bottom: 7px}
   .styles button:nth-child(2) {flex-grow: .72}
 }
 @media (max-width: 345px) {
-  .header-inner > .icon[aria-label=Sound] {display: none}
+  .current-style svg {display: none}
+  .advanced {font-size: 11px}
   .options {grid-template-columns: 35% 1fr; padding: 12px; column-gap: 9px}
   .options .label {font-size: 11px}
   .colors button {gap: 4px; font-size: 12px}

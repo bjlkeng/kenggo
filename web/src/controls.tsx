@@ -1,10 +1,10 @@
-import {useEffect, useRef, useState, type ReactNode} from 'react'
+import {useLayoutEffect, useRef, useState, type ReactNode} from 'react'
 import {ArrowRight, ChartNoAxesColumn, Check, ChevronDown, CircleHelp, GitFork, HardDrive, Shuffle, Target, X} from 'lucide-react'
-import {defaultStyle, recipe, type Color, type Settings, type Style} from './game.ts'
+import {defaultStyle, recipe, styleDetail, styleName, type Color, type Settings, type Style} from './game.ts'
 
 export function Modal({title, close, children}: {title: string, close: () => void, children: ReactNode}) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
     return () => dialog.close()
@@ -41,9 +41,11 @@ interface SetupProps {
 
 export function Setup({start, color, setColor, rank, setRank, style, setStyle, disabled}: SetupProps) {
   const [info, show] = useState(false)
+  const [advanced, setAdvanced] = useState(false)
   const searching = style !== 'soft' && style !== 'top'
   const [, , five, eight] = recipe(defaultStyle, rank)
   const rate = (five + eight) / 10
+  const StyleIcon = style === 'soft' ? Shuffle : style === 'top' ? Target : GitFork
   const colors = [['B', 'Black'], ['W', 'White'], ['random', 'Random']] as const
   return <aside className="panel setup">
     <Banner title="New game" subtitle="Play against KengGo"/>
@@ -69,27 +71,32 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
           </select>
           <ChevronDown size={18}/>
         </div>
-        <p className="hint-text">Levels are experimental. Strength is unverified.</p>
+        <p className="hint-text">12k is easier, 1k harder. Levels are approximate.</p>
       </div>
-      <fieldset>
-        <legend>Playing style</legend>
-        <div className="styles">
+      <div className="playing-style" role="group" aria-labelledby="playing-style">
+        <div className="label">
+          <span id="playing-style">Playing style</span>
+          <button className="advanced" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
+            Advanced <ChevronDown size={15}/>
+          </button>
+        </div>
+        {advanced ? <div className="styles">
           <button aria-pressed={style === 'soft'} onClick={() => setStyle('soft')}><Shuffle/>Varied</button>
           <button aria-label="Top move" aria-pressed={style === 'top'} onClick={() => setStyle('top')}><Target/><span>Top<span className="long"> move</span></span></button>
           <button aria-pressed={searching} onClick={() => !searching && setStyle(defaultStyle)}><GitFork/>Search</button>
-        </div>
-        {!searching && <p className="hint-text">{style === 'soft' ? 'Mixes likely moves for variety.' : 'Always plays the most likely move.'}</p>}
-      </fieldset>
-      {searching && <section className="search-settings">
+        </div> : <div className="current-style"><StyleIcon size={18}/>{styleName[style]}</div>}
+        {(!advanced || !searching) && <p className="hint-text">{styleDetail(style, rank)}.</p>}
+      </div>
+      {advanced && searching && <section className="search-settings">
         <div className="select">
           <select aria-label="Search policy" value={style} onChange={e => setStyle(e.target.value as Style)}>
-            <option value={defaultStyle}>By level · {rate}% of turns</option>
+            <option value={defaultStyle}>Calibrated · {rate}% of turns</option>
             <option value="five">5 candidates · 50% of turns</option>
             <option value="eight">8 candidates · 85% of turns</option>
           </select>
           <ChevronDown size={18}/>
         </div>
-        <p className="hint-text">Compares the estimated score after each move.</p>
+        <p className="hint-text">{style === defaultStyle ? 'Search frequency follows the model level.' : 'Search frequency stays fixed at every level.'}</p>
       </section>}
       <div className="start">
         <button className="primary" disabled={disabled} onClick={() => start({
@@ -99,10 +106,8 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
       </div>
     </div>
     {info && <Modal title="Opponent levels" close={() => show(false)}>
-      <p>Each level changes the rank input to KengGo’s move model. The labels range from 12k to 1k. They describe the games the model learned from. Human playing strength at each level has yet to be verified.</p>
-      <p>Top move plays the most likely legal move. Varied samples from the model on 40% of turns and takes the top move otherwise.</p>
-      <p>Search compares the score after each of KengGo’s top 5 or 8 moves. The percentage is the chance of searching on each turn. Other turns use the top move or a sample.</p>
-      <p>By level is the default. Search runs on 10% of turns at 12k and 80% at 1k. You can choose either fixed option at any level.</p>
+      <p>Start at 12k for the easiest setting and move toward 1k for a harder opponent. Each level asks KengGo to predict moves by players at that level. The labels are approximate and haven’t been verified against human ranks.</p>
+      <p>With calibrated search at {rank}, KengGo compares possible moves on {rate}% of its turns. Choose <strong>Advanced</strong> to try a different style.</p>
     </Modal>}
   </aside>
 }

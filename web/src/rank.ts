@@ -1,6 +1,6 @@
 import type {Saved} from './client.ts'
 import {count} from './count.ts'
-import {other, PASS, type Position} from './game.ts'
+import {other, PASS, type Game, type Position} from './game.ts'
 
 export const provisionalGames = 10
 
@@ -26,11 +26,14 @@ function previousCount({game, board, marks, rankResult}: Saved) {
   if (lead > 0) return lead
 }
 
+export function canRank(game: Game) {
+  return game.resigned || (game.moves.at(-1) === PASS && game.moves.at(-2) === PASS)
+}
+
 export function ratedResult(saved: Saved) {
   const {game, rankResult, summary} = saved
-  if (rankResult === null) return
+  if (rankResult === null || !canRank(game)) return
   if (game.resigned) return {winner: other(game.human), margin: undefined}
-  if (game.moves.at(-1) !== PASS || game.moves.at(-2) !== PASS) return
   if (rankResult?.source === 'manual') {
     return {winner: rankResult.winner, margin: rankResult.margin ?? previousCount(saved)}
   }

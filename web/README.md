@@ -1,42 +1,53 @@
 # Play KengGo
 
-Open `KengGo.html` directly in a browser. This single file (about 30 MB)
-includes the board, both models, rules, search, scoring, SGF export and
-licenses. It works from disk with networking disabled from the start.
+[Play on the web](https://kenggo.bjlkeng.io/) or open a downloaded
+`KengGo.html` directly in a browser. This single file (about 30 MB) includes
+the board, both models, rules, search, scoring, SGF export and licenses.
 
-You can also open the private Tailscale address. This keeps your existing
-browser history at that address. Under **Settings → About the browser model**,
-wait for **Ready offline** before disconnecting. The browser can then reopen
-the same address offline. Choose **Save offline copy** to keep the standalone
-file even if the browser evicts its cache. The file has separate game history.
-File access and storage can vary across browsers, especially on phones.
+On the web, open **About** and wait for **Ready offline** before
+disconnecting. The browser can then reopen the same address offline.
+Choose **Save offline copy** to keep a file you can open even if the
+browser evicts its cache. The file, the public site and any private
+Tailscale address have separate game histories. File access and storage
+can vary across browsers, especially on phones.
 
 Use a browser with IndexedDB, hardware acceleration, WebGL 2, 32-bit float
 textures and WebGL in workers. The first reply may take longer while the GPU
 prepares its shaders. The app has no CPU inference fallback.
 
-Choose Black, White or Random, a model level and a style. Press **Start game**.
-As Black you can also click an intersection to start. Use **Settings** to confirm
-placements before playing, show move numbers or mute the stones. **Undo** takes
-back your last move and the reply. Select a move to review the board.
+Choose Black, White or Random and a model level. Press **Start game**.
+As Black you can also click an intersection to start. Use **Settings** to
+confirm placements, show coordinates or move numbers, or mute the stones.
+**Undo** takes back your last move and the reply. Select a move to review
+the board. Open **Help** for the rules, controls, scoring and rank.
 
-**Search** compares the estimated lead after each of KengGo's most likely
-legal moves. Pick a policy under **Playing style**. The percentage is the
-chance of searching on each computer turn.
+## Playing style
 
-- **By level** is the default for new games. The
+New games use **Calibrated search**. Open **Advanced** to change it.
+Closing Advanced keeps your choice for this game. To return to the default,
+choose **Search** and select **Calibrated**.
+
+- **Calibrated** changes the mix of moves with the level. The
   [follow-up study](../reports/e4_step_tune_2026-12-21.md) changed only 4k.
   It now samples on 6% of turns, plays the top move on 41%, checks five
   candidates on 18% and checks eight on 35%. At 6k the mix stays at
   5% sampling, 52% top move, 31.3% five candidates and 11.7% eight.
-- **5 candidates** searches on 50% of turns. **8 candidates** searches on
-  85%. Both take the top move on other turns.
+- For a fixed search rate, **5 candidates** compares five likely moves on
+  50% of turns. **8 candidates** compares eight on 85%. Both take the top
+  move on other turns.
+- **Varied** samples from the model on 40% of turns and plays the most
+  likely move otherwise. **Top move** always plays the most likely move.
+  Neither uses search.
 
 The 9.7 MB move policy and 11.9 MB lead model run on your browser GPU.
 **Searching…** appears when KengGo compares moves. Some turns can take longer,
 especially on the first use.
 
-**History** opens games saved in this browser's IndexedDB. Reload to resume.
+## Saved games
+
+**History** shows each game’s color, level, style and search or sampling
+rate. Select a game to resume it with those settings. Games are stored
+in this browser’s IndexedDB.
 Each save checks the previous revision so a stale tab cannot replace a newer game.
 Export an SGF to keep a separate copy. **Clear history** asks for confirmation
 before deleting all games in this browser and resetting the estimate. Your
@@ -56,8 +67,8 @@ without a point margin. After two passes with no certified winner, the
 estimate uses the displayed manual count. Check the suggested dead stones
 and territory. Correcting or resetting the count updates the same result.
 
-Earlier games keep their ranking status. Open a finished game to change
-your choice. **Remove from rank** keeps the game in History and leaves it
+Earlier games keep their ranking status. Change it directly in **History**
+or inside a finished game. **Remove from rank** keeps the game and leaves it
 out of your estimate even after edits. Choose **Use count for rank** to
 restore the current manual score or **Use game for rank** to restore a
 resignation or certified score. These choices stay in this browser and
@@ -107,7 +118,7 @@ actions. The integration test compares every field to the
 every level remain unverified. The [screened styles](../plan/e4_scratch_light_calibration_v1.md)
 include **Top move**, which takes the highest legal score. **Varied** samples
 the legal policy at temperature one on 40% of turns and takes the top move
-otherwise. **By level** mixes these actions with search according to the
+otherwise. **Calibrated search** mixes these actions with search according to the
 [recommended settings](../reports/e4_step_tune_recipes_v1.csv) in
 `recommended_recipe_per_1000`. The [game](src/game.ts) uses the owner's
 [choice from the joint study](../reports/e4_wide_search_2026-12-18.md)
@@ -126,7 +137,7 @@ limit uses its resulting position for the estimate. These estimates only
 guide move choice.
 
 The `scratch-93756-v1` record includes the actual moves, color, input, style and seed.
-New By level games save `tuned` and export `e4-step-tune-v1` in the SGF.
+New calibrated games save `tuned` and export `e4-step-tune-v1` in the SGF.
 Games saved as `wide` show **Previous by level** and keep the
 [joint study settings](src/wide.json) and `e4-wide-locked-v1` export.
 Games saved as `search` show **Original by level** and keep the
@@ -156,7 +167,7 @@ in unsettled positions. The estimate stays local and leaves the SGF unchanged.
 
 ## Scoring and third-party licenses
 
-Open **Settings → About the browser model → Software and model licenses**.
+Open **About → Software and model licenses**.
 The standalone file includes the full notices. The hosted version also
 publishes them at `/licenses.txt`.
 
@@ -210,20 +221,24 @@ does not establish permission to distribute the trained policy publicly.
 
 ## GitHub Pages
 
-The public address is `https://kenggo.bjlkeng.io/` once DNS and HTTPS are
-ready. Saved games and rank estimates stay in the browser at the address
-where you played. The private site and the public site have separate histories.
+[The public site](https://kenggo.bjlkeng.io/) uses the frozen model and
+level settings with the updated setup, History, Help and About dialogs.
+The [site checksums](../manifests/e5_browser_site_v2.sha256)
+cover the four files for this release. The original v1 checksums above
+still apply to the archived copy.
 
 1. In [Pages settings](https://github.com/bjlkeng/kenggo/settings/pages),
    select **Deploy from a branch**, `gh-pages`, `/ (root)`. Save
    `kenggo.bjlkeng.io` as the custom domain.
 2. In DNS for `bjlkeng.io`, point the `kenggo` CNAME to `bjlkeng.github.io`.
    Enable **Enforce HTTPS** when GitHub issues the certificate.
-3. To republish, verify the frozen copy above. Update only `index.html`,
-   `KengGo.html`, `licenses.txt` and `sw.js` from its `dist/standalone/`
-   in the root of `gh-pages`. Keep the empty `.nojekyll` file and the
-   `CNAME` file containing `kenggo.bjlkeng.io`. Push to `gh-pages` and
-   compare the four served files with the frozen checksums.
+3. To republish this release, run
+   `sha256sum --strict --check manifests/e5_browser_site_v2.sha256` from
+   the repository root after building. Copy only `index.html`, `KengGo.html`,
+   `licenses.txt` and `sw.js` from `dist/standalone/` to the root of
+   `gh-pages`. Keep the empty `.nojekyll` file and the `CNAME` file containing
+   `kenggo.bjlkeng.io`. Push to `gh-pages` and
+   compare the four served files with the site checksums.
 
 ## Build a standalone copy
 

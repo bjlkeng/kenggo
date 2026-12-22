@@ -4,7 +4,7 @@ import recipes from './recipes.json' with {type: 'json'}
 export type Color = 'B' | 'W'
 export const defaultStyle = 'tuned'
 export const styleName = {
-  soft: 'Varied', top: 'Top move', tuned: 'Search by level', wide: 'Previous by level',
+  soft: 'Varied', top: 'Top move', tuned: 'Calibrated search', wide: 'Previous by level',
   search: 'Original by level', five: 'Search 5', eight: 'Search 8',
 }
 export type Style = keyof typeof styleName
@@ -76,6 +76,15 @@ export function recipe(style: Style, rank: string) {
   if (style === 'tuned') return tuned[rank as keyof typeof tuned]
   if (style === 'wide') return wide[rank as keyof typeof wide]
   return recipes[style === 'search' ? rank as keyof typeof recipes : style]
+}
+
+export function styleDetail(style: Style, rank: string) {
+  const weights = recipe(style, rank)
+  if (!Array.isArray(weights)) return 'Settings unavailable'
+  const [sample, , five, eight] = weights
+  if (style === 'top') return 'Always plays the most likely move'
+  if (style === 'soft') return `Samples on ${sample / 10}% of turns`
+  return `Searches on ${(five + eight) / 10}% of turns`
 }
 
 export function component(game: Game) {

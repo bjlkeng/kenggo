@@ -41,10 +41,11 @@ export function forget(target: Saved | Saved[]) {
   }))
 }
 
-async function save(id: string, rev: number, game: Game, state: LocalState, include = true, marks?: SavedMarks) {
+async function save(id: string, rev: number, game: Game, state: LocalState, include = true,
+                    marks?: SavedMarks, updated = Date.now()) {
   const scoring = state.status === 'unresolved' ? count(state.frame, marks) : undefined
   const saved: Saved = {
-    id, rev: rev + 1, game, updated: Date.now(), board: state.frame.board, summary: result(state),
+    id, rev: rev + 1, game, updated, board: state.frame.board, summary: result(state),
     marks: scoring?.marks,
     rankResult: scoring && include
       ? {winner: scoring.leader, margin: scoring.margin, source: 'manual'}
@@ -57,8 +58,12 @@ async function save(id: string, rev: number, game: Game, state: LocalState, incl
   return {state, saved}
 }
 
-export function saveRank({saved, state}: Match, include: boolean, marks = saved.marks) {
-  return save(saved.id, saved.rev, saved.game, state, include, marks)
+export function saveRank({saved, state}: Match, include: boolean, marks?: SavedMarks) {
+  return save(saved.id, saved.rev, saved.game, state, include, marks ?? saved.marks, marks ? Date.now() : saved.updated)
+}
+
+export function setHistoryRank(saved: Saved, include: boolean) {
+  return saveRank({saved, state: replay(saved.game)}, include)
 }
 
 export async function start(settings: Settings, first?: number) {

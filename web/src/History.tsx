@@ -1,10 +1,10 @@
 import {useEffect, useState} from 'react'
 import {ChevronRight, CircleCheck, CircleHelp, CircleMinus, Download, History, Plus, Trash2} from 'lucide-react'
-import {colorName, styleName} from './game.ts'
-import {download, forget, history, type Saved} from './client.ts'
+import {colorName, styleDetail, styleName} from './game.ts'
+import {download, forget, history, setHistoryRank, type Saved} from './client.ts'
 import {MiniBoard} from './Board.tsx'
 import {Modal} from './controls.tsx'
-import {estimate, provisionalGames, ratedResult} from './rank.ts'
+import {canRank, estimate, provisionalGames, ratedResult} from './rank.ts'
 
 function Rank({games}: {games: Saved[]}) {
   const [info, show] = useState(false)
@@ -36,7 +36,7 @@ function Rank({games}: {games: Saved[]}) {
       <p>This estimates which KengGo level you could beat about half the time. The levels are experimental. They haven’t been calibrated to human ranks.</p>
       <p>Close scores keep a provisional estimate near the levels you played. Larger wins or losses move it further. The margin matters less with each result. From {provisionalGames} games on, only wins, losses and opponent levels count.</p>
       <p>Scores and resignations count automatically. A resignation counts as a loss without a point margin. After two passes, check the manual count. Corrections update your rank.</p>
-      <p>Choose <b>Remove from rank</b> to leave a game out, even if you edit the score later. To include it again, choose <b>Use count for rank</b> or <b>Use game for rank</b>.</p>
+      <p>Check each game’s level and playing style in History. Choose <b>Remove from rank</b> to leave a game out, even if you edit the score later. To include it again, choose <b>Use count for rank</b> or <b>Use game for rank</b>.</p>
       <p>The 90% range shows uncertainty on the 12k to 1k scale. It assumes the levels are accurate and treats both colors and all styles equally. Your strength could fall outside the scale.</p>
     </Modal>}
   </section>
@@ -46,8 +46,21 @@ export function Library() {
   const [games, setGames] = useState<Saved[]>()
   const [remove, setRemove] = useState<Saved | Saved[]>()
   const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
   function refresh() {
-    history().then(setGames).catch(() => setError('Cannot read saved games. Check browser storage permissions.'))
+    return history().then(setGames).catch(() => setError('Cannot read saved games. Check browser storage permissions.'))
+  }
+  async function changeRank(saved: Saved, include: boolean) {
+    setSaving(true)
+    setError('')
+    try {
+      await setHistoryRank(saved, include)
+    } catch (e) {
+      setError(String(e))
+    } finally {
+      await refresh()
+      setSaving(false)
+    }
   }
   useEffect(() => {
     refresh()
@@ -86,11 +99,16 @@ export function Library() {
             </div>
             {manual && <p className="manual">Manual {manual.winner === game.human ? 'win' : 'loss'}
               {manual.margin !== undefined && ` by ${manual.margin} points`}</p>}
-            <p>You as {colorName[game.human]} · {game.rank} input · {styleName[game.style]} · {game.moves.length} {game.moves.length === 1 ? 'move' : 'moves'}</p>
+            <p>You as {colorName[game.human]} · {game.rank} input · {game.moves.length} {game.moves.length === 1 ? 'move' : 'moves'}</p>
+            <p className="saved-style"><strong>{styleName[game.style]}
+              {(game.style === 'five' || game.style === 'eight') && ' candidates'}</strong> · {styleDetail(game.style, game.rank)}</p>
           </div>
           <ChevronRight/>
         </a>
-        <div>
+        <div className="game-actions">
+          {canRank(game) && <button className="rank-action" disabled={saving} onClick={() => changeRank(saved, !rated)}>
+            {rated ? 'Remove from rank' : summary === 'Two passes' ? 'Use count for rank' : 'Use game for rank'}
+          </button>}
           <button className="icon" title="Download SGF" aria-label="Download SGF"
             onClick={() => download(game).catch(e => setError(e.message))}><Download/></button>
           <button className="icon" title="Delete game" aria-label="Delete game" onClick={() => setRemove(saved)}><Trash2/></button>
