@@ -53,7 +53,8 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
   const colors = [['B', 'Black'], ['W', 'White'], ['random', 'Random']] as const
   return <aside className="panel setup">
     <Banner title={profiles ? 'Personality pilot' : 'New game'}
-      subtitle={profiles ? 'Shared styles · Experimental strength' : 'Play against KengGo'}/>
+      subtitle={profiles?.anonymous ? 'Anonymous histories · Unrated profiles' :
+        profiles ? 'Shared styles · Experimental strength' : 'Play against KengGo'}/>
     <div className="options">
       <fieldset>
         <legend>Play as</legend>

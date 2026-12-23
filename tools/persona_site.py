@@ -40,14 +40,13 @@ def profiles():
     return dict(id=digest, ranks=ranks)
 
 
-def build():
-    pack = profiles()
-    frontend = (OUT / "frontend").resolve()
+def build(pack, directory):
+    frontend = (directory / "frontend").resolve()
     subprocess.run(["node_modules/.bin/tsc", "--noEmit"], cwd=WEB, check=True)
     subprocess.run(["node_modules/.bin/vite", "build", "--outDir", frontend, "--emptyOutDir"],
                    cwd=WEB, check=True)
     html = page(profiles=pack, frontend=frontend)
-    output = OUT / "site"
+    output = directory / "site"
     output.mkdir(exist_ok=True)
     revision = sha256(html).hexdigest()
     for name in ("index.html", "KengGo.html"):
@@ -59,4 +58,4 @@ def build():
 
 if __name__ == "__main__":
     os.umask(0o077)
-    build()
+    build(profiles(), OUT)

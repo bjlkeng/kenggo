@@ -8,6 +8,7 @@ export interface Profile {
 
 export interface Profiles {
   id: string
+  anonymous?: boolean
   ranks: Record<string, Record<string, Profile>>
 }
 

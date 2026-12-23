@@ -4,6 +4,8 @@ import {chromium} from 'playwright'
 import {checkGpu} from './gpu.mjs'
 
 const references = JSON.parse(await readFile(process.env.ORACLE))
+const example = process.env.EXAMPLE ? JSON.parse(await readFile(process.env.EXAMPLE)) :
+  {rank: '6k', move: 186, opening: 'Q10', codes: ['A', 'B'], replies: ['D4', 'Q16']}
 const url = process.env.URL
 const browser = await chromium.launch({
   channel: 'chromium', executablePath: process.env.CHROME,
@@ -30,6 +32,7 @@ try {
   })
   await page.goto(url)
   await page.locator('.device.ready').waitFor()
+  if (process.env.EXAMPLE) await page.getByText('Anonymous histories · Unrated profiles').waitFor()
   await checkGpu(page)
   const outputs = await page.evaluate(async refs => {
     const worker = window.modelWorker
@@ -105,10 +108,10 @@ try {
   const envelope = JSON.parse(Buffer.from(sgf.match(/KGM\[([^\]]+)\]/)[1], 'base64').toString())
   assert.equal(envelope.metadata.persona, references[2].persona)
   const replies = []
-  for (const profile of ['A', 'B']) {
+  for (const profile of example.codes) {
     await page.goto(url)
     await page.setViewportSize({width: 390, height: 844})
-    await page.selectOption('#rank', '6k')
+    await page.selectOption('#rank', example.rank)
     await page.selectOption('#profile', profile)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await page.setViewportSize({width: 1400, height: 900})
@@ -118,15 +121,16 @@ try {
     await page.getByRole('heading', {name: 'Your turn'}).waitFor()
     const board = page.locator('.board')
     const box = await board.boundingBox()
-    await board.click({position: {x: box.width * 16 / 20, y: box.height * 10 / 20}})
+    const x = example.move % 19 + 1, y = Math.floor(example.move / 19) + 1
+    await board.click({position: {x: box.width * x / 20, y: box.height * y / 20}})
     await page.waitForFunction(() => document.querySelectorAll('.moves button').length === 2)
     const moves = await page.locator('.moves button').allTextContents()
-    assert.match(moves[0], /Q10/)
-    replies.push(moves[1])
+    assert.equal(moves[0].slice(1), example.opening)
+    replies.push(moves[1].slice(1))
   }
-  console.log('6k top move after Q10, A and B', replies)
-  assert.match(replies[0], /D4/)
-  assert.match(replies[1], /Q16/)
+  console.log(example.rank, 'top move after', example.opening, example.codes, replies)
+  assert.deepEqual(replies, example.replies)
+  assert.notEqual(replies[0], replies[1])
   assert.deepEqual(errors, [])
   console.log('12 levels, play, reload, undo, unrated resignation, SGF passed')
 } finally {
