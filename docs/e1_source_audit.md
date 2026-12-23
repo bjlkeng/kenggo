@@ -1,6 +1,6 @@
 # Reproduce the bounded KGS source audit
 
-The E1 audit separates archive discovery, a frozen candidate sample, retrieval and offline inspection. It does not train a model or establish legal replay. The [E0 population](../plan/e0_scope_decision.md) and [E1 contract](../plan/go_project_plan_v0.5.md#e1-establish-the-data-and-game-contract) govern its exclusions and support decisions. The later [owner-approved admission revision](../reports/e1_kgs_admission_2026-11-11.md) admits 241 screened, presumed-human source games; its separate command reproduces those decisions without changing the original audit.
+The E1 audit separates archive discovery, a frozen candidate sample, retrieval and offline inspection. It does not train a model or establish legal replay. The [E0 population](../plan/e0_scope_decision.md) and [E1 contract](../plan/go_project_plan_v0.5.md#e1-establish-the-data-and-game-contract) govern its exclusions and support decisions. The later [version-2 KGS screening policy](../reports/e1_kgs_admission_2026-11-11.md) admits 241 screened, presumed-human source games; its separate command reproduces those decisions without changing the original audit.
 
 The [10 November report](../reports/e1_kgs_audit_2026-11-10.md) records the actual sample, costs and deferred capabilities. Its [manifest](../manifests/e1_kgs_audit_2026-11-10.json) and [per-game Parquet](../manifests/e1_kgs_audit_games_2026-11-10.parquet) are the versioned audit evidence.
 
@@ -51,7 +51,7 @@ Discovery completes before `sample.json` is written. The command then waits for 
 
 ## Interpret the evidence
 
-`metadata_scope_compatible` means the inspected metadata passes the specified filters. It does not certify a human opponent, a stable account generation, legal moves, correct scoring, a supported model profile or permission for a different use of the corpus. Human status without independent evidence stays `unverified`; previously documented bot handles remain a separate category. Account coverage counts handle strings, not verified people or persistent account IDs.
+`metadata_scope_compatible` means the inspected metadata passes the specified filters. It does not certify a human opponent, a stable account generation, legal moves, correct scoring or a supported model profile. Human status without independent evidence stays `unverified`; previously documented bot handles remain a separate category. Account coverage counts handle strings, not verified people or persistent account IDs.
 
 The parser selects the leftmost SGF variation and flags branching records as unverified played lines. It counts explicit pass actions, including legacy pass encoding, independently of the recorded result. EOF supplies no move or termination. Result categories distinguish score, resignation, timeout, forfeit and incomplete/unknown records. The archive/SGF comparison includes the winner and numeric margin.
 

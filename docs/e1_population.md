@@ -1,12 +1,12 @@
 # Populated E1 data
 
-The population build applies the owner-approved [presumed-human admission
-policy](../reports/e1_kgs_admission_2026-11-11.md) to the original 1,000 records and
+The population build applies the [KGS screening
+rules](../reports/e1_kgs_admission_2026-11-11.md) to the original 1,000 records and
 adds a separately reserved final cohort. It supports exploratory population/rank
 baseline work. It does not establish exact-rank opponent profiles, verified human
 identities, personalization, timing labels or calibrated playing strength.
 The [current population manifest](../manifests/e1_population_v3.json) pins the
-inputs after the [owner's two-game exclusion and manual sign-off](../reports/e1_manual_review_2026-11-13.md).
+inputs after the [two exclusions from manual review](../reports/e1_manual_review_2026-11-13.md).
 The [version-2 manifest](../manifests/e1_population_v2.json) retains the original
 build, acquisition and integrity evidence for historical reproduction.
 
@@ -41,8 +41,8 @@ the acquisition froze 200 candidate source IDs and all their participant groups,
 producing 190 reserved groups. Both sides must be outside the exposure registry;
 bot-like handle names are conservatively excluded. Failed or excluded candidates
 are retained without replacements. The [final scope
-policy](../manifests/e1_final_scope_policy_v1.json) applies the same source/rank/rules/
-clock/permission decision to this reservation.
+policy](../manifests/e1_final_scope_policy_v1.json) applies the same filters for
+source, rank, rules and time control to this reservation.
 
 Mechanical processing finds **70 usable final games**; the other 130 candidates
 remain sealed and excluded. No final moves, outcomes, rank-performance summaries
@@ -61,7 +61,7 @@ diagnostics remain available in the version-2 evidence.
 
 ## Use the current inputs
 
-Reproduce the owner-approved filter from the pinned local version-2 artifacts:
+Reproduce the two-game exclusion from the pinned local version-2 artifacts:
 
 ```bash
 uv run --locked python tools/apply_e1_review.py runs/e1-manual-filter-repeat

@@ -1,7 +1,7 @@
 # Canonical KGS records and whole-game splits
 
 This report describes the frozen version-1 artifacts. The later
-[populated data build](../docs/e1_population.md) uses the approved admission policy
+[populated data build](../docs/e1_population.md) uses the version-2 KGS filters
 and a separately sealed final cohort; its new pins preserve this reproduction.
 
 **11 November 2026, UTC — `kenggo-6yr.5`.** The canonical builder retains all
@@ -142,8 +142,8 @@ no positive admission route. `read_membership(directory, expected_sha256)` check
 an independently pinned manifest hash and each membership artifact before
 returning rows. Each row identifies its canonical-record hash. The example
 encoder must verify those hashes against the canonical payload and apply its
-role, color and label masks. A manifest's own hash is not an independent grant
-of source permission.
+role, color and label masks. A manifest's own hash cannot establish whether
+a game meets the source filters.
 
 ## Observed result
 

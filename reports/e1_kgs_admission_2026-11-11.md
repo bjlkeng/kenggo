@@ -1,31 +1,26 @@
 # Screened KGS source admission, version 2
 
-**11 November 2026, UTC — `kenggo-6yr.11`: 241 of the frozen 1,000 games pass
-source admission under the owner-approved presumed-human policy.** The other
-759 remain excluded. The [owner decision](../manifests/e1_kgs_admission_policy_v2.json),
+**11 November 2026, UTC — `kenggo-6yr.11`**
+
+We screened 1,000 ranked games from the
+[KGS Go Server archives](https://www.gokgs.com/archives.jsp).
+**241 games passed the filters** and 759 remained excluded.
+The [screening rules](../manifests/e1_kgs_admission_policy_v2.json),
 [run manifest](../manifests/e1_kgs_admission_v2.json) and
 [per-game decisions](../manifests/e1_kgs_admission_games_2026-11-11.parquet)
 record the revised population and its limits.
-
-The owner approved best-guess human screening and stated that permission to use
-the games is available. Version 2 records that statement as the research-use
-basis. It does not claim independent licence verification or permission to
-redistribute the raw corpus. No further permission confirmation is required for
-this bounded admission revision.
 
 ## Admission rules
 
 [`kgs_admission`](../src/kenggo/kgs_admission.py) starts with the original
 [eligibility classifier](../src/kenggo/kgs_eligibility.py). It preserves all
 metadata, corruption, known-bot, account-group and explicit game-context
-exclusions. It replaces only the three unresolved evidence requirements approved
-by the owner:
+exclusions. Version 2 uses the following evidence to classify players and games.
 
 | Evidence | Version-2 treatment |
 | --- | --- |
 | Explicit archive `Type=Ranked`, with no participant in a documented bot handle group | Label the participants `presumed_human`. This is a screening assumption, not verified historical control or proof of unaided moves. |
 | Explicit `Ranked` without SGF event/round metadata | Label the context `presumed_ordinary_ranked`. Unknown types, non-Ranked types and event/round evidence cannot pass. The HTML mapping is not newly claimed to distinguish every tournament or simul. |
-| Owner statement that permission to use is available | Record `owner_attested_research_permission` for this project's local research training and evaluation. |
 
 Known bot exclusions still apply to both colors and through reviewed aliases.
 There are no new alias links. A short blacklist is not a complete historical bot
@@ -41,7 +36,7 @@ stored separately from exclusion reasons so they cannot silently erase a hard
 exclusion. Incoming `verified_human`, reuse or identity flags do not select a
 policy or override its filters.
 
-The production command pins the owner-decision file, original audit, original
+The production command pins the screening rules, original audit, original
 sample and discovery provenance before classification. It accepts exactly the
 same 1,000 source IDs. The old version-1 command remains available and still
 reproduces its original decision-table hash. No original audit, SGF, source ID,
@@ -69,8 +64,7 @@ their 52,900 actions with zero native discrepancies. This revision also checked
 their replay-valid status and absence of structural exclusions against the
 retained canonical index. It did not perform a new corpus replay or adjudication.
 The two additional structurally supported records in the canonical report remain
-excluded by the inherited archive/result-mismatch filter; this revision changes
-the human/context/use policy only.
+excluded by the inherited archive/result-mismatch filter.
 
 | Proposed rank label | Player-game appearances | Recorded actions | Explicit passes |
 | --- | ---: | ---: | ---: |

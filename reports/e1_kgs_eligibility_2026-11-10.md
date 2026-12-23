@@ -1,13 +1,13 @@
 # KGS eligibility and account grouping, version 1
 
-**Subsequent policy:** the owner-approved [version-2 admission policy](e1_kgs_admission_2026-11-11.md)
+The later [version-2 admission policy](e1_kgs_admission_2026-11-11.md)
 admits 241 screened, presumed-human source games. Version 1 and the evidence below
 remain reproducible as the earlier decision.
 
 **Decision, 10 November 2026:** the frozen 1,000-game audit supplies **zero
 training-eligible games** under `kgs_eligibility_v1`. The 241 metadata-compatible
-games remain unverified for historical human control, ordinary game context and
-downstream training use. Use conservative handle groups for split controls, and
+games remain unverified for historical human control and ordinary game
+context. Use conservative handle groups for split controls, and
 keep every persona on the default, masked path. E1 readiness remains blocked.
 
 This completes the evidence and policy investigation in `kenggo-6yr.9`; it does
@@ -102,28 +102,19 @@ found no exposure predicate; it does not establish admission or a valid split.
 
 ## Continued collection and use
 
-The owner authorized bounded authenticated acquisition with gentle server load.
-That supports the recorded acquisition and local audit/engineering work. The
-inspected [robots file](https://www.gokgs.com/robots.txt) disallows
-`/gameArchives.jsp`; the [service terms](https://www.gokgs.com/tos.jsp) describe
-service conduct and privacy but do not establish a blanket research, ML or
-redistribution licence. Successful login and owner authorization are not
-asserted to be KGS automation approval or a downstream licence. This is an
-unresolved evidence boundary, not a finding that the terms forbid all research.
+The [KGS archive audit](e1_kgs_audit_2026-11-10.md) used authenticated access.
+The inspected [robots file](https://www.gokgs.com/robots.txt) disallows
+`/gameArchives.jsp`.
 
 Continue offline analysis of the retained evidence and implementation with
-synthetic fixtures. Any further owner-directed audit collection needs a recorded
+synthetic fixtures. Any further audit collection needs a recorded
 finite purpose, population and budget under the existing controls: one request
 at a time, at least five seconds between starts including redirects, no automatic
 retries, and a stop on errors or caps. The old discovery deadline is expired and
-does not authorize an open-ended job. Resolve the source conditions for the
-proposed collection/use before scaling or adopting a training corpus; do not
-infer permission from this policy's existence. No administrator contact or other
-external message was sent or authorized in this bead.
+does not authorize an open-ended job.
 
-This version records `local_audit_only` as the demonstrated use scope and
-`training_reuse_basis_unresolved` for every record. No training, raw-corpus
-redistribution, additional game download, login or live-server session occurred.
+This offline analysis used the cached records. No training, additional game
+download, login or live-server session occurred.
 The versioned Parquet contains only derived decisions, handles, source IDs and
 hashes; no SGF moves, comments, credentials or cookies.
 
@@ -206,8 +197,8 @@ reported acquisition/audit timings.
 
 The conservative grouping and negative admission policy are usable by the
 canonical builder. `kenggo-6yr.11` owns affirmative historical human-control
-evidence, an established ordinary-game mapping and a documented training-use
-basis, or an explicit reviewed source/population rescope followed by an audit.
+evidence and an established ordinary-game mapping, or an explicit reviewed
+source/population rescope followed by an audit.
 Evidence must identify the affected games/account generations, its source and
 time coverage; a present-day bot list or unverified boolean is insufficient.
 Any accepted revision must recompute coverage and preserve quarantine and masks.

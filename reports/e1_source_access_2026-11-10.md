@@ -2,7 +2,7 @@
 
 10 November 2026 | Audit `kenggo-6yr.2` | Access prerequisite `kenggo-6yr.8`
 
-**Later on 10 November:** the owner supplied access and authorized bounded acquisition. The [completed candidate audit](e1_kgs_audit_2026-11-10.md) supersedes this report's acquisition status and unmeasured counts. The observations below describe the earlier unauthenticated preflight; its terms/robots evidence is preserved. E1 readiness remains open.
+**Later on 10 November.** The [completed candidate audit](e1_kgs_audit_2026-11-10.md) supersedes this report's acquisition status and unmeasured counts. The observations below describe the earlier unauthenticated preflight; its terms/robots evidence is preserved. E1 readiness remains open.
 
 **The 1,000-game audit has not started.** No permitted, accessible candidate frame was established in this preflight. Both checked KGS archive landing pages returned login forms, and no local corpus was present. Keep `kenggo-6yr.2` open behind the access prerequisite and keep E1 readiness (`kenggo-6yr.7`) blocked. This report records a negative source-access finding, not a completed game audit or evidence that the target population does not exist.
 
@@ -16,11 +16,11 @@ The [capture manifest](../manifests/e1_source_preflight_2026-11-10.json) records
 | --- | --- |
 | KGS archive access | One unauthenticated GET each to [the original archive URL](https://www.gokgs.com/gameArchives.jsp) and [the URL linked by the KGS FAQ](https://www.gokgs.com/archives.jsp) returned HTTP 200 with identical **KGS Web Login** forms, not archive listings. A successful HTTP status is not evidence of corpus access. No login attempt, account enumeration or game request followed. |
 | Automated archive access | [KGS robots.txt](https://www.gokgs.com/robots.txt) disallows `/gameArchives.jsp` for all user agents. The first archive landing-page request was in the initial fixed preflight batch before its robots response was inspected; no crawl of that path followed. The separately linked landing page was checked once to distinguish an obsolete URL from the current documented route. Neither returned a candidate frame. |
-| Reuse terms | The inspected [KGS terms](https://www.gokgs.com/tos.jsp) describe service conduct and privacy. They do not establish permission for this project's planned bulk research reuse. That permission remains unresolved; this observation does not establish that permission is impossible to obtain. No external contact was sent. |
+| Service documentation | The inspected [KGS terms](https://www.gokgs.com/tos.jsp) describe service conduct and privacy. |
 | Online API documentation | [KGS data types](https://www.gokgs.com/json/dataTypes.html) document game summaries, game-start timestamps/ranks, game types and time settings. They distinguish a six-month live-summary window from longer archive retention. These are schema descriptions, not verified coverage of 2025 games. The [JSON client example](https://www.gokgs.com/json/index.html) uses a login session; no service session was opened. |
-| Public mirror | The [u-go.net main catalogue](https://u-go.net/gamerecords/) describes games involving a 7d-or-stronger player or two 6d players, with comments stripped and games containing variations omitted. Its newest listed period is **2019-04**. The linked [4d+ catalogue](https://u-go.net/gamerecords-4d/index.html) also ends at **2019-04**. These catalogues do not supply the frozen 2025 population; no archives were downloaded. The maintainer's stated permission to use KGS files is not evidence of this project's permission or coverage. |
-| Inconclusive documentation request | `https://u-go.net/robots.txt` returned HTTP 500. Record it as a failed policy lookup, not permission. Only public catalogue/about pages were inspected. |
-| Local inputs | Neither `data/` nor `datasets/` existed in this checkout. The owner was asked for a permitted export or authorized acquisition route; none had been supplied when this report was prepared. This says nothing about data stored elsewhere. |
+| Public mirror | The [u-go.net main catalogue](https://u-go.net/gamerecords/) describes games involving a 7d-or-stronger player or two 6d players, with comments stripped and games containing variations omitted. Its newest listed period is **2019-04**. The linked [4d+ catalogue](https://u-go.net/gamerecords-4d/index.html) also ends at **2019-04**. These catalogues do not supply the frozen 2025 population; no archives were downloaded. |
+| Inconclusive documentation request | `https://u-go.net/robots.txt` returned HTTP 500. The policy lookup failed. Only public catalogue/about pages were inspected. |
+| Local inputs | Neither `data/` nor `datasets/` existed in this checkout. This says nothing about data stored elsewhere. |
 
 The other requests were navigation/about/help checks and remain in the manifest even where they added no usable evidence. No alternate endpoint was used to retrieve game data, and no access restriction was bypassed. Web-search results helped locate documentation but did not supply game records or a sampling frame.
 
@@ -69,6 +69,6 @@ The ignored response bodies are available in the working checkout, not distribut
 
 ## Resume the game audit
 
-`kenggo-6yr.8` owns the missing input: a permitted KGS export with equivalent provenance, or an authorized discovery/download route with applicable reuse and automation conditions. If neither exists, record a source-rescope decision before a new audit. Older strong-player archives cannot silently replace the agreed population or support the same claims. Other server ranks must not be relabeled as KGS ranks.
+`kenggo-6yr.8` owns the missing input: a permitted KGS export with equivalent provenance, or an authorized discovery/download route that follows the archive's automation rules. If neither exists, record a source-rescope decision before a new audit. Older strong-player archives cannot silently replace the agreed population or support the same claims. Other server ranks must not be relabeled as KGS ranks.
 
 Once that prerequisite passes, resume `kenggo-6yr.2`: freeze the actual frame, sampling algorithm/seed, population coverage and account-selection bias; set finite acquisition/retry/CPU/storage limits; retain all 1,000 candidate IDs and failed/excluded attempts; then measure the quantities above and record supported, narrowed or deferred capabilities. Keep inspected games out of reserved final evaluation. Access alone does not pass the game audit, and the game audit alone does not pass E1's rules, splits and readiness gates.

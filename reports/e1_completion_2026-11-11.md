@@ -17,7 +17,7 @@ in Beads. No opponent profile or human rank is qualified by this work.
 
 The [population manifest](../manifests/e1_population_v2.json) records 1,200 retained
 records: the original 1,000 candidates and 200 separately reserved final
-candidates. The approved presumed-human policy admits 241 original games. Fixed
+candidates. The KGS filters admitted 241 original games as presumed human. Fixed
 whole-handle and chronological splits provide:
 
 | Role | Games | Policy examples | Valid source value targets |
@@ -138,7 +138,7 @@ game-level behavior gates remain unchanged and unmet by this experiment.
 
 ## Reproduction and resource use
 
-Use the [population commands](../docs/e1_population.md#reproduce-the-build) and
+Use the [population commands](../docs/e1_population.md#reproduce-the-historical-version-2-build) and
 [referee setup/API](../docs/rules_engine.md#empirical-ending-referee). Inputs and
 outputs have independent pins; old version-1 artifacts remain reproducible.
 Models, SGFs, arrays and detailed traces stay under ignored cache/run paths.
@@ -195,8 +195,7 @@ games, inspect admission and stored examples, and export your review notes.
    groups, seki, prisoners and cleanup changes. Then sample the comparison's other
    margin disagreements. Treat referee agreement as empirical evidence.
 2. Spot-check presumed-human admission against familiar KGS accounts and the
-   [recorded policy](../reports/e1_kgs_admission_2026-11-11.md). The research-use
-   permission is owner-attested; no manual relabeling of all games is required.
+   [screening rules](e1_kgs_admission_2026-11-11.md).
    Report concrete known bots, aliases or provenance errors for quarantine.
 3. Review a few **training/development** SGFs and their pre-move examples using
    the source IDs in the encoding diagnostics. Check board orientation, pass

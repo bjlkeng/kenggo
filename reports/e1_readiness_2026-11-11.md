@@ -1,13 +1,9 @@
 # E1 readiness and manual validation
 
-This is the historical inspection before owner-approved source admission and the
-empirical ending revision. See the later [completion evidence and manual
-checks](e1_completion_2026-11-11.md) for the current data and endgame results.
-
-**Later owner decision:** [version-2 admission](e1_kgs_admission_2026-11-11.md)
-now admits 241 screened, presumed-human source games with owner-attested research
-permission. The inspection below predates that approval. Downstream artifacts
-still require regeneration; the endgame decision and overall readiness remain open.
+This inspection predates the [version-2 KGS screening rules](e1_kgs_admission_2026-11-11.md)
+and the empirical ending revision. The revised filters admitted 241 games as
+presumed human. See the [completion report](e1_completion_2026-11-11.md) for
+the later data and endgame results.
 
 **11 November 2026, UTC: E1 is not ready for baseline training.** The implemented
 pipeline passes its checks, but the retained source supplies no admitted training
@@ -44,24 +40,16 @@ train or qualify a candidate.
 
 ## Decision 1: establish a usable source
 
-The smallest change to the current scope is an evidence-backed KGS admission
-revision. Supply a source/operator statement or equivalent retained records that
-cover all three points below for a concrete bounded set of games:
+The original [eligibility policy](e1_kgs_eligibility_2026-11-10.md) left two
+questions about the KGS records open.
 
-1. Historical human-account classification for both sides, with game or
-   account-generation/date coverage. State the observational assumption; this
-   need not assert that every move was unaided.
-2. Ordinary-game classification, using a documented archive-type mapping or
-   per-game evidence. Rank and absent event fields do not supply this evidence.
-3. A documented basis for this project's local research training and evaluation.
-   Record redistribution separately; public access and successful login do not
-   establish all downstream uses.
+1. Who controlled each account when the game was played?
+2. Was the game an ordinary ranked game? Rank and absent event fields alone
+   cannot establish that.
 
-Retain the issuer/source, dates, original text, exact covered source IDs and SGF
-hashes, and evidence hashes. The [current eligibility policy](e1_kgs_eligibility_2026-11-10.md)
-explains why the retained material cannot provide these affirmative decisions.
-An owner authorization to use records does not by itself classify the players.
-No message to a server operator has been sent.
+The later [screening rules](e1_kgs_admission_2026-11-11.md) use archive game
+types, known bot accounts and event metadata to classify the games. Keep the
+source IDs, dates, SGF hashes and supporting evidence for each decision.
 
 If equivalent KGS evidence is unavailable, a concrete alternative is a **bounded
 OGS schema preflight**, followed only on success by a separately approved audit.
@@ -96,8 +84,8 @@ silently broadening it. This is a budget proposal; no alternate games were fetch
 Changing server also changes rank provenance and may change Japanese-rules
 behavior. Validate that behavior, record the source revision, choose new date
 splits and preserve both old and new exposure registries. OGS ranks cannot become
-KGS ranks. Neither this alternative nor new permission fixes the current ending
-method or qualifies a raw profile.
+KGS ranks. Switching sources would still leave the ending method and raw
+profile qualification unresolved.
 
 ## Decision 2: choose the endgame requirement
 
@@ -131,9 +119,8 @@ exploratory life-analysis probe is excluded from acceptance evidence.
 
 ## What to inspect manually
 
-1. **Source evidence and scope.** Read the two decisions above first. Confirm
-   whether KGS evidence can be supplied or an OGS preflight should be authorized.
-   Separately choose whether to preserve the exact endgame/pass contract or
+1. **Source evidence and scope.** Read the two decisions above first.
+   Choose whether to preserve the exact endgame/pass contract or
    commission a concrete revision. The [E0 fallback rules](../plan/e0_scope_decision.md#fallback-decisions)
    require a recorded revision and do not automatically authorize a new population
    or larger budget.

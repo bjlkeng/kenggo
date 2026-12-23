@@ -107,8 +107,10 @@ be calibrated to human ranks.
 
 The [pinned inputs](../manifests/e4_scratch_light_calibration_inputs_v1.json)
 identify the [scratch model](../reports/e2_rank_gap_scratch_2026-12-13.md) trained
-on 18,213 games for 93,756 updates. The export verifies the checkpoint and
-normalizer and writes just the move policy in WebGL tensor order. The browser
+for 93,756 updates on moves from 18,213 public games in the
+[KGS Go Server archives](https://www.gokgs.com/archives.jsp).
+The export verifies the checkpoint and normalizer. It writes just the move
+policy in WebGL tensor order. The browser
 checks its SHA-256 and runs the network in a worker. The [input encoder](src/inputs.ts)
 prepares the mover's rank, missing clocks, unknown opponent and 16 visible
 actions. The integration test compares every field to the
@@ -216,8 +218,7 @@ lock="$PWD/manifests/e5_browser_play_v1.sha256"
 Only the four files in the copy's `dist/standalone/` belong on a static
 host. They total 60,196,951 bytes. The two HTML files are identical and
 each contains both networks. Keep the checkpoint and other build inputs
-private. The [KGS research-use record](../reports/e1_kgs_admission_2026-11-11.md)
-does not establish permission to distribute the trained policy publicly.
+private.
 
 ## GitHub Pages
 

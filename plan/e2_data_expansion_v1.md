@@ -15,11 +15,11 @@ for verification and the readout. Failed attempts count against the limits.
 
 ## What we will collect
 
-Keep the [approved KGS population](e0_scope_decision.md#initial-population):
+Keep the [KGS population](e0_scope_decision.md#initial-population) of
 ordinary ranked, even 19 × 19 games from 2025, ranks 15k through 1d, Japanese
-rules, 6.5 komi and the existing main-time/byo-yomi family. Reuse the owner's
-research-use permission and presumed-human screening. This new decision
-extends collection; it does not change the historical 1,000-game audit.
+rules, 6.5 komi and the existing main-time/byo-yomi family. Apply the same
+[screening rules](../reports/e1_kgs_admission_2026-11-11.md) to additional
+games. The original 1,000-game audit stays unchanged.
 
 Start with the existing cached games. For broader coverage, query only the
 original survey accounts: the remaining January–October months for the

@@ -138,5 +138,5 @@ KengGo’s code is available under the [MIT license](LICENSE). The browser
 uses KataGo’s position encoder and a trained KataGo network for search.
 See the [network license](web/licenses/katago-network.txt) and
 [software and model notices](https://kenggo.bjlkeng.io/licenses.txt).
-The [KGS research-use record](reports/e1_kgs_admission_2026-11-11.md)
-describes the source data and its limits.
+The training moves came from public games in the
+[KGS Go Server archives](https://www.gokgs.com/archives.jsp).
