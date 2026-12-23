@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>KengGo · What the player profiles learned</title>
+<style>
+:root{--ink:#172d32;--muted:#486165;--line:#d3dfdc;--paper:#f4f6f3;--green:#006b60;--hot:#a54729;--blue:#515396;--fog:#e1f1ed;--gold:#f7e2ab;--navy:#12343b}
+*{box-sizing:border-box}html{scroll-padding-top:65px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.58 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--green);text-underline-offset:3px}button,select,input{font:inherit;accent-color:var(--green)}button,select{color:var(--ink);cursor:pointer;border:1px solid #a3bab5;background:white;border-radius:7px;padding:7px 11px;min-height:37px;font-weight:600;font-size:14px;max-width:100%}
+button:hover,select:hover{border-color:var(--green);background:#f1f8f6}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ca7a1d;outline-offset:2px}
+button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}
+.wrap{width:min(1180px,94%);margin:auto}header{background:var(--navy);color:#f9fbf8}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 0;border-bottom:1px solid #557075;font-size:14px}
+.mark{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;letter-spacing:-.03em}
+.stone{width:16px;aspect-ratio:1;background:white;box-shadow:9px 0 0 #66afa3;border-radius:100%;display:inline-block;margin-right:11px}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;gap:6%;padding:46px 0 42px;align-items:center}
+h1,h2,h3,h4,p{margin:0}h1,h2{font:normal clamp(33px,4.6vw,61px)/1.06 Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+h1{margin:12px 0 19px}h2{font-size:clamp(29px,3.8vw,43px);margin:6px 0 15px}h3{font-size:20px;line-height:1.28;letter-spacing:-.025em;margin-bottom:11px}h4{font-size:16px;margin-bottom:6px}
+p{max-width:84ch}p+p{margin-top:12px}.hero p{color:#deeae8;font-size:17px}.hero strong{color:#fff}
+.kicker{font-size:12px;letter-spacing:.12em;font-weight:760;text-transform:uppercase;color:var(--green)}header .kicker{color:#95dbcd}
+.headstat{padding-left:26px;border-left:1px solid #5a797e}.big{font:normal clamp(49px,6vw,81px)/1.1 Georgia,serif;color:#fff0c1;letter-spacing:-.06em}
+.headstat p{font-size:15px;margin-top:10px}.headstat strong{color:#b8f3e5}
+nav{position:sticky;z-index:5;top:0;background:white;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:25px;overflow-x:auto;scrollbar-width:thin}nav a{color:var(--ink);font-size:14px;font-weight:640;white-space:nowrap;display:inline-block;padding:14px 0;text-decoration:none}
+nav a:hover{text-decoration:underline}section.chapter{margin:42px 0 0}section.chapter>.lead{max-width:85ch;margin:0 0 18px;color:var(--muted);font-size:17px}
+.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,29px);margin-top:16px;min-width:0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid>*{min-width:0}.trio{grid-template-columns:repeat(3,1fr)}
+.sub{font-size:14px;color:var(--muted);line-height:1.5}.sub a{color:inherit}.metric{font-size:34px;font-weight:670;line-height:1.24;letter-spacing:-.04em;color:var(--green);margin:5px 0}
+.call{border-left:4px solid var(--green);background:#e4f1ed;padding:14px 18px;border-radius:0 9px 9px 0;margin-top:17px;max-width:none;font-size:15px}
+.caution{border-color:var(--hot);background:#faf0e6}.foot{padding:25px 0 48px;overflow-wrap:anywhere}
+.controls{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:16px 0}.controls label,.stack{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:700}.choices{display:flex;gap:4px;flex-wrap:wrap}
+.rail{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}.rail>*{min-width:0}
+.chart{width:100%;height:auto;display:block;font-family:system-ui,sans-serif;overflow:visible}.chart text{fill:var(--muted);font-size:12px}
+.plot{background:#f7faf9;border:1px solid var(--line);border-radius:11px;padding:10px;min-width:0;position:relative}
+#dots circle,#dots rect{cursor:pointer;transition:opacity .1s}#dots .ring{pointer-events:none;fill:none}
+#dots .tag{font-size:13px;font-weight:740;paint-order:stroke;stroke:#f7faf9;stroke-width:4px;fill:#142e31}
+.legend{display:flex;gap:13px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:9px 0}
+.legend i{display:inline-block;width:10px;height:10px;background:var(--green);border-radius:50%;margin-right:4px}
+#tip{position:absolute;pointer-events:none;max-width:195px;padding:6px 11px;background:var(--navy);color:white;font-size:13px;border-radius:6px;box-shadow:0 4px 12px #11232329;z-index:2}
+#key{display:flex;align-items:center;gap:8px;font-weight:600}#key span{display:inline-block;height:9px;width:80px;border-radius:4px;background:linear-gradient(90deg,#4d4b9f,#9ab6b1,#a34525)}
+#profile h3{margin:0}#profile .controls{margin:10px 0}.vs{display:flex;justify-content:space-between;align-items:center;gap:9px}
+#profile select{font-size:17px;font-weight:700;padding:6px 10px}.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.chips button{font-size:12px;padding:3px 7px;min-height:30px}
+#personStats td,#personStats th{padding:6px 5px;font-size:13px}.picked{color:#006a5c;font-weight:700}.pinned{color:#a34922;font-weight:700}.num{font-variant-numeric:tabular-nums}
+.scroll{overflow:auto;max-width:100%;margin:13px 0;scrollbar-width:thin}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;line-height:1.5}
+th,td{padding:10px 11px;white-space:nowrap;border-bottom:1px solid #e1e9e6}
+th{font-size:12px;color:var(--muted);font-weight:680;background:#f2f6f4}td:first-child,th:first-child{text-align:left}
+.text td,.text th{white-space:normal;text-align:left;vertical-align:top}.text td:first-child{font-weight:650;min-width:125px}.text td{min-width:145px}
+tr.strong td{background:#e5f4ee;color:#075b51;font-weight:700}.warn{color:var(--hot)}tr:last-child td{border:0}
+summary{font-size:15px;font-weight:650;cursor:pointer;color:var(--green);padding:10px 0}details{margin-top:10px;min-width:0}details summary~p{font-size:15px;margin:8px 0}
+details[open]>summary{margin-bottom:7px}.link{border:none;background:none;color:var(--green);padding:0;min-height:22px;text-decoration:underline}
+#roster{max-height:410px}#roster th{position:sticky;top:0}#roster td{padding:7px 9px}
+.arch{display:grid;gap:8px;margin:20px 0}.arch .row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.arch .block{background:#edf3f1;border:1px solid #d1dfdb;border-radius:9px;padding:13px;flex:1 1 170px;font-size:14px}
+.arch .block b{display:block;margin-bottom:3px;font-size:15px}.arch .learn{background:#e3f3ee;border-color:#80bcb1}.arch .sealed{background:#efeff9;border-color:#c1c2df}
+.arrow{color:var(--muted);font-size:13px;font-weight:650;text-align:center}.formula{background:#112f36;color:#e4faf5;padding:18px;border-radius:10px;font:15px/1.8 ui-monospace,monospace;overflow-wrap:anywhere;margin:15px 0}
+.formula em{font-style:normal;color:#ffdf9d}.narrow{max-width:72ch}code{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+#pins td{font-family:ui-monospace,monospace;font-size:12px}li+li{margin-top:8px}.box ul,.box ol{padding-left:22px;margin:12px 0 0}
+.grid .box{height:auto}.chartbox{min-width:0}.plotline{margin:12px 0}.teal{color:var(--green)}.purple{color:var(--blue)}
+.slope{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:12px 0}.slope div{padding:10px 0;border-top:2px solid var(--line)}
+#budget{align-items:center;background:#ecf4f1;border-radius:10px;padding:18px;margin-top:10px;display:flex;gap:28px;flex-wrap:wrap}#budget strong{color:var(--green);display:block;font-size:28px}
+@media(max-width:900px){.rail,.hero{grid-template-columns:1fr;gap:20px}.headstat{padding:0;border:0}.grid.trio{grid-template-columns:1fr}.hero{padding:25px 0}.brand{font-size:12px}.big{font-size:50px}nav .wrap{gap:18px}.rail .plot{max-width:680px;width:100%;margin:auto}}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:0}.wrap{width:94%}.box{padding:15px}.brand{padding:16px 0;gap:5px}.brand .mark{font-size:16px}.slope{grid-template-columns:1fr}.hero p{font-size:15px}.controls{gap:9px}.chart text{font-size:14px}#dots .tag{font-size:19px}.plot{padding:5px}h3{font-size:18px}.controls label{max-width:100%}.headstat p{font-size:14px}.text td{min-width:150px}.tableTitle{font-size:14px}.chartbox{padding:0}.rail{gap:10px}}
+@media print{nav{position:static}*{print-color-adjust:exact}section.chapter{break-inside:auto}.grid,.plot,.chartbox{break-inside:avoid}.scroll{overflow:visible}body{font-size:12px}#roster{max-height:none}button{border:0}}
+</style></head><body>
+<header><div class="wrap">
+<div class="brand"><div class="mark"><span class="stone"></span>KengGo</div><div>E3 &nbsp; / &nbsp; Private research &nbsp; / &nbsp; 23 Dec 2026</div></div>
+<div class="hero"><div><div class="kicker">Model A &nbsp; · &nbsp; Anonymous KGS histories</div>
+<h1>What the player profiles learned</h1>
+<p><strong>We trained a small extension to the move policy.</strong> One network serves every player. Each profile uses eight learned numbers to change the probabilities of legal moves. The original network, value head and search evaluator stayed frozen.</p></div>
+<div class="headstat"><div class="big">56 <span style="font-size:.6em">of 60</span></div>
+<p><strong>New profiles improved over the default</strong> on later games after 40 earlier games each. Average gain was <strong>0.01503 nats per move</strong>, below the 0.020 target.</p><p>Keep it experimental. Strength and recognizability in complete games are still open questions.</p></div></div></div></header>
+<nav aria-label="Report"><div class="wrap"><a href="#map">Player map</a><a href="#network">Network</a><a href="#data">Dataset</a><a href="#fit">Training</a><a href="#eval">Validation</a><a href="#calibration">Calibration</a><a href="#diversity">Diversity</a><a href="#audit">Evidence</a></div></nav>
+<div class="wrap">
+<section class="chapter" id="map">
+<div class="kicker">01 &nbsp; / &nbsp; Profile explorer</div><h2>120 histories, ten at each rank</h2>
+<p class="lead">Each point is the final vector fitted on 40 earlier games. Click a point or select a player to inspect its choices and compare it with another. A letter identifies a different history at each rank. KGS names are absent.</p>
+<div class="box">
+<div class="vs"><h3>How similar are these profiles?</h3><div class="choices"><button id="tsne" aria-pressed="true">t-SNE</button><button id="pca" aria-pressed="false">PCA</button></div></div>
+<div class="controls">
+<label>Emphasize rank<select id="focus"><option value="0">All 12 ranks</option></select></label>
+<label>Color by<select id="color"></select></label>
+<label>Source<select id="period"><option value="earlier">40 earlier games</option><option value="later">10 later games</option></select></label>
+<label>Labels<select id="labels"><option value="pair">Selected pair</option><option value="rank">Selected rank</option><option value="all">All profiles</option></select></label>
+<button id="reset">Show 6k H and J</button></div>
+<div class="rail"><div>
+<div class="plot" id="plane"><div id="tip" hidden></div><svg id="dots" class="chart" viewBox="0 0 600 480" role="group" aria-label="Embedding map. Use the two selectors to compare profiles by keyboard."></svg></div>
+<div class="legend"><span>● Known A–E</span><span>◆ New F–J</span><div id="key"></div></div>
+<p class="sub" id="mapnote"></p>
+</div>
+<div id="profile"><div class="controls"><label class="picked">Selected<select id="pick"></select></label>
+<label class="pinned">Compare with<select id="compare"></select></label><button id="swap" aria-label="Swap profiles">Swap</button></div>
+<div id="personStats"></div>
+<div class="sub" id="nearest"></div><div class="chips" id="friends"></div></div></div>
+<details><summary>How to read these maps</summary><p>We loaded the final eight numbers per player, before projecting them onto move features. Each history has equal weight. We used ordinary Euclidean distances in the unscaled eight-dimensional space. The neighbor buttons use those distances in both views. The map uses no rank, behavior, test score or identity as input.</p>
+<p>Exact t-SNE matches nearby profiles using a probability model of pairwise distances. Perplexity 20, seed 231226, 750 iterations, learning rate 20 and early exaggeration 4 for 150 steps. The axis directions, island sizes and distances between faraway groups have no inherent Go meaning. PCA uses a centered linear projection with signs fixed by the largest loading. Its first two axes retain <b id="variance"></b> of the total vector variance. Neither view certifies distinct play.</p>
+<p>Color shows a placement frequency. The two sources contain different games. Time and opportunities on the board vary. Each profile’s tooltip gives the underlying count. Rank focus dims the other ranks without refitting the map.</p></details>
+</div>
+<div class="grid">
+<div class="box"><div class="kicker">Both newly adapted &nbsp; · &nbsp; 6k</div><h3>H often chose 4-4. J preferred 3-4.</h3>
+<div id="duo"></div><p>In later games H also played away from the previous move more often. J played in contact slightly more often. These are placement tendencies. Contact can be a defensive reply or an attack.</p>
+<p class="sub">This pair illustrates a contrast found after inspection. For a reproducible demo, open at Q10 as Black against 6k A and H in Top move mode. A answered Q16 and H answered D4 in the saved browser test.</p></div>
+<div class="box"><div class="kicker">Model behavior &nbsp; · &nbsp; One controlled position</div>
+<h3>What survives on an empty board?</h3><p>The saved policy probabilities are for Black on an empty board, before sampling or search. Compare the profiles at the same rank, then pool their differences from rank averages.</p>
+<div id="firstMove"></div>
+<p class="sub">The table compares probabilities for a single first move with human frequencies during moves 1–20. Correlation measures how the two quantities vary together. The rates themselves have different meanings. We need more matched positions for a broader claim.</p></div></div>
+<div class="box"><h3>Reading the linear axes</h3>
+<p>The first PCA axis contrasts star-point play with 3-4 openings. The second is more closely related to local replies versus playing elsewhere. Both patterns persist to some degree in later human games. We cannot assign an offense or defense score without knowing who faced a threat.</p>
+<div id="heat"></div><p class="sub">Pearson correlations after subtracting each rank’s mean from both variables. Blue indicates a negative association and green a positive one. “Repeat” uses games 1–20 and 21–40 of each history. “Later” compares all 40 earlier games with the separate ten later games. This is descriptive analysis across 120 histories with no significance screening.</p>
+<p class="call"><b>Opening choices were especially repeatable.</b> Earlier versus later correlations were 0.94 for 4-4 and 0.89 for 3-4. Playing away from the last move also repeated fairly well at 0.79. The invasion proxy was weaker at 0.36. It counts rare board patterns and depends on the opportunities an opponent creates.</p>
+<h3 style="margin-top:22px">Did this also hold for the new profiles?</h3>
+<div id="separate"></div>
+<p class="sub">These correlations use the ten later games per player. We removed rank means separately within each group of 60. The first two columns compare empty-board policy probabilities with the corresponding human opening rates. The rest compare the same PCA axes from all 120 vectors with human rates.</p>
+<p>The model’s 4-4 preference still tracked later human games among the new profiles. The second axis also separated contact play from distant replies in this group. For example, compare 11k F with 11k J. Their later tenuki rates were 12% and 4%, while contact rates were 62% and 69%. This is another example selected after inspection. A move beside an opponent’s stone can save a weak group, start a fight or simply follow a standard sequence.</p>
+<details><summary>Exact definitions of the nine behaviors</summary>
+<p>Rates pool eligible target placements within each history. Passes are excluded. Corner means within six lines of both edges of a corner. Corner and 4-4, 3-4 in either orientation and 3-3 use game moves 1–20. Low means lines 1–3, high means line 5 or higher, both through move 60.</p>
+<p>For moves 21–180, contact means touching an enemy stone along a grid line. An invasion candidate has at least three enemy stones and no friendly stones in the surrounding 7×7 square. Tenuki here means a reply at least seven intersections away on either axis, excluding replies after passes. Geometric proxies do not tell us the state of a group. The original retrieval test also counted captures. The later-game comparison uses the nine pre-move features available directly in the cached observations.</p></details>
+<details id="rosterDetails"><summary>Browse all 120 profiles and compare later-game results</summary><div class="controls"><label>Order by<select id="sort"><option value="id">Rank and letter</option><option value="gain">Gain over default</option><option value="rate">Selected behavior</option></select></label></div><div id="roster"></div></details></div>
+</section>
+
+<section class="chapter" id="network">
+<div class="kicker">02 &nbsp; / &nbsp; What changed</div><h2>One frozen network, a small learned policy adjustment</h2>
+<p class="lead">Yes, the username histories supplied training data. We grouped games under anonymous identifiers. The letters never enter the original network as text. Each letter selects the eight numbers fitted for that history at that rank.</p>
+<div class="box"><h3>From the board to a probability distribution</h3>
+<div class="legend"><span>Gray · Frozen network</span><span class="teal">Green · Learned extension</span><span class="purple">Purple · Separate outcome and search paths</span></div>
+<div class="arch">
+<div class="row">
+<div class="block"><b>Position · 4 × 19 × 19</b>Mover stones, opponent stones, simple ko point and legal placement mask. A 3×3 convolution produces 128 channels.</div>
+<div class="block"><b>History · last 16 actions</b>Signed placement planes feed another 3×3 convolution. A 32 → 128 linear map adds signed passes and validity flags.</div>
+<div class="block"><b>Context · 49 numbers</b>16 scalars, 16 validity flags, 16 numbers for the mover’s rank and one rank flag. Linear 49 → 128, ReLU, linear 128 → 128.</div>
+</div><div class="arrow">↓ &nbsp; Add the three streams, broadcasting context across the board</div>
+<div class="row"><div class="block"><b>Shared representation · 128 × 19 × 19</b>Group normalization with eight groups and ReLU, followed by eight residual blocks. Each block applies a 3×3 convolution, group normalization, ReLU, then a second 3×3 convolution and group normalization. Add the original block input, then apply ReLU. No spatial downsampling.</div></div>
+<div class="arrow">↓ &nbsp; The final 128 channels at each point feed the policy. Their spatial mean feeds pass and value.</div>
+<div class="row"><div class="block"><b>Original policy</b>One 1×1 convolution scores 361 points. A 128 → 1 linear layer scores pass. This gives 362 unnormalized scores, also called logits.</div>
+<div class="block learn"><b>Player adjustment</b>A shared 144-number offset plus one 8-number profile multiplied by a learned 8 × 144 matrix. The result weights board channels, move features, the original score and pass.</div>
+<div class="block sealed"><b>Outcome branch</b>Linear 128 → 128, ReLU, linear 128 → 1, tanh. This head retained its original initialization during the scratch fit. No personal vector or outcome loss. The browser omits it.</div></div>
+<div class="arrow">↓ &nbsp; Combine move scores, exclude illegal moves and normalize over legal actions including pass</div>
+<div class="row"><div class="block learn"><b>Play from the policy</b>Choose the most likely move or sample. The profile is fixed for the game. The browser stores the 144 combined coefficients for each profile.</div>
+<div class="block sealed"><b>Optional direct search</b>On search turns the adjusted policy proposes up to five or eight legal moves. A separate, unchanged score network evaluates the resulting positions. Select the best lead for the mover. The profile can change the candidate list.</div></div>
+</div>
+<div class="formula">w<sub>player</sub> = <em>shared offset</em> + <em>profile</em> × <em>projection</em><br>
+score(a) = original score(a) + features(a) · w<sub>player</sub><br>
+P(a) = exp(score(a)) / Σ<sub>legal b</sub> exp(score(b))</div>
+<p class="sub">For a legal action a, the 144 features are 128 trunk channels, 14 spatial indicators, one quarter of the original logit and a pass flag. For pass the trunk and spatial features are zero. Illegal actions receive probability zero. Default uses only the offset. Original bypasses the adjustment entirely.</p>
+<details><summary>All 14 spatial indicators</summary><p>Five opening points (4-4, 3-4, 3-3, 3-5, 4-5) and a corner indicator during the first 20 moves. Low or high lines in the first 60 moves. Far (at least 7) and nearby (at most 2) replies using maximum coordinate distance from the last placement, with neither flag set after a pass. Orthogonal enemy and friendly adjacency. Two unrestricted edge-distance flags for lines 1–2 and lines 5 and higher.</p></details>
+</div>
+<div class="box"><h3>Parameter inventory</h3>
+<div class="scroll"><table><thead><tr><th>Layer or group</th><th>Shape or operation</th><th>Parameters</th><th>In the pilot</th></tr></thead>
+<tbody>
+<tr><td>Rank embedding</td><td>17 × 16</td><td>272</td><td>Frozen</td></tr>
+<tr><td>Context</td><td>49 → 128 → 128</td><td>22,912</td><td>Frozen</td></tr>
+<tr><td>Board stem</td><td>4 → 128 · 3×3</td><td>4,608</td><td>Frozen</td></tr>
+<tr><td>History stem + flags</td><td>16 → 128 · 3×3 and 32 → 128</td><td>22,528</td><td>Frozen</td></tr>
+<tr><td>Stem normalization</td><td>128 scales + biases</td><td>256</td><td>Frozen</td></tr>
+<tr><td>Eight residual blocks</td><td>8 × 295,424</td><td>2,363,392</td><td>Frozen</td></tr>
+<tr><td>Point and pass heads</td><td>129 each</td><td>258</td><td>Frozen</td></tr>
+<tr><td>Value head</td><td>128 → 128 → 1</td><td>16,641</td><td>Frozen · omitted in browser</td></tr>
+<tr class="strong"><td>Original model A</td><td>2,414,226 in policy export</td><td>2,430,867</td><td>0 updated</td></tr>
+<tr><td>Shared offset + mapping</td><td>144 + 8 × 144</td><td>1,296</td><td>Joint fit only</td></tr>
+<tr><td>Known profile codes</td><td>60 × 8</td><td>480</td><td>Joint fit only</td></tr>
+<tr class="strong"><td>Personalized branch</td><td>About 0.073% of original size</td><td>1,776</td><td>Joint fit</td></tr>
+<tr><td>Separate population control</td><td>144</td><td>144</td><td>Same batches</td></tr>
+<tr><td>Final profile fit</td><td>8 per profile</td><td>120 × 8</td><td>Fresh codes, fixed mapping</td></tr>
+</tbody></table></div>
+<p class="sub">The joint codes help learn how to represent players. At the final stage we re-estimated known codes too. The 960 final numbers replace those temporary codes. The separate population control and search evaluator are outside the personalized parameter count.</p></div>
+</section>
+<section class="chapter" id="data">
+<div class="kicker">03 &nbsp; / &nbsp; Data lineage</div><h2>Which games taught which weights?</h2>
+<p class="lead">The separate KGS archive spans 1 November 2010 through 10 May 2013. It contains 6,000 distinct ranked, even, 19×19 games at 6.5 komi under Japanese rules. Each history has 50 games at one recorded rank within 365 days.</p>
+<div class="box"><h3>Chronology within each anonymous history</h3>
+<div class="scroll"><table class="text"><thead><tr><th>Group</th><th>First 35 games</th><th>Next 5</th><th>All first 40, after freeze</th><th>Last 10, later dates</th></tr></thead><tbody>
+<tr><td>Known · A–E<br>60 histories</td><td>Train mapping, offset and codes. Fit population control on the same 65,850 actions.</td><td>Validate each checkpoint on 9,459 moves. No gradients.</td><td>Refit just the codes using 75,309 moves. This now includes the five validation games.</td><td>600 games, 62,161 moves. Secondary check.</td></tr>
+<tr><td>New · F–J<br>60 histories</td><td colspan="2">No contribution to learning the shared weights. Each history gets an independent fit using 5, 10, 20 or 40 games.</td><td>75,507 moves at 40 games. All shared weights remain fixed.</td><td>600 games, 62,255 moves. Primary comparison.</td></tr>
+</tbody></table></div>
+<p>Each rank from 12k through 1k contributed five histories per group. A seeded digest order determined the split. The first 40 games supplied 508,245 observed target actions. We sampled up to 32 per game without replacement for fitting and diagnostics, giving 150,816 actions. The ten later games use <b>all 124,416 target moves</b> across both groups. Only the target side supplies labels.</p>
+<p class="call"><b>Three different checks.</b> The first 20 versus next 20 games measure repeatability. The five validation games monitor the joint fit. The ten later games measure the final profiles. Prior shared-style work already examined these later games. We have no untouched final-test result for this model.</p>
+</div>
+<div class="grid">
+<div class="box"><h3>Exactly what was visible</h3>
+<p>Before each target action the board is relative to the mover. The records hold up to 64 previous actions. The network takes the last 16, signed by color, left-padded and masked. The rules engine keeps the complete game for legality and repetition.</p>
+<p>Visible scalars cover mover color, signed komi, prisoners for each side, consecutive passes, move number, pending cap, truncation and cleanup phase. Main time, period length and count, remaining clocks and overtime states are masked. Numerical fields use the existing normalizer.</p>
+<p>The mover’s rank enters a lookup table covering 15k–1d plus unknown. The opponent rank is removed. The target move, future clocks, final result and username never enter the frozen network.</p></div>
+<div class="box"><h3>Limits of this archive</h3>
+<p>A KGS handle can change hands. Each vector describes a group of games under one name. The owner authorized this private exploratory use. Production identity masks and the 2025 benchmark stayed unchanged.</p>
+<p>The sample favors active players connected through opponents. Of the 6,000 games, 5,191 are from 2013. The backbone learned from later records. No selected target appears as another selected game’s opponent. Opponents outside the target set may recur.</p>
+<p>Archived game and sequence checks, rank and date checks, the earlier exclusion rules and all 120 evaluation shard hashes protect the comparison. They cannot prove that the same person played every game.</p></div></div>
+</section>
+<section class="chapter" id="fit">
+<div class="kicker">04 &nbsp; / &nbsp; Optimization</div><h2>The network stayed fixed while profiles learned</h2>
+<p class="lead">These measurements come from the saved run. This report performed no training, model inference or match play. Epoch zero is the starting adjustment. The schedule was fixed at ten epochs.</p>
+<div class="box">
+<div class="controls"><label>Show checkpoint curves<select id="arm"><option value="correct">Personalized · known</option><option value="default">Default</option><option value="population">Population control</option><option value="base">Original</option></select></label>
+<div class="legend"><span><i></i>Training · 65,850 moves</span><span><i style="background:var(--blue)"></i>Validation · 9,459 moves</span></div></div>
+<div id="curves" class="grid"></div>
+<div class="controls"><label>Inspect epoch <input id="epoch" aria-label="Inspect epoch" type="range" min="0" max="10" value="10"></label><strong id="epochNote"></strong></div>
+<div id="epochTable"></div>
+<p>For the personalized branch, validation loss reached 1.76848 at epoch 8 and ended at 1.76885. We kept epoch 10 as planned. These curves pool sampled positions and measure fixed checkpoints with profile dropout disabled. The later comparison below weights games and ranks equally.</p>
+<details><summary>All checkpoint values and optimizer settings</summary><div id="epochAll"></div>
+<p>Seed 231226. Each epoch used 129 batches of up to 512 positions. The joint run used AdamW with weight decay 0.1. Learning rates were 0.00055 for the offset and control, 0.00045 for the projection and 0.025 for the 60 codes. The loss added cross-entropies for the personalized and population policies and mean-square penalties of 0.005 on codes and 0.5 on the mapping.</p>
+<p>On 20% of training examples the code was dropped so the offset learned a default prediction. GPU features were cached at half precision for training. Policy arithmetic and later scoring used 32-bit floats. We never trained or validated a new value function.</p></details>
+</div>
+<div class="box"><h3>Adapting a profile once the mapping is frozen</h3>
+<div class="grid"><div class="chartbox"><div class="controls"><label>History available<select id="length"><option value="new40">New · 40 games</option><option value="new20">New · 20 games</option><option value="new10">New · 10 games</option><option value="new5">New · 5 games</option><option value="known40">Known · 40 games</option></select></label></div>
+<div id="adapt"></div><p class="sub" id="adaptNote"></p></div>
+<div><p>Every fit starts with eight zeros. Adam takes 50 full-batch steps at learning rate 0.06. The objective gives histories equal weight, with a 0.025 mean-square penalty on profile components. Shared parameters receive no updates.</p>
+<p>A falling loss on the earlier games says the code can fit its own history. The actual check is whether it predicts a later game better. Only the final vectors were evaluated on later games. There are no intermediate validation checkpoints for this stage.</p></div></div></div>
+</section>
+<section class="chapter" id="eval">
+<div class="kicker">05 &nbsp; / &nbsp; Did it work?</div><h2>Better probability estimates, a small change in first choice</h2>
+<p class="lead">The primary question is whether an unfamiliar history helps on ten later games. The personalized policy improved top-move agreement on new profiles by about 0.23 percentage points over Default. A move can gain probability without becoming the top choice. We did not record how often the two policies chose the same first move across the evaluation set.</p>
+<div class="box"><div class="vs"><h3>Paired evaluation · 40 earlier games</h3><div class="choices"><button id="new" aria-pressed="true">New</button><button id="known" aria-pressed="false">Known</button></div></div>
+<p class="sub" id="cohortNote"></p>
+<div id="gains"></div><div id="gainTable"></div>
+<p>Loss is the average negative natural log probability of the recorded legal move. Lower is better. Gain is control loss minus matching loss, so a positive number favors the profile. We average within each target game, then equally across ten games per history, five histories per rank and twelve ranks.</p>
+<p>Bars show descriptive 95% intervals from 10,000 resamples of histories within each rank. They condition on this single seed, these fitted profiles and the assigned rotation. They do not capture seed variation or all dependence from recurring opponents.</p>
+<div id="rawTable"></div>
+<p class="sub">Original is the frozen scratch policy. Population trained its own common adjustment on the same batches. Default uses the personalized model’s offset without a vector. Rotation uses the next history in the same rank and cohort, wrapping to the first. Earlier shared styles used different training games.</p>
+<p class="call"><b>Decision.</b> The new profiles beat rotation by 0.02723, but gained only 0.01503 against Default and 0.01509 against Population. The pilot needed at least 0.02 against all three. Formal promotion would also require adjusted lower confidence limits at or above the threshold, additional seeds and other safeguards.</p>
+<details><summary>All twelve rank inputs for this cohort</summary><div id="rankTable"></div><p>Five histories and 50 later games per row. These rank-specific estimates are descriptive. They do not establish calibrated playing levels.</p></details>
+</div>
+<div class="grid">
+<div class="box"><h3>How much history helped?</h3><div id="lengthPlot"></div><div id="lengthRows"></div><p class="sub">Same 60 new profiles and same 600 later games at every point. Rotation uses the same history length. Five games slightly hurt against the default even though they beat rotation. Forty worked best among the four tested lengths.</p></div>
+<div class="box"><h3>Why short games matter</h3><div id="sensitivity"></div><p>Two games from one known profile had just one and two recorded target moves. Gains of 3.77 and 3.38 nats per move in those games raised the known-profile mean. The median history tells a more modest story.</p>
+<p>The last column excludes games with fewer than 20 target moves. We chose this diagnostic after seeing the data. All 120 histories still have at least eight games. The primary estimates keep all games.</p></div></div>
+<div class="box"><h3>What each check establishes</h3><div class="scroll"><table class="text">
+<thead><tr><th>Check performed</th><th>Result and interpretation</th><th>Still unknown</th></tr></thead>
+<tbody><tr><td>20 versus 20 earlier games</td><td>Nearest standardized frequency vectors matched 79 of 120 among ten same-rank candidates. Chance expectation 12. Zero of 10,000 within-rank permutations reached 79.</td><td>Evidence for repeatable style in this sample. No verification of personal identity.</td></tr>
+<tr><td>Hold out new histories</td><td>Shared weights froze before new profiles were fitted. All 1,200 later games use the same target moves across controls. Later original scores matched the earlier study.</td><td>One earlier time period, one training seed, repeat use of evaluation games. No final-test claim.</td></tr>
+<tr><td>Wrong-profile control</td><td>58 of 60 new histories improved over the same-rank rotation. This asks whether choosing the matching vector helps.</td><td>One rotation cannot establish that all 45 pairs at a rank differ meaningfully.</td></tr>
+<tr><td>Fit integrity</td><td>The pilot verified 240 source shards, 11 checkpoint records, 300 combined vectors across all fit lengths and 120 unique final profiles. Synthetic prefix checks confirmed later examples do not change an earlier fit.</td><td>Different vectors can still make identical moves.</td></tr>
+<tr><td>Local play</td><td>Saved GPU tests covered 18 profile–position combinations. Maximum WebGL deviation from CUDA was 0.0000086 in policy scores and 0.0000138 in leads. The checked 6k A/H pair changed its top reply for 92 of 361 first placements.</td><td>The example was selected to show a difference. No match win rates or broad behavioral guarantee.</td></tr>
+<tr><td>Application checks</td><td>All 12 levels, play, reload, undo, unrated profile results and SGF export worked. The prior run passed 1,209 Python and 46 Node tests.</td><td>Software checks do not measure Go strength or whether a human recognizes an opponent.</td></tr>
+</tbody></table></div></div>
+</section>
+<section class="chapter" id="calibration">
+<div class="kicker">06 &nbsp; / &nbsp; Proposal only</div>
+<h2>Calibrate the move selector with the profiles fixed</h2>
+<p class="lead">First measure how much each profile changes the existing difficulty setting. If the whole rank shifts, adjust the common recipe. Only investigate individual corrections when the same profile drifts on independent openings. No calibration games have been launched.</p>
+<div class="grid">
+<div class="box"><h3>Reuse the December method</h3><p>The 21 December study tested small changes to sampling and search at 6k and 4k. It screened 12 choices per level, refined a shortlist and confirmed locked choices on fresh openings. It kept 6k and changed 4k. The worst adjacent gap at 4k fell from 13.02 to 5.42 percentage points.</p>
+<div class="scroll"><table><thead><tr><th>Current</th><th>Sample</th><th>Top</th><th>Search 5</th><th>Search 8</th></tr></thead><tbody>
+<tr><td>6k</td><td>5%</td><td>52%</td><td>31.3%</td><td>11.7%</td></tr><tr><td>4k</td><td>6%</td><td>41%</td><td>18%</td><td>35%</td></tr></tbody></table></div>
+<p class="sub">These are turn probabilities. Changing search frequency can erase a style difference. Retest style after the selector, with the exact game rules and backend to be shipped.</p></div>
+<div class="box"><h3>Proposed first screen</h3>
+<p>Use 11k for weaker play and 6k and 4k for continuity with the step study. Preselect one known and one new profile per rank by seeded draw, plus Original and Default. Freeze the vector set, current recipes, engine versions and seeds. Compare each candidate to the same anchors.</p>
+<ol><li>Raw same-label KataGo Human SL from an empty board. Score the candidate.</li><li>Fixed adjacent original levels after the same eight opening moves. Score the stronger label throughout.</li><li>Reverse colors and pair seeds across variants. Use 19×19, 6.5 komi and the existing legality, endgame and dispute rules.</li></ol>
+</div></div>
+<div class="box"><h3>How many games would this cost?</h3>
+<p class="sub">This calculator changes the proposal only. No controls on this page start a job.</p>
+<div class="controls">
+<label>Ranks<select id="scope"><option value="3">11k, 6k and 4k</option><option value="12">All 12 ranks</option></select></label>
+<label>Variants per rank<select id="variants"><option value="4">2 profiles + 2 controls</option><option value="12">10 profiles + 2 controls</option></select></label>
+<label>Stage<select id="pairs"><option value="24">Screen · 24 pairs</option><option value="72">Refine · 72 pairs</option><option value="480">Confirm · 480 pairs</option></select></label>
+</div><div id="budget" aria-live="polite"></div><p id="costLine" class="sub"></p>
+<p class="sub">Historical planning rate only. The earlier experiment took 27.344 GPU hours for 17,568 scheduled games on one RTX 3090. Individual profiles, hardware load and adjudication can change throughput. Each estimate covers one stage at one recipe per variant. Additional alternatives cost extra. The two endpoint ranks have only one neighbor. Controls are counted in full.</p></div>
+<div class="box"><h3>What would pass?</h3><ol>
+<li><b>Check feasibility before play.</b> Find fresh development openings disjoint from prior uses by source, game and board symmetry. Reserve confirmation starts and seeds first. If the pool cannot support the plan, stop. Do not reuse final-test games or call recycled openings fresh.</li>
+<li><b>Screen for drift.</b> Compare each profile with Original and Default against each anchor. Retain both colors and count every scheduled game. Treat unresolved results as a range from zero to one point. Use the previous practical bands of 40–60% against Human SL and 55–70% for the stronger adjacent label. Report endpoint ranks separately. A 24-pair screen can flag a problem. It cannot certify equivalence.</li>
+<li><b>Refine on fresh starts.</b> Try bounded changes, initially ±1 percentage point of sampling or ±2 points of five-candidate search, drawing the difference from top move and rejecting invalid mixtures. Preserve eight-candidate search initially. Prefer one rank-wide recipe. Minimize out-of-band error, then worst adjacent imbalance, then distance from the current recipe. Lock one candidate per tested setting.</li>
+<li><b>Confirm independently.</b> For each matchup, aim for 60 population and 60 unseen-account development starts, four seed repeats and reversed colors. Resample whole opening blocks, sharing draws across variants. For the empty-board anchor resample seed groups. Use 20,000 draws for descriptive intervals and enough additional draws to resolve adjusted tails. Report both seeds and openings as dependence units where relevant.</li>
+<li><b>Protect strength and style.</b> For a same-level label, I propose requiring the adjusted paired score interval against each fixed anchor to stay within ±5 percentage points of Original and observed score ranges to meet the bands. For an intentional step correction, also require at least two points less worst imbalance and a positive adjusted lower limit on its predeclared directional improvement. Check both neighbors again with the final recipes together. Require the variability tests below after calibration.</li>
+<li><b>Reject incomplete evidence.</b> Use the previous per-cell ceilings of 5% unverified and 20% unresolved as screen limits. Require more than half of each cell resolved. A cell is one profile and one opponent at one stage. Stop on replay conflicts, reproducible illegal play, missing attempts, or unresolved scoring policy. Apply the stricter project qualification gates separately. An inconclusive interval leaves that profile experimental.</li>
+</ol><p class="call caution"><b>Engine-relative only.</b> For a human rank the project separately budgets 1,000 games per frozen profile against verified human cohorts, with 600 at target and 200 at each neighbor. The entire target 95% interval must fit inside 40–60%, with the required neighbor ordering. No human study is authorized here.</p></div>
+</section>
+<section class="chapter" id="diversity"><div class="kicker">07 &nbsp; / &nbsp; Proposal only</div>
+<h2>Tell a player preference from random variation</h2>
+<p class="lead">The highest-value next check is a shared bank of positions before full games. A useful personality should repeat its choices across new positions more reliably than the same selector changes with a different random seed.</p>
+<div class="box"><h3>Proposed certification sequence</h3>
+<div class="scroll"><table class="text"><thead><tr><th>Question</th><th>Measurement</th><th>Acceptance proposal</th></tr></thead><tbody>
+<tr><td>1 · Same board, different player?</td><td>Start with 48 frozen positions per rank, balanced across opening, middle and late play, including both colors. Score 10 profiles, Default and Original. This is 6,912 policy distributions before search. Use common legal masks and exclude target histories from the bank.</td><td>Compute pairwise Jensen–Shannon divergence in nats, top-choice disagreement and top-five overlap. Keep all positions from each source game together during resampling. For each of 45 profile pairs per rank, compare differences with repeat-fit noise for the same history. Merge indistinguishable profiles or show fewer choices.</td></tr>
+<tr><td>2 · Stable under refitting?</td><td>Refit each vector separately on the first and second 20 earlier games with the mapping frozen. Using the same position bank, match each to its other half among ten at that rank. Repeat with random labels and matched history sizes.</td><td>Require the adjusted lower bound on retrieval to exceed the within-rank permutation baseline. For a named pair, require a positive lower bound on between-profile distance minus within-profile refit distance on independent positions. No direction may be chosen on confirmation data.</td></tr>
+<tr><td>3 · Does the selector erase it?</td><td>Sample 32 legal actions with replacement at temperature 1 per position and profile. Record unique actions and the fraction of unordered draws that disagree. Repeat with the actual mixture, paired seeds and search. Compare between-profile disagreement to within-profile seed noise.</td><td>Require the excess disagreement to remain positive with a simultaneous lower bound after search. Compare move categories with human reference ranges at the same rank and phase. Do not treat a single recorded human move as an estimate of human choice entropy.</td></tr>
+<tr><td>4 · Attack or defense?</td><td>Freeze opportunity labels before scoring. On boards with weak groups, mark whether the mover’s own group is threatened, an enemy group is vulnerable, both, or neither. Separate attacks, protecting moves, trades, invasions and tenuki. Have blinded Go reviewers audit a sample and record disagreement.</td><td>Use rates per opportunity. Require agreement with the prespecified direction in later human play and matched policy positions, after controlling rank, phase, color, opponent and available clock information. Treat missing clocks as unknown. If a label fails, use a literal descriptor such as “more contact.”</td></tr>
+<tr><td>5 · Visible over a whole game?</td><td>Hold the selector and strength band fixed. Compare move patterns on unseen paired openings. In a blinded same-rank A/B task, ask raters which of two histories a game resembles. Counterbalance colors and hide labels, scores, seed and result.</td><td>Require a lower confidence limit above 50% in the two-choice test with rater and game dependence accounted for. Verify stable strength, game length, passes, caps, legality, scores and replay. A few striking games alone cannot qualify a label.</td></tr>
+</tbody></table></div>
+<p>The 48-position screen is a feasibility check. Before confirmation, estimate the sample size needed for a practical effect using independent pilot data. Freeze the minimum meaningful distance and recognition margin, allowed regressions, pairing, exclusions and family of claims. Adjust for multiplicity across advertised ranks, pairs and controls. Keep ambiguous cases unclassified.</p>
+<p class="call"><b>Formal promotion is separate.</b> Require verified identity evidence, baseline readiness, fresh confirmation data and three independent training seeds. Use the project’s paired account analysis that accounts for shared opponents and the across-seed interval. Require adjusted lower gains of at least 0.02 nats per move over all three controls, plus the project’s reliability, latency, strength and imitation limits. These pilot intervals are descriptive.</p></div>
+</section>
+<section class="chapter" id="audit">
+<div class="kicker">08 &nbsp; / &nbsp; Earlier work and evidence</div><h2>What can we compare?</h2>
+<div class="box">
+<h3>Original rank policy · 13 December</h3>
+<p>The scratch policy learned from 18,213 human games for 93,756 updates at batch size 128, or 12,000,768 position presentations. It optimized moves alone. Its monitored training sample had 52 games and 11,147 moves with loss 1.76549 and 51.18% agreement. On 577 validation games and 124,851 moves the loss was 1.78378 with 50.99% agreement. These figures use a separate 12k–1d evaluation, balanced by rank. Only the Original row on the same later games supplies a direct comparison here.</p>
+<details><summary>Open earlier learning curves, training amounts and validation records</summary>
+<main><p class="sub">These earlier results describe the underlying network and its predecessors. Use the Validation section above for the paired profile comparison.</p></main></details>
+</div>
+<div class="box">
+<h3>Earlier shared styles · 23 December</h3>
+<p>The first pilot learned ten shared codes for higher and lower rates of 4-4, 3-4, low play, contact and tenuki. It used 75,872 actions from 2,371 approved 2025 games, with five assignments per game. That made 379,360 training examples per epoch for ten epochs. It monitored the same 9,459 historical validation moves. Training samples differ from the individual run.</p>
+<div id="earlierCurves" class="grid"></div>
+<div class="legend"><span><i></i>Earlier training</span><span><i style="background:var(--blue)"></i>Earlier validation</span></div>
+<div id="earlierTable"></div>
+<p>The later-game Shared styles row above uses those earlier predictions for the same targets, grouped by the current split. The two approaches also changed which games supplied training data. A direct comparison of the algorithms would hold those games and the compute budget fixed.</p>
+</div>
+<div class="box"><h3>Source checks and limits</h3>
+<p id="ledger"></p>
+<p>This page reads the saved history tallies, target observations, profile vectors, checkpoint metrics and per-game scores. The exporter checks the saved input fingerprints, checkpoint records, per-game ordering and paired aggregates. It recomputes the later placement rates, sensitivity checks, projections, neighbors and correlations. The application checks, neural scores and historical learning records come from earlier runs.</p>
+<p>Everything on this page works offline. It contains anonymous aggregate and per-profile measurements. Keep the page private. The companion <code>index.manifest.json</code> records the report digest, source files and all 120 observation fingerprints. Export with <code>python -m tools.persona_technical</code> from the original project environment into an unused destination. The original reports remain sealed.</p>
+<details><summary>Selected source files and SHA-256 fingerprints</summary><div id="pins"></div></details>
+</div>
+</section>
+<footer class="foot sub">KengGo &nbsp; / &nbsp; E3 · kenggo-kv3.2.4 &nbsp; / &nbsp; Local analysis of the 23 December pilot. All further studies require approval.</footer>
+</div>
+<script id="technical-data" type="application/json">__REPORT_DATA__</script>
+<script>
+'use strict';
+
+(()=>{
+const el = id => document.getElementById(id);
+const data = JSON.parse(el('technical-data').textContent);
+const {players,traits,retained,variance,policy,openingSD} = data.projection;
+const fmt = (n,d=5) => n.toFixed(d);
+const signed = (n,d=5) => (n>0?'+':'')+fmt(n,d);
+const pct = (n,d=1) => fmt(100*n,d)+'%';
+const num = n => n.toLocaleString('en-US');
+const html = (id,content) => el(id).innerHTML=content;
+const row = (cells,highlight=false) => '<tr'+(highlight?' class="strong"':'')+'>'+cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>';
+function table(id,headers,rows,highlight=-1){
+  html(id,'<div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.map((cells,i)=>row(cells,i===highlight)).join('')+'</tbody></table></div>');
+}
+const rate = (p,k,period) => p[period][k][0]/p[period][k][1];
+const gain = p => p.metrics.default[0]-p.metrics.correct[0];
+const choose = (ids,choice) => ids.forEach(id=>el(id).setAttribute('aria-pressed',id===choice));
+const options = (id,names) => html(id,names.map((s,i)=>`<option value="${i}">${s}</option>`).join(''));
+for(let r=12;r>=1;r--) el('focus').add(new Option(r+'k',r));
+for(const id of ['pick','compare']) options(id,players.map(p=>p.id));
+options('color',traits.map(t=>t.name));
+let view='tsne';
+function hue(f){
+  const colors = [[77,75,159],[154,182,177],[163,69,37]];
+  const n=f<.5?0:1, t=2*f-n;
+  return 'rgb('+colors[n].map((v,i)=>Math.round(v*(1-t)+colors[n+1][i]*t)).join(',')+')';
+}
+function showProfiles(){
+  const a=+el('pick').value,b=+el('compare').value,k=+el('color').value;
+  const period=el('period').value, focus=+el('focus').value, labels=el('labels').value;
+  const pair=[players[a],players[b]], point=view==='tsne'?'tsne':'xy';
+  const rates=players.map(p=>rate(p,k,period));
+  const lo=Math.min(...rates),hi=Math.max(...rates);
+  const xs=players.map(p=>p[point][0]),ys=players.map(p=>p[point][1]);
+  const ext=v=>[Math.min(...v),Math.max(...v)];
+  const [x0,x1]=ext(xs),[y0,y1]=ext(ys),s=Math.min(502/(x1-x0),406/(y1-y0));
+  const x=i=>300+(xs[i]-(x0+x1)/2)*s, y=i=>235-(ys[i]-(y0+y1)/2)*s;
+  const active=i=>i===a||i===b;
+  const dim=i=>focus && players[i].rank!==focus && !active(i);
+  const order=players.map((p,i)=>i).sort((i,j)=>(active(i)?2:dim(i)?0:1)-(active(j)?2:dim(j)?0:1));
+  const svg=el('dots'),tip=el('tip');
+  tip.hidden=true;
+  choose(['tsne','pca'],view);
+  const axes=view==='tsne'?['t-SNE 1','t-SNE 2']:variance.slice(0,2).map((v,i)=>'PC'+(i+1)+' · '+pct(v));
+  let marks=`<path d="M22 14V449H584" stroke="#b8cdca" fill="none"/>
+    <text x="302" y="472" text-anchor="middle">${axes[0]}</text>
+    <text transform="translate(13 228) rotate(-90)" text-anchor="middle">${axes[1]}</text>`;
+  const tags=[];
+  for(const i of order){
+    const p=players[i], X=x(i),Y=y(i), c=hue((rates[i]-lo)/(hi-lo||1));
+    const ring=i===a?'#006a5c':'#a34922';
+    marks+=`<g transform="translate(${X} ${Y})" opacity="${dim(i) ? .14:1}" data-profile="${i}" fill="${c}" stroke="white" stroke-width="1.4">
+    ${active(i)?`<circle class="ring" r="11" stroke="${ring}" stroke-width="3"/>`:''}
+    ${p.known?'<circle r="7"/>':'<rect x="-6" y="-6" width="12" height="12" transform="rotate(45)"/>'}</g>`;
+    if(active(i)||labels==='all'||(labels==='rank'&&p.rank===(focus||players[a].rank))){
+      const right=X>520;
+      tags.push(`<text class="tag" x="${X+(right?-10:10)}" y="${Y+(i===b?19:-10)}"
+       text-anchor="${right?'end':'start'}" pointer-events="none" style="fill:${active(i)?ring:'#304448'};opacity:${dim(i) ? .4:1}">${p.id}</text>`);
+    }
+  }
+  svg.innerHTML=marks+tags.join('');
+  svg.onpointermove=e=>{
+    const g=e.target.closest('[data-profile]');
+    tip.hidden=!g;
+    if(!g) return;
+    const i=+g.dataset.profile,p=players[i],v=p[period][k];
+    tip.textContent=`${p.id} · ${traits[k].name} · ${v[0]} / ${v[1]} (${pct(rates[i])})`;
+    const rect=el('plane').getBoundingClientRect();
+    tip.style.left=Math.min(rect.width-tip.offsetWidth-6,e.clientX-rect.left+10)+'px';
+    tip.style.top=Math.max(4,e.clientY-rect.top-tip.offsetHeight-10)+'px';
+  };
+  svg.onpointerleave=()=>tip.hidden=true;
+  svg.onclick=e=>{
+    const g=e.target.closest('[data-profile]');
+    if(g){el('pick').value=g.dataset.profile;showProfiles()}
+  };
+  html('key',pct(lo)+'<span></span>'+pct(hi)+' · '+traits[k].name);
+  html('mapnote',`This view retains <b>${pct(retained[view==='tsne'?1:0])}</b> of the five closest neighbors on average. The two colored rings mark the selected pair. Colors span the observed range in the selected period.`);
+  table('personStats',[period==='later'?'Later rates':'Earlier rates',`<span class="picked">${pair[0].id}</span>`,`<span class="pinned">${pair[1].id}</span>`],
+    [...traits.map((t,j)=>[t.name,...pair.map(p=>pct(rate(p,j,period)))]),
+    ['First move P(4-4)',...pair.map(p=>pct(p.opening[0]))],
+    ['Later top choice',...pair.map(p=>pct(p.metrics.correct[1],2))],
+    ['Later gain vs Default',...pair.map(p=>signed(gain(p),4))]],k);
+  html('nearest','Closest to <b>'+players[a].id+'</b> in eight dimensions. Select one to compare.');
+  html('friends',players[a].near.map(i=>`<button data-near="${i}">${players[i].id}</button>`).join(''));
+  el('friends').onclick=e=>{if(e.target.dataset.near){el('compare').value=e.target.dataset.near;showProfiles()}};
+  const key=el('sort').value;
+  const ids=players.map((p,i)=>i);
+  if(key==='rate') ids.sort((i,j)=>rates[j]-rates[i]);
+  if(key==='gain') ids.sort((i,j)=>gain(players[j])-gain(players[i]));
+  table('roster',['Select','Cohort',traits[k].name+' · '+period,'Target moves · later','Loss','Top choice','Gain vs Default','Rotated to'],
+    ids.map(i=>{
+      const p=players[i],m=p.metrics.correct;
+      return [`<button class="link" data-pick="${i}">${p.id}</button>`,p.known?'Known':'New',pct(rates[i]),
+        num(p.moves.reduce((a,b)=>a+b)),fmt(m[0]),pct(m[1],2),signed(gain(p)),p.other];
+    }),ids.indexOf(a));
+}
+el('roster').onclick=e=>{
+  if(e.target.dataset.pick){
+    el('pick').value=e.target.dataset.pick;
+    showProfiles();
+    el('map').scrollIntoView();
+  }
+};
+function reset(){
+  view='tsne';
+  for(const [id,n] of Object.entries({pick:67,compare:69,focus:0,color:1,period:'earlier',labels:'pair',sort:'id'}))el(id).value=n;
+  showProfiles();
+}
+el('reset').onclick=reset;
+for(const id of ['focus','color','period','labels','pick','compare','sort']) el(id).onchange=showProfiles;
+for(const v of ['tsne','pca'])el(v).onclick=()=>{view=v;showProfiles()};
+el('swap').onclick=()=>{const a=el('pick'),b=el('compare');[a.value,b.value]=[b.value,a.value];showProfiles()};
+reset();
+html('variance',pct(variance[0]+variance[1],2));
+table('duo',['Behavior','H early','J early','H later','J later'],[1,2,6,8].map(k=>[traits[k].name,
+  ...['earlier','later'].flatMap(t=>[67,69].map(i=>pct(rate(players[i],k,t))))]));
+table('firstMove',['Point','H','J','Mean SD¹','r early','r later'],policy.map((r,i)=>[traits[i+1].name,
+  ...[67,69].map(j=>pct(players[j].opening[i])),pct(openingSD[i]),...r.map(x=>signed(x,2))]));
+el('firstMove').insertAdjacentHTML('beforeend','<p class="sub">H and J show total probability over four 4-4 or eight 3-4 points at 6k. ¹ Average within-rank standard deviation over all twelve ranks. The r columns compare all 120 profiles after removing rank means.</p>');
+table('heat',['Behavior','Repeat','Later','PC1 · early','PC1 · later','PC2 · early','PC2 · later'],
+  traits.map(t=>[t.name,...[t.repeat,t.transfer,...t.axes.flat()].map(v=>signed(v,2))]));
+table('separate',['Cohort','P(4-4) · 4-4','P(3-4) · 3-4','PC1 · 4-4','PC2 · contact','PC2 · tenuki'],
+  ['new','known'].map(k=>[k==='new'?'New':'Known',...data.projection.cohort[k].map(r=>signed(r,2))]),0);
+for(const cell of el('heat').querySelectorAll('td:not(:first-child)')){
+  const r=+cell.textContent;
+  cell.style.backgroundColor=`rgba(${r<0?'100,125,223':'23,169,137'},${Math.abs(r)*.52})`;
+}
+
+const arms={correct:'Matching profile',default:'Default',population:'Population',base:'Original',shuffled:'Rotation',shared_style:'Shared styles'};
+const green='#006b60', blue='#515396';
+function curve(title,series,format,unit,highlight=-1,steps=null){
+  const all=series.flatMap(a=>a.values),min=Math.min(...all),max=Math.max(...all);
+  const margin=Math.max((max-min)*.09,.0002);
+  const low=min-margin, high=max+margin;
+  const last=series[0].values.length-1;
+  const x=i=>77+405*i/last,y=v=>18+175*(high-v)/(high-low);
+  let parts='';
+  for(let t=0;t<=4;t++){
+    const v=low+(high-low)*t/4;
+    parts+=`<path d="M77 ${y(v)}h405" stroke="#dae4e2"/><text x="68" y="${y(v)+4}" text-anchor="end">${format(v)}</text>`;
+  }
+  for(let i=0;i<=last;i++){
+    if(!steps && i%Math.max(1,last/5)) continue;
+    parts+=`<text x="${x(i)}" y="213" text-anchor="middle">${steps?steps[i]:i}</text>`;
+  }
+  if(highlight>=0)parts+=`<path d="M${x(highlight)} 18V193" stroke="#879e9b" stroke-dasharray="4 4"/>`;
+  for(const {name,values,color} of series){
+    parts+=`<polyline fill="none" stroke="${color}" stroke-width="2.7" points="${values.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+    values.forEach((v,i)=>{
+      parts+=`<circle cx="${x(i)}" cy="${y(v)}" fill="${color}" stroke="white" r="${i===highlight?5:last>12?2:3.6}"><title>${name}, ${unit} ${steps?steps[i]:i} · ${format(v)}</title></circle>`;
+    });
+  }
+  return `<div class="plotline"><h4>${title}</h4><svg class="chart" viewBox="0 0 500 245" role="img" aria-label="${title} by ${unit}">${parts}<text x="283" y="237" text-anchor="middle">${unit}</text></svg></div>`;
+}
+function curves(id,epochs,key,epoch){
+  const series=metric=>['train','validation'].map((split,i)=>({name:i?'Validation':'Training',color:i?blue:green,values:epochs.map(e=>e[split][key][metric])}));
+  html(id,curve('Move loss · nats per move ↓',series('nll'),v=>fmt(v,4),'Epoch',epoch)+
+    curve('Top-choice agreement ↑',series('top1'),v=>pct(v,2),'Epoch',epoch));
+}
+const scores=(e,k)=>[fmt(e.train[k].nll),pct(e.train[k].top1,2),fmt(e.validation[k].nll),pct(e.validation[k].top1,2)];
+const columns=['Train loss','Train top 1','Validation loss','Validation top 1'];
+function checkpoint(){
+  const epochs=data.curves.epochs,k=el('arm').value,n=+el('epoch').value;
+  curves('curves',epochs,k,n);
+  html('epochNote',`Epoch ${n} of 10 · ${arms[k]}`);
+  const order=['correct','default','population','base'];
+  table('epochTable',['Checkpoint '+n,...columns],order.map(a=>[arms[a],...scores(epochs[n],a)]),order.indexOf(k));
+  table('epochAll',['Epoch · '+arms[k],...columns],epochs.map(e=>[e.epoch,...scores(e,k)]),n);
+}
+el('epoch').oninput=el('arm').onchange=checkpoint;
+checkpoint();
+curves('earlierCurves',data.earlier.epochs,'correct',10);
+table('earlierTable',['Epoch',...columns],data.earlier.epochs.map(e=>[e.epoch,...scores(e,'correct')]),10);
+function adaptation(){
+  const [,group,n]=el('length').value.match(/(known|new)([0-9]+)/);
+  const {loss,moves}=data.adaptation[group][n];
+  html('adapt',curve('History loss · nats per move ↓',[{name:'Training',values:loss,color:green}],v=>fmt(v,4),'Step',50));
+  html('adaptNote',`${num(moves)} sampled moves across 60 profiles. Average training loss fell from ${fmt(loss[0])} to ${fmt(loss[50])}. Each history has equal weight.`);
+}
+el('length').onchange=adaptation;
+adaptation();
+function comparison(group){
+  const {metrics:m,gains:g,moves}=data.results[group];
+  const controls=['default','population','shuffled','base'];
+  choose(['new','known'],group);
+  html('cohortNote',(group==='new'?'Primary · F–J · Shared mapping learned from other histories.':'Secondary · A–E · These histories helped train the mapping.')+
+    ' 60 profiles, 600 later games, '+num(moves)+' target moves.');
+  const high=Math.ceil(Math.max(.03,...controls.map(k=>g[k].ci[1]))*100)/100;
+  const x=v=>153+564*v/high;
+  let bars=`<path d="M${x(.02)} 26V186" stroke="#a54729" stroke-dasharray="5 4" stroke-width="2"/>
+    <text x="${x(.02)}" y="16" text-anchor="middle">0.020 target</text>`;
+  for(let i=0;i<=Math.round(high*100);i++){
+    const pos=x(i/100);
+    bars+=`<path d="M${pos} 27V186" stroke="#a7bfbc" opacity=".35"/><text x="${pos}" y="205" text-anchor="middle">${fmt(i/100,2)}</text>`;
+  }
+  controls.forEach((k,i)=>{
+    const y=46+i*40,[a,b]=g[k].ci;
+    bars+=`<text x="10" y="${y+5}" style="font-size:15px">vs ${arms[k]}</text>
+      <path d="M${x(a)} ${y}H${x(b)}" stroke="${green}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="${x(g[k].mean)}" cy="${y}" r="7.5" fill="#12343b" stroke="white" stroke-width="2"/>`;
+  });
+  html('gains',`<svg class="chart" style="max-width:850px;margin:auto" viewBox="0 0 750 237" role="img" aria-label="Gain over each control with 95% intervals">${bars}
+    <text x="435" y="230" text-anchor="middle">Gain · nats per move →</text></svg>`);
+  table('gainTable',['Comparison','Gain','95% interval','Better histories','Top 1 change'],controls.map(k=>
+    ['vs '+arms[k],signed(g[k].mean),g[k].ci.map(v=>fmt(v)).join(' to '),g[k].better+' / 60',signed(100*(m.correct.top1-m[k].top1),2)+' pp']),0);
+  table('rawTable',['Policy','Loss · equal games','Top 1 · equal games','Loss · all moves'],['correct',...controls,'shared_style'].map(k=>
+    [arms[k],fmt(m[k].nll),pct(m[k].top1,2),fmt(m[k].pooled)]),0);
+  table('rankTable',['Rank','Loss','Top 1','Gain vs Default','Gain vs Population','Gain vs Rotation','Gain vs Original'],
+    m.correct.ranks.map(([loss,top],i)=>[(12-i)+'k',fmt(loss),pct(top,2),...controls.map(k=>signed(m[k].ranks[i][0]-loss))]));
+}
+for(const id of ['new','known']) el(id).onclick=()=>comparison(id);
+comparison('new');
+const lengths=[5,10,20,40],m=data.results.new.metrics;
+const metrics=lengths.map(n=>{
+  const suffix=n===40?'':String(n);
+  const {nll,top1}=m['correct'+suffix];
+  return [n,nll,top1,m.default.nll-nll,m['shuffled'+suffix].nll-nll];
+});
+html('lengthPlot',curve('Gain vs Default · nats per move ↑',[{name:'Gain',color:green,values:metrics.map(r=>r[3])}],v=>fmt(v,4),'Earlier games · doubling steps',3,lengths));
+table('lengthRows',['Games','Loss','Top 1','vs Default','vs Rotation'],metrics.map(([n,l,t,d,r])=>[n,fmt(l),pct(t,2),signed(d),signed(r)]),3);
+table('sensitivity',['vs Default','Equal games','Median¹','Pooled','Removed','Filtered'],
+  data.sensitivity.map(r=>[r.group==='new'?'New':'Known',fmt(data.results[r.group].gains.default.mean),fmt(r.median),fmt(r.pooled),r.removed,fmt(r.filtered)]));
+el('sensitivity').insertAdjacentHTML('beforeend','<p class="sub">¹ Median gain across 60 histories. Pooled weights each move equally. Removed counts short games.</p>');
+function budget(){
+  const slots=+el('scope').value===3?9:34;
+  const pairs=+el('pairs').value,variants=+el('variants').value;
+  const games=2*slots*pairs*variants;
+  html('budget',`<div><strong>${num(slots*variants)}</strong>matchups</div><div><strong>${num(games)}</strong>scheduled games</div><div><strong>≈ ${fmt(27.344*games/17568,2)}</strong>GPU hours</div>`);
+  html('costLine',`${slots} rank and anchor combinations × ${variants} variants × ${pairs} pairs × 2 colors. Estimate only.`);
+}
+for(const id of ['scope','pairs','variants']) el(id).onchange=budget;
+budget();
+const seconds=data.costs.top_level_cuda_seconds;
+html('ledger',`In the earlier individual run, the recorded GPU stages took ${fmt(seconds.fit,2)} seconds for fitting, ${fmt(seconds.evaluate,2)} seconds for later evaluation and ${fmt(seconds['browser reference and example'],2)} seconds for the browser reference and example. This excludes data preparation, software tests and other checks.`);
+table('pins',['Local path','SHA-256'],Object.entries(data.pins));
+})();
+</script>
+</body></html>
