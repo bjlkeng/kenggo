@@ -8,7 +8,8 @@ import {defaults, Modal, Preferences, Setup, clickStone, enableSound, type Prefs
 import {Library} from './History.tsx'
 import {Help} from './Help.tsx'
 import {MatchView} from './Match.tsx'
-import {icon, licenses, local, prepareOffline, saveCopy} from './assets.ts'
+import {assets, icon, licenses, local, prepareOffline, saveCopy} from './assets.ts'
+import {profileKey} from './persona.ts'
 import './style.css'
 
 function initialPrefs(): Prefs {
@@ -26,6 +27,7 @@ interface DeskProps {
 function Desk({gpu, prefs, coords}: DeskProps) {
   const [color, setColor] = useState<Color | 'random'>('B')
   const [rank, setRank] = useState('6k')
+  const [profile, setProfile] = useState(assets.profiles ? 'A' : '')
   const [style, setStyle] = useState<Style>(defaultStyle)
   const [error, setError] = useState('')
   const [starting, setStarting] = useState(false)
@@ -36,7 +38,8 @@ function Desk({gpu, prefs, coords}: DeskProps) {
     if (starting) return
     setStarting(true)
     try {
-      const {saved} = await start(settings, first)
+      const persona = assets.profiles && profile ? profileKey(assets.profiles, rank, profile) : undefined
+      const {saved} = await start(persona ? {...settings, persona} : settings, first)
       if (!active.current) return
       if (first !== undefined && prefs.sound) clickStone('B')
       location.hash = 'game/' + saved.id
@@ -49,7 +52,8 @@ function Desk({gpu, prefs, coords}: DeskProps) {
     <Board key={color} frame={empty} moves={[]} confirm={prefs.confirm} coords={prefs.coords} numbers={false} onCoords={coords}
       onPoint={gpu && !starting && color === 'B' ? p => begin({human: 'B', rank, style}, p) : undefined}/>
     <div className="side">
-      <Setup {...{color, setColor, rank, setRank, style, setStyle}} start={begin} disabled={starting || !gpu}/>
+      <Setup {...{color, setColor, rank, setRank, style, setStyle, profile, setProfile}}
+        profiles={assets.profiles} start={begin} disabled={starting || !gpu}/>
       {error && <p className="fault" role="alert">{error}</p>}
     </div>
   </>

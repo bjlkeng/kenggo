@@ -56,6 +56,7 @@ export async function exportSgf(
   const [, , five, eight] = recipe(style, rank)
   const metadata = {
     human, rank, style, seed, version, checkpoint: policy.checkpoint, weights: policy.sha256,
+    ...(game.persona ? {persona: game.persona} : {}),
     normalizer: policy.normalizerHash, backend: 'webgl2', search: five + eight > 0,
     ...(style === 'soft' || style === 'top' ? {} : {
       recipe: searchRecipe[style],

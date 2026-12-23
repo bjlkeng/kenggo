@@ -27,7 +27,7 @@ def weights(name, expected):
     return manifest | file
 
 
-def page():
+def page(*, profiles=None, frontend=DIST):
     check_dependencies()
     policy = weights("policy", "f2321054ce01431d44ccb6d1b6af251d2a8ded94a6bca24a233918fbc8ea54fc")
     lead = weights("lead", "7fd288455337ef55549acfa31bee74b4b908bf16caf9a5ad02827583864fee95")
@@ -35,17 +35,19 @@ def page():
             digest(policy["normalizer"]) != "a43bfd16c04b854d8a97b6db559c7eb2103ee95c76a763b7878430c912b77c72"):
         raise ValueError("Expected the scratch-93756 checkpoint and fitted scalar normalizer")
     assets = dict(policy=policy, lead=lead, features=binary(DIST / "features.wasm"), licenses=NOTICES.read_text())
+    if profiles is not None:
+        assets["profiles"] = profiles
     embedded = json.dumps(assets, separators=(",", ":")).replace("<", "\\u003c")
-    script, = (DIST / "assets").glob("*.js")
-    styles, = (DIST / "assets").glob("*.css")
+    script, = (frontend / "assets").glob("*.js")
+    styles, = (frontend / "assets").glob("*.css")
     js = script.read_text().replace("</script", "<\\/script")
     pin = b64encode(sha256(js.encode()).digest()).decode()
     csp = (f"default-src 'none'; script-src 'sha256-{pin}' 'wasm-unsafe-eval'; worker-src blob: 'self'; "
            "style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'")
-    html = (DIST / "index.html").read_text()
+    html = (frontend / "index.html").read_text()
     substitutions = {
         '<title>': f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n    <title>',
-        '/mark.svg': 'data:image/svg+xml;base64,' + binary(DIST / "mark.svg")["data"],
+        '/mark.svg': 'data:image/svg+xml;base64,' + binary(frontend / "mark.svg")["data"],
         f'<script type="module" crossorigin src="/assets/{script.name}"></script>':
             f'<script type="module">{js}</script>',
         f'<link rel="stylesheet" crossorigin href="/assets/{styles.name}">': f'<style>{styles.read_text()}</style>',

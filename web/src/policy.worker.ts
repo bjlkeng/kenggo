@@ -6,6 +6,7 @@ import type {Assets, Binary, Model} from './assets.ts'
 import {replay} from './rules.ts'
 import {policyInput} from './inputs.ts'
 import {loadEncoder} from './features.ts'
+import {resolveProfile, spatialFeatures, type Profile} from './persona.ts'
 
 type Weights = Record<string, tf.Tensor>
 let weights: Weights
@@ -32,7 +33,7 @@ async function load(assets: Assets) {
   }
   weights = await loadWeights(assets.policy, digest)
   const encode = await loadEncoder(await decode(assets.features))
-  return {gl, renderer, encode, policy: assets.policy, lead: assets.lead}
+  return {gl, renderer, encode, policy: assets.policy, lead: assets.lead, profiles: assets.profiles}
 }
 
 async function decode(binary: Binary) {
@@ -79,7 +80,7 @@ function norm(x: tf.Tensor, name: string) {
   return tf.add(tf.mul(tf.reshape(unit, x.shape), weights[name + '.weight']), weights[name + '.bias'])
 }
 
-function forward(frame: Frame, input: Input) {
+function forward(frame: Frame, input: Input, ply: number, profile?: Profile) {
   const board = new Float32Array(PASS * 4)
   for (let p = 0; p < PASS; p++) {
     const stone = frame.board[p]
@@ -109,7 +110,14 @@ function forward(frame: Frame, input: Input) {
   }
   const points = tf.add(conv(x, 'board_policy'), weights['board_policy.bias'])
   const pass = linear(tf.mean(x, [1, 2]), 'pass_policy')
-  return tf.concat([tf.reshape(points, [PASS]), tf.reshape(pass, [1])])
+  const base = tf.concat([tf.reshape(points, [PASS]), tf.reshape(pass, [1])])
+  if (!profile) return base
+  const coeff = profile.weights
+  const boardDelta = tf.matMul(tf.reshape(x, [PASS, 128]), tf.tensor2d(coeff.slice(0, 128), [128, 1]))
+  const geometry = tf.tensor2d(spatialFeatures(frame, ply, input.actions.at(-1)), [362, 14])
+  const adjustment = tf.matMul(geometry, tf.tensor2d(coeff.slice(128, 142), [14, 1]))
+  const delta = tf.concat([tf.reshape(boardDelta, [PASS]), tf.tensor1d([coeff[143]])])
+  return tf.add(tf.mul(base, 1 + .25 * coeff[142]), tf.add(delta, tf.reshape(adjustment, [362])))
 }
 
 let ready: ReturnType<typeof load>
@@ -118,7 +126,7 @@ interface Request {id: number, game?: Game, actions?: number[], assets?: Assets}
 self.onmessage = async ({data: {id, game, actions, assets}}: MessageEvent<Request>) => {
   try {
     if (assets) ready ??= load(assets)
-    const {gl, renderer, encode, policy, lead} = await ready
+    const {gl, renderer, encode, policy, lead, profiles} = await ready
     if (gl.isContextLost()) throw Error('GPU connection lost.')
     if (!game) return self.postMessage({id, renderer})
     const state = replay(game)
@@ -129,7 +137,8 @@ self.onmessage = async ({data: {id, game, actions, assets}}: MessageEvent<Reques
       return self.postMessage({id, leads})
     }
     const input = policyInput(game, state, policy.normalizer)
-    const result = tf.tidy(() => forward(state.frame, input))
+    const profile = resolveProfile(profiles, game)
+    const result = tf.tidy(() => forward(state.frame, input, game.moves.length, profile))
     try {
       const values = await result.data()
       if (gl.isContextLost()) throw Error('GPU connection lost.')

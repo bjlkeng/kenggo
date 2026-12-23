@@ -1,0 +1,57 @@
+import type {Frame, Game} from './game.ts'
+
+export interface Profile {
+  label: string
+  detail: string
+  weights: number[]
+}
+
+export interface Profiles {
+  id: string
+  ranks: Record<string, Record<string, Profile>>
+}
+
+export function profileKey(profiles: Profiles, rank: string, code: string) {
+  return [profiles.id, rank, code].join('/')
+}
+
+export function resolveProfile(profiles: Profiles | undefined, game: Game) {
+  if (!game.persona) return
+  const code = game.persona.split('/')[2]
+  const profile = profiles?.ranks[game.rank]?.[code]
+  if (!profiles || game.persona !== profileKey(profiles, game.rank, code) ||
+      !profile || profile.weights?.length !== 144 || !profile.weights.every(Number.isFinite)) {
+    throw Error('This saved game needs its original personality model.')
+  }
+  return profile
+}
+
+export function profileName(game: Game) {
+  const code = game.persona?.split('/')[2]
+  return code === 'default' ? 'Default' : code ? 'Profile ' + code : 'Original'
+}
+
+// Same 14 board features as geometry() in tools/persona_policy.py.
+// The two other coefficients scale the base logits and adjust pass.
+export function spatialFeatures(frame: Frame, ply: number, last: number | undefined) {
+  const points = new Float32Array(362 * 14)
+  for (let p = 0; p < 361; p++) {
+    const r = Math.floor(p / 19), c = p % 19
+    const h = 10 - Math.abs(r - 9), w = 10 - Math.abs(c - 9)
+    const x = Math.min(h, w), y = Math.max(h, w)
+    const d = last === undefined || last < 0 || last === 361 ? NaN :
+      Math.max(Math.abs(r - Math.floor(last / 19)), Math.abs(c - last % 19))
+    const neighbors = [p - 19, p + 19, c ? p - 1 : -1, c < 18 ? p + 1 : -1]
+    const adjacent = neighbors.map(i => frame.board[i])
+    const flags = [
+      ply < 20 && x === 4 && y === 4, ply < 20 && x === 3 && y === 4,
+      ply < 20 && x === 3 && y === 3, ply < 20 && x === 3 && y === 5,
+      ply < 20 && x === 4 && y === 5, ply < 20 && y <= 6,
+      ply < 60 && x <= 3, ply < 60 && x >= 5, d >= 7, d <= 2,
+      adjacent.includes(frame.turn === 'B' ? 'W' : 'B'), adjacent.includes(frame.turn),
+      x <= 2, x >= 5,
+    ]
+    flags.forEach((flag, j) => {points[14 * p + j] = Number(flag)})
+  }
+  return points
+}

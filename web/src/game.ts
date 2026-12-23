@@ -9,6 +9,7 @@ export const styleName = {
 }
 export type Style = keyof typeof styleName
 export interface Settings {
+  persona?: string
   human: Color
   rank: string
   style: Style

@@ -2,6 +2,7 @@ import {createStore, get, update, values} from 'idb-keyval'
 import {bestLead, choose, result, type Color, type Game, type Settings} from './game.ts'
 import {replay, type LocalState} from './rules.ts'
 import {officialRankResult} from './rank.ts'
+import {resolveProfile} from './persona.ts'
 import {exportSgf} from './sgf.ts'
 import {assets, saveFile, type Assets} from './assets.ts'
 import PolicyWorker from './policy.worker.ts?worker&inline'
@@ -47,7 +48,7 @@ async function save(id: string, rev: number, game: Game, state: LocalState, incl
   const saved: Saved = {
     id, rev: rev + 1, game, updated, board: state.frame.board, summary: result(state),
     marks: scoring?.marks,
-    rankResult: scoring && include
+    rankResult: game.persona ? null : scoring && include
       ? {winner: scoring.leader, margin: scoring.margin, source: 'manual'}
       : officialRankResult(state, include),
   }
@@ -77,6 +78,7 @@ export async function start(settings: Settings, first?: number) {
 export async function resume(id: string): Promise<Match> {
   const saved = await get<Saved>(id, store)
   if (!saved) throw Error('This game is not in this browser’s history.')
+  resolveProfile(assets.profiles, saved.game)
   return {saved, state: replay(saved.game)}
 }
 

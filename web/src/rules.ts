@@ -12,7 +12,11 @@ const adjacent = Array.from({length: PASS}, (_, p) =>
   [p - 19, p + 19, p % 19 ? p - 1 : -1, p % 19 < 18 ? p + 1 : -1].filter(n => n >= 0 && n < PASS))
 
 function validate(game: Game) {
-  if (!game || Object.keys(game).length !== 7 || game.version !== 'scratch-93756-v1' ||
+  const profile = game && Object.hasOwn(game, 'persona')
+  if (!game || Object.keys(game).length !== (profile ? 8 : 7) || game.version !== 'scratch-93756-v1' ||
+      (profile && (typeof game.persona !== 'string' ||
+        !/^[a-f0-9]{64}\/(?:[1-9]|1[0-2])k\/(?:[A-J]|default)$/.test(game.persona) ||
+        game.persona.split('/')[1] !== game.rank)) ||
       (game.human !== 'B' && game.human !== 'W') ||
       typeof game.rank !== 'string' || !/^([1-9]|1[0-2])k$/.test(game.rank) ||
       typeof game.style !== 'string' || !Object.hasOwn(styleName, game.style) ||

@@ -29,6 +29,9 @@ export function Stone({color}: {color: Color | 'random'}) {
 }
 
 interface SetupProps {
+  profiles?: import('./persona.ts').Profiles
+  profile: string
+  setProfile: (profile: string) => void
   start: (settings: Settings) => void
   color: Color | 'random'
   setColor: (side: Color | 'random') => void
@@ -39,7 +42,8 @@ interface SetupProps {
   disabled: boolean
 }
 
-export function Setup({start, color, setColor, rank, setRank, style, setStyle, disabled}: SetupProps) {
+export function Setup({start, color, setColor, rank, setRank, style, setStyle, disabled,
+  profiles, profile, setProfile}: SetupProps) {
   const [info, show] = useState(false)
   const [advanced, setAdvanced] = useState(false)
   const searching = style !== 'soft' && style !== 'top'
@@ -48,7 +52,8 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
   const StyleIcon = style === 'soft' ? Shuffle : style === 'top' ? Target : GitFork
   const colors = [['B', 'Black'], ['W', 'White'], ['random', 'Random']] as const
   return <aside className="panel setup">
-    <Banner title="New game" subtitle="Play against KengGo"/>
+    <Banner title={profiles ? 'Personality pilot' : 'New game'}
+      subtitle={profiles ? 'Shared styles · Experimental strength' : 'Play against KengGo'}/>
     <div className="options">
       <fieldset>
         <legend>Play as</legend>
@@ -71,11 +76,24 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
           </select>
           <ChevronDown size={18}/>
         </div>
-        <p className="hint-text">12k is easier, 1k harder. Levels are approximate.</p>
+        <p className="hint-text">{profiles ? 'Rank input only. Styles can change difficulty.' : '12k is easier, 1k harder. Levels are approximate.'}</p>
       </div>
+      {profiles && <div className="personality">
+        <div className="label"><label htmlFor="profile">Opponent personality</label></div>
+        <div className="select">
+          <select id="profile" value={profile} onChange={e => setProfile(e.target.value)}>
+            <option value="">Original · No adaptation</option>
+            {Object.entries(profiles.ranks[rank]).map(([key, p]) =>
+              <option key={key} value={key}>{p.label}</option>)}
+          </select>
+          <ChevronDown size={18}/>
+        </div>
+        <p className="hint-text">{profiles.ranks[rank][profile]?.detail ??
+          'The original KengGo policy, for comparison.'}</p>
+      </div>}
       <div className="playing-style" role="group" aria-labelledby="playing-style">
         <div className="label">
-          <span id="playing-style">Playing style</span>
+          <span id="playing-style">{profiles ? 'Move selection' : 'Playing style'}</span>
           <button className="advanced" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
             Advanced <ChevronDown size={15}/>
           </button>
@@ -84,13 +102,13 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
           <button aria-pressed={style === 'soft'} onClick={() => setStyle('soft')}><Shuffle/>Varied</button>
           <button aria-label="Top move" aria-pressed={style === 'top'} onClick={() => setStyle('top')}><Target/><span>Top<span className="long"> move</span></span></button>
           <button aria-pressed={searching} onClick={() => !searching && setStyle(defaultStyle)}><GitFork/>Search</button>
-        </div> : <div className="current-style"><StyleIcon size={18}/>{styleName[style]}</div>}
+        </div> : <div className="current-style"><StyleIcon size={18}/>{profiles && style === 'tuned' ? 'Standard search' : styleName[style]}</div>}
         {(!advanced || !searching) && <p className="hint-text">{styleDetail(style, rank)}.</p>}
       </div>
       {advanced && searching && <section className="search-settings">
         <div className="select">
           <select aria-label="Search policy" value={style} onChange={e => setStyle(e.target.value as Style)}>
-            <option value={defaultStyle}>Calibrated · {rate}% of turns</option>
+            <option value={defaultStyle}>{profiles ? 'Standard' : 'Calibrated'} · {rate}% of turns</option>
             <option value="five">5 candidates · 50% of turns</option>
             <option value="eight">8 candidates · 85% of turns</option>
           </select>
@@ -107,7 +125,7 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
     </div>
     {info && <Modal title="Opponent levels" close={() => show(false)}>
       <p>Start at 12k for the easiest setting and move toward 1k for a harder opponent. Each level asks KengGo to predict moves by players at that level. The labels are approximate and haven’t been verified against human ranks.</p>
-      <p>With calibrated search at {rank}, KengGo compares possible moves on {rate}% of its turns. Choose <strong>Advanced</strong> to try a different style.</p>
+      <p>With {profiles ? 'standard' : 'calibrated'} search at {rank}, KengGo compares possible moves on {rate}% of its turns. Choose <strong>Advanced</strong> to try a different style.</p>
     </Modal>}
   </aside>
 }

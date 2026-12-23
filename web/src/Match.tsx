@@ -4,6 +4,7 @@ import {PASS, colorName, component, notation, other, result, styleName, type Col
 import {count, mark, regionAt, suggest, type Marks} from './count.ts'
 import {download, play, reply, saveRank, type Match} from './client.ts'
 import {ratedResult} from './rank.ts'
+import {profileName} from './persona.ts'
 import {Banner, clickStone, Modal, Stone, type Prefs} from './controls.tsx'
 import {Board} from './Board.tsx'
 
@@ -138,14 +139,14 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
             <button disabled={!active} onClick={() => setResigning(true)}><Flag/>Resign</button>
           </> : <>
             <a className="primary" href="#play"><Plus/>New game</a>
-            {state.status === 'resolved' && state.outcome?.winner &&
+          {!game.persona && state.status === 'resolved' && state.outcome?.winner &&
               <button disabled={busy || !!error} onClick={() => submit('rank')}>
                 {counted ? 'Remove from rank' : 'Use game for rank'}
               </button>}
           </>}
         </div>
         {error && <div className="fault" role="alert">{error} <button onClick={() => location.reload()}>Reload</button></div>}
-        <div className="match-info">{game.rank} input<i/>{styleName[game.style]}<i/>Untimed</div>
+        <div className="match-info">{game.rank} input<i/>{game.persona && game.style === 'tuned' ? 'Standard search' : styleName[game.style]}<i/>{game.persona ? profileName(game) : 'Untimed'}</div>
       </div>
       {scoring && <div className="panel score">
         <div className="row"><h2>Manual count</h2>
@@ -162,9 +163,9 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
         <div className="rank-count">
           <p aria-live="polite">{scoring.leader === human ? 'You lead' : 'KengGo leads'} by {scoring.margin}.
             {counted ? ' Included in your rank. Edits update this result.' : ' Not included in your rank.'}</p>
-          <button disabled={busy || !!error} onClick={() => submit('rank')}>
+          {!game.persona && <button disabled={busy || !!error} onClick={() => submit('rank')}>
             {counted ? 'Remove from rank' : 'Use count for rank'}
-          </button>
+          </button>}
         </div>
       </div>}
       <RecordPanel match={match} cursor={cursor} seek={n => seek(n === moves.length ? undefined : n)}/>
@@ -183,7 +184,8 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
       </div>
     </Modal>}
     {resigning && <Modal title="Resign this game?" close={() => setResigning(false)}>
-      <p>This loss will count toward your rank. You can choose <b>Remove from rank</b> after the game.</p>
+      {game.persona ? <p>Personality games are unrated.</p> :
+        <p>This loss will count toward your rank. You can choose <b>Remove from rank</b> after the game.</p>}
       <div className="actions"><button onClick={() => setResigning(false)}>Cancel</button>
         <button className="danger" onClick={() => {setResigning(false); void submit('resign')}}>Resign game</button>
       </div>

@@ -27,7 +27,7 @@ function previousCount({game, board, marks, rankResult}: Saved) {
 }
 
 export function canRank(game: Game) {
-  return game.resigned || (game.moves.at(-1) === PASS && game.moves.at(-2) === PASS)
+  return !game.persona && (game.resigned || (game.moves.at(-1) === PASS && game.moves.at(-2) === PASS))
 }
 
 export function ratedResult(saved: Saved) {

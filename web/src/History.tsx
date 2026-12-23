@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react'
 import {ChevronRight, CircleCheck, CircleHelp, CircleMinus, Download, History, Plus, Trash2} from 'lucide-react'
 import {colorName, styleDetail, styleName} from './game.ts'
+import {profileName} from './persona.ts'
 import {download, forget, history, setHistoryRank, type Saved} from './client.ts'
 import {MiniBoard} from './Board.tsx'
 import {Modal} from './controls.tsx'
@@ -100,7 +101,7 @@ export function Library() {
             {manual && <p className="manual">Manual {manual.winner === game.human ? 'win' : 'loss'}
               {manual.margin !== undefined && ` by ${manual.margin} points`}</p>}
             <p>You as {colorName[game.human]} · {game.rank} input · {game.moves.length} {game.moves.length === 1 ? 'move' : 'moves'}</p>
-            <p className="saved-style"><strong>{styleName[game.style]}
+            <p className="saved-style"><strong>{game.persona && profileName(game) + ' · '}{game.persona && game.style === 'tuned' ? 'Standard search' : styleName[game.style]}
               {(game.style === 'five' || game.style === 'eight') && ' candidates'}</strong> · {styleDetail(game.style, game.rank)}</p>
           </div>
           <ChevronRight/>

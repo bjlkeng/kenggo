@@ -6,6 +6,7 @@ export interface Model extends Binary {
   shapes: Record<string, number[]>
 }
 export interface Assets {
+  profiles?: import('./persona.ts').Profiles
   policy: Model & {checkpoint: string, normalizerHash: string, normalizer: {mean: number[], scale: number[]}}
   lead: Model & {model: string}
   features: Binary

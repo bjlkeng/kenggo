@@ -82,6 +82,9 @@ i {width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacit
   background: #f3f6ee url('./landscape.svg') right bottom / auto 100% no-repeat}
 .banner p {font-size: 14px; color: #4b6057; font-weight: 500; margin-top: 6px}
 .setup .banner {height: clamp(105px, 14vh, 132px)}
+.personality {grid-column: 1 / -1; min-width: 0}
+.personality select {padding: 0 33px 0 12px; font-size: 14px; text-overflow: ellipsis}
+.personality .hint-text {display: block; font-size: 13px; line-height: 1.4; margin-top: 6px}
 .options {display: grid; gap: clamp(19px, 3vh, 32px); padding: 25px 26px 22px}
 legend, .label {font-weight: 660; margin-bottom: 11px; letter-spacing: -.01em}
 .label {display: flex; align-items: center; gap: 6px}
