@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>KengGo · Where the player enters the network</title>
+<style>
+:root{--ink:#182d38;--dull:#485d69;--line:#d6deda;--light:#f3f6f4;--input:#006958;--output:#6951a4;--refit:#a54e1b;--pop:#446689}
+*{box-sizing:border-box}html{scroll-padding-top:64px}body{margin:0;font:16px/1.58 system-ui,sans-serif;background:var(--light);color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#132e3c;color:white;padding:26px 0 38px}.wrap{width:min(1150px,94%);margin:auto}
+h1,h2{font:normal clamp(34px,4.8vw,62px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:12px 0 19px;text-wrap:balance}
+h2{font-size:clamp(28px,3vw,43px)}h3{font-size:20px;line-height:1.25;margin:6px 0 12px;letter-spacing:-.02em}
+p{max-width:85ch;margin:10px 0}header p{max-width:74ch;font-size:18px;color:#dfeced}.eyebrow{font-size:12px;font-weight:720;letter-spacing:.12em;text-transform:uppercase;color:var(--input)}header .eyebrow{color:#91d8ca}
+nav{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:2}nav .wrap{display:flex;gap:23px;overflow-x:auto}
+nav a{padding:14px 0;white-space:nowrap;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}nav a:hover{text-decoration:underline}
+section.chapter{margin:40px 0 0}.box{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(15px,2vw,25px);margin:14px 0;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid>*{min-width:0}.grid .box{margin:0}.muted,small{font-size:14px;color:var(--dull)}
+.input{color:var(--input)}.output{color:var(--output)}.refit{color:var(--refit)}.quiet{font-size:13px;color:var(--dull)}
+.call{padding:14px 18px;border-left:4px solid var(--input);background:#e2f0ea;color:#0e483f;max-width:none;margin:16px 0}
+.note{border-color:var(--refit);background:#fbefe2;color:#623716}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:14px 0}
+select,button{font:600 14px system-ui,sans-serif;color:var(--ink);background:white;border-radius:8px;border:1px solid #a6b7bc;padding:8px 11px;cursor:pointer;max-width:100%}
+button[aria-pressed=true]{background:var(--ink);color:white}summary{cursor:pointer;font-weight:650;color:var(--input);padding:9px 0}
+code{font:14px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.formula{border-radius:8px;background:#132e3c;color:#e8fffa;padding:15px;font:14px/1.8 ui-monospace,monospace;margin:13px 0;overflow-wrap:anywhere}
+.flow{display:grid;gap:5px;text-align:center;margin:16px 0}.flow div{background:var(--light);border:1px solid var(--line);border-radius:7px;padding:11px;font-size:14px}.flow div b{display:block}
+.flow div.active{background:#dff2e9;border-color:#77b4a6}.flow div.after{background:#f9eadf;border-color:#c38e67}
+.big{font:650 31px/1.15 system-ui;letter-spacing:-.04em;color:var(--input);margin-bottom:6px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stats div{min-width:0}.scroll{overflow:auto;max-width:100%;margin:12px 0}table{width:100%;border-collapse:collapse;font:14px/1.47 system-ui;text-align:right}th,td{padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th{background:#eff4f2;font-size:12px;color:var(--dull)}td:first-child,th:first-child{text-align:left}tr.hl td{font-weight:650;background:#e1f2ed;color:#075847}
+svg.plot{width:100%;display:block;height:auto;margin:9px 0}svg.plot text{font:12px system-ui;fill:var(--dull)}.axis{stroke:var(--line);stroke-width:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips code{display:inline-block;border-radius:4px;padding:4px 6px;background:#f0f3f3}
+#detail{display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:center}#detail>*{min-width:0}
+#board{display:block;margin:auto;width:min(100%,315px);height:auto}#learning-review th,#learning-review td{white-space:normal}
+footer{margin:20px 0 45px;overflow-wrap:anywhere}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--dull)}
+@media(max-width:780px){.grid,#detail{grid-template-columns:1fr}.stats{grid-template-columns:1fr;gap:13px}.big{font-size:26px}.box{padding:14px}.controls label{max-width:100%}header p{font-size:16px}nav .wrap{gap:18px}}
+</style></head>
+<body><header><div class="wrap"><div class="eyebrow">KengGo &nbsp; / &nbsp; E3 · Private study · Model A</div>
+<h1>Where should the player enter the network?</h1>
+<p>We trained your input design from random weights. Each player gets eight learned numbers. The new network can use them while reading the board. The earlier method first reads the board in the same way for everyone, then changes how it scores each legal action.</p>
+</div></header>
+<nav><div class="wrap"><a href="#answer">Results</a><a href="#how">Two designs</a><a href="#example">One board</a>
+<a href="#compare">Controls</a><a href="#learning">Learning curves</a><a href="#protocol">Data and training</a>
+<a href="#short">Earlier runs</a><a href="#evidence">Evidence</a></div></nav>
+<div class="wrap">
+<section class="chapter" id="answer">
+<div class="eyebrow">01 &nbsp; / &nbsp; Primary comparison</div><h2>Predicting a new player’s later moves</h2>
+<p>For each of 60 players excluded from shared training, we used 40 earlier games to learn their eight numbers. We measured predictions on their ten later games. All models got the same boards and legal actions. Each result below averages three independent training runs.</p>
+<div class="box"><div class="stats" id="stats"></div><div id="primary"></div>
+<p class="muted">Lower loss means the model put more probability on the moves humans actually made. One nat is a unit of loss based on the natural logarithm. Top 1 is the percentage of recorded moves ranked first.</p></div>
+<p id="decision" class="call"></p>
+<div class="box"><h3>What I would use next</h3>
+<p><b>Train the player rows and network together. Keep the player connection at the output for the next private test.</b> Both joint models beat all three controls in average loss by more than 0.02 nats. The output model has the lowest loss. Input ranks the recorded move first slightly more often. The paired 95% player interval for the input gain over output spans −0.00658 to +0.00073. These data give no clear winner on prediction.</p>
+<p>The practical difference is fitting time. Fitting 60 new rows from 40 games per player took <b>20 minutes 23 seconds</b> with Input and <b>11.2 seconds</b> with Output. Both used the same 50 full passes through the sample. This measures adaptation on this GPU. It does not say how quickly the bot moves.</p>
+<p>Most of the prediction gain was early. Input reduced loss versus the population model by 0.0656 on moves 1–60, 0.0181 on 61–180 and 0.0017 afterward. Output was 0.0048 worse than population in the final phase. On the separate 2025 validation set, both zero-row policies lost about 0.01 nats to the population control. I would keep the population model available for players without histories.</p>
+</div>
+<p class="call note"><b>Research only.</b> These scores measure move prediction before sampling and search. We did not play matches or change the private game. The archive cannot verify a person’s identity from a username, and earlier studies already examined these later games.</p>
+</section>
+<section class="chapter" id="how">
+<div class="eyebrow">02 &nbsp; / &nbsp; Architecture</div><h2>What a player embedding actually does</h2>
+<p>An embedding is one row in a table. The row contains eight adjustable numbers. We look it up by a private index. The network never sees the text of a username. Each training example uses the mover’s row, and the row stays fixed across their turns at evaluation.</p>
+<div class="grid">
+<div class="box">
+<h3 class="refit">Earlier approach · adjust final scores</h3>
+<div class="flow"><div><b>Board + recent moves + rank</b>Same input for every player in this comparison</div>↓
+<div><b>Frozen network</b>Eight residual blocks → 128 features per point</div>↓
+<div><b>Base move scores and 144 features per action</b>Include 14 hand-built indicators</div>↓
+<div class="after"><b>Player enters here</b>8 numbers × 8-by-144 matrix + shared offset</div>↓
+<div><b>Add one correction to each move score</b>Mask illegal actions and normalize</div></div>
+<p>We first trained the ordinary network. Then we froze it. For each possible action, the extension uses the 128 features the network already computed at that point, 14 board indicators, one quarter of the original score and a flag for pass.</p>
+<div class="formula">weights = shared offset + player × matrix<br>change(a) = features(a) · weights<br>score(a) = original(a) + change(a)</div>
+<p>The correction depends on the current board. The indicators describe corner points, edge distance, nearby friendly or opposing stones, distance to the last move and game phase. A preference for 4-4 can also depend on nearby stones. Two players can read out different preferences from identical internal features. The frozen blocks compute the same features for both players. For play, we can multiply the row by the matrix and add the offset once, then reuse those 144 coefficients on every turn.</p>
+<p class="muted">The pass action has zero board channels and indicators. Its original score and pass flag can still contribute. This model trained 1,776 parameters in its personalized stage, including temporary codes for 60 known histories.</p></div>
+<div class="box">
+<h3 class="input">Your approach · condition the input</h3>
+<div class="flow"><div class="active"><b>Player enters here</b>49 context numbers + 8 player numbers</div>↓
+<div><b>57 → 128 → 128</b>Apply ReLU between the two linear layers</div>↓
+<div><b>Add to board and history features</b>Broadcast the context over all 361 points</div>↓
+<div><b>Train all eight residual blocks</b>Player information can affect every block</div>↓
+<div><b>Point and pass heads</b>Mask illegal actions and normalize</div></div>
+<p>Training starts with random network weights and player rows. The player connection starts at zero, so the initial move scores match the no-player control. Training then changes the whole move network and the player rows together.</p>
+<div class="formula">hidden = ReLU(W × context + U × player + bias)<br>stem = board + history + V × hidden + bias<br>score = policy(eight blocks(stem))</div>
+<p>Computing two matrix products and adding them is equivalent to concatenating the 57 inputs and using one linear layer. ReLU keeps positive values and sets negative values to zero. A different player can turn a feature on or off before the network processes the board.</p>
+<p class="muted">The 3,372 training rows have 26,976 numbers. The new connection has 1,024 weights. The original 2,414,226 move-policy parameters also learn, for 2,442,226 in total. The new models have no value head.</p></div></div>
+<div class="box"><h3>How the training signal reaches the player</h3>
+<p>If the recorded move was D16, the loss is −log P(D16). Backpropagation pushes the model toward that move in this position. For a score s(a), the derivative is P(a) minus 1 for D16 and P(a) for every other legal move. In the older adjustment that signal reaches the player through the final correction. With input conditioning it passes through the residual blocks, the context layers and the player connection. Repeated patterns can accumulate in each row. We never supplied a style label.</p>
+<p><b>For a new player</b> we freeze all shared weights, initialize an eight-number row to zero and fit only those eight numbers from their own earlier moves. The new player cannot rewrite the network. We refit the known players this way too, which lets us compare the same amount of history.</p>
+<p><b>For the default</b> we use eight zeros. During joint training we hide the player in 20% of examples so the policy learns how to handle an unknown player. For the original adjustment zero leaves its shared offset in place.</p>
+</div></section>
+
+<section class="chapter" id="example">
+<div class="eyebrow">03 &nbsp; / &nbsp; Inside the network</div><h2>Same 6k board, different first moves</h2>
+<p>Two anonymous profiles from the earlier report, H and J, are both new players. Here Black is about to play on an empty board. Choose a point and a training run. The earlier pilot stays fixed. The new network changes with the run.</p>
+<div class="box">
+<div class="controls"><label>Move <select id="point"><option>D16</option><option>D17</option></select></label><label>Run <select id="boardRun"></select></label></div>
+<div id="detail"><div><svg id="board" viewBox="0 0 258 258" role="img" aria-label="Upper left corner of an empty Go board"></svg><p class="quiet">Top left of the 19 × 19 board. D16 is the 4-4 point and D17 is a 3-4 point.</p></div><div id="logits" class="scroll"></div></div>
+<p class="muted">A logit is a raw score, before conversion to probability. For each legal move we divide the exponential of its score by the sum of exponentials over all legal actions. Other moves matter too. Compare probabilities across networks because score offsets can differ.</p>
+<div id="probabilities"></div><div class="call" id="explainExample"></div>
+<details><summary>Inspect the fitted numbers and the change inside the network</summary><div id="weights"></div>
+<p class="muted">The old and new rows use different learned axes, even when each has eight numbers. A positive first number has no fixed meaning such as “aggressive.” ReLU switches count the first 128 context units whose on/off state changes from the default. The feature change is the root mean square difference over 128 × 19 × 19 activations after block eight.</p></details>
+</div>
+<div class="box"><h3>How varied are the opening preferences?</h3>
+<p>For each player, sum the probability over all corners of one type. This avoids making a player look different just because the network chose a different corner. Each line below pairs the earlier pilot with an average over three new fits for the same profile.</p>
+<div class="controls"><label>Rank <select id="openRank"></select></label>
+<label>Corner <select id="corner"><option value="star">4-4</option><option value="komoku">3-4</option></select></label>
+<label>Compare with <select id="openModel"><option value="input">Input</option><option value="output">Output</option><option value="refit">Frozen adjustment</option></select></label></div>
+<div class="grid"><div><div class="legend" id="openKey"></div><div id="openPlot"></div></div><div><div id="openTable"></div></div></div>
+<p class="muted">At 6k, Input assigns H 92.6% and J 35.9% across the four 4-4 points on average. J ranges from 8.3% to 60.1% across three fits. The difference between the two profiles survives all three fits, but its magnitude varies. A–E contributed to training. F–J are new. Letters at different ranks refer to different accounts. The range is descriptive. A wider spread on this board alone cannot establish skill, aggression, defense or realism in complete games.</p></div>
+</section>
+<section class="chapter" id="compare">
+<div class="eyebrow">04 &nbsp; / &nbsp; Matched comparisons</div><h2>Does knowing the right player help?</h2>
+<p>Switch between the 60 new players and the 60 who each contributed 35 games to shared training. Both groups use ten later games each. Select the model to study. The same-rank control gives each player the next person’s fitted row in the same group, wrapping the fifth to the first.</p>
+<div class="box">
+<div class="controls"><label>Players <select id="group"><option value="new">New</option><option value="known">Known</option></select></label>
+<label>Focus <select id="focus"><option value="input">Input</option><option value="output">Output</option><option value="refit">Frozen adjustment</option></select></label></div>
+<h3 id="comparisonHeading"></h3><div id="gainPlot"></div>
+<p class="muted">Gain = comparison loss − selected loss in nats per move. Positive values favor the selected model. Bars show a 95% interval from 10,000 paired resamples of players within each rank after averaging the three runs. The dashed line marks 0.02, our minimum practical gain.</p>
+<div id="pairs"></div>
+<p class="muted">The run interval uses a paired t interval with two degrees of freedom. It measures variation across three initializations on this fixed sample. The player interval describes sampling variation within these ranks. Both omit other sources of uncertainty, including shared opponents. The earlier pilot is a single fixed reference. The three controls and input comparisons were planned. Other direct comparisons between methods are descriptive. “Better” counts player averages with lower loss, out of 60.</p>
+<div class="call" id="robustness"></div>
+<h3>Where the comparisons differ</h3>
+<p><b>Output</b> starts from the same random weights and learns the same number of parameters as Input. The player instead changes the final 128 point weights. The raw pass score is independent of the player. Input can affect that score too. Both receive identical batches and dropout draws per seed. For a board point, the extra output term is the dot product of its 128 final features with the projected player row.</p>
+<p><b>Frozen adjustment</b> repeats the earlier procedure on each newly trained population network. It gets 14 hand-built features and ten additional passes over the historical training moves. The “extra shared fit” control trains a single adjustment with no player rows for those ten passes.</p>
+<p><b>Earlier pilot</b> uses the archived network and its original adjustment. It saw the same later games during evaluation. Its training recipe and initial weights differ. Treat that result as context when deciding whether to replace it.</p>
+<details open><summary>All scores at 40 games</summary><div id="allScores"></div><p class="muted">Main loss and top 1 weight games equally. Pooled loss weights each recorded move equally, so longer games count more.</p></details>
+<div id="historyPanel"><h3>How much history was useful?</h3><p>Each point starts again at zero and fits the first 5, 10, 20 or 40 games. Shared weights and later games stay fixed.</p><div id="lengths"></div></div>
+<details open><summary>Which ranks and phases benefited?</summary><div id="parts"></div>
+<p class="muted">Each rank has five players here. Phase means weight ranks equally, then average the eligible game means within rank. Phase boundaries use the number of moves already played by both sides. Gaps below −0.02 are marked with a warning. Subgroups are exploratory.</p></details>
+</div></section>
+<section class="chapter" id="learning">
+<div class="eyebrow">05 &nbsp; / &nbsp; What changed during training</div><h2>Learning curves</h2>
+<p>Follow a single run across checkpoints. Each interval contains 7,813 updates from the main pool and about 429 historical updates. Checkpoint zero precedes training. We fixed checkpoint 12 in advance. The later games were scored once per final model and did not select a checkpoint.</p>
+<div class="box">
+<div class="controls"><label>Run <select id="run"></select></label><label>Metric <select id="metric"><option value="nll">Loss · lower is better</option><option value="top1">Top 1 · higher is better</option></select></label>
+<label><input type="checkbox" id="skip" checked> Zoom past initialization</label></div>
+<div class="legend" id="curveKey"></div>
+<div class="grid"><div><h3>Training monitor · default</h3><div id="trainPlot"></div></div><div><h3>Validation · default</h3><div id="validPlot"></div></div>
+<div><h3>Historical training · online</h3><div id="historyPlot"></div></div><div><h3>Historical validation · known</h3><div id="historyVal"></div></div></div>
+<p class="muted">The main monitors use a zero vector so they measure the default behavior across 13 ranks. Historical validation uses the fitted training rows for known players. Online values mix changing weights during a training interval and include dropout. Checkpoint measurements use fixed weights and no dropout. The charts show predictive loss before any regularization penalty.</p>
+<div id="validationMeans"></div><details><summary>Exact checkpoint values for each training source and validation set</summary><div id="curveTable"></div></details></div>
+<div class="box"><h3>Separate training of the frozen adjustment</h3>
+<p>Here the population network stays fixed. The plots compare the adjustment with the right player, the same fit with a zero row, and a separately trained shared adjustment.</p>
+<div class="legend" id="refitKey"></div><div class="grid"><div><h3>Training · 65,850 moves</h3><div id="refTrain"></div></div><div><h3>Validation · 9,459 moves</h3><div id="refVal"></div></div></div>
+<details><summary>Epoch measurements</summary><div id="refitTable"></div></details></div>
+<div class="box"><h3>Learning eight numbers for a new player</h3>
+<div class="controls"><label>Earlier games <select id="games"><option>5</option><option>10</option><option>20</option><option selected>40</option></select></label></div>
+<div class="grid"><div><div id="adaptKey" class="legend"></div><div id="adaptPlot"></div></div><div><div id="adaptTable"></div><p class="muted">Training loss averages each of 60 new players equally. Step zero is the default. No validation series was collected during adaptation. We scored later games only after step 50. The plot always shows loss, including initialization.</p></div></div>
+<h3>Time to fit the 60 new rows from 40 games each</h3><div id="fitCost"></div><p class="muted">Each timing covers a batch of 60 players on the same GPU, including the output feature cache. Shared training, data loading and later-game scoring are separate. Timing for the older adjustment combines its training and several history fits, so it is excluded here. These timings describe fitting a row. We did not measure latency per turn.</p></div>
+</section>
+<section id="protocol" class="chapter"><div class="eyebrow">06 &nbsp; / &nbsp; Protocol</div><h2>Which games did the network see?</h2>
+<div class="box">
+<div class="scroll"><table><thead><tr><th>Stage</th><th>Games</th><th>Positions</th><th>Use</th></tr></thead><tbody>
+<tr><td>2025 main training</td><td>18,213</td><td>4,017,837</td><td>3,312 anonymous mover groups</td></tr>
+<tr><td>2025 training monitor</td><td>52</td><td>11,147</td><td>Subset of training</td></tr>
+<tr><td>2025 validation</td><td>577</td><td>124,851</td><td>Default, separate games</td></tr>
+<tr><td>Known, games 1–35</td><td>2,100</td><td>65,850</td><td>Joint training</td></tr>
+<tr><td>Known, games 36–40</td><td>300</td><td>9,459</td><td>Diagnostic, then adaptation</td></tr>
+<tr><td>New, games 1–40</td><td>2,400</td><td>75,507</td><td>Adaptation only</td></tr>
+<tr class="hl"><td>New, games 41–50</td><td>600</td><td>62,255</td><td>Primary evaluation</td></tr>
+<tr><td>Known, games 41–50</td><td>600</td><td>62,161</td><td>Secondary evaluation</td></tr>
+</tbody></table></div>
+<p>Historical games span November 2010 to May 2013 and cover 120 separate handles, ten per rank from 12k through 1k. The first five per rank in the seeded order are known. The other five are new. For a given player, the 40 earlier games all precede the ten evaluation games. We use up to 32 sampled moves by the target player in each earlier game. Evaluation includes every recorded target move, including pass. Historical clocks are missing.</p>
+<p>The main pool uses the original training manifest, move order within each seeded permutation, normalizer and rank masks. We matched each move to its mover by game key, turn and color. All 120 historical target groups were absent from the original training groups. We used anonymous indices under the private study exception. Production identity masks and reserved groups stayed intact.</p>
+<p>The main training and validation monitors give equal weight to 12k through 1d, then equal weight to game sides at a rank. Historical training monitors pool moves. The main evaluation averages moves in each game, then games per player, players per rank, ranks and training runs.</p>
+</div>
+<div class="grid"><div class="box"><h3>What enters each layer</h3>
+<ol><li><b>Board.</b> Four 19 × 19 planes show own stones, other stones, ko and legal intersections. A 3 × 3 convolution gives 128 channels.</li>
+<li><b>Recent play.</b> A second 3 × 3 convolution reads 16 signed move planes. A linear layer reads 16 pass flags and 16 validity flags. Full game history still determines legality.</li>
+<li><b>Context.</b> Sixteen values and 16 validity flags describe color, komi, captures, passes, move number, game state and clocks. Add 16 learned rank coordinates and one rank flag. Input adds eight player numbers here. Opponent rank, outcome and future moves are absent.</li>
+<li><b>Board processing.</b> Add board, history and context. Apply eight-group normalization and ReLU. Each residual block applies two 3 × 3 convolutions with eight-group normalization. Use ReLU after the first and again after adding the original block input.</li>
+<li><b>Output.</b> A 1 × 1 convolution scores every intersection. A linear layer on the spatial mean scores pass. Set illegal scores to negative infinity and normalize over legal actions.</li></ol>
+</div><div class="box"><h3>Fitting recipe</h3>
+<p>For each seed, all three policies start with identical shared weights and fresh optimizer states. We rotate training order across seeds. Each trained policy processes 12,000,768 original positions and 658,500 historical positions counting repeats. That is 93,756 batches of 128 plus 5,150 interleaved updates over ten historical passes. The last historical batch of each pass is smaller.</p>
+<p>We used FP32 with deterministic CUDA operations. AdamW uses zero weight decay. The learning rate is 0.0003 for ten intervals, then 0.00009 for two, with ten times the rate for the player table. Its rows start from a normal distribution with standard deviation 0.15. Add 0.005 times the mean square of the masked player coordinates to the loss.</p>
+<p>We hide clocks at random on 10% of examples. Masking the mover rank also suppresses the player, including 401,751 main positions. We separately hide the player with 20% probability. The frozen adjustment uses cached half-precision features while training, then scores later games with full-precision features.</p>
+<p>After training, we fit a fresh row per player using 50 full-batch Adam updates at 0.06. Each player gets equal weight. The penalty is 0.025 times the mean square of the row. We cache the output model’s linear response and recompute the input network for every step.</p></div></div>
+</section>
+<section class="chapter" id="short"><div class="eyebrow">07 &nbsp; / &nbsp; Earlier runs</div><h2>What changed with more data?</h2>
+<div class="box"><h3>Preliminary comparison · historical games alone</h3>
+<p>One seed, 231226, trained three random policies for five passes of 65,850 moves each. This used BF16 mixed precision and 1,290 updates per policy. The fixed training monitor samples 4,096 moves. The 9,459 validation moves are the same known-player diagnostic as above. Training and validation were measured in FP32. We used the last checkpoint.</p>
+<div id="preliminary"></div>
+<p class="muted">At 40 games, the two joint models drew 16 sampled moves per player with replacement on each of 50 steps. The frozen adjustment used all sampled moves at every step. This makes the preliminary comparison uneven. The full experiment uses the same full set for each approach.</p>
+<details><summary>Training and validation by epoch for the short run</summary><div id="miniKey" class="legend"></div><div class="grid"><div><h3>Training loss</h3><div id="smallTrain"></div></div><div><h3>Validation loss</h3><div id="smallVal"></div></div></div>
+<div id="miniCurves"></div><h3>Ten-epoch adjustment on the short population model</h3><div id="miniRefit"></div></details></div>
+<div class="box"><h3>Earlier private pilot · archived population network</h3><p>The earlier experiment kept the population network fixed after 93,756 updates on 18,213 games. It fitted an adjustment for ten epochs on the same 65,850 earlier moves, then fitted eight numbers per history using 50 steps. The shared-style result comes from a separate pilot that used five observed tendencies. It fitted ten styles to 2,371 games over ten epochs. Its 75,872 sampled moves each supply five style labels per epoch. Its validation diagnostic used the same 9,459 historical moves.</p>
+<div id="priorScores"></div>
+<details><summary>Original adjustment training and validation</summary><div class="grid"><div><h3>Training loss</h3><div id="priorTrain"></div></div><div><h3>Validation loss</h3><div id="priorVal"></div></div></div><div id="priorCurves"></div><h3>Original pilot · adaptation loss over 50 steps</h3><div id="priorAdapt"></div></details>
+<details><summary>Shared styles · training and validation</summary><div class="grid"><div><h3>Training loss</h3><div id="sharedTrain"></div></div><div><h3>Validation loss</h3><div id="sharedVal"></div></div></div><div id="sharedCurves"></div></details>
+<details><summary>Earlier baseline learning records</summary><main><p class="muted">This archive covers earlier training schedules and samples. See the matched comparison above for the new experiment.</p></main></details></div>
+</section>
+<section class="chapter" id="evidence"><div class="eyebrow">08 &nbsp; / &nbsp; Scope and verification</div>
+<h2>How far does the evidence go?</h2>
+<div class="box"><h3>Checks and limitations</h3>
+<p>We checked the data split, rank and clock masks, initial weights, legal scores, player isolation and frozen weights. Each full model has 13 checkpoints including initialization. Each of three scoring runs checks the earlier game order and move counts. The report builder verifies the recorded checkpoints and regenerates the aggregates from per-game results.</p>
+<p>We set 0.02 nats as the practical gain over each of the population, default and same-rank controls. We also use 0.02 to judge differences between methods. A gap of 0.02 corresponds to a factor of about 1.020 in the geometric mean probability of the recorded move. It says nothing about win rate.</p>
+<p>We need fresh players and games for confirmation. A handle can represent more than one person. A profile can reflect era, opponent mix, rank errors or repeated openings. A useful next test would fit profiles on separate halves of history, then compare their predictions on common positions against unrelated players of the same rank. To measure strength we would separately run color-balanced matches at fixed search budgets.</p>
+<h3>Compute and saved evidence</h3><div id="costs"></div>
+<p class="muted">All neural work ran on one RTX 3090. The full run used CPUs 0–9. The private run folder contains the model states, training and evaluation logs, anonymous per-game scores and the SHA-256 manifest next to this page. Files are local. Nothing here changes production or the Tailscale demo.</p></div>
+</section><footer class="quiet">KengGo · E3 · kenggo-kv3.2.5 · Private analysis · Base 4f9b9c8</footer></div>
+<script type="application/json" id="measurements">__EXPERIMENT_DATA__</script>
+<script>
+(()=>{
+'use strict'
+const dataset=JSON.parse(document.getElementById('measurements').textContent)
+const {full,short,costs}=dataset, {runs,results}=full
+const $=id=>document.getElementById(id)
+const set=(id,value)=>{$(id).innerHTML=value}
+const digits=(x,n=5)=>x.toFixed(n)
+const pc=(x,n=2)=>digits(100*x,n)+'%'
+const delta=(x,n=5)=>(x>0?'+':'')+digits(x,n)
+const ci=a=>'['+a.map(x=>delta(x,4)).join(', ')+']'
+const keys=['population','input','output'], methods=['input','output','refit']
+const label={population:'Population',extra:'Extra shared fit',input:'Input',output:'Output',refit:'Frozen adjustment',previous:'Earlier pilot',previous_default:'Earlier default',default:'Zero row',correct:'Right player',base:'Unadjusted',shared_style:'Shared style',shuffled:'Same rank swap'}
+for(const k of methods){
+ label[k+'_default']=label[k]+' · zero'
+ label[k+'_rotated40']=label[k]+' · swap'
+ label[k+'_correct40']=label[k]
+}
+const colors={population:'#446689',input:'#006958',output:'#6951a4',refit:'#a54e1b',correct:'#a54e1b',default:'#00747c'}
+const lineKey=names=>names.map(k=>`<b style="color:${colors[k]}">━ ${label[k]}</b>`).join('')
+const table=(headers,rows,mark=-1)=>`<div class="scroll"><table><thead><tr>${headers.map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.map((row,i)=>`<tr class="${i===mark?'hl':''}">${row.map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('')}</tbody></table></div>`
+const svg=(width,height,title,inside)=>`<svg class="plot" viewBox="0 0 ${width} ${height}" role="img" aria-label="${title}">${inside}</svg>`
+const line=(x,y,a,b,style='class="axis"')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" ${style}/>`
+const txt=(x,y,value,align='middle')=>`<text x="${x}" y="${y}" text-anchor="${align}">${value}</text>`
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length
+const choice=()=>runs[+$('run').value]
+const models=['population','input_correct40','output_correct40','refit_correct40','previous']
+const main=results.new,primary=main.pairs.input
+function headlines(){
+ const m=main.metrics
+ const gains=[primary.population,primary.input_default,primary.input_rotated40]
+ const blocks=[[digits(m.input_correct40.nll),'Input loss · 40 earlier games'],[delta(primary.input_default.mean),'Gain over its own default'],[primary.input_default.better+' / 60','Players helped by their own row']]
+ set('stats',blocks.map(([v,l])=>`<div><div class="big">${v}</div>${l}</div>`).join(''))
+ set('primary',table(['New players','Loss ↓','Top 1 ↑','Input gain vs row'],models.map(k=>[label[k],digits(m[k].nll),pc(m[k].top1,3),k==='input_correct40'?'—':delta(m[k].nll-m.input_correct40.nll)]),1))
+ const summary=(name,value)=>`${digits(Math.abs(value))} ${value>=0?'lower':'higher'} than ${name}`
+ const cleared=gains.filter(v=>v.mean>=.02).length
+ set('decision',`<b>Input clears ${cleared} of three practical targets.</b> Its loss is ${summary('the population model',primary.population.mean)}, ${summary('the matched output model',primary.output_correct40.mean)} and ${summary('the frozen adjustment on the new population model',primary.refit_correct40.mean)}. ${Math.abs(primary.output_correct40.mean)<.02?'The input and output difference falls below the 0.02 threshold.':''} See the paired comparisons below for uncertainty.`)
+}
+function board(){
+ const run=runs[+$('boardRun').value], move=$('point').value, names=['H','J']
+ const both=names.map(n=>run.example[n]), records=both.map(e=>e.positions[move])
+ let drawing='<rect x="0" y="0" width="258" height="258" rx="9" fill="#efd09a"/>'
+ for(let i=0;i<8;i++){
+  const s=29+30*i,stroke='stroke="#644e31" stroke-width="1.1"'
+  drawing+=line(s,29,s,258,stroke)+line(29,s,258,s,stroke)+txt(s,18,'ABCDEFGH'[i])+txt(14,s+4,19-i)
+ }
+ drawing+='<circle cx="119" cy="119" r="3.8" fill="#594424"/>'
+ for(const [j,p] of ['D16','D17'].entries()){
+  const y=119-j*30
+  drawing+=`<circle cx="119" cy="${y}" r="12" fill="${move===p?'#005347':'#eeddaa'}" stroke="#005347" stroke-width="2"/>`
+  drawing+=`<rect x="138" y="${y-10}" width="40" height="20" fill="#faebcd" rx="3"/>`+txt(158,y+4,p)
+ }
+ set('board',drawing)
+ const row=(l,k,format=x=>digits(x,3))=>[l,...records.map(r=>format(r[k]))]
+ set('logits',table([move+' · contribution','6k H','6k J'],[row('Earlier base','base'),row('Shared offset','common'),row('Player × internal channels','channels'),row('Player × indicators','spatial'),row('Player × score term','scale'),row('Earlier final score','logit'),row('Earlier probability','prob',x=>pc(x)),row('Input · zero row score','new_default'),row('Input · fitted score','new_logit'),row('Input probability','new_prob',x=>pc(x))],6))
+ const group=move==='D16'?'star':'komoku', title=move==='D16'?'four 4-4 points':'eight 3-4 points'
+ const openings=names.map((n,j)=>[n,pc(short.original['6k'][n][group]),...[...methods].map(k=>pc(run.opens[k+'_correct40'][group][67+j*2]))])
+ set('probabilities',table(['Probability across all '+title,'Earlier pilot','Input','Output','Frozen adjustment'],openings))
+ const offsets=records.map(p=>delta(p.channels+p.spatial+p.scale,3))
+ set('explainExample',`In the earlier pilot the player-specific change for ${move} was <b>${offsets[0]} for H</b> and <b>${offsets[1]} for J</b>. The internal board was identical. In this input run the two profiles changed ${both[0].switches} and ${both[1].switches} of 128 ReLU states relative to the default. Even units that stay active can change in magnitude.`)
+ set('weights',both.map((e,i)=>`<h3>6k ${names[i]} · ${digits(e.rms,4)} feature change</h3>`+['old','new'].map(k=>`<p>${k==='old'?'Earlier pilot':'Input'}</p><div class="chips">${e[k].map(v=>'<code>'+delta(v,3)+'</code>').join('')}</div>`).join('')).join(''))
+}
+function openings(){
+ const rank=+$('openRank').value, corner=$('corner').value,k=$('openModel').value
+ const names=Array.from('ABCDEFGHIJ'), first=(12-rank)*10
+ const op=i=>runs.map(run=>run.opens[k+'_correct40'][corner][first+i])
+ const earlier=n=>short.original[rank+'k'][n][corner]
+ const x=v=>52+412*v
+ let s=''
+ for(let i=0;i<=4;i++)s+=line(x(i/4),20,x(i/4),400)+txt(x(i/4),418,pc(i/4,0))
+ const tableRows=names.map((n,i)=>{
+  const y=29+i*39, old=earlier(n),moves=op(i),now=avg(moves)
+  s+=txt(23,y+4,n)+line(x(old),y,x(now),y,'stroke="#8da19c" stroke-width="2.5"')
+  s+=`<circle cx="${x(old)}" cy="${y}" r="6" fill="white" stroke="#364e69" stroke-width="2"/>`
+  s+=`<circle cx="${x(now)}" cy="${y}" r="4.5" fill="${colors[k]}"/>`
+  return [n,pc(old,1),pc(now,1),pc(Math.min(...moves),1)+' – '+pc(Math.max(...moves),1)]
+ })
+ s+=line(12,204,478,204,'stroke="#879b93" stroke-dasharray="3 5"')
+ set('openKey','<b>○ Earlier pilot</b> <b style="color:'+colors[k]+'">● '+label[k]+'</b>')
+ set('openPlot',svg(500,435,rank+'k opening preferences by player',s))
+ set('openTable',table(['Player','Earlier',label[k],'Three-run range'],tableRows))
+}
+function gainChart(pairs){
+ const width=690,height=pairs.length*37+62
+ const low=Math.min(0,...pairs.map(([,p])=>p.ci[0]))-.003
+ const high=Math.max(.02,...pairs.map(([,p])=>p.ci[1]))+.003
+ const x=v=>177+447*(v-low)/(high-low)
+ let s=''
+ for(let i=0;i<=4;i++){
+  const v=low+(high-low)*i/4
+  s+=line(x(v),10,x(v),height-35)+txt(x(v),height-15,delta(v,3))
+ }
+ s+=line(x(0),7,x(0),height-35,'stroke="#485d69" stroke-width="1.6"')
+ s+=line(x(.02),7,x(.02),height-35,'stroke="#944600" stroke-dasharray="5 4" stroke-width="2"')
+ pairs.forEach(([k,v],i)=>{
+  const y=26+37*i, color=v.mean>=0?'#006958':'#a54e1b'
+  s+=txt(3,y+4,label[k],'start')+line(x(v.ci[0]),y,x(v.ci[1]),y,`stroke="${color}" stroke-width="3"`)
+  s+=`<circle cx="${x(v.mean)}" cy="${y}" r="5.5" fill="${color}"/>`+txt(686,y+4,delta(v.mean,4),'end')
+ })
+ return svg(width,height,'Gain in nats per move versus each comparison with paired player intervals',s)
+}
+function compare(){
+ const cohort=$('group').value, k=$('focus').value, selected=results[cohort]
+ const {metrics:m,phases:f}=selected, matching=k+'_correct40', zero=k+'_default', swap=k+'_rotated40'
+ const paired=Object.entries(selected.pairs[k]), a=selected.short[k]
+ set('comparisonHeading',`${label[k]} · ${selected.moves.toLocaleString('en-US')} later moves`)
+ set('gainPlot',gainChart(paired))
+ set('pairs',table(['Compare with','Gain','Player 95%','Better',...runs.map(r=>String(r.seed)),'Run 95%'],paired.map(([name,v])=>[label[name],delta(v.mean),ci(v.ci),v.better,...v.seeds.map(s=>delta(s,4)),ci(v.seed_ci)])))
+ set('robustness',`The median player gain over the zero row was <b>${delta(a.median)}</b>. Excluding ${a.removed} games with fewer than 20 target moves gives an average gain of <b>${delta(a.filtered)}</b> versus ${delta(selected.pairs[k][zero].mean)} with all games.`)
+ const names=['population','extra',...methods.flatMap(b=>[b+'_correct40',b+'_default',b+'_rotated40']),'previous','previous_default']
+ set('allScores',table(['Model','Loss','Top 1','Pooled loss',...runs.map(r=>'Loss '+r.seed)],names.map(n=>[label[n],digits(m[n].nll),pc(m[n].top1,3),digits(m[n].pooled),...runs.map(r=>digits(r.scores[cohort].metrics[n].nll))]),names.indexOf(matching)))
+ $('historyPanel').hidden=cohort!=='new'
+ if(cohort==='new'){
+  set('lengths',table(['Earlier games','Sampled moves','Input loss','Output loss','Frozen loss','Selected gain vs zero','Selected top 1'],[5,10,20,40].map(n=>[n,runs[0].adaptation.input.new[n].moves.toLocaleString('en-US'),...methods.map(name=>digits(m[name+'_correct'+n].nll)),delta(m[zero].nll-m[k+'_correct'+n].nll),pc(m[k+'_correct'+n].top1)]),3))
+ }
+ const flag=v=>(v<-.02?'⚠ ':'')+delta(v,4)
+ const comparisons=['population',zero,swap,...methods.filter(b=>b!==k).map(b=>b+'_correct40')]
+ const headline=['Subset',label[k]+' loss',...comparisons.map(b=>'vs '+label[b])]
+ const row=(title,lookup)=>[title,digits(lookup(matching),4),...comparisons.map(n=>flag(lookup(n)-lookup(matching)))]
+ const ranks=Array.from({length:12},(_,i)=>row((12-i)+'k',b=>m[b].ranks[i]))
+ const counts=runs[0].scores[cohort].phases[matching]
+ const stages=['1–60','61–180','181+'].map((s,i)=>row(s+' · '+counts[i].games+' games',b=>f[b][i]))
+ set('parts',table(headline,ranks.concat(stages)))
+}
+function curve(id,series,metric='nll',start=0,unit='Checkpoint'){
+ const plotX=422,plotY=181
+ const vals=Object.values(series).flatMap(a=>a.slice(start)).filter(Number.isFinite)
+ const max=Math.max(...vals),min=Math.min(...vals),pad=Math.max(.0002,(max-min)*.1)
+ const lo=min-pad,hi=max+pad,n=Object.values(series)[0].length-1
+ const x=i=>65+(i-start)*plotX/(n-start), y=v=>13+(hi-v)*plotY/(hi-lo)
+ let html=''
+ const human=v=>metric==='nll'?digits(v,hi-lo<.04?4:2):pc(v,hi-lo<.04?2:1)
+ for(let j=0;j<=4;j++){
+  const v=lo+(hi-lo)*j/4
+  html+=line(65,y(v),487,y(v))+txt(58,y(v)+4,human(v),'end')
+ }
+ for(let i=start;i<=n;i++){
+  if(n>15&&i%10)continue
+  html+=txt(x(i),215,i)
+ }
+ for(const [key,values] of Object.entries(series)){
+  const points=values.map((v,i)=>[v,i]).filter(([v,i])=>i>=start&&Number.isFinite(v))
+  html+=`<polyline points="${points.map(([v,i])=>x(i)+','+y(v)).join(' ')}" fill="none" stroke="${colors[key]}" stroke-width="2.3" stroke-linejoin="round"/>`
+  for(const [v,i] of points){
+   html+=`<circle cx="${x(i)}" cy="${y(v)}" r="${n>15?2:3}" fill="${colors[key]}"><title>${label[key]} · ${unit} ${i} · ${metric==='nll'?digits(v):pc(v,3)}</title></circle>`
+  }
+ }
+ set(id,svg(510,244,unit+' by '+(metric==='nll'?'move loss':'top choice agreement'),html+txt(273,238,unit)))
+}
+const pairCell=m=>m?digits(m.nll)+' · '+pc(m.top1):'—'
+const fromRows=(names,fn)=>Object.fromEntries(names.map(k=>[k,fn(k)]))
+const refitNames=['correct','default','population']
+function refitTable(id,epochs){
+ set(id,table(['Epoch','Train · right','Validation · right','Train · zero','Validation · zero','Train · shared','Validation · shared'],epochs.map(r=>[r.epoch,...refitNames.flatMap(k=>[pairCell(r.train[k]),pairCell(r.validation[k])])]),epochs.length-1))
+}
+function learn(){
+ const r=choice(),metric=$('metric').value,start=$('skip').checked?1:0
+ set('curveKey',lineKey(keys))
+ set('refitKey',lineKey(refitNames))
+ for(const [id,get] of [['trainPlot',x=>x.metrics.train_monitor],['validPlot',x=>x.metrics.epoch_validation],['historyPlot',x=>x.online?.[1]],['historyVal',x=>x.metrics.history]]){
+  curve(id,fromRows(keys,k=>r.curves[k].map(x=>get(x)?.[metric])),metric,start)
+ }
+ const out=keys.flatMap(k=>r.curves[k].map(x=>[label[k]+' '+x.round,pairCell(x.online?.[0]),pairCell(x.metrics.train_monitor),pairCell(x.metrics.epoch_validation),pairCell(x.online?.[1]),pairCell(x.metrics.history)]))
+ const checkpoints=keys.map(k=>[label[k],...['train_monitor','epoch_validation','history'].map(name=>{
+  const values=runs.map(run=>run.curves[k].at(-1).metrics[name])
+  return pairCell({nll:avg(values.map(v=>v.nll)),top1:avg(values.map(v=>v.top1))})
+ })])
+ set('validationMeans','<h3>Final checkpoint · mean of all three runs</h3>'+table(['Model','Training monitor','Validation','Known validation'],checkpoints,1))
+ set('curveTable','<p class="muted">Each cell shows loss and top 1. Dashes indicate no updates yet.</p>'+table(['Model · round','Main online','Main train','Main validation','History online','History validation'],out))
+ for(const [id,split] of [['refTrain','train'],['refVal','validation']]){
+  curve(id,fromRows(refitNames,k=>r.refit.epochs.map(x=>x[split][k][metric])),metric,0,'Epoch')
+ }
+ refitTable('refitTable',r.refit.epochs)
+ const games=$('games').value,series=fromRows(methods,k=>r.adaptation[k].new[games].loss)
+ set('adaptKey',lineKey(methods))
+ curve('adaptPlot',series,'nll',0,'Step')
+ set('adaptTable',table(['Model','Step 0','Step 50','Later loss'],methods.map(k=>[label[k],digits(series[k][0]),digits(series[k][50]),digits(r.scores.new.metrics[k+'_correct'+games].nll)])))
+}
+function older(){
+ const scoreTable=(sample,names)=>table(['Policy','New loss','New top 1','Known loss','Known top 1'],names.map(k=>[label[k],...['new','known'].flatMap(cohort=>{
+  const item=sample[cohort].metrics[k]
+  return [digits(item.nll),pc(item.top1,3)]
+ })]))
+ set('preliminary',scoreTable(short.results,['population','input_default','input_correct40','output_correct40','refit_correct40']))
+ set('priorScores',scoreTable(short.history,['base','population','default','correct','shuffled','shared_style']))
+ set('miniKey',lineKey(keys))
+ for(const [id,split] of [['smallTrain','train'],['smallVal','validation']]){
+  curve(id,fromRows(keys,k=>short.curves[k].map(v=>v[split].nll)),'nll',0,'Epoch')
+ }
+ const rows=keys.flatMap(k=>short.curves[k].map(v=>[label[k]+' '+v.epoch,v.online?digits(v.online[0])+' · '+pc(v.online[1]):'—',pairCell(v.train),pairCell(v.validation)]))
+ set('miniCurves',table(['Model · epoch','Online train','Fixed train','Validation'],rows))
+ refitTable('miniRefit',short.refit.epochs)
+ refitTable('sharedCurves',short.shared.epochs)
+ refitTable('priorCurves',short.prior.epochs)
+ curve('priorAdapt',{correct:short.earlier_steps.new[40].loss},'nll',0,'Step · 40 games per new player')
+ for(const [id,split] of [['sharedTrain','train'],['sharedVal','validation']]){
+  curve(id,fromRows(refitNames,k=>short.shared.epochs.map(x=>x[split][k].nll)),'nll',0,'Epoch')
+ }
+ for(const [id,split] of [['priorTrain','train'],['priorVal','validation']]){
+  curve(id,fromRows(refitNames,k=>short.prior.epochs.map(x=>x[split][k].nll)),'nll',0,'Epoch')
+ }
+}
+function compute(){
+ const hours=v=>digits(v/3600,3)+' h'
+ const timed=k=>runs.map(r=>costs.timings.find(v=>v.seed===r.seed&&v.phase===k+' new 40'&&v.completed).seconds)
+ const timings=['input','output'].map(k=>[label[k],...timed(k).map(s=>digits(s,1)),digits(avg(timed(k)),1)])
+ set('fitCost',table(['Seconds',...runs.map(r=>r.seed),'Mean'],timings)+'<p>Fitting the input rows took '+digits(avg(timed('input'))/avg(timed('output')),1)+' times as long as fitting the output rows. A changed input row requires repeated passes through all eight blocks. At the output, the same features can serve every optimizer step.</p>')
+ const rows=[['Preliminary GPU commands',digits(short.seconds,2)+' s','Includes one failed attempt']]
+ const prep=costs.checks.prepare.match(/elapsed=([0-9.]+)/)[1]
+ rows.push(['Main data preparation',prep+' s','CPU'])
+ for(const v of costs.training)rows.push([v.probe?'GPU probe':'Nine planned policy fits',hours(v.seconds),v.completed?'Complete':'Stopped before checkpoint zero'])
+ for(const v of costs.evaluation)rows.push(['Adaptation and later games',hours(v.elapsed),v.completed?'Complete':'Incomplete attempt'])
+ set('costs',table(['Stage','Elapsed','Scope'],rows)+'<p class="muted">Elapsed times include preparation inside the corresponding command. These stages exclude separate checks and reporting. The short run retried adaptation after a missing legal mask. The first full launch stopped in the check for missing checkpoints. We fixed that check and restarted from scratch. A waiting script exited before scoring because its interpreter lacked process monitoring. The system interpreter handled the wait.</p>')
+}
+set('openRank',Array.from({length:12},(_,i)=>'<option value="'+(12-i)+'">'+(12-i)+'k</option>').join(''))
+$('openRank').value='6'
+for(const name of ['run','boardRun'])set(name,runs.map((r,i)=>`<option value="${i}">${r.seed}</option>`).join(''))
+for(const [fn,controls] of [[openings,['openRank','corner','openModel']],[board,['boardRun','point']],[learn,['run','metric','skip','games']],[compare,['group','focus']]]){
+ for(const id of controls)$(id).addEventListener('change',fn)
+}
+headlines()
+board()
+openings()
+compare()
+learn()
+older()
+compute()
+})()
+</script>
+</body></html>
