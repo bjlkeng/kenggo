@@ -29,14 +29,10 @@ def artifacts():
     )
 
 
-def export():
-    bundle = artifacts()
-    normalizer, _, _ = _normalizer(bundle)
-    model = PopulationModel(bundle.model_config)
-    _weights(bundle, model)
+def encode_weights(state):
     weights = bytearray()
     shapes = {}
-    for name, tensor in model.state_dict().items():
+    for name, tensor in state.items():
         if name.startswith("value."):
             continue
         if tensor.ndim == 4:
@@ -45,6 +41,15 @@ def export():
             tensor = tensor.T
         shapes[name] = list(tensor.shape)
         weights.extend(tensor.numpy().astype("<f4", copy=False).tobytes())
+    return weights, shapes
+
+
+def export():
+    bundle = artifacts()
+    normalizer, _, _ = _normalizer(bundle)
+    model = PopulationModel(bundle.model_config)
+    _weights(bundle, model)
+    weights, shapes = encode_weights(model.state_dict())
     digest = sha256(weights).hexdigest()
     DIST.mkdir(parents=True, exist_ok=True)
     (DIST / f"{digest}.bin").write_bytes(weights)

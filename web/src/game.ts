@@ -15,7 +15,7 @@ export interface Settings {
   style: Style
 }
 export interface Game extends Settings {
-  version: 'scratch-93756-v1'
+  version: 'scratch-93756-v1' | 'joint-output-v1'
   seed: number
   moves: number[]
   resigned: boolean

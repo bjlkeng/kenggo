@@ -43,7 +43,7 @@ function Rank({games}: {games: Saved[]}) {
   </section>
 }
 
-export function Library() {
+export function Library({unrated}: {unrated?: boolean}) {
   const [games, setGames] = useState<Saved[]>()
   const [remove, setRemove] = useState<Saved | Saved[]>()
   const [error, setError] = useState('')
@@ -73,7 +73,7 @@ export function Library() {
       <div><h1>History</h1><p>Games saved in this browser</p></div>
       <a className="primary" href="#play"><Plus/>New game</a>
     </div>
-    {games && <Rank games={games}/>}
+    {games && !unrated && <Rank games={games}/>}
     {games && games.length > 0 && <div className="row saved-games">
       <h2>Saved games ({games.length})</h2>
       <button onClick={() => setRemove(games)}><Trash2 size={16}/>Clear history</button>
@@ -117,7 +117,7 @@ export function Library() {
       </article>
     })}
     {remove && <Modal title={Array.isArray(remove) ? 'Clear history?' : 'Delete saved game?'} close={() => setRemove(undefined)}>
-      {Array.isArray(remove)
+      {unrated ? <p>Deleting the selected games permanently removes them from this browser.</p> : Array.isArray(remove)
         ? <p>This permanently deletes {remove.length === 1 ? 'the saved game' : 'all ' + remove.length + ' saved games'} from this browser, including unfinished games, and resets your rank estimate. Your settings stay the same.</p>
         : <p>This will permanently remove the game and its moves from this browser and update your rank estimate.</p>}
       <div className="actions"><button onClick={() => setRemove(undefined)}>Cancel</button>

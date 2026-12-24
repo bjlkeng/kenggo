@@ -52,7 +52,7 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
   const StyleIcon = style === 'soft' ? Shuffle : style === 'top' ? Target : GitFork
   const colors = [['B', 'Black'], ['W', 'White'], ['random', 'Random']] as const
   return <aside className="panel setup">
-    <Banner title={profiles ? 'Personality pilot' : 'New game'}
+    <Banner title={profiles?.joint ? 'Joint output pilot' : profiles ? 'Personality pilot' : 'New game'}
       subtitle={profiles?.anonymous ? 'Anonymous histories · Unrated profiles' :
         profiles ? 'Shared styles · Experimental strength' : 'Play against KengGo'}/>
     <div className="options">
@@ -77,13 +77,14 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
           </select>
           <ChevronDown size={18}/>
         </div>
-        <p className="hint-text">{profiles ? 'Rank input only. Styles can change difficulty.' : '12k is easier, 1k harder. Levels are approximate.'}</p>
+        <p className="hint-text">{profiles?.joint ? 'Rank input only. Playing strength is uncalibrated.' :
+          profiles ? 'Rank input only. Styles can change difficulty.' : '12k is easier, 1k harder. Levels are approximate.'}</p>
       </div>
       {profiles && <div className="personality">
         <div className="label"><label htmlFor="profile">Opponent personality</label></div>
         <div className="select">
           <select id="profile" value={profile} onChange={e => setProfile(e.target.value)}>
-            <option value="">Original · No adaptation</option>
+            {!profiles.joint && <option value="">Original · No adaptation</option>}
             {Object.entries(profiles.ranks[rank]).map(([key, p]) =>
               <option key={key} value={key}>{p.label}</option>)}
           </select>
@@ -125,7 +126,9 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
       </div>
     </div>
     {info && <Modal title="Opponent levels" close={() => show(false)}>
-      <p>Start at 12k for the easiest setting and move toward 1k for a harder opponent. Each level asks KengGo to predict moves by players at that level. The labels are approximate and haven’t been verified against human ranks.</p>
+      {profiles?.joint ?
+        <p>The rank input tells KengGo which players’ moves to predict. Each rank has its own ten profiles. Playing strength is uncalibrated.</p> :
+        <p>Start at 12k for the easiest setting and move toward 1k for a harder opponent. Each level asks KengGo to predict moves by players at that level. The labels are approximate and haven’t been verified against human ranks.</p>}
       <p>With {profiles ? 'standard' : 'calibrated'} search at {rank}, KengGo compares possible moves on {rate}% of its turns. Choose <strong>Advanced</strong> to try a different style.</p>
     </Modal>}
   </aside>

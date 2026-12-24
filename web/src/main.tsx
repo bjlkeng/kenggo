@@ -124,16 +124,21 @@ function App() {
       </div>
     </header>
     {error && !library && <div className="gpu-fault fault" role="alert">{error} <button onClick={() => location.reload()}>Retry</button></div>}
-    {library ? <Library/> : <main className="desk">
+    {library ? <Library unrated={assets.profiles?.joint}/> : <main className="desk">
       {id ? <SavedGame key={id} id={id} {...props}/> : <Desk {...props}/>}
     </main>}
     {dialog && <Modal title={{device: 'About KengGo', preferences: 'Settings', help: 'How to play'}[dialog]} close={() => setDialog(undefined)}>
-      {dialog === 'help' ? <Help/> : dialog === 'preferences' ? <>
+      {dialog === 'help' ? <Help joint={assets.profiles?.joint}/> : dialog === 'preferences' ? <>
         <Preferences prefs={prefs} toggle={toggle}/>
         <button className="export" onClick={() => setDialog('device')}>About KengGo</button>
       </> : <div className="about">
+        {assets.profiles?.joint ? <>
+          <p>This private model learned player preferences and move prediction together. Training used 18,213 KGS games and earlier moves from 60 historical accounts.</p>
+          <p>Each rank has ten anonymous profiles fitted from 40 games each. Default uses the same network with no player adjustment. All games here are unrated.</p>
+        </> : <>
         <p>KengGo is an open-source experiment in teaching a computer to play Go like a person. It learned to predict moves from 18,213 games on the KGS Go Server.</p>
         <p>Try <strong>12k</strong> for an easier game and work toward <strong>1k</strong> for a tougher one. These levels are approximate. They haven’t been verified against human ranks.</p>
+        </>}
         <h3>How KengGo plays</h3>
         <p>KengGo looks at the board and the last 16 moves to predict what a player at your chosen level might do. With <strong>Search</strong> on, it sometimes uses a second model from KataGo to compare five or eight possible moves.</p>
         <div className="about-links">
@@ -151,7 +156,7 @@ function App() {
         </div>
         <details>
           <summary>Model and device details</summary>
-          <p>The move model trained for 93,756 steps. Both models run locally with WebGL 2. KengGo checks legal moves and counts the score.</p>
+          <p>The move model trained for {assets.profiles?.joint ? '98,906' : '93,756'} steps. Both models run locally with WebGL 2. KengGo checks legal moves and counts the score.</p>
           <p className="renderer">{renderer || error || 'Loading model…'}</p>
         </details>
       </div>}

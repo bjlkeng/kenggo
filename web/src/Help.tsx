@@ -1,11 +1,12 @@
-export function Help() {
+export function Help({joint}: {joint?: boolean}) {
   return <div className="help">
     <p>Surround more empty space than your opponent. Black moves first. Take turns placing one stone where two lines meet, including along the edges.</p>
 
     <details>
       <summary>Start a game</summary>
       <p>Choose <strong>Black</strong> to go first, <strong>White</strong> to let KengGo open, or <strong>Random</strong> to let the game pick your color.</p>
-      <p>Pick a <strong>Model level</strong> from 12k (easier) to 1k (harder). These are approximate KengGo levels. Leave <strong>Calibrated search</strong> on to play with the settings tuned for that level.</p>
+      {joint ? <p>Choose a rank input and a profile. Each level has its own A–J. Try <strong>Top move</strong> with the same opening to compare profiles without search or sampling. Strength is uncalibrated.</p> :
+        <p>Pick a <strong>Model level</strong> from 12k (easier) to 1k (harder). These are approximate KengGo levels. Leave <strong>Calibrated search</strong> on to play with the settings tuned for that level.</p>}
       <p>Choose <strong>Start game</strong>. As Black, you can also start by placing a stone. Use the arrow keys and Enter to play on a focused board.</p>
     </details>
 
@@ -18,8 +19,8 @@ export function Help() {
 
     <details>
       <summary>Playing styles</summary>
-      <p>Open <strong>Advanced</strong> under Playing style to change how KengGo chooses moves. Closing Advanced keeps your choice for this game.</p>
-      <p><strong>Search</strong> compares the estimated score after five or eight likely moves. Choose <strong>Calibrated</strong> to restore the default. Your chosen level sets how often KengGo searches, plays its top move or samples from its predictions.</p>
+      <p>Open <strong>Advanced</strong> under {joint ? 'Move selection' : 'Playing style'} to change how KengGo chooses moves. Closing Advanced keeps your choice for this game.</p>
+      <p><strong>Search</strong> compares the estimated score after five or eight likely moves. Choose <strong>{joint ? 'Standard' : 'Calibrated'}</strong> to restore the default. Your chosen level sets how often KengGo searches, plays its top move or samples from its predictions.</p>
       <p>For a fixed search rate, choose <strong>5 candidates</strong> on 50% of turns or <strong>8 candidates</strong> on 85% of turns. KengGo plays its top move on the other turns.</p>
       <p><strong>Top move</strong> always plays the most likely legal move. <strong>Varied</strong> picks from the model’s probabilities on 40% of turns and plays the top move otherwise. Neither uses search.</p>
     </details>
@@ -35,12 +36,13 @@ export function Help() {
       <summary>Scoring and rank</summary>
       <p>Pass when you’re done. Two passes in a row end play. Under Japanese rules, count surrounded empty points and captured stones. White gets 6.5 points (komi) for going second.</p>
       <p>For a <strong>Manual count</strong>, tap a stone to mark its group dead or alive. Tap an empty point to assign that region to Black, White or neither. <strong>Automatic</strong> restores that region’s suggested owner. <strong>Reset</strong> restores all suggestions.</p>
-      <p>Scores and resignations count toward your KengGo rank by default. In <strong>History</strong>, check the level and style, then choose <strong>Remove from rank</strong> to leave a game out. <strong>Use game for rank</strong> or <strong>Use count for rank</strong> adds it back. The estimate treats all styles equally.</p>
+      {joint ? <p>Scores and resignations in this pilot never affect rank estimates.</p> :
+        <p>Scores and resignations count toward your KengGo rank by default. In <strong>History</strong>, check the level and style, then choose <strong>Remove from rank</strong> to leave a game out. <strong>Use game for rank</strong> or <strong>Use count for rank</strong> adds it back. The estimate treats all styles equally.</p>}
     </details>
 
     <details>
       <summary>Saved games and offline play</summary>
-      <p>Open <strong>History</strong> to resume or review a game. The browser saves games on this device. Deleting a game also removes it from your estimate.</p>
+      <p>Open <strong>History</strong> to resume or review a game. The browser saves games on this device.{!joint && ' Deleting a game also removes it from your estimate.'}</p>
       <p>Choose <strong>SGF</strong> to download a game record for another Go viewer. Manual counts stay in this browser.</p>
       <p>On the website, open <strong>About</strong> and wait for <strong>Ready offline</strong>, or save an offline copy. The downloaded game has a separate history.</p>
     </details>

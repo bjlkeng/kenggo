@@ -4,6 +4,7 @@ import {chromium} from 'playwright'
 import {checkGpu} from './gpu.mjs'
 
 const references = JSON.parse(await readFile(process.env.ORACLE))
+const joint = references[0].version === 'joint-output-v1'
 const example = process.env.EXAMPLE ? JSON.parse(await readFile(process.env.EXAMPLE)) :
   {rank: '6k', move: 186, opening: 'Q10', codes: ['A', 'B'], replies: ['D4', 'Q16']}
 const url = process.env.URL
@@ -33,7 +34,23 @@ try {
   await page.goto(url)
   await page.locator('.device.ready').waitFor()
   if (process.env.EXAMPLE) await page.getByText('Anonymous histories · Unrated profiles').waitFor()
-  await checkGpu(page)
+  if (joint) {
+    await page.getByText('Joint output pilot').waitFor()
+    assert.equal(await page.locator('#profile option[value=""]').count(), 0)
+    await page.getByRole('button', {name: 'About levels'}).click()
+    const levels = page.getByRole('dialog', {name: 'Opponent levels'})
+    const about = await levels.innerText()
+    assert.doesNotMatch(about, /easier|easiest|harder|stronger/i)
+    assert.match(about, /rank input/i)
+    assert.match(about, /playing strength is uncalibrated/i)
+    await levels.getByRole('button', {name: 'Close'}).click()
+    console.log('About levels describes rank input and uncalibrated strength')
+    await page.getByRole('link', {name: 'History'}).click()
+    await page.locator('main.library').waitFor()
+    assert.equal(await page.locator('.rank').count(), 0)
+    await page.getByRole('link', {name: 'Play', exact: true}).click()
+    await page.locator('#profile').waitFor()
+  } else await checkGpu(page)
   const outputs = await page.evaluate(async refs => {
     const worker = window.modelWorker
     let n = -500
@@ -52,19 +69,21 @@ try {
         worker.postMessage({...data, id})
       })
     }
+    const {renderer} = await call({})
     const results = []
-    for (const {moves, rank, actions, persona} of refs) {
+    for (const {moves, rank, actions, persona, version = 'scratch-93756-v1'} of refs) {
       const human = moves.length % 2 ? 'B' : 'W'
-      const game = {version: 'scratch-93756-v1', human, seed: 0, style: 'eight', moves, rank, resigned: false, persona}
+      const game = {version, human, seed: 0, style: 'eight', moves, rank, resigned: false, persona}
       const {logits} = await call({game})
       const {leads} = await call({game, actions})
       results.push({logits, leads})
     }
-    return results
+    return {results, renderer}
   }, references)
+  console.log('WebGL', outputs.renderer)
   let worst = 0, leadError = 0
   for (const [i, ref] of references.entries()) {
-    const {logits, leads} = outputs[i]
+    const {logits, leads} = outputs.results[i]
     assert.equal(logits.length, 362)
     assert.equal(leads.length, ref.leads.length)
     for (const [j, expected] of ref.logits.entries()) {
@@ -74,7 +93,7 @@ try {
     leadError = Math.max(leadError, ...leads.map((v, j) => Math.abs(v - ref.leads[j])))
   }
   assert.ok(worst < .001 && leadError < .001, JSON.stringify({worst, leadError}))
-  assert.notDeepEqual(outputs[1].logits, outputs[2].logits)
+  assert.notDeepEqual(outputs.results[1].logits, outputs.results[2].logits)
   console.log(references.length, 'profiles × positions', {worst, leadError})
   const button = name => page.getByRole('button', {name, exact: true})
   const wait = async n => {
@@ -85,7 +104,7 @@ try {
   }
   for (let i = 1; i <= 12; i++) {
     await page.selectOption('#rank', i + 'k')
-    assert.equal(await page.locator('#profile option').count(), 12)
+    assert.equal(await page.locator('#profile option').count(), joint ? 11 : 12)
   }
   await page.selectOption('#profile', 'J')
   await button('Start game').click()
@@ -107,6 +126,11 @@ try {
   const sgf = await readFile(await (await received).path(), 'utf8')
   const envelope = JSON.parse(Buffer.from(sgf.match(/KGM\[([^\]]+)\]/)[1], 'base64').toString())
   assert.equal(envelope.metadata.persona, references[2].persona)
+  if (joint) {
+    assert.equal(envelope.metadata.version, 'joint-output-v1')
+    assert.equal(envelope.metadata.checkpoint, '15feae97d0822d1e4f3b7b5f2ab2e8e16b8dd7a47c10d63a2bd03264cea4117e')
+    assert.equal(envelope.metadata.weights, '4c22e990af647ad6e5f49fed136baec61402018c0dfbfb7dd33f99c76203d534')
+  }
   const replies = []
   for (const profile of example.codes) {
     await page.goto(url)

@@ -27,13 +27,22 @@ def weights(name, expected):
     return manifest | file
 
 
-def page(*, profiles=None, frontend=DIST):
+def page(*, profiles=None, frontend=DIST, joint_policy=None):
     check_dependencies()
-    policy = weights("policy", "f2321054ce01431d44ccb6d1b6af251d2a8ded94a6bca24a233918fbc8ea54fc")
+    if bool(profiles and profiles.get("joint")) != (joint_policy is not None):
+        raise ValueError("Joint profiles need their own policy")
+    if joint_policy is not None:
+        policy = joint_policy
+        checkpoint = "15feae97d0822d1e4f3b7b5f2ab2e8e16b8dd7a47c10d63a2bd03264cea4117e"
+        if policy["sha256"] != "4c22e990af647ad6e5f49fed136baec61402018c0dfbfb7dd33f99c76203d534":
+            raise ValueError("Unexpected joint policy weights")
+    else:
+        policy = weights("policy", "f2321054ce01431d44ccb6d1b6af251d2a8ded94a6bca24a233918fbc8ea54fc")
+        checkpoint = "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95"
     lead = weights("lead", "7fd288455337ef55549acfa31bee74b4b908bf16caf9a5ad02827583864fee95")
-    if (policy["checkpoint"] != "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95" or
+    if (policy["checkpoint"] != checkpoint or
             digest(policy["normalizer"]) != "a43bfd16c04b854d8a97b6db559c7eb2103ee95c76a763b7878430c912b77c72"):
-        raise ValueError("Expected the scratch-93756 checkpoint and fitted scalar normalizer")
+        raise ValueError("Unexpected checkpoint or fitted scalar normalizer")
     assets = dict(policy=policy, lead=lead, features=binary(DIST / "features.wasm"), licenses=NOTICES.read_text())
     if profiles is not None:
         assets["profiles"] = profiles

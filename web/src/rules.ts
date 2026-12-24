@@ -13,7 +13,8 @@ const adjacent = Array.from({length: PASS}, (_, p) =>
 
 function validate(game: Game) {
   const profile = game && Object.hasOwn(game, 'persona')
-  if (!game || Object.keys(game).length !== (profile ? 8 : 7) || game.version !== 'scratch-93756-v1' ||
+  if (!game || Object.keys(game).length !== (profile ? 8 : 7) ||
+      (game.version !== 'scratch-93756-v1' && !(profile && game.version === 'joint-output-v1')) ||
       (profile && (typeof game.persona !== 'string' ||
         !/^[a-f0-9]{64}\/(?:[1-9]|1[0-2])k\/(?:[A-J]|default)$/.test(game.persona) ||
         game.persona.split('/')[1] !== game.rank)) ||

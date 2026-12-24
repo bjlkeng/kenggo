@@ -9,6 +9,7 @@ export interface Profile {
 export interface Profiles {
   id: string
   anonymous?: boolean
+  joint?: boolean
   ranks: Record<string, Record<string, Profile>>
 }
 
@@ -17,11 +18,15 @@ export function profileKey(profiles: Profiles, rank: string, code: string) {
 }
 
 export function resolveProfile(profiles: Profiles | undefined, game: Game) {
+  const joint = game.version === 'joint-output-v1'
+  if (joint !== !!profiles?.joint || (joint && !game.persona)) {
+    throw Error('This saved game needs its original move model.')
+  }
   if (!game.persona) return
   const code = game.persona.split('/')[2]
   const profile = profiles?.ranks[game.rank]?.[code]
   if (!profiles || game.persona !== profileKey(profiles, game.rank, code) ||
-      !profile || profile.weights?.length !== 144 || !profile.weights.every(Number.isFinite)) {
+      !profile || profile.weights?.length !== (joint ? 128 : 144) || !profile.weights.every(Number.isFinite)) {
     throw Error('This saved game needs its original personality model.')
   }
   return profile

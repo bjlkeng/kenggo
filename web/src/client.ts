@@ -69,9 +69,11 @@ export function setHistoryRank(saved: Saved, include: boolean) {
 
 export async function start(settings: Settings, first?: number) {
   const game: Game = {
-    ...settings, version: 'scratch-93756-v1', seed: crypto.getRandomValues(new Uint32Array(1))[0],
+    ...settings, version: assets.profiles?.joint ? 'joint-output-v1' : 'scratch-93756-v1',
+    seed: crypto.getRandomValues(new Uint32Array(1))[0],
     moves: first === undefined ? [] : [first], resigned: false,
   }
+  resolveProfile(assets.profiles, game)
   return save(crypto.randomUUID(), 0, game, replay(game))
 }
 
@@ -91,6 +93,7 @@ export async function play({saved}: Match, action: number | 'resign' | 'undo') {
 }
 
 export async function download(game: Game) {
+  resolveProfile(assets.profiles, game)
   const sgf = await exportSgf(game, replay(game), assets.policy, assets.lead)
   saveFile(new Blob([sgf], {type: 'application/x-go-sgf'}), 'KengGo-' + game.rank + '-' + game.seed + '.sgf')
 }

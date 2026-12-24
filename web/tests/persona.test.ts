@@ -11,6 +11,30 @@ const persona = profileKey(pilot, '6k', 'B')
 const game: Game = {human: 'B', version: 'scratch-93756-v1', rank: '6k', style: 'soft',
   seed: 735, moves: [71, 22], resigned: false, persona}
 
+test('joint output saves require the matching 128-channel profile even for the zero row', async () => {
+  const zero = {label: 'Default', detail: '', weights: Array(128).fill(0)}
+  const joint = {id: '4'.repeat(64), joint: true, ranks: {'6k': {default: zero}}}
+  const current: Game = {...game, version: 'joint-output-v1', persona: profileKey(joint, '6k', 'default')}
+  const state = replay(current)
+  assert.equal(resolveProfile(joint, current), zero)
+  assert.throws(() => resolveProfile(pilot, current))
+  assert.throws(() => resolveProfile(joint, game))
+  assert.throws(() => resolveProfile(joint, {...current, version: game.version}))
+  const {persona: _, ...missing} = current
+  assert.throws(() => replay(missing))
+  assert.throws(() => resolveProfile(joint, missing))
+  assert.throws(() => resolveProfile(joint, {...missing, version: game.version}))
+  assert.equal(canRank({...current, resigned: true}), false)
+  const sgf = await exportSgf(current, state, {checkpoint: 'joint', sha256: 'weights', normalizerHash: 'n'},
+    {model: 'test', sha256: 'l'})
+  const {metadata} = JSON.parse(atob(sgf.match(/KGM\[([^\]]+)\]/)![1]))
+  assert.equal(metadata.version, current.version)
+  assert.equal(metadata.checkpoint, 'joint')
+  assert.equal(metadata.persona, current.persona)
+  zero.weights.push(1)
+  assert.throws(() => resolveProfile(joint, current))
+})
+
 test('a profile survives replay and export and stays out of rank estimates', async () => {
   const restored = JSON.parse(JSON.stringify(game))
   const state = replay(restored)

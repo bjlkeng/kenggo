@@ -40,12 +40,12 @@ def profiles():
     return dict(id=digest, ranks=ranks)
 
 
-def build(pack, directory):
+def build(pack, directory, *, joint_policy=None):
     frontend = (directory / "frontend").resolve()
     subprocess.run(["node_modules/.bin/tsc", "--noEmit"], cwd=WEB, check=True)
     subprocess.run(["node_modules/.bin/vite", "build", "--outDir", frontend, "--emptyOutDir"],
                    cwd=WEB, check=True)
-    html = page(profiles=pack, frontend=frontend)
+    html = page(profiles=pack, frontend=frontend, joint_policy=joint_policy)
     output = directory / "site"
     output.mkdir(exist_ok=True)
     revision = sha256(html).hexdigest()
