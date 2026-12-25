@@ -33,6 +33,7 @@ try {
   })
   await page.goto(url)
   await page.locator('.device.ready').waitFor()
+  assert.equal(await page.inputValue('#profile'), 'random')
   if (process.env.EXAMPLE) await page.getByText('Anonymous histories · Unrated profiles').waitFor()
   if (joint) {
     await page.getByText('Joint output pilot').waitFor()
@@ -96,15 +97,41 @@ try {
   assert.notDeepEqual(outputs.results[1].logits, outputs.results[2].logits)
   console.log(references.length, 'profiles × positions', {worst, leadError})
   const button = name => page.getByRole('button', {name, exact: true})
+  async function sgfMetadata() {
+    const download = page.waitForEvent('download')
+    await button('SGF').click()
+    const sgf = await readFile(await (await download).path(), 'utf8')
+    return JSON.parse(Buffer.from(sgf.match(/KGM\[([^\]]+)\]/)[1], 'base64').toString()).metadata
+  }
+  for (const [rank, draw, code] of [['12k', 0, 'A'], ['6k', .999, 'J']]) {
+    await page.locator('.device.ready').waitFor()
+    await page.selectOption('#rank', rank)
+    assert.equal(await page.inputValue('#profile'), 'random')
+    const label = await page.locator(`#profile option[value="${code}"]`).innerText()
+    const name = label.split(' · ')[0]
+    const opponent = name === code ? 'Profile ' + code : name
+    await page.evaluate(value => { Math.random = () => value }, draw)
+    if (code === 'A') await button('Start game').click()
+    else await page.locator('.board').press('Enter')
+    const player = page.locator('.player strong').last()
+    assert.equal(await player.innerText(), opponent)
+    await page.getByRole('heading', {name: 'Your turn'}).waitFor()
+    await page.reload()
+    assert.equal(await player.innerText(), opponent)
+    const metadata = await sgfMetadata()
+    assert.equal(metadata.persona, [references[0].persona.split('/')[0], rank, code].join('/'))
+    await page.getByRole('link', {name: 'New game'}).click()
+  }
+  console.log('Random opponent for button and board starts, reload and SGF passed')
   const wait = async n => {
     await page.waitForFunction(n => document.querySelectorAll('.moves button').length === n, n)
     await page.getByRole('heading', {name: 'Your turn'}).waitFor()
     await page.locator('.actions button.primary:enabled').waitFor()
-    assert.match(await page.locator('.match-info').innerText(), /Profile J/)
+    assert.equal(await page.locator('.player strong').last().innerText(), 'Profile J')
   }
   for (let i = 1; i <= 12; i++) {
     await page.selectOption('#rank', i + 'k')
-    assert.equal(await page.locator('#profile option').count(), joint ? 11 : 12)
+    assert.equal(await page.locator('#profile option').count(), joint ? 12 : 13)
   }
   await page.selectOption('#profile', 'J')
   await button('Start game').click()
@@ -121,15 +148,12 @@ try {
   await page.getByText('White wins by resignation').waitFor()
   assert.equal(await button('Use game for rank').count(), 0)
   assert.equal(await button('Remove from rank').count(), 0)
-  const received = page.waitForEvent('download')
-  await button('SGF').click()
-  const sgf = await readFile(await (await received).path(), 'utf8')
-  const envelope = JSON.parse(Buffer.from(sgf.match(/KGM\[([^\]]+)\]/)[1], 'base64').toString())
-  assert.equal(envelope.metadata.persona, references[2].persona)
+  const metadata = await sgfMetadata()
+  assert.equal(metadata.persona, references[2].persona)
   if (joint) {
-    assert.equal(envelope.metadata.version, 'joint-output-v1')
-    assert.equal(envelope.metadata.checkpoint, '15feae97d0822d1e4f3b7b5f2ab2e8e16b8dd7a47c10d63a2bd03264cea4117e')
-    assert.equal(envelope.metadata.weights, '4c22e990af647ad6e5f49fed136baec61402018c0dfbfb7dd33f99c76203d534')
+    assert.equal(metadata.version, 'joint-output-v1')
+    assert.equal(metadata.checkpoint, '15feae97d0822d1e4f3b7b5f2ab2e8e16b8dd7a47c10d63a2bd03264cea4117e')
+    assert.equal(metadata.weights, '4c22e990af647ad6e5f49fed136baec61402018c0dfbfb7dd33f99c76203d534')
   }
   const replies = []
   for (const profile of example.codes) {

@@ -118,7 +118,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
     const captures = frame.captures[c]
     return <div className="player">
       <Stone color={c}/>
-      <div><strong>{c === human ? 'You' : 'KengGo'}</strong>
+      <div><strong>{c === human ? 'You' : game.persona ? profileName(game) : 'KengGo'}</strong>
         <small>{captures} {captures === 1 ? 'capture' : 'captures'}</small></div>
     </div>
   }
@@ -146,7 +146,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
           </>}
         </div>
         {error && <div className="fault" role="alert">{error} <button onClick={() => location.reload()}>Reload</button></div>}
-        <div className="match-info">{game.rank} input<i/>{game.persona && game.style === 'tuned' ? 'Standard search' : styleName[game.style]}<i/>{game.persona ? profileName(game) : 'Untimed'}</div>
+        <div className="match-info">{game.rank} input<i/>{game.persona && game.style === 'tuned' ? 'Standard search' : styleName[game.style]}<i/>{game.persona ? 'Unrated' : 'Untimed'}</div>
       </div>
       {scoring && <div className="panel score">
         <div className="row"><h2>Manual count</h2>

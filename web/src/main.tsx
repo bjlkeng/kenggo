@@ -27,7 +27,7 @@ interface DeskProps {
 function Desk({gpu, prefs, coords}: DeskProps) {
   const [color, setColor] = useState<Color | 'random'>('B')
   const [rank, setRank] = useState('6k')
-  const [profile, setProfile] = useState(assets.profiles ? 'A' : '')
+  const [profile, setProfile] = useState(assets.profiles ? 'random' : '')
   const [style, setStyle] = useState<Style>(defaultStyle)
   const [error, setError] = useState('')
   const [starting, setStarting] = useState(false)
@@ -38,7 +38,12 @@ function Desk({gpu, prefs, coords}: DeskProps) {
     if (starting) return
     setStarting(true)
     try {
-      const persona = assets.profiles && profile ? profileKey(assets.profiles, rank, profile) : undefined
+      let code = profile
+      if (assets.profiles && code === 'random') {
+        const players = Object.keys(assets.profiles.ranks[rank]).filter(key => key !== 'default')
+        code = players[Math.floor(Math.random() * players.length)]
+      }
+      const persona = assets.profiles && code ? profileKey(assets.profiles, rank, code) : undefined
       const {saved} = await start(persona ? {...settings, persona} : settings, first)
       if (!active.current) return
       if (first !== undefined && prefs.sound) clickStone('B')

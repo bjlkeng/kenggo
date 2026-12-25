@@ -84,14 +84,16 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
         <div className="label"><label htmlFor="profile">Opponent personality</label></div>
         <div className="select">
           <select id="profile" value={profile} onChange={e => setProfile(e.target.value)}>
+            <option value="random">Random</option>
             {!profiles.joint && <option value="">Original · No adaptation</option>}
             {Object.entries(profiles.ranks[rank]).map(([key, p]) =>
               <option key={key} value={key}>{p.label}</option>)}
           </select>
           <ChevronDown size={18}/>
         </div>
-        <p className="hint-text">{profiles.ranks[rank][profile]?.detail ??
-          'The original KengGo policy, for comparison.'}</p>
+        <p className="hint-text">{profile === 'random'
+          ? 'You’ll see who you’re playing when the game starts.'
+          : profiles.ranks[rank][profile]?.detail ?? 'The original KengGo policy, for comparison.'}</p>
       </div>}
       <div className="playing-style" role="group" aria-labelledby="playing-style">
         <div className="label">
