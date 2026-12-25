@@ -79,8 +79,15 @@ try {
     await page.getByRole('heading', {name: 'Manual count'}).waitFor()
     assert.equal(await matchButton('Remove from rank').count(), 1)
   }
+  const loading = page.getByRole('status').filter({hasText: 'Loading game models'})
+  if (local) {
+    const firstChunk = (await readFile(new URL(url))).subarray(0, 64 * 1024)
+    await page.setContent(firstChunk.toString())
+    assert.ok(await loading.isVisible(), 'The first 64 KiB should show the loading screen')
+  }
   await page.goto(url)
   await page.locator('.device.ready').waitFor()
+  assert.equal(await loading.count(), 0)
   if (!local) {
     await page.waitForFunction(() => navigator.serviceWorker.controller)
     await context.setOffline(true)

@@ -54,13 +54,15 @@ def page(*, profiles=None, frontend=DIST, joint_policy=None):
     csp = (f"default-src 'none'; script-src 'sha256-{pin}' 'wasm-unsafe-eval'; worker-src blob: 'self'; "
            "style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'")
     html = (frontend / "index.html").read_text()
+    icon = 'data:image/svg+xml;base64,' + binary(frontend / "mark.svg")["data"]
     substitutions = {
         '<title>': f'<meta http-equiv="Content-Security-Policy" content="{csp}">\n    <title>',
-        '/mark.svg': 'data:image/svg+xml;base64,' + binary(frontend / "mark.svg")["data"],
-        f'<script type="module" crossorigin src="/assets/{script.name}"></script>':
-            f'<script type="module">{js}</script>',
+        'href="/mark.svg"': f'href="{icon}"',
+        'src="/mark.svg"': f'src="{icon}"',
+        f'<script type="module" crossorigin src="/assets/{script.name}"></script>': '',
         f'<link rel="stylesheet" crossorigin href="/assets/{styles.name}">': f'<style>{styles.read_text()}</style>',
-        '<body>': f'<body>\n    <script type="application/json" id="assets">{embedded}</script>',
+        '</body>': (f'<script type="application/json" id="assets">{embedded}</script>\n'
+                    f'    <script type="module">{js}</script>\n  </body>'),
     }
     for key, value in substitutions.items():
         if html.count(key) != 1:
