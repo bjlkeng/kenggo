@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>KengGo · Personality calibration</title>
+<style>
+:root{--ink:#173b33;--dim:#51645e;--green:#126450;--rust:#ae4c28;--border:#d6e0d8;--wash:#e0f0e5}
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#133d34;color:#f8fbf8;padding:32px 0}.wrap{width:min(1152px,94%);margin:auto}
+header p{color:#d0e5dc}header b, .eyebrow{letter-spacing:.1em;text-transform:uppercase;font-size:12px;font-weight:750}
+h1,h2,h3,p{margin:0 0 12px}p{max-width:85ch}h1{font-size:clamp(30px,5vw,49px);line-height:1.13;letter-spacing:-.04em;margin-top:12px}
+h2{font-size:25px;letter-spacing:-.03em;line-height:1.25}h3{font-size:17px}small,.note{color:var(--dim);font-size:14px}
+nav{background:white;border-bottom:1px solid var(--border)}nav .wrap{display:flex;gap:24px;overflow:auto}
+a{color:var(--green);text-underline-offset:4px}nav a{font-size:14px;padding:13px 0;font-weight:650;white-space:nowrap;text-decoration:none}
+.chapter{margin:32px auto;scroll-margin-top:12px}
+.box{background:white;border:1px solid var(--border);padding:clamp(14px,2.5vw,25px);border-radius:16px;margin:14px 0;min-width:0}
+.stats,.grid,.twin{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats .box{margin:0;padding:18px 21px}.stats strong{display:block;color:var(--green);font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.grid{grid-template-columns:.8fr 1.4fr}.twin{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .box,.twin .box{margin:0}
+.controls{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin:15px 0}label{font-weight:600;font-size:14px}
+select,button{font:inherit;background:white;color:var(--green);border:1px solid #91b3a5;border-radius:8px;padding:7px 10px;cursor:pointer}
+select{margin-left:5px}button:hover,button:focus-visible{background:var(--wash)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px;border-bottom:1px solid var(--border)}th{font-weight:650;color:var(--green)}th:first-child,td:first-child{text-align:left;padding-left:0}
+.red{color:var(--rust)}.green{color:var(--green)}.tag{background:var(--wash);padding:3px 9px;border-radius:5px;font-weight:650;font-size:12px}
+#chart{min-width:650px}#chart button{display:grid;width:100%;grid-template-columns:115px 1fr 1fr 1fr;align-items:center;text-align:left;border:0;border-radius:6px;padding:3px 10px;font-size:14px}
+#chart button span{color:var(--ink);font-weight:650}#chart button[aria-pressed=true]{background:#edf5ee;box-shadow:inset 3px 0 var(--green)}
+#chart svg,.curve{width:100%;display:block;font:12px system-ui,sans-serif;fill:var(--ink)}
+.key{display:inline-block;background:var(--green);width:28px;height:5px;vertical-align:middle}.band{height:13px;background:#cee6d6}
+.caption{margin:13px 0 0;font-size:14px;color:var(--dim)}.call{padding:15px 18px;border-left:4px solid var(--green);background:var(--wash);margin:16px 0}
+#name{font-size:26px;line-height:1.3}details summary{cursor:pointer;color:var(--green);font-weight:650}details[open] summary{margin-bottom:13px}
+@media(max-width:800px){.grid,.twin{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stats .box{padding:11px}.stats strong{font-size:23px}.controls{gap:9px}nav .wrap{gap:17px}.chapter{margin:23px auto}}
+</style></head><body>
+<header><div class="wrap"><b>KengGo &nbsp; / &nbsp; Private match study</b>
+<h1>How closely do the players match?</h1>
+<p>120 named opponents, ten per level. We kept the networks fixed and tested how often each player should search. Every result is relative to an engine opponent. Human playing strength remains unknown.</p>
+</div></header>
+<nav><div class="wrap"><a href="#results">Results</a><a href="#players">Compare players</a><a href="#checks">Match checks</a><a href="#training">Training history</a><a href="#learning-review">Earlier models</a></div></nav>
+<main class="wrap">
+<section class="chapter" id="results">
+<div class="stats" id="facts"></div><div class="box"><h2 id="headline"></h2><p id="finding"></p>
+<p>We aimed for a 40–60% score against <strong>both</strong> raw KataGo Human SL and calibrated KengGo without personalities. Each player also faced all nine other personalities at its level. Those peer games did not set the search rates.</p>
+<div id="gain" class="call"></div>
+<p class="note">This is a one-seed exploratory calibration. The same-level bands are practical targets. Even a score near 50% can have substantial uncertainty. Every game is unrated.</p>
+</div></section>
+<section class="chapter" id="players"><h2>Compare players at one level</h2>
+<p>Choose a rank input, then select a name in the chart to inspect the games. The first letter matches the original A–J code. Names are fictional.</p>
+<div class="box"><div class="controls"><label>Rank input <select id="level"></select></label><label>Player <select id="player"></select></label>
+<label>Games <select id="which"><option value="locked">Fresh check</option><option value="screen">Initial screen</option></select></label></div>
+<div class="scroll"><div id="chart"></div></div>
+<p class="caption"><span class="key band"></span> 40–60% guide &nbsp; <span class="key"></span> observed range or dot &nbsp; ─ thin line for the 95% interval &nbsp; <span class="red">○ Standard search on matched seeds</span>. Horizontal scales run from 0 to 100%. A circle at the same point may overlap. Peer results use the settings of that stage.</p></div>
+<div class="grid">
+<div class="box"><div id="name"></div><p id="style"></p><div id="traits" class="scroll"></div>
+<p class="caption" id="context"></p></div>
+<div class="box"><h3>Results by opponent</h3><div id="scores" class="scroll"></div>
+<p class="caption">W / L / D / U gives wins, losses, draws and unresolved games. A draw scores half. The observed endpoints count all unresolved games as losses or as wins. Intervals also include sampling uncertainty.</p>
+<details><summary>Scores by color and individual peer</summary><div class="scroll" id="colors"></div>
+<p class="caption">Peer rows count games from this player’s point of view. Each matchup has few repeats. The last column gives the observed score range only.</p>
+<div class="scroll" id="rivals"></div></details>
+<div id="mix" class="scroll"></div><div id="warnings"></div></div></div>
+<div class="box"><h3>All twelve rank inputs</h3><div class="scroll" id="levels"></div>
+<p class="caption">Scores combine equal numbers of fresh games per player at the locked settings. Band counts require the entire observed range to fit against both references. Peer totals average close to 50% by construction, so look at individual matchups above.</p></div>
+</section>
+<section class="chapter" id="checks"><h2>What the checks cover</h2><div class="box">
+<p id="protocol"></p>
+<p>Each pair began empty at 6.5 komi on 19×19. Each player kept its seed across colors. KengGo sees the mover’s rank, the last 16 moves, unknown opponent rank and no clock. Full history determines legality. KataGo Human SL samples its raw policy at temperature one with its own era and clock defaults.</p>
+<p>Both KengGo networks use native GPU inference and a separate KataGo lead estimate for search. An unresolved pass or scoring audit can leave a game without a winner. We keep the original game, native replay, pass audit, cleanup judgment and any fault. Administrative caps stay unresolved. Browser randomness and manual counting can differ from the match runner.</p>
+<div class="scroll" id="cost"></div><div id="faults"></div>
+<p class="caption">Lengths include passes and show the median, 90th and 99th percentiles for resolved games. Policy calls, lead queries and decision time cover verified play, including Human SL, excluding referee work. Wall time includes replay waits. The 60 timing games are separate.</p>
+<details><summary>How settings and uncertainty were computed</summary>
+<p>For each anchor the initial score was measured relative to 50%, using the nearest endpoint and zero if the range crossed 50%. We blended 65% of the whole level with 35% of the individual player. If both anchors agreed on direction and the average missed 50% by at least five points, we exchanged up to ten percentage points between the top move and search. Sampling stayed fixed. We froze the proposed settings before the fresh check.</p>
+<p>We resampled whole color pairs 10,000 times per fixed matchup. The same draws compare Standard and the new setting. Peers receive equal weight and are resampled separately. For a constant score endpoint we used a bounded Hoeffding interval. The intervals describe these opponents and this checkpoint. They do not correct for comparing 120 players. Peer matchups have few repeats and give exploratory evidence only.</p>
+<p>For a changed profile, the error for each reference is the distance of its farther score endpoint from 50%. We averaged the reduction across both references and all changed players. Unchanged players reuse their single Standard series. The decision needs a two-point reduction, a positive lower paired limit and adequate coverage. A point estimate alone does not establish that one player is stronger.</p>
+</details>
+<p><a href="./scores.csv">Player scores and colors</a> · <a href="./games.csv">Game ledger and SGF paths</a> · <a href="./manifest.json">Source and file hashes</a></p>
+</div></section>
+<section class="chapter" id="training"><h2>Earlier training and validation</h2>
+<p>No training took place during calibration. These are the saved measurements from the earlier comparison. The private game uses output conditioning, seed 20261129, round 12 and one 8-number row fitted on 40 games per profile. Rows affect the 361 point logits. Pass and lead evaluation stay independent of player identity.</p>
+<div class="box">
+<div class="controls"><label>Model <select id="arm"><option value="output">Output embedding</option><option value="input">Input embedding</option><option value="population">No player</option></select></label>
+<label>Training seed <select id="seed"></select></label></div>
+<div class="twin"><div><h3>Move loss · lower is better</h3><div id="nll"></div></div><div><h3>First choice matches · higher is better</h3><div id="top1"></div></div></div>
+<p><b class="green">● Training sample</b> &nbsp; <b class="red">● Validation</b> &nbsp; All 13 frozen checkpoints. The vertical scale starts at the observed minimum rounded down.</p>
+<p class="note">Each model learned from 18,213 games plus ten passes over sampled moves from the first 35 games of 60 historical profiles. The curves use the same training monitor and 2025 validation moves with player identity masked, weighted by move. Training batches use dropout and changing weights. These models have no value head. No new validation games entered training.</p>
+<details><summary>Checkpoint measurements</summary><div id="curveData" class="scroll"></div></details>
+</div>
+<div class="box"><h3>Later games in the earlier study</h3><div id="prior" class="scroll"></div>
+<p class="caption">Prediction only, averaged by game, player and seed. Known profiles contributed moves to joint training. New profiles had no shared training exposure. Historical evaluation covers ten later games per player. These previously examined games cannot provide fresh confirmation. The earlier frozen adjustment uses a different fit schedule.</p></div>
+</section></main>
+<!-- earlier -->
+<script type="application/json" id="match-data">__MATCH_DATA__</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), put=(id,html)=>$(id).innerHTML=html
+const data=JSON.parse($('match-data').textContent), v=data.verdict, rows=data.players, delta=data.comparison
+const pc=x=>(100*x).toFixed(1)+'%', pts=x=>(100*x).toFixed(2), fmt=x=>x.toLocaleString('en-US')
+const range=([l,h])=>l===h?pc(l):pc(l)+' – '+pc(h), score=r=>range([r.low,r.high])
+const wl=r=>['W','L','D','U'].map(c=>r[c]||0).join(' / ')
+const levels=Array.from({length:12},(_,n)=>(12-n)+'k')
+const labels={human:'KataGo Human SL',original:'KengGo',peers:'Nine peers'}
+const fields=Object.keys(labels), list=r=>[...'ABCDEFGHIJ'].map(c=>r+c)
+function table(head,body){
+ return '<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+body.map(t=>'<tr>'+t.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+const options=(x,label=String)=>x.map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('')
+const standard=p=>p.locked.every((n,i)=>n===p.standard[i])
+const ok=c=>c.low>=.4&&c.high<=.6
+put('facts',[[fmt(data.games),'Games, counted once'],[v.both+' / 120','In both score bands'],[v.precise+' / 120','Both 95% intervals inside'],[data.hours.toFixed(1)+' h','Match service time']].map(([x,y])=>'<div class="box"><strong>'+x+'</strong><small>'+y+'</small></div>').join(''))
+$('headline').textContent=!delta?'The screen kept Standard for every player':v.passed?'The trial reduced average error':'The trial did not establish a useful improvement'
+$('finding').textContent='Standard placed '+v.standard+' of 120 profiles inside both bands. With the locked settings, '+v.both+' met the same target. Only '+v.precise+' had both 95% intervals fully inside.'
+$('gain').textContent=delta?'For the '+delta.changed+' changed profiles, average error was '+pts(delta.before)+' points with Standard and '+pts(delta.after)+' with the trial. Reduction in points was '+pts(delta.gain)+(delta.interval?' (paired 95% interval '+pts(delta.interval[0])+' to '+pts(delta.interval[1])+').':' (interval inconclusive).'):'Neither reference showed enough consistent drift to trigger a change.'
+$('protocol').textContent='The screen gave each player 40 games against each reference and two against each peer. The fresh check used '+2*data.pairs+' games per reference and '+2*data.peers+' per peer. All changed players also faced the two references on the same seeds with Standard search.'
+put('level',options(levels))
+$('level').value='6k'
+function axis(label){
+ return '<svg viewBox="0 0 240 47"><text x="120" y="15" text-anchor="middle" font-weight="600">'+label+'</text>'+[0,.5,1].map(t=>'<text x="'+(22+t*196)+'" y="39" text-anchor="middle">'+(t*100)+'%</text>').join('')+'</svg>'
+}
+function strip(p,key){
+ const phase=$('which').value, q=p.panels[key], r=q[phase], x=t=>22+196*t
+ const ref=phase==='locked'&&!standard(p)&&q.standard
+ return '<svg viewBox="0 0 240 35" role="img" aria-label="'+labels[key]+' '+score(r)+'"><rect x="'+x(.4)+'" y="0" width="39.2" height="35" fill="#dcefe0"/><path stroke="#91b3a5" stroke-dasharray="3 3" d="M120 0v35"/><path stroke="#59857b" stroke-width="1.6" d="M'+x(r.interval[0])+' 17 H'+x(r.interval[1])+'"/><path stroke="#15604d" stroke-width="7" stroke-linecap="round" d="M'+x(r.low)+' 17 H'+x(r.high)+'"/>'+
+ (ref?'<circle cx="'+x((ref.low+ref.high)/2)+'" cy="23" r="4.4" fill="none" stroke="#ae4c28" stroke-width="2"/>':'')+'</svg>'
+}
+function chart(){
+ const level=$('level').value
+ put('chart','<div style="display:grid;grid-template-columns:115px 1fr 1fr 1fr;padding:0 10px"><span></span>'+fields.map(k=>axis(labels[k])).join('')+'</div>'+list(level).map(k=>'<button data-code="'+k+'" aria-pressed="'+(k===$('player').value)+'"><span>'+rows[k].card.name+'</span>'+fields.map(key=>strip(rows[k],key)).join('')+'</button>').join(''))
+ for(const btn of $('chart').querySelectorAll('button'))btn.onclick=()=>{$('player').value=btn.dataset.code;detail();btn.focus({preventScroll:true})}
+ detail()
+}
+function detail(){
+ const key=$('player').value, p=rows[key], c=p.card
+ for(const b of $('chart').querySelectorAll('button')) b.setAttribute('aria-pressed',String(key===b.dataset.code))
+ const screen=$('which').value==='screen', lines=[],colors=[]
+ put('name','<strong>'+c.name+'</strong> <span class="tag">'+key+' · '+(screen||standard(p)?'Standard':'Player trial')+'</span>')
+ $('style').textContent=c.opening+' '+c.details.join(' ')
+ put('traits',table(['Move','Player','Peer mean'],c.traits.map(t=>[t.label,t.value+'%',t.peer+'%'])))
+ $('context').textContent='Based on '+c.games+' verified screen games with Standard. Peers average the other nine profiles. Low and high moves are lines 1–3 and 5+ in the first 60 moves. Contact touches an opponent. Switches go at least seven lines from the last move. Both use moves 21–180. Passes and cleanup excluded. First move as Black before search gives 4–4 '+c.star+'% and 3–4 '+c.komoku+'%.'
+ for(const id of fields){
+  const q=p.panels[id]
+  const add=(title,r)=>{
+   lines.push([title,wl(r.counts),score(r),range(r.interval)])
+   colors.push([title,wl(r.colors.B),wl(r.colors.W)])
+  }
+  if(screen)add(labels[id],q.screen)
+  else{
+   add(labels[id],q.locked)
+   if(q.standard&&!standard(p))add('↳ Standard',q.standard)
+  }
+ }
+ put('scores',table(['Opponent','W / L / D / U','Score','95% interval'],lines))
+ put('colors',table(['Opponent','Black W / L / D / U','White W / L / D / U'],colors))
+ const rivals=p.panels.peers.opponents[screen?'screen':'holdout']
+ put('rivals',table(['Peer','W / L / D / U','Score'],Object.entries(rivals).map(([id,tally])=>{
+  const n=Object.values(tally).reduce((s,x)=>s+x,0),w=(tally.W||0)+.5*(tally.D||0)
+  return [rows[$('level').value+id].card.name,wl(tally),range([w/n,(w+(tally.U||0))/n])]
+ })))
+ const rate=(title,a)=>[title,...a.map(x=>x/10+'%')]
+ put('mix','<h3>Per-turn settings</h3>'+table(['Recipe','Sample','Top','Search 5','Search 8'],[rate('Standard',p.standard),...(!standard(p)?[rate('Player trial',p.locked)]:[])]))
+ const flagged=v.flags.filter(f=>f[0]===key)
+ $('warnings').textContent=flagged.length?'Limited coverage in '+flagged.map(f=>labels[f[1]]+' '+f[2]).join(', ')+'.':''
+}
+function level(){put('player',options(list($('level').value),k=>rows[k].card.name));chart()}
+$('level').onchange=level;$('player').onchange=detail;$('which').onchange=chart;level()
+const avg=xs=>xs.reduce((s,x)=>s+x,0)/xs.length
+put('levels',table(['Input','KataGo Human SL','KengGo','Changed','In both bands'],levels.map(l=>{
+ const g=list(l).map(k=>rows[k])
+ return [l,...fields.slice(0,2).map(f=>range(['low','high'].map(e=>avg(g.map(p=>p.panels[f].locked[e]))))),
+  g.filter(p=>!standard(p)).length,g.filter(p=>fields.slice(0,2).every(f=>ok(p.panels[f].locked))).length+' / 10']
+})))
+const titles={screen:'Screen',control:'Standard controls',holdout:'Fresh check'}
+put('cost',table(['Stage','Games','Verified','Resolved','Truncated','Lengths','Policy calls','Lead queries','ms per turn'],
+ Object.entries(data.summary).map(([k,r])=>[titles[k],fmt(r.n),fmt(r.verified),fmt(r.status.resolved||0),r.status.truncated||0,r.lengths.map(a=>a.toFixed(0)).join(' / '),fmt(r.policy),fmt(r.lead),r.mean_ms.toFixed(1)])))
+const counts=x=>Object.entries(x).map(([k,n])=>k.replaceAll('_',' ')+' '+n).join(', ')||'none'
+put('faults',Object.entries(data.summary).map(([k,r])=>'<p class="caption"><b>'+titles[k]+'</b> · Unresolved outcomes include '+counts(r.unresolved)+'. Pass judgments include '+counts(r.passes)+'. Empirical endings '+fmt(r.empirical)+'. All recorded lengths including incomplete games '+r.all_lengths.map(x=>x.toFixed(0)).join(' / ')+'.</p>').join('')+'<p class="caption">'+v.flags.length+' reference cells exceeded 5% unverified or 20% unresolved games.</p>')
+const learning=data.learning
+put('seed',options(Object.keys(learning.runs)))
+$('seed').value='20261129'
+function curves(){
+ const c=learning.runs[$('seed').value][$('arm').value]
+ for(const key of ['nll','top1']){
+  const train=c.map(r=>r.training[key]),val=c.map(r=>r.validation[key])
+  const low=Math.floor(10*Math.min(...train,...val))/10, hi=Math.ceil(10*Math.max(...train,...val))/10
+  const x=i=>50+32*i, y=v=>158-140*(v-low)/(hi-low)
+  const path=(series,color)=>'<polyline fill="none" stroke-width="2.3" stroke="'+color+'" points="'+series.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>'+series.map((v,i)=>'<circle fill="'+color+'" r="3.3" cx="'+x(i)+'" cy="'+y(v)+'"><title>Round '+i+' · '+v.toFixed(5)+'</title></circle>').join('')
+  put(key,'<svg viewBox="0 0 452 202" class="curve" role="img" aria-label="Training and validation '+key+'">'+[low,(low+hi)/2,hi].map(t=>'<path stroke="#d6e0d8" d="M48 '+y(t)+'H438"/><text x="44" text-anchor="end" y="'+(y(t)+4)+'">'+(key==='nll'?t.toFixed(2):Math.round(t*100)+'%')+'</text>').join('')+path(train,'#126450')+path(val,'#ae4c28')+[0,3,6,9,12].map(i=>'<text x="'+x(i)+'" y="178" text-anchor="middle">'+i+'</text>').join('')+'<text x="240" y="198" text-anchor="middle">Training round</text></svg>')
+ }
+ const both=o=>o?o.nll.toFixed(4)+' / '+pc(o.top1):'—'
+ put('curveData',table(['Round','Training sample','Validation','Population batches','History batches'],c.map(r=>[r.round,both(r.training),both(r.validation),both(r.online?.[0]),both(r.online?.[1])]))+'<p class="caption">Loss in nats per move / top-choice accuracy. Round zero precedes training. No online batches exist then.</p>')
+}
+$('arm').onchange=curves;$('seed').onchange=curves;curves()
+const arms={population:'Population',output_default:'Joint output, no profile',output_correct40:'Joint output, 40 games',input_correct40:'Input, 40 games',refit_correct40:'Frozen adjustment, 40 games'}
+put('prior',table(['Earlier model','New loss','New top choice','Known loss','Known top choice'],Object.entries(arms).map(([k,name])=>[name,...['new','known'].flatMap(t=>[learning.results[t][k].nll.toFixed(4),pc(learning.results[t][k].top1)])])))
+})()
+</script></body></html>

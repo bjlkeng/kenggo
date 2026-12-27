@@ -4,12 +4,13 @@ import recipes from './recipes.json' with {type: 'json'}
 export type Color = 'B' | 'W'
 export const defaultStyle = 'tuned'
 export const styleName = {
-  soft: 'Varied', top: 'Top move', tuned: 'Calibrated search', wide: 'Previous by level',
+  soft: 'Varied', top: 'Top move', tuned: 'Calibrated search', trial: 'Player trial', wide: 'Previous by level',
   search: 'Original by level', five: 'Search 5', eight: 'Search 8',
 }
 export type Style = keyof typeof styleName
 export interface Settings {
   persona?: string
+  trial?: number[]
   human: Color
   rank: string
   style: Style
@@ -73,14 +74,19 @@ function draw(seed: number, index: number) {
 // Weights per thousand for raw, greedy, direct5 and direct8, in that order.
 const tuned = {...wide, '4k': [60, 410, 180, 350]}
 
-export function recipe(style: Style, rank: string) {
+export function recipe(style: Style, rank: string, trial?: number[]) {
+  if (style === 'trial') {
+    if (!Array.isArray(trial) || trial.length !== 4 || !Array.from(trial).every(x => Number.isInteger(x) && x >= 0)
+        || trial.reduce((sum, x) => sum + x, 0) !== 1000) throw Error('Invalid player trial settings.')
+    return trial
+  }
   if (style === 'tuned') return tuned[rank as keyof typeof tuned]
   if (style === 'wide') return wide[rank as keyof typeof wide]
   return recipes[style === 'search' ? rank as keyof typeof recipes : style]
 }
 
-export function styleDetail(style: Style, rank: string) {
-  const weights = recipe(style, rank)
+export function styleDetail(style: Style, rank: string, trial?: number[]) {
+  const weights = recipe(style, rank, trial)
   if (!Array.isArray(weights)) return 'Settings unavailable'
   const [sample, , five, eight] = weights
   if (style === 'top') return 'Always plays the most likely move'
@@ -89,7 +95,7 @@ export function styleDetail(style: Style, rank: string) {
 }
 
 export function component(game: Game) {
-  const [raw, greedy, five] = recipe(game.style, game.rank)
+  const [raw, greedy, five] = recipe(game.style, game.rank, game.trial)
   const pick = draw(game.seed, 2 * game.moves.length) * 1000
   if (pick < raw) return 'raw'
   if (pick < raw + greedy) return 'top'

@@ -2,6 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 import torch
@@ -63,6 +64,7 @@ class FullDataTests(unittest.TestCase):
 
 @unittest.skipUnless(torch.cuda.is_available(), "Requires CUDA")
 class FullPolicyTests(unittest.TestCase):
+    @patch.object(full, "time", SimpleNamespace(time=lambda: full.DEADLINE - 600))
     def test_full_gradient_steps_change_only_the_requested_history(self):
         raw = {k: torch.as_tensor(np.zeros((60,)+dims, dtype=dtype), device="cuda")
                for k, (dtype, dims) in array_schema(64, rank_count=1).items()}

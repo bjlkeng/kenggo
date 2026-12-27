@@ -83,6 +83,24 @@ i {width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacit
 .banner p {font-size: 14px; color: #4b6057; font-weight: 500; margin-top: 6px}
 .setup .banner {height: clamp(105px, 14vh, 132px)}
 .personality {grid-column: 1 / -1; min-width: 0}
+.personality .label {justify-content: space-between}
+.player-details {color: var(--green); font-size: 13px; gap: 4px; padding-block: 8px; margin-block: -8px}
+.player-details:hover {text-decoration: underline}
+dialog:has(.player-card) {width: min(448px, 94%); max-height: 90dvh; white-space: normal;
+  font-size: 15px; font-weight: 400; letter-spacing: normal; color: var(--ink); text-align: left}
+dialog:has(.player-card) section > .row {position: sticky; top: -1px; background: white; padding-block: 13px; margin: -14px 0 0}
+.player-card {line-height: 1.45; font-size: 14px}
+.player-card h3 {font-size: 15px; margin: 18px 0 4px; color: var(--green)}
+.player-card p {margin-top: 4px}
+.player-card summary {cursor: pointer; color: var(--green); font-weight: 600; margin-top: 11px}
+.player-card details p {font-size: 13px}
+.player-card small {display: block; font-size: 12.5px; color: #53655e}
+.player-card table {font-variant-numeric: tabular-nums; width: 100%; border-collapse: collapse; margin-block: 10px; font-size: 13px}
+.player-card th, .player-card td {text-align: right; border-bottom: 1px solid var(--line); padding: 5px 0}
+.player-card th:first-child {text-align: left; font-weight: 550}
+.player-card td:nth-child(2) {color: var(--green); font-weight: 650}
+.opening-odds {display: flex; gap: 8px; margin-block: 10px 6px}
+.opening-odds span {flex: 1; display: flex; justify-content: space-between; padding: 9px 10px; color: var(--green); background: var(--wash); border-radius: 8px}
 .personality select {padding: 0 33px 0 12px; font-size: 14px; text-overflow: ellipsis}
 .personality .hint-text {display: block; font-size: 13px; line-height: 1.4; margin-top: 6px}
 .options {display: grid; gap: clamp(19px, 3vh, 32px); padding: 25px 26px 22px}
@@ -309,6 +327,8 @@ dialog:has(.help) section > .row {position: sticky; top: 0; margin-top: -10px; p
   .options {grid-template-columns: 32% 1fr; column-gap: 14px; row-gap: 15px; padding: 15px}
   .options > fieldset:first-child, .start {grid-column: 1 / -1}
   .playing-style {grid-column: 2}
+  .options:has(.personality) .playing-style {grid-row: 2}
+  .options:has(.personality) .search-settings {grid-area: 3 / 1 / 4 / -1}
   .current-style {justify-content: center; font-size: 13px; padding: 0 6px; gap: 5px}
   .advanced {font-size: 12px; padding-left: 0; gap: 1px}
   .options .label, .options legend {font-size: 13px; white-space: nowrap}

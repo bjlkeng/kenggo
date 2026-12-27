@@ -1,4 +1,4 @@
-import {empty, other, PASS, styleName, type Color, type Frame, type Game, type Position} from './game.ts'
+import {empty, other, PASS, recipe, styleName, type Color, type Frame, type Game, type Position} from './game.ts'
 
 export interface LocalState extends Position {
   previous: Frame[]
@@ -13,7 +13,9 @@ const adjacent = Array.from({length: PASS}, (_, p) =>
 
 function validate(game: Game) {
   const profile = game && Object.hasOwn(game, 'persona')
-  if (!game || Object.keys(game).length !== (profile ? 8 : 7) ||
+  const trial = game && game.style === 'trial'
+  if (!game || Object.keys(game).length !== (profile ? 8 : 7) + Number(trial) ||
+      trial !== Object.hasOwn(game, 'trial') || (trial && game.version !== 'joint-output-v1') ||
       (game.version !== 'scratch-93756-v1' && !(profile && game.version === 'joint-output-v1')) ||
       (profile && (typeof game.persona !== 'string' ||
         !/^[a-f0-9]{64}\/(?:[1-9]|1[0-2])k\/(?:[A-J]|default)$/.test(game.persona) ||
@@ -25,6 +27,7 @@ function validate(game: Game) {
       typeof game.resigned !== 'boolean' || !Array.isArray(game.moves) || game.moves.length > actionLimit + 1) {
     throw Error('Invalid saved game.')
   }
+  if (trial) recipe(game.style, game.rank, game.trial)
 }
 
 function chain(board: string[], start: number) {

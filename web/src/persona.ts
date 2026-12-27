@@ -1,9 +1,23 @@
 import type {Frame, Game} from './game.ts'
 
+export interface PlayerCard {
+  name: string
+  tag: string
+  opening: string
+  star: number
+  komoku: number
+  details: string[]
+  traits: {label: string, value: number, peer: number}[]
+  games?: number
+  scores?: {label: string, n: number, low: number, high: number, interval: number[]}[]
+  trial?: number[]
+}
+
 export interface Profile {
   label: string
   detail: string
   weights: number[]
+  card?: PlayerCard
 }
 
 export interface Profiles {
@@ -29,12 +43,22 @@ export function resolveProfile(profiles: Profiles | undefined, game: Game) {
       !profile || profile.weights?.length !== (joint ? 128 : 144) || !profile.weights.every(Number.isFinite)) {
     throw Error('This saved game needs its original personality model.')
   }
+  if (game.style === 'trial' && (!joint || !profile.card?.trial ||
+      JSON.stringify(game.trial) !== JSON.stringify(profile.card.trial))) {
+    throw Error('This game needs its original player trial settings.')
+  }
   return profile
 }
 
-export function profileName(game: Game) {
+export function playerCard(game: Game, profiles?: Profiles) {
+  if (!profiles?.joint || game.version !== 'joint-output-v1' || !game.persona) return
+  const [id, rank, code] = game.persona.split('/')
+  if (id === profiles.id && rank === game.rank) return profiles.ranks[rank]?.[code]?.card
+}
+
+export function profileName(game: Game, profiles?: Profiles) {
   const code = game.persona?.split('/')[2]
-  return code === 'default' ? 'Default' : code ? 'Profile ' + code : 'Original'
+  return playerCard(game, profiles)?.name ?? (code === 'default' ? 'Default' : code ? 'Profile ' + code : 'Original')
 }
 
 // Same 14 board features as geometry() in tools/persona_policy.py.

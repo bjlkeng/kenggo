@@ -66,3 +66,33 @@ test('opening, contact and tenuki features use pre-move information', () => {
   assert.equal(next[360 * 14 + 8], 1)
   assert.equal(spatialFeatures(stones, 90, PASS)[360 * 14 + 8], 0)
 })
+
+test('a named trial uses its saved mixture and cannot migrate between profiles', async () => {
+  const trial = [50, 460, 373, 117]
+  const card = {name: 'Bea', tag: '', star: 52, komoku: 37, opening: '', details: [], traits: [], trial}
+  const entry = {label: 'B', detail: '', weights: Array(128).fill(0), card}
+  const joint = {id: '4'.repeat(64), joint: true, ranks: {'6k': {B: entry, C: {...entry, card: undefined}}}}
+  const current: Game = {...game, version: 'joint-output-v1', persona: profileKey(joint, '6k', 'B'),
+    style: 'trial', trial}
+  const saved = structuredClone(current)
+  const state = replay(saved)
+  assert.equal(profileName(saved, joint), 'Bea')
+  assert.equal(resolveProfile(joint, saved), entry)
+  assert.throws(() => replay({...game, style: 'trial', trial}))
+  assert.throws(() => replay({...saved, style: 'tuned'}))
+  assert.throws(() => replay({...saved, trial: [1, 1, 1, 1]}))
+  assert.throws(() => resolveProfile(joint, {...saved, trial: [0, 0, 0, 1000]}))
+  assert.throws(() => resolveProfile(joint, {...saved, persona: profileKey(joint, '6k', 'C')}))
+  const sgf = await exportSgf(saved, state, {checkpoint: 'joint', sha256: 'weights', normalizerHash: 'n'},
+    {model: 'test', sha256: 'l'})
+  const {metadata} = JSON.parse(atob(sgf.match(/KGM\[([^\]]+)\]/)![1]))
+  assert.equal(metadata.recipe, 'e3-persona-calibration-v1')
+  assert.deepEqual(metadata.mixture_per_thousand, trial)
+  assert.equal(metadata.persona, saved.persona)
+  const {component} = await import('../src/game.ts')
+  const picks = (settings: number[]) => Array.from({length: 4096}, (_, seed) =>
+    component({...saved, seed, trial: settings}))
+  assert.deepEqual(new Set(picks([0, 0, 1000, 0])), new Set([5]))
+  assert.deepEqual(picks(trial), picks(saved.trial!))
+  assert.notDeepEqual(picks(trial), picks([50, 520, 313, 117]))
+})

@@ -44,7 +44,8 @@ function Desk({gpu, prefs, coords}: DeskProps) {
         code = players[Math.floor(Math.random() * players.length)]
       }
       const persona = assets.profiles && code ? profileKey(assets.profiles, rank, code) : undefined
-      const {saved} = await start(persona ? {...settings, persona} : settings, first)
+      const trial = settings.style === 'trial' ? assets.profiles?.ranks[rank][code].card?.trial : undefined
+      const {saved} = await start({...settings, ...(persona && {persona}), ...(trial && {trial})}, first)
       if (!active.current) return
       if (first !== undefined && prefs.sound) clickStone('B')
       location.hash = 'game/' + saved.id
@@ -139,7 +140,7 @@ function App() {
       </> : <div className="about">
         {assets.profiles?.joint ? <>
           <p>This private model learned player preferences and move prediction together. Training used 18,213 KGS games and earlier moves from 60 historical accounts.</p>
-          <p>Each rank has ten anonymous profiles fitted from 40 games each. Default uses the same network with no player adjustment. All games here are unrated.</p>
+          <p>Each rank has ten profiles fitted from 40 games each. Names are fictional. The first letter matches the earlier profile code. Default uses the same network with no player adjustment. All games here are unrated.</p>
         </> : <>
         <p>KengGo is an open-source experiment in teaching a computer to play Go like a person. It learned to predict moves from 18,213 games on the KGS Go Server.</p>
         <p>Try <strong>12k</strong> for an easier game and work toward <strong>1k</strong> for a tougher one. These levels are approximate. They haven’t been verified against human ranks.</p>

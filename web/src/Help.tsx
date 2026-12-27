@@ -5,7 +5,7 @@ export function Help({joint}: {joint?: boolean}) {
     <details>
       <summary>Start a game</summary>
       <p>Choose <strong>Black</strong> to go first, <strong>White</strong> to let KengGo open, or <strong>Random</strong> to let the game pick your color.</p>
-      {joint ? <p>Choose a rank input and a profile. Each level has its own A–J. Try <strong>Top move</strong> with the same opening to compare profiles without search or sampling. Strength is uncalibrated.</p> :
+      {joint ? <p>Choose a rank input and one of its ten fictional names, or let <strong>Random</strong> pick at game start. Open <strong>Style details</strong> before or during play to see the selected opponent’s habits and match scores. Some players have an optional <strong>Player trial</strong> under Advanced that changes how often they search. Try <strong>Top move</strong> with the same opening to compare profiles without search or sampling. Human playing strength is uncalibrated.</p> :
         <p>Pick a <strong>Model level</strong> from 12k (easier) to 1k (harder). These are approximate KengGo levels. Leave <strong>Calibrated search</strong> on to play with the settings tuned for that level.</p>}
       <p>Choose <strong>Start game</strong>. As Black, you can also start by placing a stone. Use the arrow keys and Enter to play on a focused board.</p>
     </details>

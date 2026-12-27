@@ -123,11 +123,67 @@ try {
     await page.getByRole('link', {name: 'New game'}).click()
   }
   console.log('Random opponent for button and board starts, reload and SGF passed')
+  if (joint) {
+    const names = new Set()
+    for (let i = 1; i <= 12; i++) {
+      await page.selectOption('#rank', i + 'k')
+      const options = await page.locator('#profile option').evaluateAll(list =>
+        list.map(o => [o.value, o.textContent.split(' · ')[0]]))
+      for (const [code, name] of options) {
+        if (code === 'default' || code === 'random') continue
+        assert.equal(name[0], code)
+        assert.ok(name.length > 1)
+        names.add(name)
+      }
+    }
+    assert.equal(names.size, 120)
+    await page.setViewportSize({width: 360, height: 740})
+    await page.selectOption('#rank', '6k')
+    await page.selectOption('#profile', 'default')
+    assert.equal(await button('Style details').count(), 0)
+    for (const [code, name, odds] of [['H', 'Hana', '98.9%'], ['J', 'Juno', '73.2%']]) {
+      await page.selectOption('#profile', code)
+      await button('Style details').click()
+      const card = page.getByRole('dialog', {name: name + ' · 6k'})
+      assert.ok((await card.innerText()).includes(odds))
+      assert.equal(await card.locator('table').first().locator('tbody tr').count(), 4)
+      assert.ok(await card.evaluate(node => node.scrollWidth <= node.clientWidth))
+      await page.keyboard.press('Escape')
+      await card.waitFor({state: 'hidden'})
+    }
+    await page.setViewportSize({width: 1400, height: 900})
+    console.log('120 unique names and narrow style dialogs passed')
+    if (process.env.TRIAL) {
+      const id = process.env.TRIAL
+      await page.selectOption('#rank', id.slice(0, -1))
+      await page.selectOption('#profile', id.slice(-1))
+      await button('Advanced').click()
+      const policy = page.getByLabel('Search policy')
+      await policy.selectOption('trial')
+      await page.selectOption('#profile', 'default')
+      assert.equal(await policy.inputValue(), 'tuned')
+      await page.selectOption('#profile', id.slice(-1))
+      await policy.selectOption('trial')
+      await button('Start game').click()
+      await page.getByRole('heading', {name: 'Your turn'}).waitFor()
+      await button('Pass').click()
+      await page.waitForFunction(() => document.querySelectorAll('.moves button').length === 2)
+      await page.reload()
+      await page.getByRole('heading', {name: 'Your turn'}).waitFor()
+      assert.match(await page.locator('.match-info').innerText(), /Player trial/)
+      const metadata = await sgfMetadata()
+      assert.equal(metadata.recipe, 'e3-persona-calibration-v1')
+      assert.deepEqual(metadata.mixture_per_thousand, JSON.parse(process.env.MIX))
+      await page.goto(url)
+      await page.locator('.device.ready').waitFor()
+      console.log('Player trial, reset, play, reload and SGF passed for', id)
+    }
+  }
   const wait = async n => {
     await page.waitForFunction(n => document.querySelectorAll('.moves button').length === n, n)
     await page.getByRole('heading', {name: 'Your turn'}).waitFor()
     await page.locator('.actions button.primary:enabled').waitFor()
-    assert.equal(await page.locator('.player strong').last().innerText(), 'Profile J')
+    assert.equal(await page.locator('.player strong').last().innerText(), joint ? 'Jasper' : 'Profile J')
   }
   for (let i = 1; i <= 12; i++) {
     await page.selectOption('#rank', i + 'k')
@@ -140,6 +196,11 @@ try {
   await wait(2)
   await page.reload()
   await wait(2)
+  if (joint) {
+    await button('Style details').click()
+    await page.getByRole('dialog', {name: 'Jasper · 12k'}).waitFor()
+    await button('Close').click()
+  }
   await button('Undo').click()
   await wait(0)
   await button('Resign').click()
@@ -154,6 +215,8 @@ try {
     assert.equal(metadata.version, 'joint-output-v1')
     assert.equal(metadata.checkpoint, '15feae97d0822d1e4f3b7b5f2ab2e8e16b8dd7a47c10d63a2bd03264cea4117e')
     assert.equal(metadata.weights, '4c22e990af647ad6e5f49fed136baec61402018c0dfbfb7dd33f99c76203d534')
+    await page.getByRole('link', {name: 'History'}).click()
+    await page.locator('.saved-style').filter({hasText: 'Jasper'}).first().waitFor()
   }
   const replies = []
   for (const profile of example.codes) {

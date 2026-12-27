@@ -1,0 +1,91 @@
+{
+  "study": "kenggo-kv3.2.7",
+  "protocol": "plan/e3_persona_calibration_v1.md",
+  "base": "d4207974c8ce615f8ad2f2d3e61947e4fae97133",
+  "integrated_on": "9aa200148b8722caeba00a4ad94473efebe93f85",
+  "inputs": {
+    "seed": 20261129,
+    "round": 12,
+    "history_games": 40,
+    "joint_checkpoint_sha256": "15feae97d0822d1e4f3b7b5f2ab2e8e16b8dd7a47c10d63a2bd03264cea4117e",
+    "vectors_sha256": "9b51cc3679d573ead043a4aa768bba132ca4d83c1affa26af8b9c923d8646621",
+    "profile_set": "a9764fba3cfaf7def69ac1a32b5f8219abb351bc581539d8444d421e73de56db",
+    "original_checkpoint_sha256": "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95",
+    "prior_freeze_sha256": "ca6fc3c247022b00d6b5b4070d327e0d02e700b19975918f00b8e8b15e0654f1",
+    "human_sl_inputs_sha256": "878d7b3ada088dc41ae93272aee01d163347f4385494563b277cff3ab3bb2a17"
+  },
+  "budget": {
+    "start": "2026-12-24T19:07:00Z",
+    "deadline": "2026-12-27T19:07:00Z",
+    "match_cutoff": "2026-12-27T17:00:00Z",
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "precision": "FP32",
+    "service_wall_seconds": 209644,
+    "service_cpu_seconds": 1925980.087317
+  },
+  "design": {
+    "profiles": 120,
+    "ranks": 12,
+    "screen_pairs_per_reference": 20,
+    "screen_pairs_per_peer": 1,
+    "fresh_pairs_per_reference": 48,
+    "fresh_pairs_per_peer": 4,
+    "changed": 30,
+    "scheduled_games": 43800,
+    "excluded_timing_games": 60
+  },
+  "local_root": "runs/e3-persona-calibration-2026-12-24",
+  "local_sha256": {
+    "probe1.service": "019737435cb1f14b743c65650fb5e545677af6ad4f5eb6c0fb68b02bef1b403a",
+    "probe2.service": "2abceaf7f5a4a3467ab6c6b7fe8a50d4fdd1fb2fc92f91be563700a6e905b155",
+    "probe2/complete.json": "d8376f730db6f5de3868f363067b442a59f12e87c55467eb098719dc6f1fb182",
+    "matches-start.service": "c11b9a3d98d5e04bbfde264439700c3d7dd2aaa78b4d8eb22097012df37b9a38",
+    "matches-end.service": "960e338b1b42115969b9f29dff7b3140829b4ce62ce3feb5d33574c00002aafe",
+    "matches/selection.json": "7aa3653d176a00b7623de3a84442ca1ef81fe6d69af71c8aa27afd1bb531886f",
+    "release/manifest.json": "1e9afc273dedb9eb941afe3ba8e214bd258b25842a7053a7e530fd76978cda77",
+    "check-release/https.log": "cbd8c16a2b7bbd7973b440d620b0df3cc7483e26b1594879a477980e570f3d6c",
+    "matches/screen/freeze.json": "a71fb2bab68039a7018b11aa303b2282f59ada7a7dc4786df2554e96a53f433e",
+    "matches/screen/preflight.json": "781061bc57d143d821c47da940c1dd2ba33d4f340cd358bd7022d70a553ef545",
+    "matches/screen/complete.json": "310e733a6964eca8e3e4b9f29365304327552dd4e324cd913b2e45b9bc564a74",
+    "matches/screen/slots.json": "1ae84f8200dcbb601141fdfca3fa1cea1c071b77e0622950b7b3426ad8339108",
+    "matches/holdout/freeze.json": "995d829ab2ee4ad4cdaf13f24af9bf7a4fbabd73a66e1646769f55b5940b53b7",
+    "matches/holdout/preflight.json": "e47d9be092edc4f3e4beb77cf4c7f13862516fcb7810ff4efe00f6e850c4fe56",
+    "matches/holdout/complete.json": "1324707c2c2a069c567c36af4430fb73b507f26ea3a7c82d08f3f3a07b12857e",
+    "matches/holdout/slots.json": "e3e997ceca89777d48623c0f715624a73efa0454dade9ea51b16d4c370c1a8cc"
+  },
+  "archived_code_sha256": {
+    "plan/e3_persona_calibration_v1.md": "6c089b3a4ea60d360e537e470c9a000cf8111a8df973e89eda54657d49e708dd",
+    "tools/persona_data.py": "36ba8d002c4661d65adc90317013f7e80b11ef42a673d042fcd9e8d2d395ed2a",
+    "tools/persona_full.py": "debe9626136413712041b897d7342cd82e53b2e239821e7815ee394f70cea063",
+    "tools/persona_full_eval.py": "4d57f76052719e0a97da557ba07cab0dc3f224a565aa42792638c5392aa46d87",
+    "tools/persona_joint_site.py": "75df95aa7a0ee1f51e3ec45fadfe128603998227d88eb1f1c4461844866eaada",
+    "tools/persona_match_gpu.py": "a96d82e6c8f653f777fe21119516f35a3f8d6485e825ecdf807e453e64b7266a",
+    "tools/persona_matches.py": "aaa228b6a0e2bc1bf91c77eda6a6c88252fbb349822979040f6e70f77f219d6f",
+    "tools/persona_play_stats.py": "4cb58ae62955c8229f4c4a21f2df2644a07a149b0514b43edf4fc63084571b46",
+    "tools/persona_scratch.py": "55ec8b0ce601baeff087cfc47c3c76d45b852fade9fc22e2c6a8509c658b6859",
+    "tools/run_persona_matches.py": "d49918cc0212a2875ac0859c4a36c06ec4f9d4b54dfff565988ddfba011b5416",
+    "web/src/wide.json": "aed43175690abe19d45798b79e5500b84a465609b9a9871a8316673b9da381aa"
+  },
+  "publication_sha256": {
+    "game/site/KengGo.html": "1378dd6bd0052252dcba6db9155b0bd633221d4148bfea053447da5c8690f87e",
+    "game/site/index.html": "1378dd6bd0052252dcba6db9155b0bd633221d4148bfea053447da5c8690f87e",
+    "game/site/licenses.txt": "33f4d57fc4a0ef3212e5315f92c4055935f118b91c552d1fe8472ad75704e4d1",
+    "game/site/sw.js": "9d4fffb13344c28edf3b70f3ff645f4d12104920f5253dd3919beb6ebd07b365",
+    "games.csv": "ddaa13177ba29640969d6fb52df24a46f2cafd9bd358218ccfa4f979e4ff6b61",
+    "review.html": "fdf9792ba9a2d7b18fc69ac73ac04517921da2a8ac70bdf5234dcded1550975e",
+    "scores.csv": "9ef5d8bac978ef3618a686c57a9a6c079e72b6bb58f604802e7a477d676010c4",
+    "scores.json": "e7cae42c39540763acf623ae5a50c31cf20fb2b3d4f76775fcb343749b18a46e"
+  }
+}

@@ -4,8 +4,9 @@ import {PASS, colorName, component, notation, other, result, styleName, type Col
 import {count, mark, regionAt, suggest, type Marks} from './count.ts'
 import {download, play, reply, saveRank, type Match} from './client.ts'
 import {ratedResult} from './rank.ts'
-import {profileName} from './persona.ts'
-import {Banner, clickStone, Modal, Stone, type Prefs} from './controls.tsx'
+import {playerCard, profileName} from './persona.ts'
+import {assets} from './assets.ts'
+import {Banner, clickStone, Modal, PlayerDetails, Stone, type Prefs} from './controls.tsx'
 import {Board} from './Board.tsx'
 
 function RecordPanel({match, cursor, seek}: {match: Match, cursor: number, seek: (n: number) => void}) {
@@ -62,6 +63,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
   sound.current = prefs.sound
   const {saved: {game}, state} = match
   const {human, moves} = game
+  const card = playerCard(game, assets.profiles)
   const cursor = review ?? moves.length
   const live = cursor === moves.length
   const frame = live ? state.frame : state.previous[cursor]
@@ -118,7 +120,7 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
     const captures = frame.captures[c]
     return <div className="player">
       <Stone color={c}/>
-      <div><strong>{c === human ? 'You' : game.persona ? profileName(game) : 'KengGo'}</strong>
+      <div><strong>{c === human ? 'You' : game.persona ? profileName(game, assets.profiles) : 'KengGo'}</strong>
         <small>{captures} {captures === 1 ? 'capture' : 'captures'}</small></div>
     </div>
   }
@@ -146,7 +148,10 @@ export function MatchView({initial, prefs, coords, gpu}: Props) {
           </>}
         </div>
         {error && <div className="fault" role="alert">{error} <button onClick={() => location.reload()}>Reload</button></div>}
-        <div className="match-info">{game.rank} input<i/>{game.persona && game.style === 'tuned' ? 'Standard search' : styleName[game.style]}<i/>{game.persona ? 'Unrated' : 'Untimed'}</div>
+        <div className="match-info">
+          {game.rank} input<i/>{game.persona && game.style === 'tuned' ? 'Standard search' : styleName[game.style]}<i/>
+          {card ? <PlayerDetails card={card} rank={game.rank}/> : game.persona ? 'Unrated' : 'Untimed'}
+        </div>
       </div>
       {scoring && <div className="panel score">
         <div className="row"><h2>Manual count</h2>
