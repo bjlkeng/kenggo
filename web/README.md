@@ -15,16 +15,18 @@ Use a browser with IndexedDB, hardware acceleration, WebGL 2, 32-bit float
 textures and WebGL in workers. The first reply may take longer while the GPU
 prepares its shaders. The app has no CPU inference fallback.
 
-Choose Black, White or Random and a model level. Press **Start game**.
+Choose Black, White or Random. Use the arrows to step through levels
+or select the level to see all twelve. Press **Start game**.
 As Black you can also click an intersection to start. Use **Settings** to
 confirm placements, show coordinates or move numbers, or mute the stones.
 **Undo** takes back your last move and the reply. Select a move to review
 the board. Open **Help** for the rules, controls, scoring and rank.
+On narrow screens, **Menu** contains Help, About, Sound and Settings.
 
 ## Playing style
 
-New games use **Calibrated search**. Open **Advanced** to change it.
-Closing Advanced keeps your choice for this game. To return to the default,
+New games use **Calibrated search**. Open **Playing style** to change it.
+Closing the options keeps your choice for this game. To return to the default,
 choose **Search** and select **Calibrated**.
 
 - **Calibrated** changes the mix of moves with the level. The

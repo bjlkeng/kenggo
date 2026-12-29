@@ -19,7 +19,7 @@ export function Help({joint}: {joint?: boolean}) {
 
     <details>
       <summary>Playing styles</summary>
-      <p>Open <strong>Advanced</strong> under {joint ? 'Move selection' : 'Playing style'} to change how KengGo chooses moves. Closing Advanced keeps your choice for this game.</p>
+      <p>Open <strong>{joint ? 'Advanced' : 'Playing style'}</strong> to change how KengGo chooses moves. Closing the options keeps your choice for this game.</p>
       <p><strong>Search</strong> compares the estimated score after five or eight likely moves. Choose <strong>{joint ? 'Standard' : 'Calibrated'}</strong> to restore the default. Your chosen level sets how often KengGo searches, plays its top move or samples from its predictions.</p>
       <p>For a fixed search rate, choose <strong>5 candidates</strong> on 50% of turns or <strong>8 candidates</strong> on 85% of turns. KengGo plays its top move on the other turns.</p>
       <p><strong>Top move</strong> always plays the most likely legal move. <strong>Varied</strong> picks from the model’s probabilities on 40% of turns and plays the top move otherwise. Neither uses search.</p>
@@ -27,7 +27,7 @@ export function Help({joint}: {joint?: boolean}) {
 
     <details>
       <summary>Board settings</summary>
-      <p>Open the gear to change these settings at any time.</p>
+      <p>Open <strong>Settings</strong> at any time. On a phone, open <strong>Menu</strong> first.</p>
       <p>Turn on <strong>Stone sounds</strong> to hear each placement. Use <strong>Board coordinates</strong> for letters and numbers along the edges, and <strong>Move numbers</strong> for the order stones were played.</p>
       <p><strong>Confirm each placement</strong> lets you preview a move. Tap the point again or choose <strong>Place</strong> to play it. Choose <strong>Cancel</strong> to clear the preview.</p>
     </details>

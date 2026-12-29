@@ -20,9 +20,9 @@ left off. You can play without an account and take the game offline.
 3. Press **Start game**. As Black, you can also place your first stone
    directly on the board.
 
-Open **Help** for the rules, controls and scoring. Under **Playing style**,
-choose **Advanced** to try a different style or a fixed search rate.
-Closing Advanced keeps your choice for that game.
+Open **Playing style** to try a different style or a fixed search rate.
+Closing the options keeps your choice for that game. Open **Help** for
+the rules, controls and scoring. On a phone, open **Menu** first.
 
 Games are untimed and use Japanese rules with 6.5 komi. Select a move to
 review it, undo a turn, or export an SGF game record to open in another Go

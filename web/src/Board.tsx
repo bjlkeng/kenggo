@@ -1,5 +1,5 @@
 import {memo, useState, type KeyboardEvent, type MouseEvent} from 'react'
-import {Check, Grid3X3, Hash, X} from 'lucide-react'
+import {Check, Hash, X} from 'lucide-react'
 import {letters, notation, type Color, type Frame} from './game.ts'
 import type {Marks} from './count.ts'
 
@@ -21,9 +21,9 @@ const Grid = memo(function Grid({coords}: {coords: boolean}) {
       </radialGradient>
     </defs>
     <path d={lines.map(i => 'M' + cx(i) + ' 40v720M40 ' + cx(i) + 'h720').join('')}
-      fill="none" stroke="#4d3115" strokeWidth="1.32"/>
-    <rect x="40" y="40" width="720" height="720" fill="none" stroke="#4d3115" strokeWidth="2"/>
-    {stars.map(p => <circle key={p} cx={cx(p)} cy={cy(p)} r="4.55" fill="#35200c"/>)}
+      fill="none" stroke="#503214" strokeWidth="1.17"/>
+    <rect x="40" y="40" width="720" height="720" fill="none" stroke="#503214" strokeWidth="1.65"/>
+    {stars.map(p => <circle key={p} cx={cx(p)} cy={cy(p)} r="4.55" fill="#503214"/>)}
     {coords && lines.map(i => <g key={i} className="axis">
       <text x={cx(i)} y="22">{letters[i]}</text><text x={cx(i)} y="790">{letters[i]}</text>
       <text x="16" y={cx(i) + 6}>{19 - i}</text><text x="784" y={cx(i) + 6}>{19 - i}</text>
@@ -124,10 +124,12 @@ export function Board({frame, moves, coords, numbers, confirm, onCoords, onPoint
         <button className="small primary" onClick={() => pick(pending)}><Check/>Place at {notation(pending)}</button>
         <button className="small" onClick={() => setPending(undefined)}><X/>Cancel</button>
       </> : <>
-        <span aria-live="polite">{message || <><Grid3X3/>19 × 19<i/>Japanese<i/>6.5 komi</>}</span>
+        <span aria-live="polite">{message || <>19 × 19<i/>Japanese<i/>6.5 komi</>}</span>
         <span className="spacer"/>
         <span className="point" aria-live="polite">{focus !== undefined && notation(focus)}</span>
-        <button className="icon" onClick={onCoords} aria-pressed={coords} title="Coordinates" aria-label="Coordinates"><Hash/></button>
+        <button className="coordinates" onClick={onCoords} aria-pressed={coords} aria-label="Coordinates">
+          <Hash/><span>Coordinates</span>
+        </button>
       </>}
     </div>
   </div>

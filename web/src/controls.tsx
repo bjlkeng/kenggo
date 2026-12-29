@@ -1,5 +1,5 @@
 import {useLayoutEffect, useRef, useState, type ReactNode} from 'react'
-import {ArrowRight, ChartNoAxesColumn, Check, ChevronDown, CircleHelp, GitFork, HardDrive, Shuffle, Target, X} from 'lucide-react'
+import {ChevronDown, ChevronLeft, ChevronRight, CircleHelp, X} from 'lucide-react'
 import {defaultStyle, recipe, styleDetail, styleName, type Color, type Settings, type Style} from './game.ts'
 import type {PlayerCard} from './persona.ts'
 
@@ -76,6 +76,8 @@ export function PlayerDetails({card, rank}: {card: PlayerCard, rank: string}) {
   </>
 }
 
+const levels = Array.from({length: 12}, (_, i) => (12 - i) + 'k')
+
 interface SetupProps {
   profiles?: import('./persona.ts').Profiles
   profile: string
@@ -102,40 +104,45 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
   }
   const [, , five, eight] = recipe(defaultStyle, rank)
   const rate = (five + eight) / 10
-  const StyleIcon = style === 'soft' ? Shuffle : style === 'top' ? Target : GitFork
+  const level = levels.indexOf(rank)
+  function chooseLevel(value: string) {
+    resetTrial()
+    setRank(value)
+  }
   const colors = [['B', 'Black'], ['W', 'White'], ['random', 'Random']] as const
-  return <aside className="panel setup">
-    <Banner title={profiles?.joint ? 'Joint output pilot' : profiles ? 'Personality pilot' : 'New game'}
-      subtitle={profiles?.anonymous ? 'Anonymous histories · Unrated profiles' :
-        profiles ? 'Shared styles · Experimental strength' : 'Play against KengGo'}/>
+  const styleLabel = profiles && style === 'tuned' ? 'Standard search' : styleName[style]
+  return <aside className="setup">
+    {profiles ? <Banner title={profiles.joint ? 'Joint output pilot' : 'Personality pilot'}
+      subtitle={profiles.anonymous ? 'Anonymous histories · Unrated profiles' : 'Shared styles · Experimental strength'}/>
+      : <h1 className="new-title">New game</h1>}
     <div className="options">
       <fieldset>
         <legend>Play as</legend>
         <div className="colors">
           {colors.map(([id, label]) => <button key={id} onClick={() => setColor(id)} aria-pressed={color === id}>
             <Stone color={id}/>{label}
-            {color === id && <Check className="check" size={15}/>}
           </button>)}
         </div>
       </fieldset>
-      <div>
-        <div className="label">
+      <div className="level-row">
+        <div>
           <label htmlFor="rank">Model level</label>
-          <button className="hint" aria-label="About levels" onClick={() => show(true)}><CircleHelp size={16}/></button>
+          <button className="hint" aria-label="About levels" title="About levels" aria-haspopup="dialog" onClick={() => show(true)}><CircleHelp size={15}/></button>
         </div>
-        <div className="select">
-          <ChartNoAxesColumn size={20}/>
-          <select id="rank" value={rank} onChange={e => {
-            resetTrial()
-            setRank(e.target.value)
-          }}>
-            {Array.from({length: 12}, (_, i) => <option key={i} value={(12 - i) + 'k'}>{12 - i}k</option>)}
+        <div className="stepper">
+          <button aria-label="Previous level" disabled={level === 0} onClick={() => chooseLevel(levels[level - 1])}>
+            <ChevronLeft/>
+          </button>
+          <select id="rank" value={rank} onChange={e => chooseLevel(e.target.value)}>
+            {levels.map(value => <option key={value}>{value}</option>)}
           </select>
-          <ChevronDown size={18}/>
+          <button aria-label="Next level" disabled={level === levels.length - 1} onClick={() => chooseLevel(levels[level + 1])}>
+            <ChevronRight/>
+          </button>
         </div>
-        <p className="hint-text">{profiles?.joint ? 'Rank input only. Playing strength is uncalibrated.' :
-          profiles ? 'Rank input only. Styles can change difficulty.' : '12k is easier, 1k harder. Levels are approximate.'}</p>
       </div>
+      {profiles && <p className="hint-text">{profiles.joint ? 'Rank input only. Playing strength is uncalibrated.' :
+        'Rank input only. Styles can change difficulty.'}</p>}
       {profiles && <div className="personality">
         <div className="label"><label htmlFor="profile">Opponent personality</label>
           {card && <PlayerDetails card={card} rank={rank}/>}
@@ -156,19 +163,18 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
           ? 'You’ll see who you’re playing when the game starts.'
           : card?.opening ?? profiles.ranks[rank][profile]?.detail ?? 'The original KengGo policy, for comparison.'}</p>
       </div>}
-      <div className="playing-style" role="group" aria-labelledby="playing-style">
-        <div className="label">
-          <span id="playing-style">{profiles ? 'Move selection' : 'Playing style'}</span>
-          <button className="advanced" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
-            Advanced <ChevronDown size={15}/>
-          </button>
-        </div>
-        {advanced ? <div className="styles">
-          <button aria-pressed={style === 'soft'} onClick={() => setStyle('soft')}><Shuffle/>Varied</button>
-          <button aria-label="Top move" aria-pressed={style === 'top'} onClick={() => setStyle('top')}><Target/><span>Top<span className="long"> move</span></span></button>
-          <button aria-pressed={searching} onClick={() => !searching && setStyle(defaultStyle)}><GitFork/>Search</button>
-        </div> : <div className="current-style"><StyleIcon size={18}/>{profiles && style === 'tuned' ? 'Standard search' : styleName[style]}</div>}
-        {(!advanced || !searching) && <p className="hint-text">{styleDetail(style, rank, trial)}.</p>}
+      <div className="playing-style">
+        <button className="advanced" aria-expanded={advanced} onClick={() => setAdvanced(!advanced)}>
+          <span aria-hidden={!!profiles}>{profiles?.joint ? 'Move selection' : 'Playing style'}</span>
+          <span>{profiles ? 'Advanced' : styleLabel}<ChevronDown size={18}/></span>
+        </button>
+        {advanced && <div className="styles" role="group" aria-label="Move selection">
+          <button aria-pressed={style === 'soft'} onClick={() => setStyle('soft')}>Varied</button>
+          <button aria-pressed={style === 'top'} onClick={() => setStyle('top')}>Top move</button>
+          <button aria-pressed={searching} onClick={() => !searching && setStyle(defaultStyle)}>Search</button>
+        </div>}
+        {profiles && !advanced && <strong>{styleLabel}</strong>}
+        {(advanced ? !searching : profiles) && <p className="hint-text">{styleDetail(style, rank, trial)}.</p>}
       </div>
       {advanced && searching && <section className="search-settings">
         <div className="select">
@@ -186,15 +192,15 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
       <div className="start">
         <button className="primary" disabled={disabled} onClick={() => start({
           human: color === 'random' ? (Math.random() < .5 ? 'B' : 'W') : color, rank, style,
-        })}>{disabled ? 'Preparing game…' : 'Start game'}<ArrowRight size={19}/></button>
-        <p className="local"><HardDrive size={15}/>Games saved in this browser</p>
+        })}>{disabled ? 'Preparing game…' : 'Start game'}</button>
+        <p className="local">{color === 'B' && !disabled ? 'Or place a black stone on the board to start.' : 'Games are saved in this browser.'}</p>
       </div>
     </div>
     {info && <Modal title="Opponent levels" close={() => show(false)}>
       {profiles?.joint ?
         <p>The rank input tells KengGo which players’ moves to predict. Each rank has its own ten profiles. Playing strength is uncalibrated.</p> :
         <p>Start at 12k for the easiest setting and move toward 1k for a harder opponent. Each level asks KengGo to predict moves by players at that level. The labels are approximate and haven’t been verified against human ranks.</p>}
-      <p>With {profiles ? 'standard' : 'calibrated'} search at {rank}, KengGo compares possible moves on {rate}% of its turns. Choose <strong>Advanced</strong> to try a different style.</p>
+      <p>With {profiles ? 'standard' : 'calibrated'} search at {rank}, KengGo compares possible moves on {rate}% of its turns. Open <strong>{profiles ? 'Advanced' : 'Playing style'}</strong> to try a different style.</p>
       {trial && <p>Player trial changes how often {card?.name} searches. It resets to Standard when you change players or levels.</p>}
     </Modal>}
   </aside>

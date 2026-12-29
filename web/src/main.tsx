@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {CircleHelp, Download, ExternalLink, History, Info, LayoutGrid, Plus, Settings as Gear, Volume2, VolumeX} from 'lucide-react'
+import {Download, ExternalLink, Plus, Settings as Gear, Volume2, VolumeX} from 'lucide-react'
 import {defaultStyle, empty, type Color, type Settings, type Style} from './game.ts'
 import {ready, resume, start, type Match} from './client.ts'
 import {Board} from './Board.tsx'
@@ -81,7 +81,7 @@ function App() {
   const [renderer, setRenderer] = useState('')
   const [error, setError] = useState('')
   const [offline, setOffline] = useState<'loading' | 'ready' | 'unavailable'>('loading')
-  const [dialog, setDialog] = useState<'device' | 'preferences' | 'help'>()
+  const [dialog, setDialog] = useState<'device' | 'preferences' | 'help' | 'menu'>()
   const [prefs, setPrefs] = useState(initialPrefs)
   const library = hash === '#history'
   const id = hash.startsWith('#game/') ? hash.slice(6) : ''
@@ -107,33 +107,42 @@ function App() {
     try { localStorage.setItem('kenggo.preferences', JSON.stringify(next)) } catch { /* Session only. */ }
   }
   const props = {prefs, coords: () => toggle('coords'), gpu: Boolean(renderer)}
+  const tools = <>
+    <button aria-haspopup="dialog" onClick={() => setDialog('help')}>Help</button>
+    <button className={renderer ? 'device ready' : 'device'} aria-haspopup="dialog" onClick={() => setDialog('device')}>About</button>
+    <button aria-label="Sound" aria-pressed={prefs.sound} title="Sound" onClick={() => toggle('sound')}>
+      {prefs.sound ? <Volume2/> : <VolumeX/>}<span>Sound</span>
+    </button>
+    <button aria-label="Settings" title="Settings" aria-haspopup="dialog" onClick={() => setDialog('preferences')}>
+      <Gear/><span>Settings</span>
+    </button>
+  </>
   return <div onPointerDownCapture={() => prefs.sound && enableSound()}>
     <header>
       <div className="header-inner">
         <a className="brand" href="#play" aria-label="KengGo"><img src={icon} alt=""/><span>KengGo</span></a>
         <nav>
-          <a href={id ? hash : '#play'} aria-current={!library ? 'page' : undefined}><LayoutGrid/>Play</a>
-          <a href="#history" aria-current={library ? 'page' : undefined}><History/>History</a>
+          <a href={id ? hash : '#play'} aria-current={!library ? 'page' : undefined}>Play</a>
+          <a href="#history" aria-current={library ? 'page' : undefined}>History</a>
         </nav>
         <span className="spacer"/>
         {id && <a className="new" href="#play" aria-label="New game"><Plus/><span>New game</span></a>}
-        <button className="help-link" aria-haspopup="dialog" onClick={() => setDialog('help')}>
-          <CircleHelp size={17}/>Help
+        {dialog !== 'menu' && <div className="tools">{tools}</div>}
+        <button className="menu" aria-label="Menu" aria-haspopup="dialog" onClick={() => setDialog('menu')}>
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <path d="M3 7h16M3 15h16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/>
+          </svg>
         </button>
-        <button className={'device ' + (renderer ? 'ready' : '')} aria-haspopup="dialog" onClick={() => setDialog('device')}>
-          <Info size={17}/>About
-        </button>
-        <button className="icon" aria-label="Sound" aria-pressed={prefs.sound} title="Sound" onClick={() => toggle('sound')}>
-          {prefs.sound ? <Volume2/> : <VolumeX/>}
-        </button>
-        <button className="icon" aria-label="Settings" title="Settings" onClick={() => setDialog('preferences')}><Gear/></button>
       </div>
     </header>
     {error && !library && <div className="gpu-fault fault" role="alert">{error} <button onClick={() => location.reload()}>Retry</button></div>}
     {library ? <Library unrated={assets.profiles?.joint}/> : <main className="desk">
       {id ? <SavedGame key={id} id={id} {...props}/> : <Desk {...props}/>}
     </main>}
-    {dialog && <Modal title={{device: 'About KengGo', preferences: 'Settings', help: 'How to play'}[dialog]} close={() => setDialog(undefined)}>
+    {dialog === 'menu' && <Modal title="Menu" close={() => setDialog(undefined)}>
+      <div className="menu-items">{tools}</div>
+    </Modal>}
+    {dialog && dialog !== 'menu' && <Modal title={{device: 'About KengGo', preferences: 'Settings', help: 'How to play'}[dialog]} close={() => setDialog(undefined)}>
       {dialog === 'help' ? <Help joint={assets.profiles?.joint}/> : dialog === 'preferences' ? <>
         <Preferences prefs={prefs} toggle={toggle}/>
         <button className="export" onClick={() => setDialog('device')}>About KengGo</button>
