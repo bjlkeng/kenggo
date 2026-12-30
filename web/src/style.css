@@ -344,7 +344,7 @@ dialog:has(.help) section > .row {position: sticky; top: 0; margin-top: -10px; p
   .styles button {min-height: 40px}
   .search-settings {margin-top: 6px}
   .search-settings select {height: 40px}
-  .search-settings .hint-text {display: none}
+  .search-settings .hint-text:not(.player-mix) {display: none}
   .players {margin: 16px 0}
   .actions {margin-bottom: 15px}
   .moves {height: 165px}

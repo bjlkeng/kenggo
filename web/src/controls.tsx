@@ -57,8 +57,15 @@ export function PlayerDetails({card, rank}: {card: PlayerCard, rank: string}) {
           On moves 21–180, contact means touching an opponent stone. A switch is at least seven lines from the last move.</small>
         {card.scores && <>
           <h3>Engine match scores</h3>
-          <small>{card.trial ? 'Player trial' : 'Standard search'} · Both colors · {rank} opponents</small>
-          {card.trial && <p>Choose Advanced → Search → Player trial to try this mix. It checks candidates on {(card.trial[2]+card.trial[3])/10}% of turns.</p>}
+          {card.matched && card.check ? <>
+            <small>Player mix · {card.check.source} · Both colors · {rank} opponents</small>
+            <p>{styleDetail('matched', rank, card.matched)}</p>
+            <p>{card.check.inside ? 'Both scores fell inside the 40–60% target.' :
+              'This mix missed the 40–60% target against at least one engine.'}</p>
+          </> : <>
+            <small>{card.trial ? 'Player trial' : 'Standard search'} · Both colors · {rank} opponents</small>
+            {card.trial && <p>Choose Advanced → Search → Player trial to try this mix. It checks candidates on {(card.trial[2]+card.trial[3])/10}% of turns.</p>}
+          </>}
           <table>
             <thead><tr><th>Opponent</th><th>Games</th><th>Score</th></tr></thead>
             <tbody>{card.scores.map(s => <tr key={s.label}>
@@ -80,6 +87,7 @@ const levels = Array.from({length: 12}, (_, i) => (12 - i) + 'k')
 
 interface SetupProps {
   profiles?: import('./persona.ts').Profiles
+  playerMix: boolean
   profile: string
   setProfile: (profile: string) => void
   start: (settings: Settings) => void
@@ -93,12 +101,14 @@ interface SetupProps {
 }
 
 export function Setup({start, color, setColor, rank, setRank, style, setStyle, disabled,
-  profiles, profile, setProfile}: SetupProps) {
+  profiles, playerMix, profile, setProfile}: SetupProps) {
   const [info, show] = useState(false)
   const [advanced, setAdvanced] = useState(false)
   const searching = style !== 'soft' && style !== 'top'
   const card = profiles?.ranks[rank][profile]?.card
   const trial = card?.trial
+  const mixDetail = card?.matched ? styleDetail('matched', rank, card.matched) :
+    'Each named opponent uses its own move settings.'
   function resetTrial() {
     if (style === 'trial') setStyle(defaultStyle)
   }
@@ -174,11 +184,12 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
           <button aria-pressed={searching} onClick={() => !searching && setStyle(defaultStyle)}>Search</button>
         </div>}
         {profiles && !advanced && <strong>{styleLabel}</strong>}
-        {(advanced ? !searching : profiles) && <p className="hint-text">{styleDetail(style, rank, trial)}.</p>}
+        {(advanced ? !searching : profiles) && <p className="hint-text">{style === 'matched' ? mixDetail : styleDetail(style, rank, trial) + '.'}</p>}
       </div>
       {advanced && searching && <section className="search-settings">
         <div className="select">
           <select aria-label="Search policy" value={style} onChange={e => setStyle(e.target.value as Style)}>
+            {playerMix && profile !== 'default' && <option value="matched">Player mix</option>}
             <option value={defaultStyle}>{profiles ? 'Standard' : 'Calibrated'} · {rate}% of turns</option>
             {trial && <option value="trial">Player trial · {(trial[2] + trial[3]) / 10}% of turns</option>}
             <option value="five">5 candidates · 50% of turns</option>
@@ -186,7 +197,8 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
           </select>
           <ChevronDown size={18}/>
         </div>
-        <p className="hint-text">{style === 'trial' ? 'Experimental search frequency for ' + card?.name + '.' :
+        <p className={style === 'matched' ? 'hint-text player-mix' : 'hint-text'}>{style === 'matched' ? mixDetail :
+          style === 'trial' ? (playerMix ? 'Earlier search setting for ' : 'Experimental search frequency for ') + card?.name + '.' :
           style === defaultStyle ? 'Search frequency follows the model level.' : 'Search frequency stays fixed at every level.'}</p>
       </section>}
       <div className="start">
@@ -201,6 +213,7 @@ export function Setup({start, color, setColor, rank, setRank, style, setStyle, d
         <p>The rank input tells KengGo which players’ moves to predict. Each rank has its own ten profiles. Playing strength is uncalibrated.</p> :
         <p>Start at 12k for the easiest setting and move toward 1k for a harder opponent. Each level asks KengGo to predict moves by players at that level. The labels are approximate and haven’t been verified against human ranks.</p>}
       <p>With {profiles ? 'standard' : 'calibrated'} search at {rank}, KengGo compares possible moves on {rate}% of its turns. Open <strong>{profiles ? 'Advanced' : 'Playing style'}</strong> to try a different style.</p>
+      {playerMix && <p>Player mix varies search and sampling by personality. Style details shows its results against two engines at the same rank input.</p>}
       {trial && <p>Player trial changes how often {card?.name} searches. It resets to Standard when you change players or levels.</p>}
     </Modal>}
   </aside>

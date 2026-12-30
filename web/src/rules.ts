@@ -1,4 +1,4 @@
-import {empty, other, PASS, recipe, styleName, type Color, type Frame, type Game, type Position} from './game.ts'
+import {empty, other, PASS, personalStyle, recipe, styleName, type Color, type Frame, type Game, type Position} from './game.ts'
 
 export interface LocalState extends Position {
   previous: Frame[]
@@ -13,7 +13,7 @@ const adjacent = Array.from({length: PASS}, (_, p) =>
 
 function validate(game: Game) {
   const profile = game && Object.hasOwn(game, 'persona')
-  const trial = game && game.style === 'trial'
+  const trial = game && personalStyle(game.style)
   if (!game || Object.keys(game).length !== (profile ? 8 : 7) + Number(trial) ||
       trial !== Object.hasOwn(game, 'trial') || (trial && game.version !== 'joint-output-v1') ||
       (game.version !== 'scratch-93756-v1' && !(profile && game.version === 'joint-output-v1')) ||

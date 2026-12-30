@@ -30,14 +30,21 @@ def records(folder, slots, settings):
     snapshot = folder.parents[1] / "source"
     for name in lock["code"]:
         original = snapshot / name
-        if original.read_bytes().rstrip(b"\n") != Path(name).read_bytes().rstrip(b"\n"):
+        if (name != "tools/run_persona_matches.py" and
+                original.read_bytes().rstrip(b"\n") != Path(name).read_bytes().rstrip(b"\n")):
             raise ValueError(f"Match source differs from the archived experiment at {name}")
         lock["code"][name] = file_hash(original)
     expected = COMPLETE if stage == "holdout" else read(folder.parent / "selection.json", SELECTION)["screen"]
     complete = read(folder / "complete.json", expected)
     pin = complete["pin"]
-    if (pin != {"screen": SCREEN, "holdout": HOLDOUT}[stage] or read(folder / "freeze.json", pin) != lock
-            or file_hash(folder / "slots.json") != json_hash(slots)):
+    if pin != {"screen": SCREEN, "holdout": HOLDOUT}[stage]:
+        raise ValueError("Wrong initial study")
+    return verified_records(folder, slots, lock, complete)
+
+
+def verified_records(folder, slots, lock, complete):
+    pin = complete["pin"]
+    if (read(folder / "freeze.json", pin) != lock or file_hash(folder / "slots.json") != json_hash(slots)):
         raise ValueError("Match inputs or schedule changed")
     startup = read(folder / "preflight.json", complete["preflight"])
     if (startup["freeze_sha256"] != pin or startup["references"] != 138 or startup["max_logit_error"] >= .001

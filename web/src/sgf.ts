@@ -1,9 +1,10 @@
-import {PASS, recipe, type Color, type Game} from './game.ts'
+import {PASS, personalStyle, recipe, type Color, type Game} from './game.ts'
 import type {LocalState} from './rules.ts'
 
 const rules = 'kgs_japanese_certified_v1'
 const method = 'singleton_eyes_v1'
 const searchRecipe = {
+  matched: 'e3-persona-refine-v2',
   tuned: 'e4-step-tune-v1', wide: 'e4-wide-locked-v1', trial: 'e3-persona-calibration-v1',
   search: 'e4-scratch-light-v1', five: 'e4-scratch-light-v1', eight: 'e4-scratch-light-v1',
 }
@@ -57,7 +58,7 @@ export async function exportSgf(
   const metadata = {
     human, rank, style, seed, version, checkpoint: policy.checkpoint, weights: policy.sha256,
     ...(game.persona ? {persona: game.persona} : {}),
-    ...(style === 'trial' ? {mixture_per_thousand: game.trial} : {}),
+    ...(personalStyle(style) ? {mixture_per_thousand: game.trial} : {}),
     normalizer: policy.normalizerHash, backend: 'webgl2', search: five + eight > 0,
     ...(style === 'soft' || style === 'top' ? {} : {
       recipe: searchRecipe[style],

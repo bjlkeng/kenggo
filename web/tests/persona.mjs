@@ -4,6 +4,7 @@ import {chromium} from 'playwright'
 import {checkGpu} from './gpu.mjs'
 
 const references = JSON.parse(await readFile(process.env.ORACLE))
+const mixes = process.env.MIXES && JSON.parse(await readFile(process.env.MIXES)).players
 const joint = references[0].version === 'joint-output-v1'
 const example = process.env.EXAMPLE ? JSON.parse(await readFile(process.env.EXAMPLE)) :
   {rank: '6k', move: 186, opening: 'Q10', codes: ['A', 'B'], replies: ['D4', 'Q16']}
@@ -120,6 +121,10 @@ try {
     assert.equal(await player.innerText(), opponent)
     const metadata = await sgfMetadata()
     assert.equal(metadata.persona, [references[0].persona.split('/')[0], rank, code].join('/'))
+    if (mixes) {
+      assert.equal(metadata.recipe, 'e3-persona-refine-v2')
+      assert.deepEqual(metadata.mixture_per_thousand, mixes[rank + code].card.matched)
+    }
     await page.getByRole('link', {name: 'New game'}).click()
   }
   console.log('Random opponent for button and board starts, reload and SGF passed')
@@ -153,30 +158,42 @@ try {
     }
     await page.setViewportSize({width: 1400, height: 900})
     console.log('120 unique names and narrow style dialogs passed')
-    if (process.env.TRIAL) {
-      const id = process.env.TRIAL
+    for (const [mode, id] of [['trial', process.env.TRIAL], ['matched', mixes && '11kA']]) {
+      if (!id) continue
       await page.selectOption('#rank', id.slice(0, -1))
       await page.selectOption('#profile', id.slice(-1))
       await button('Advanced').click()
       const policy = page.getByLabel('Search policy')
-      await policy.selectOption('trial')
+      if (mode === 'matched') {
+        assert.equal(await policy.inputValue(), 'matched')
+        await page.setViewportSize({width: 320, height: 620})
+        const [sample, top, five, eight] = mixes[id].card.matched
+        const detail = page.locator('.search-settings .hint-text')
+        assert.ok(await detail.isVisible())
+        assert.equal(await detail.innerText(), `Samples ${sample / 10}% · Top move ${top / 10}% · Search ${(five + eight) / 10}%`)
+        await page.setViewportSize({width: 1400, height: 900})
+      }
+      await policy.selectOption(mode)
       await page.selectOption('#profile', 'default')
       assert.equal(await policy.inputValue(), 'tuned')
+      assert.equal(await policy.locator('option[value="matched"]').count(), 0)
       await page.selectOption('#profile', id.slice(-1))
-      await policy.selectOption('trial')
+      if (mode === 'matched') assert.equal(await policy.inputValue(), 'matched')
+      await policy.selectOption(mode)
       await button('Start game').click()
       await page.getByRole('heading', {name: 'Your turn'}).waitFor()
       await button('Pass').click()
       await page.waitForFunction(() => document.querySelectorAll('.moves button').length === 2)
       await page.reload()
       await page.getByRole('heading', {name: 'Your turn'}).waitFor()
-      assert.match(await page.locator('.match-info').innerText(), /Player trial/)
+      assert.match(await page.locator('.match-info').innerText(), mode === 'matched' ? /Player mix/ : /Player trial/)
       const metadata = await sgfMetadata()
-      assert.equal(metadata.recipe, 'e3-persona-calibration-v1')
-      assert.deepEqual(metadata.mixture_per_thousand, JSON.parse(process.env.MIX))
+      assert.equal(metadata.recipe, mode === 'matched' ? 'e3-persona-refine-v2' : 'e3-persona-calibration-v1')
+      assert.deepEqual(metadata.mixture_per_thousand, mode === 'matched' ?
+        mixes[id].card.matched : JSON.parse(process.env.MIX))
       await page.goto(url)
       await page.locator('.device.ready').waitFor()
-      console.log('Player trial, reset, play, reload and SGF passed for', id)
+      console.log(mode, 'reset, play, reload and SGF passed for', id)
     }
   }
   const wait = async n => {

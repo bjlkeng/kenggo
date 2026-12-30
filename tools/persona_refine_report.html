@@ -1,0 +1,148 @@
+<style>
+#mix-report .split{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:15px;align-items:start}
+#mix-report .split>.box{margin:0;padding:16px}
+#mix-report input{font:inherit;color:var(--ink);border:1px solid #91b3a5;border-radius:8px;margin-left:5px;padding:8px;max-width:12em}
+#mix-report .line{display:grid;grid-template-columns:1fr 1.4fr 5.5em;align-items:center;gap:12px;margin:9px 0;font-size:14px;font-weight:600}
+#mix-report .track{background:var(--wash);border-radius:4px;overflow:hidden}
+#mix-report .fill{background:#178365;height:12px;border-radius:4px}
+#mix-report .line strong{text-align:right;font-variant-numeric:tabular-nums}
+#mix-report .roster{overflow:auto;max-height:590px;scrollbar-gutter:stable}
+#mix-report .person{display:grid;width:100%;grid-template-columns:112px 1fr 1fr;align-items:center;gap:8px;text-align:left;padding:8px 7px;border:0;border-bottom:1px solid var(--border);border-radius:0;font-size:14px;line-height:1.3}
+#mix-report .person[aria-pressed=true]{background:#edf5ee;box-shadow:inset 3px 0 var(--green)}
+#mix-report .person span{min-width:0}
+#mix-report .person svg{width:100%;vertical-align:middle;display:block}
+#mix-report .person small{font-size:12px}
+#mix-report .person b{display:block;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+#mix-report .roster-title{background:#f4f7f4;position:sticky;top:0;z-index:1;font-size:13px;font-weight:700}
+#mix-report .scoreline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#mix-report td,#mix-report th{padding:7px 6px;font-size:13px}
+#mix-report details{margin:14px 0}
+#mix-report #mix-detail h3{margin-top:16px}
+#mix-report #mix-detail h2{margin-top:5px}
+#mix-report .caption{margin-bottom:14px}
+#previous>summary{font-size:20px;padding:15px 0}
+@media(max-width:940px){#mix-report .split{grid-template-columns:minmax(0,1fr)}#mix-report .roster{max-height:330px}}
+@media(max-width:480px){#mix-report .person{grid-template-columns:82px 1fr 1fr;gap:4px;padding:7px 4px}#mix-report .person b{font-size:11px}#mix-report .roster-title{font-size:11px}#mix-report .split>.box{padding:10px}#mix-report .line{gap:6px}}
+</style>
+<header><div class="wrap"><b>KengGo &nbsp; / &nbsp; Private engine study &nbsp; / &nbsp; 02</b>
+<h1>One move mix for each player</h1>
+<p>We kept all 120 personalities and their model levels fixed. For the 34 that missed the earlier target, we tested how often to sample, pick the top move or use search. Each player uses the same settings against everyone.</p>
+</div></header>
+<nav><div class="wrap"><a href="#mix-summary">Results</a><a href="#mix-roster">Find a player</a><a href="#mix-compare">Matched games</a><a href="#mix-budget">Checks</a><a href="#previous">Earlier study</a><a href="#training">Training history</a></div></nav>
+<main class="wrap" id="mix-report">
+<section id="mix-summary" class="chapter">
+<div class="stats" id="mix-stats"></div>
+<div class="box">
+<div class="split"><div><h2 id="mix-headline"></h2>
+<p>The full observed score range must fit inside <b>40–60%</b> separately against raw KataGo Human SL and the earlier calibrated KengGo without a personality. A win counts one, a draw half. The two endpoints give every undecided game to one side, then the other.</p>
+<p id="mix-first"></p></div>
+<div><h3>Players inside both targets</h3><div id="mix-bars"></div>
+<p class="caption">Counts accumulate as we keep earlier passes. Only players still outside a target move to another round. A new round always replaces that player’s previous result.</p></div></div>
+<div class="call" id="mix-warning"></div>
+<p class="note">These are experimental settings for an unrated private game. Neither the names nor the levels establish a human identity or human rank. No network was retrained.</p>
+</div></section>
+<section id="mix-roster" class="chapter"><h2>Find a player</h2>
+<p>Select a name to see both tests, past attempts and probabilities per turn. In the game, choose the name and leave <b>Player mix</b> selected. Random picks a player once per game.</p>
+<div class="controls"><label>Level <select id="mix-rank"></select></label><label>Show <select id="mix-filter">
+<option value="all">All 120</option><option value="fresh">Rechecked</option><option value="miss">Outside target</option><option value="old">Earlier passes</option><option value="worse">Worse on matched starts</option><option value="tight">Both intervals inside</option>
+</select></label><label>Name <input id="mix-search" type="search" placeholder="Name or code"></label><small id="mix-count"></small></div>
+<div class="split"><div class="box">
+<div class="roster" id="mix-list"></div>
+<p class="caption">Each strip runs from 0 to 100%. Shading marks 40–60%. The bold mark is the observed range, the thin line is the pointwise 95% interval. Orange marks a miss. The test uses unrounded scores.</p>
+</div><div id="mix-detail" class="box" aria-live="polite"></div></div>
+<details class="box"><summary>All twelve model levels</summary><div class="scroll" id="mix-levels"></div></details>
+</section>
+<section id="mix-compare" class="chapter"><h2>Did the first changes improve balance?</h2>
+<div class="box"><p id="mix-primary"></p><div id="mix-gains" class="scroll"></div>
+<p class="caption">Error is the distance in percentage points from 50% to the farther score endpoint. The average weights players and references equally. A positive reduction means closer to even. The paired interval describes the fixed set of engines and players.</p>
+<p id="mix-verdict"></p><p id="mix-worse" class="note"></p>
+<details><summary>How the move mix was chosen</summary>
+<p>For each of the 34 earlier misses, three exploratory settings shared 24 color pairs per reference. Search evaluated the position after each of five or eight candidate moves with a separate score network. Sampling drew a legal move from the player’s probabilities. The top move used the highest probability.</p>
+<p>We estimated how those rates changed the scores for each player. A penalty pulled uncertain estimates toward the average response of nearby levels. The fit targeted the worse of the two predicted errors and slightly favored smaller changes. It used earlier outcomes, including failed checks, then froze a single setting before each new series. Each later setting had to move at least two points of probability away from every checked setting.</p>
+<p>Actual results decide the target. We reject series with over 5% unverified or over 20% undecided games. For each score we resampled whole color pairs 10,000 times, using the same draws for matched settings. Constant endpoints use a bounded Hoeffding interval. These intervals have no correction for multiple players or repeated selection.</p>
+</details>
+</div></section>
+<section id="mix-budget" class="chapter"><h2>Checks and resources</h2><div class="box">
+<p>Games began on an empty 19×19 board with 6.5 komi, switching colors with the same random seeds. We kept full legality history and the earlier time and opponent-rank masks. Policy, search, pass checks and neural scoring ran on one GPU with ten CPU cores available. Faults, unresolved games and caps stay in the denominator.</p>
+<div class="scroll" id="mix-audit"></div><div id="mix-reasons"></div>
+<p class="caption">Hours include game verification during play. Inference totals cover verified play, excluding the referee. The first recheck includes earlier-setting controls. Every later recheck uses distinct starts. Same-level peer results below belong to the original lineup.</p>
+<details><summary>How we handled the interruption</summary>
+<p>The first recheck stopped when 20 games in one batch hit the referee CPU limit. Of 9,371 starts, 9,000 were in finished batches. We replayed 361 more from signed records. Ten without complete signatures count as undecided, including one CPU fault. We could not recover aggregate GPU dispatch counters for this partial batch.</p>
+<p>After a gap of 11 hours and 12 minutes, the service checked the GPU again and played only the 17,629 untouched starts. The original schedule, budgets and seeds stayed fixed. Active hours exclude the gap, which consumed part of the wall clock allowance.</p>
+</details>
+<p><a href="./scores.csv">Player scores, colors and settings</a> · <a href="./games.csv">Games and SGF paths</a> · <a href="./scores.json">Full results</a> · <a href="./manifest.json">File hashes</a></p>
+<p class="note">The scores file includes overlapping matched subsets. Use the game ledger to count unique games.</p>
+</div></section>
+</main>
+<script type="application/json" id="mix-data">__REFINEMENT__</script>
+<script>
+(()=>{
+const $=key=>document.getElementById('mix-'+key), put=(key,s)=>$(key).innerHTML=s
+const d=JSON.parse($('data').textContent), p=d.players, v=d.verdict, c=d.comparison, first=d.summary.check
+const a=['human','original'], labels=['KataGo Human SL','KengGo'], levels=Array.from({length:12},(_,n)=>(12-n)+'k')
+const keys=levels.flatMap(r=>[...'ABCDEFGHIJ'].map(l=>r+l)), final=k=>p[k].attempts[p[k].source]
+const rank=k=>k.slice(0,-1), pc=x=>(x*100).toFixed(1), pt=x=>(x*100).toFixed(2), fmt=x=>x.toLocaleString('en-US')
+const span=([l,h])=>l===h?pc(l)+'%':pc(l)+'–'+pc(h)+'%', range=m=>span([m.low,m.high])
+const ci=([l,h])=>pt(l)+' to '+pt(h), name=k=>p[k].card.name+' ('+k+')', join=xs=>xs.map(name).join(', ')||'None'
+const good=m=>m.low>=.4&&m.high<=.6&&m.faults<=.05*m.n&&(m.counts.U||0)<=.2*m.n
+const tight=k=>final(k).inside&&a.every(t=>{const [l,h]=final(k).panels[t].interval;return l>=.4&&h<=.6})
+const table=(head,rows)=>'<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const stages=d.stages.slice(1), total=d.stages.reduce((s,k)=>s+d.summary[k].n,0), times=d.stages.reduce((s,k)=>s+d.summary[k].seconds,0)
+put('stats',[[v.passed+' / 120','Both targets'],[first.inside+' / 34','First recheck'],[fmt(total),'New games'],[(times/3600).toFixed(1)+' h','Match time']].map(([n,t])=>'<div class="box"><strong>'+n+'</strong>'+t+'</div>').join(''))
+put('headline',v.misses.length?v.misses.length+' still outside a target':'Every player reached both targets')
+put('first','We retained the 86 earlier passes. Of the 34 rechecked on 300 new games per engine, <b>'+first.inside+' passed on the first attempt</b>. '+(stages.length>1?'Later rounds added '+(v.passed-86-first.inside)+' more.':''))
+let running=86
+const counts=[['Earlier check',running],...stages.map(k=>[d.sources[k],running+=d.summary[k].inside])]
+put('bars',counts.map(([t,n])=>'<div class="line"><span>'+t+'</span><div class="track"><div class="fill" style="width:'+n/1.2+'%"></div></div><strong>'+n+' / 120</strong></div>').join(''))
+put('warning','<b>'+v.precise+' of 120</b> also have both individual 95% intervals inside the band. This lineup combines results from different rounds. One fresh test of all 120 together could give different results.'+(v.misses.length?'<p><b>Outside a target</b> · '+join(v.misses)+'</p>':''))
+put('rank','<option value="">All levels</option>'+levels.map(l=>'<option>'+l+'</option>').join(''))
+function strip(m){
+ const [l,h]=m.interval, col=good(m)?'#126450':'#ae4c28'
+ return '<span><svg viewBox="0 0 160 18" aria-hidden="true"><rect x="64" width="32" height="18" fill="#cde7d6"/><path d="M0 9H160" stroke="#ccd6cf"/><path d="M80 0V18" stroke="#82b997"/><path d="M'+160*l+' 9H'+160*h+'" stroke="#415453" stroke-width="1.8"/><path d="M'+160*m.low+' 9H'+160*m.high+'" stroke="'+col+'" stroke-width="7" stroke-linecap="round"/></svg><b style="color:'+col+'">'+range(m)+'</b></span>'
+}
+const wl=m=>['W','L','D','U'].map(k=>m[k]||0).join(' / '), review=w=>a.map(t=>range(w.panels[t]))
+function details(k){
+ for(const b of $('list').querySelectorAll('button')) b.setAttribute('aria-pressed',String(k===b.value))
+ if(!k){put('detail','No matching players. Change the filters.');return}
+ const row=p[k], s=final(k), m=row.matched, attempts=Object.entries(d.sources).filter(([key])=>row.attempts[key])
+ const odds=w=>w.mix.map(x=>x/10+'%')
+ let html='<div class="scoreline"><h2>'+name(k)+'</h2><span class="tag">'+d.sources[row.source]+'</span></div><p>'+row.card.opening+'</p>'
+ html+='<div class="scroll">'+table(['Opponent','Games','Score','95% interval'],a.map((t,i)=>{
+   const e=s.panels[t];return [labels[i],e.n,'<b class="'+(good(e)?'green':'red')+'">'+range(e)+'</b>',span(e.interval)]
+ }))+'</div><h3>Probabilities per turn</h3><div class="scroll">'+table(['Setting','Sample','Top','Search 5','Search 8'],[['Standard',...odds({mix:row.standard})],...attempts.map(([t,label])=>[label,...odds(row.attempts[t])])])+'</div>'
+ html+='<details><summary>Wins, losses, draws and undecided games</summary><div class="scroll">'+table(['Opponent','Black','White','Unverified'],a.map((t,i)=>{const z=s.panels[t];return [labels[i],wl(z.colors.B),wl(z.colors.W),z.faults]}))+'</div></details>'
+ if(m){
+   html+='<h3>All checks</h3><div class="scroll">'+table(['Series','Per engine',...labels],attempts.map(([t,label])=>[label,row.attempts[t].panels.human.n,...review(row.attempts[t])]))+'</div>'
+   html+='<details><summary>Matched starts and exploratory settings</summary><p class="note">Matched error reduction of '+pt(m.error.gain)+' points. The paired 95% interval runs from '+ci(m.error.interval)+'.</p><div class="scroll">'+table(['First 100 games',...labels],[['Earlier mix',...a.map(t=>range(m.old[t]))],['First recheck',...a.map(t=>range(m.new[t]))]])+'</div>'
+   html+='<h3>Exploration only · 48 games per engine</h3><div class="scroll">'+table(['Search','Sample',...labels],Object.values(row.scan).map(w=>[(w.mix[2]+w.mix[3])/10+'%',w.mix[0]/10+'%',...review(w)]))+'</div></details>'
+ }else html+='<p class="caption">This player passed in the earlier study and kept the exact settings. No new games were used for this player.</p>'
+ html+='<p class="note">The opening description comes from the earlier model before search. Style observations in the game used Standard.</p>'
+ put('detail',html)
+}
+function roster(){
+ const f=$('filter').value, r=$('rank').value, q=$('search').value.trim().toLowerCase()
+ const selected=keys.filter(k=>(!r||rank(k)===r)&&name(k).toLowerCase().includes(q)&&({all:true,miss:!final(k).inside,old:!p[k].matched,fresh:!!p[k].matched,worse:c.regressed.includes(k),tight:tight(k)})[f])
+ put('count',selected.length+' shown')
+ put('list','<div class="person roster-title"><span>Player</span><b>Human SL</b><b>KengGo</b></div>'+selected.map(k=>'<button class="person" value="'+k+'"><span><strong>'+p[k].card.name+'</strong><br><small>'+rank(k)+' · '+(p[k].source==='prior'?'Earlier':'New')+'</small></span>'+a.map(t=>strip(final(k).panels[t])).join('')+'</button>').join(''))
+ $('list').scrollTop=0
+ details(selected[0])
+}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)details(b.value)}
+$('rank').onchange=roster;$('filter').onchange=roster;$('search').oninput=roster
+$('filter').value=v.misses.length?'miss':'fresh';roster()
+put('levels',table(['Level','Earlier passes','Rechecked','In both targets','Both intervals inside'],levels.map(r=>{
+ const group=keys.filter(k=>rank(k)===r), earlier=group.filter(k=>!p[k].matched).length
+ return [r,earlier,10-earlier,group.filter(k=>final(k).inside).length+' / 10',group.filter(tight).length]
+})))
+put('primary','On the first 50 color pairs per engine we compared the new settings with the previous ones using identical random seeds. One player kept the same mix and contributes exactly zero change. This matched comparison covers all 34 and excludes later tuning.')
+put('gains',table(['Opponent','Earlier error','First recheck','Reduction','95% interval'],[...a,'all'].map((t,i)=>[labels[i]||'Combined',pt(c[t].before),pt(c[t].after),pt(c[t].gain),ci(c[t].interval)])))
+put('verdict','<b>'+(c.useful?'The first change met':'The first change missed')+' the planned improvement test.</b> It required at least two points less average error, a positive lower paired limit and no increase in average error against either engine.')
+put('worse','Players with higher average error on matched starts · '+join(c.regressed)+'. Individual changes can be noisy.')
+const titles={...d.sources,scan:'Exploration'}
+put('audit',table(['Stage','Players','Games','Decided','Undecided','Unverified','Hours','Policy calls','Lead queries','ms/turn'],d.stages.map(k=>{
+ const z=d.summary[k];return [titles[k],z.targets,fmt(z.n),fmt(z.status.resolved||0),z.n-(z.status.resolved||0),z.n-z.verified,(z.seconds/3600).toFixed(2),fmt(z.policy),fmt(z.lead),z.mean_ms.toFixed(2)]
+})))
+put('reasons',d.stages.map(k=>'<p class="caption"><b>'+titles[k]+'</b> · '+Object.entries(d.summary[k].unresolved).map(([s,n])=>s.replaceAll('_',' ')+' '+n).join(', ')+'</p>').join(''))
+})()
+</script>
+<details id="previous"><summary class="wrap">Original 43,800 games, including peer matches</summary>

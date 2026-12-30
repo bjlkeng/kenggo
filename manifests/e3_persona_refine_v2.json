@@ -1,0 +1,184 @@
+{
+  "study": "kenggo-kv3.2.9",
+  "base": "0e9378690479e4eda48be303aea2a224f667e1b6",
+  "integrated_on": "34e691b086c5bbb5c7665377ac03395b0fb94dff",
+  "protocols": {
+    "plan/e3_persona_refine_v2.md": "e671ed73fa9f21a8f6fc37c041463a74458d66c45004d86e81027ae8e2f9cdd3",
+    "plan/e3_persona_refit_v2.md": "96b15ad98d6eeeccba65ce159ec005f0cbd80fbbace654fbaf0e19bab96af56e",
+    "plan/e3_persona_recovery_v2.md": "37a2e0084cb8f0957da2150cf7f1237d2012295d59171ce2741bff96fd757f95",
+    "manifests/e3_persona_calibration_v1.json": "011c0050328e320a0bf07721bb93a5008183ef0cb10e15b5bc0b94f68fafb01e"
+  },
+  "inputs": {
+    "seed": 20261129,
+    "round": 12,
+    "history_games": 40,
+    "joint_checkpoint_sha256": "15feae97d0822d1e4f3b7b5f2ab2e8e16b8dd7a47c10d63a2bd03264cea4117e",
+    "vectors_sha256": "9b51cc3679d573ead043a4aa768bba132ca4d83c1affa26af8b9c923d8646621",
+    "profile_set": "a9764fba3cfaf7def69ac1a32b5f8219abb351bc581539d8444d421e73de56db",
+    "original_checkpoint_sha256": "73c56a9961bae458423646cef66e55ead8c804d8861956ebece16ffe4173fb95",
+    "prior_freeze_sha256": "ca6fc3c247022b00d6b5b4070d327e0d02e700b19975918f00b8e8b15e0654f1",
+    "human_sl_inputs_sha256": "878d7b3ada088dc41ae93272aee01d163347f4385494563b277cff3ab3bb2a17"
+  },
+  "earlier_scores_sha256": "e7cae42c39540763acf623ae5a50c31cf20fb2b3d4f76775fcb343749b18a46e",
+  "match_source_sha256": {
+    "plan/e3_persona_calibration_v1.md": "6c089b3a4ea60d360e537e470c9a000cf8111a8df973e89eda54657d49e708dd",
+    "plan/e3_persona_refine_v2.md": "e671ed73fa9f21a8f6fc37c041463a74458d66c45004d86e81027ae8e2f9cdd3",
+    "plan/e3_persona_refit_v2.md": "96b15ad98d6eeeccba65ce159ec005f0cbd80fbbace654fbaf0e19bab96af56e",
+    "tools/persona_calibration.py": "82db6454587cf5e4483197ef835a303930cd47750ea076a1d8a8d1dda46559c4",
+    "tools/persona_data.py": "36ba8d002c4661d65adc90317013f7e80b11ef42a673d042fcd9e8d2d395ed2a",
+    "tools/persona_full.py": "debe9626136413712041b897d7342cd82e53b2e239821e7815ee394f70cea063",
+    "tools/persona_full_eval.py": "4d57f76052719e0a97da557ba07cab0dc3f224a565aa42792638c5392aa46d87",
+    "tools/persona_joint_site.py": "75df95aa7a0ee1f51e3ec45fadfe128603998227d88eb1f1c4461844866eaada",
+    "tools/persona_match_gpu.py": "65e0d4e6f6f320e56e386fcdb40b135bc0f6108de76f60739777d08028ad9542",
+    "tools/persona_matches.py": "aaa228b6a0e2bc1bf91c77eda6a6c88252fbb349822979040f6e70f77f219d6f",
+    "tools/persona_play_stats.py": "4cb58ae62955c8229f4c4a21f2df2644a07a149b0514b43edf4fc63084571b46",
+    "tools/persona_refine.py": "10cd46f52352205971a25c5898d833b96950f088124850de8e44d2fca0781c67",
+    "tools/persona_refit.py": "f9f3937b8f6bc2c9e34f60a8756d3f96fba1687ae93c4d6d6cd0d1be7968b556",
+    "tools/persona_scratch.py": "55ec8b0ce601baeff087cfc47c3c76d45b852fade9fc22e2c6a8509c658b6859",
+    "tools/run_persona_matches.py": "046738c77ad2d026548e4941a34dcbadff0dbbf6838afa5a801e00dcc006ee68",
+    "web/src/wide.json": "aed43175690abe19d45798b79e5500b84a465609b9a9871a8316673b9da381aa"
+  },
+  "original_refit_sha256": "f8fb857311a977666a39ba7450e0787ccd0f2969f4a672fe764108eb57e7d6bc",
+  "budget": {
+    "gpu": "RTX 3090",
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "start": "2026-12-27T14:43:36Z",
+    "original_deadline": "2026-12-27T19:07:00Z",
+    "extension_hours": 72,
+    "deadline": "2026-12-30T19:07:00Z",
+    "match_cutoff": "2026-12-30T14:15:00Z",
+    "active_match_seconds": 193822.16810371215,
+    "match_service_cpu_seconds": 1784884.237386,
+    "service_logs": {
+      "runs/e3-persona-refine-2026-12-27/scan-end.service": "4b3647bc0967b194574311ddcce33e2dafc91dab7010c88c2b80696d75abdda5",
+      "runs/e3-persona-refine-2026-12-27/check-halt.service": "ddf98300f915bbd042f0f0c755fe181d3a1978ead3be588c3360b9410666cd84",
+      "runs/e3-persona-refine-2026-12-27/continuation-end.service": "29f6465018e3e63b943d90bdf8b95565c8cd5aece66e36ce4c795489373e4aa3",
+      "runs/e3-persona-refine-2026-12-27/repair1-end.service": "a02e22ec7d1fb927042a97164b3869057214b63a7a2ac1f81074a3eb717e449b"
+    }
+  },
+  "stages": {
+    "scan": {
+      "freeze_sha256": "269559699dba680571890d9fd914a706d654b37abc0987fc831fa64473329d63",
+      "schedule_sha256": "c51814c5017f5df02a019780f412e506f5492d9442c7e2bb0a4e9e01d1fd7d5e",
+      "complete_sha256": "4fd98b4db20e86407d9d9e7a4253bffc0da2bde29e268102d18f216017d0c2cd",
+      "preflight_sha256": "19f37f4d6f75a830118ac6e8a7c83baba979276604376ddd9b2a5365893580cc",
+      "finished_utc": "2026-12-28T03:47:07.283576+00:00",
+      "choice_sha256": "528ebb393accc55c257c22ba5ab89251d9ef1efb93d3e58bf1c610332774dd5b",
+      "games": 9792,
+      "pairs_per_arm_reference": 24,
+      "counts": {
+        "fault": 14,
+        "resolved": 9688,
+        "truncated": 7,
+        "unresolved": 83
+      },
+      "active_seconds": 47008.88794301404
+    },
+    "check": {
+      "freeze_sha256": "ed9858dbffae86baab133ac6eaf919977fb918f68e7f485962a781e7d3779ef4",
+      "schedule_sha256": "3078e88cd8577f09d21a437fb7290ce05bb271ffc564ea42656bf7564ae938b7",
+      "complete_sha256": "14b574ade116cb7a260ca219168041005ea9fbb23d99c2ea8382af77b58400b5",
+      "preflight_sha256": "d0dd8fad6cb70d6483f0613d081db2822f4a5256e79c19c0f527be4584feef2e",
+      "finished_utc": "2026-12-30T03:05:54.747255+00:00",
+      "choice_sha256": "1d995709d08ca81303e0e6077c876120aeee7cef701fcc5f2730f8ba8d98c31a",
+      "games": 27000,
+      "pairs_per_arm_reference": 150,
+      "counts": {
+        "fault": 71,
+        "resolved": 26686,
+        "truncated": 12,
+        "unresolved": 231
+      },
+      "active_seconds": 129801.93062064191
+    },
+    "continuation": {
+      "freeze_sha256": "b1e4ebbe8b6d3766357c9c8428904748ecdce631bc19447bdb285c1a63041b7e",
+      "schedule_sha256": "603d7a0cd90c5a37e27501eb4764a24752651dd6d96970613d87c23471975664",
+      "complete_sha256": "1872198aa5249d2328893acbacb7d71150867bc1c021926769a399e4dc33b826",
+      "preflight_sha256": "339b47a804d44493dc10019c918b584a0f02e1710d412f3001807d81fa302e34",
+      "finished_utc": "2026-12-30T03:05:54.747255+00:00",
+      "already_in_check": true,
+      "games": 17629,
+      "active_seconds": 85109.93062064191
+    },
+    "repair1": {
+      "freeze_sha256": "17a55f5d00f577bc73f8ccdbb13d87a3ea2614edaebbec7e6c753abbb838ccf6",
+      "schedule_sha256": "d4f2744fe1621c528640778ab6bc8d37c750a3d5610708242adc127523c4af52",
+      "complete_sha256": "993f07cfb259ba0bba975604afc01484e7d38ecbb51ce28eb32dae184da890d5",
+      "preflight_sha256": "e107e8b2f8fed7770a5199ae6c99dceef1e8272fab2549061b2cde32b6d75140",
+      "finished_utc": "2026-12-30T07:55:21.175867+00:00",
+      "choice_sha256": "43fa96fdc57cb017b724862799016a9ef0067d94f77adac8b7bb79a2b1296dc1",
+      "games": 3568,
+      "pairs_per_arm_reference": 223,
+      "counts": {
+        "fault": 2,
+        "resolved": 3538,
+        "truncated": 2,
+        "unresolved": 26
+      },
+      "active_seconds": 17011.349540056195
+    }
+  },
+  "interruption": {
+    "halt_utc": "2026-12-28T16:15:19Z",
+    "restart_utc": "2026-12-29T03:27:22Z",
+    "sealed": 9000,
+    "replayed": 361,
+    "unsigned_as_undecided": 10,
+    "inputs_sha256": "adb10aabe6ba93925f403b84a81702dfbbde8c78f2f54d2a3abfe7c0316461fe",
+    "partial_replay_sha256": "d9767938e35db200c9081f036c69a431ed52f6c11524d4d3e6fa2a53e99a1934"
+  },
+  "outcome": {
+    "fresh_stage_games": 40360,
+    "target_per_engine": [
+      0.4,
+      0.6
+    ],
+    "calibrated_against": [
+      "raw KataGo Human SL",
+      "earlier calibrated KengGo"
+    ],
+    "retained": 86,
+    "rechecked": 34,
+    "first_passes": 30,
+    "second_passes": 4,
+    "passed": 120,
+    "both_95_inside": 9,
+    "matched_pairs_per_reference": 50,
+    "first_error_reduction": {
+      "after": 0.06323529411764706,
+      "before": 0.07735294117647058,
+      "gain": 0.014117647058823526,
+      "interval": [
+        0.00044117647058824214,
+        0.02720588235294117
+      ]
+    },
+    "met_two_point_rule": false,
+    "trained": false,
+    "unrated": true
+  },
+  "output": "runs/e3-persona-refine-2026-12-27/published",
+  "manifest_sha256": "c788bd79d807897236ade3af7db3ad7c72243cbfaa4ca292ecb6886021f40cbc",
+  "files": {
+    "game/site/KengGo.html": "2487132fbdecb38bd331becf5a1d5deb11caf2d12d73a2d208f3ca9146600aef",
+    "game/site/index.html": "2487132fbdecb38bd331becf5a1d5deb11caf2d12d73a2d208f3ca9146600aef",
+    "game/site/licenses.txt": "33f4d57fc4a0ef3212e5315f92c4055935f118b91c552d1fe8472ad75704e4d1",
+    "game/site/sw.js": "d9c78dd4d1fa116a9515c0d657e6bea17cc338481f2109e32e91b28b427a9a60",
+    "games.csv": "056a1025a0e404b81e85b86053f0b0ab477e88cfffdb0dd27215bcbbdce3c477",
+    "review.html": "b67278886238dc9cf5824f4c84dd1eab835029b40d2cf4ef4fedbf3ddce994f2",
+    "scores.csv": "b9c4dfb04b6decaf89bbb4683c382c19f012d314f9ab085187afe6ffeded1188",
+    "scores.json": "bf90af3774efd3e6b7fa0afc9e009a7915b6b42a274b2cadac32b31a952611b1"
+  }
+}

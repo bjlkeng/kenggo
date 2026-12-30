@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Download, ExternalLink, Plus, Settings as Gear, Volume2, VolumeX} from 'lucide-react'
-import {defaultStyle, empty, type Color, type Settings, type Style} from './game.ts'
+import {defaultStyle, empty, personalStyle, type Color, type Settings, type Style} from './game.ts'
 import {ready, resume, start, type Match} from './client.ts'
 import {Board} from './Board.tsx'
 import {defaults, Modal, Preferences, Setup, clickStone, enableSound, type Prefs} from './controls.tsx'
@@ -11,6 +11,9 @@ import {MatchView} from './Match.tsx'
 import {assets, icon, licenses, local, prepareOffline, saveCopy} from './assets.ts'
 import {profileKey} from './persona.ts'
 import './style.css'
+
+const playerMix = !!assets.profiles?.joint && Object.values(assets.profiles.ranks).every(level =>
+  Object.entries(level).every(([code, profile]) => code === 'default' || profile.card?.matched))
 
 function initialPrefs(): Prefs {
   try {
@@ -28,7 +31,8 @@ function Desk({gpu, prefs, coords}: DeskProps) {
   const [color, setColor] = useState<Color | 'random'>('B')
   const [rank, setRank] = useState('6k')
   const [profile, setProfile] = useState(assets.profiles ? 'random' : '')
-  const [style, setStyle] = useState<Style>(defaultStyle)
+  const [preferred, setStyle] = useState<Style>(playerMix ? 'matched' : defaultStyle)
+  const style = profile === 'default' && preferred === 'matched' ? defaultStyle : preferred
   const [error, setError] = useState('')
   const [starting, setStarting] = useState(false)
   const active = useRef(true)
@@ -44,7 +48,7 @@ function Desk({gpu, prefs, coords}: DeskProps) {
         code = players[Math.floor(Math.random() * players.length)]
       }
       const persona = assets.profiles && code ? profileKey(assets.profiles, rank, code) : undefined
-      const trial = settings.style === 'trial' ? assets.profiles?.ranks[rank][code].card?.trial : undefined
+      const trial = personalStyle(settings.style) ? assets.profiles?.ranks[rank][code].card?.[settings.style] : undefined
       const {saved} = await start({...settings, ...(persona && {persona}), ...(trial && {trial})}, first)
       if (!active.current) return
       if (first !== undefined && prefs.sound) clickStone('B')
@@ -59,7 +63,7 @@ function Desk({gpu, prefs, coords}: DeskProps) {
       onPoint={gpu && !starting && color === 'B' ? p => begin({human: 'B', rank, style}, p) : undefined}/>
     <div className="side">
       <Setup {...{color, setColor, rank, setRank, style, setStyle, profile, setProfile}}
-        profiles={assets.profiles} start={begin} disabled={starting || !gpu}/>
+        profiles={assets.profiles} playerMix={playerMix} start={begin} disabled={starting || !gpu}/>
       {error && <p className="fault" role="alert">{error}</p>}
     </div>
   </>
@@ -143,7 +147,7 @@ function App() {
       <div className="menu-items">{tools}</div>
     </Modal>}
     {dialog && dialog !== 'menu' && <Modal title={{device: 'About KengGo', preferences: 'Settings', help: 'How to play'}[dialog]} close={() => setDialog(undefined)}>
-      {dialog === 'help' ? <Help joint={assets.profiles?.joint}/> : dialog === 'preferences' ? <>
+      {dialog === 'help' ? <Help joint={assets.profiles?.joint} playerMix={playerMix}/> : dialog === 'preferences' ? <>
         <Preferences prefs={prefs} toggle={toggle}/>
         <button className="export" onClick={() => setDialog('device')}>About KengGo</button>
       </> : <div className="about">

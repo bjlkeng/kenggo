@@ -1,4 +1,4 @@
-import type {Frame, Game} from './game.ts'
+import {personalStyle, type Frame, type Game} from './game.ts'
 
 export interface PlayerCard {
   name: string
@@ -11,6 +11,8 @@ export interface PlayerCard {
   games?: number
   scores?: {label: string, n: number, low: number, high: number, interval: number[]}[]
   trial?: number[]
+  matched?: number[]
+  check?: {source: string, inside: boolean}
 }
 
 export interface Profile {
@@ -43,9 +45,9 @@ export function resolveProfile(profiles: Profiles | undefined, game: Game) {
       !profile || profile.weights?.length !== (joint ? 128 : 144) || !profile.weights.every(Number.isFinite)) {
     throw Error('This saved game needs its original personality model.')
   }
-  if (game.style === 'trial' && (!joint || !profile.card?.trial ||
-      JSON.stringify(game.trial) !== JSON.stringify(profile.card.trial))) {
-    throw Error('This game needs its original player trial settings.')
+  if (personalStyle(game.style) && (!joint || !profile.card?.[game.style] ||
+      JSON.stringify(game.trial) !== JSON.stringify(profile.card[game.style]))) {
+    throw Error('This game needs its original player settings.')
   }
   return profile
 }

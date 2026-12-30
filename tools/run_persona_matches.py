@@ -36,7 +36,7 @@ def verify(path, slot, pin, signature):
                 reason=receipt["reason"], plies=receipt["plies"], status=receipt["status"])
 
 
-def play_block(path, pin, client, slots, pool, offset):
+def play_block(path, pin, client, slots, pool, offset, *, cutoff=CUTOFF):
     folder = path / f"block-{offset:05}"
     folder.mkdir()
     batch_start = time.monotonic()
@@ -70,7 +70,7 @@ def play_block(path, pin, client, slots, pool, offset):
             save_json(path / "progress.json", progress, replace=True)
             print(progress, flush=True)
 
-    budget = remaining(CUTOFF) - 90
+    budget = remaining(cutoff) - 90
     if budget < 60:
         raise TimeoutError("No time for another block")
     batch = run_pool(client, gpu.Factory(path, pin, slots), slots, workers=min(TEN.workers, len(slots)),
@@ -100,9 +100,14 @@ def freeze(stage, slots, settings):
 
 
 def play(path, stage, slots, settings):
+    return execute(path, slots, lambda: freeze(stage, slots, settings))
+
+
+def execute(path, slots, make_lock):
     started = time.monotonic()
     path.mkdir()
-    lock = freeze(stage, slots, settings)
+    lock = make_lock()
+    stage = lock["stage"]
     pin = save_json(path / "freeze.json", lock)
     save_json(path / "slots.json", slots)
     client, evidence = gpu.preflight(pin)
@@ -111,13 +116,15 @@ def play(path, stage, slots, settings):
     seals, outcomes = {}, {}
     with ProcessPoolExecutor(max_workers=2, mp_context=mp.get_context("spawn"), initializer=begin_replay) as pool:
         for offset in range(0, len(slots), BLOCK):
-            if freeze(stage, slots, settings) != lock or file_hash(path / "freeze.json") != pin:
+            if make_lock() != lock or file_hash(path / "freeze.json") != pin:
                 raise ValueError("Frozen match code changed")
             block = slots[offset:offset + BLOCK]
-            digest = play_block(path, pin, client, block, pool, offset)
+            digest = play_block(path, pin, client, block, pool, offset, cutoff=lock["cutoff"])
             name = f"block-{offset:05}/verified.json"
             seals[name] = digest
             outcomes.update({k: r["outcome"] for k, r in read(path / name, digest)["rows"].items()})
+    if make_lock() != lock or file_hash(path / "freeze.json") != pin:
+        raise ValueError("Frozen match code changed during play")
     if outcomes.keys() != {s["id"] for s in slots} or len(outcomes) != len(slots):
         raise ValueError("Invalid schedule or coverage")
     result = dict(**clock_identity(), pin=pin, preflight=file_hash(path / "preflight.json"),

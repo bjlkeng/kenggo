@@ -5,11 +5,17 @@ export type Color = 'B' | 'W'
 export const defaultStyle = 'tuned'
 export const styleName = {
   soft: 'Varied', top: 'Top move', tuned: 'Calibrated search', trial: 'Player trial', wide: 'Previous by level',
+  matched: 'Player mix',
   search: 'Original by level', five: 'Search 5', eight: 'Search 8',
 }
 export type Style = keyof typeof styleName
+export function personalStyle(style: Style): style is 'trial' | 'matched' {
+  return style === 'trial' || style === 'matched'
+}
+
 export interface Settings {
   persona?: string
+  // Both versions keep the exact player mixture in the original save field.
   trial?: number[]
   human: Color
   rank: string
@@ -75,9 +81,9 @@ function draw(seed: number, index: number) {
 const tuned = {...wide, '4k': [60, 410, 180, 350]}
 
 export function recipe(style: Style, rank: string, trial?: number[]) {
-  if (style === 'trial') {
+  if (personalStyle(style)) {
     if (!Array.isArray(trial) || trial.length !== 4 || !Array.from(trial).every(x => Number.isInteger(x) && x >= 0)
-        || trial.reduce((sum, x) => sum + x, 0) !== 1000) throw Error('Invalid player trial settings.')
+        || trial.reduce((sum, x) => sum + x, 0) !== 1000) throw Error('Invalid player mix.')
     return trial
   }
   if (style === 'tuned') return tuned[rank as keyof typeof tuned]
@@ -91,6 +97,7 @@ export function styleDetail(style: Style, rank: string, trial?: number[]) {
   const [sample, , five, eight] = weights
   if (style === 'top') return 'Always plays the most likely move'
   if (style === 'soft') return `Samples on ${sample / 10}% of turns`
+  if (style === 'matched') return `Samples ${sample / 10}% · Top move ${weights[1] / 10}% · Search ${(five + eight) / 10}%`
   return `Searches on ${(five + eight) / 10}% of turns`
 }
 

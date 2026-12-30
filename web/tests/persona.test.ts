@@ -96,3 +96,31 @@ test('a named trial uses its saved mixture and cannot migrate between profiles',
   assert.deepEqual(picks(trial), picks(saved.trial!))
   assert.notDeepEqual(picks(trial), picks([50, 520, 313, 117]))
 })
+
+test('a player mix is bound to the named opponent and separate from its old trial', async () => {
+  const matched = [445, 555, 0, 0], trial = [160, 814, 26, 0]
+  const card = {name: 'Al', tag: '', star: 40, komoku: 30, opening: '', details: [], traits: [], trial, matched}
+  const entry = {label: 'A', detail: '', weights: Array(128).fill(0), card}
+  const joint = {id: '5'.repeat(64), joint: true, ranks: {'11k': {A: entry, default: {...entry, card: undefined}}}}
+  const current: Game = {...game, version: 'joint-output-v1', persona: profileKey(joint, '11k', 'A'),
+    rank: '11k', style: 'matched', trial: matched}
+  const saved = structuredClone(current)
+  const state = replay(saved)
+  assert.equal(resolveProfile(joint, saved), entry)
+  assert.equal(resolveProfile(joint, {...saved, style: 'trial', trial}), entry)
+  assert.throws(() => resolveProfile(joint, {...saved, trial}))
+  assert.throws(() => resolveProfile(joint, {...saved, persona: profileKey(joint, '11k', 'default')}))
+  assert.throws(() => replay({...game, style: 'matched', trial: matched}))
+  assert.throws(() => replay({...saved, trial: [-1, 1001, 0, 0]}))
+  assert.equal(canRank({...saved, resigned: true}), false)
+  const sgf = await exportSgf(saved, state, {checkpoint: 'joint', sha256: 'weights', normalizerHash: 'n'},
+    {model: 'test', sha256: 'l'})
+  const {metadata} = JSON.parse(atob(sgf.match(/KGM\[([^\]]+)\]/)![1]))
+  assert.equal(metadata.recipe, 'e3-persona-refine-v2')
+  assert.equal(metadata.search, false)
+  assert.deepEqual(metadata.mixture_per_thousand, matched)
+  const {component} = await import('../src/game.ts')
+  const picks = (g: Game) => Array.from({length: 512}, (_, seed) => component({...g, seed}))
+  assert.deepEqual(new Set(picks(saved)), new Set(['raw', 'top']))
+  assert.deepEqual(picks(saved), picks({...saved, style: 'trial'}))
+})
