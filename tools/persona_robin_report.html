@@ -1,0 +1,393 @@
+<style>
+#robin .chapter{margin:36px auto}
+#robin .minor{font-size:14px;color:var(--dim);margin-top:8px}
+#robin .heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#robin .controls{gap:12px}
+#robin .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+#robin .strip{font-size:14px;line-height:1.45;padding:14px 18px;background:#e0efe7;border-radius:12px;margin:12px 0}
+#robin .focus{background:#f9ecd9;color:#6f4118}
+#robin .bars{min-width:95px;display:flex;gap:7px;align-items:center;justify-content:flex-end}
+#robin .bars span{width:60px;text-align:right}
+#robin .bars i{display:block;width:76px;position:relative;height:10px;background:#edf2ed;border-radius:2px}
+#robin .bars em{height:100%;display:block;background:var(--green);border-radius:2px}
+#robin .bars em.orange{background:var(--rust)}
+#robin .compact{font-size:14px}
+#robin .compact button{padding:4px 7px;font-size:13px}
+#robin .numbers{font-variant-numeric:tabular-nums}
+#robin .pick{border:none;background:transparent;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+#robin .pick:hover,#robin .pick:focus-visible{background:var(--wash)}
+#robin .scroll th:first-child,#robin .scroll td:first-child{background:white;position:sticky;left:0;z-index:1}
+#robin .heat td,#robin .heat th{padding:3px;font-size:13px;text-align:center}
+#robin .heat td:first-child,#robin .heat th:first-child{text-align:left}
+#robin .heat button{border-radius:4px;padding:8px 2px;border:1px solid transparent;font-size:13px;width:100%;color:#142d28}
+#robin .heat button:hover,#robin .heat .current{border-color:#111;box-shadow:0 0 0 1px #111}
+#robin .heat td{border-bottom:0}
+#robin .detail{padding:14px 0 0}
+#robin .blue{color:#244fa7}
+#robin input[type=range]{width:100%;accent-color:var(--green)}
+#robin .legend{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap}
+#robin .scroll{max-width:100%}
+#robin .board{margin:auto;max-width:450px}
+#robin .board svg{display:block;width:100%;height:auto}
+#robin .board-label{text-align:center;margin:8px 0}
+#robin .score-note{font-size:13px;color:var(--dim);display:block}
+#robin .value{font-size:24px;color:var(--green);font-weight:700}
+#robin a:focus-visible,#robin button:focus-visible{outline:3px solid #ce823d}
+#robin .alert{color:var(--rust);font-weight:700}
+#robin .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#robin .grid3 div{padding:16px;background:#f4f6f2;border-radius:9px}
+#robin details{margin:14px 0}
+#robin-history{margin:24px 0}
+#robin-history>summary{font-size:20px}
+@media(max-width:900px){#robin .split,#robin .grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:580px){#robin .stats .box{padding:13px}#robin .stats strong{font-size:24px}#robin .controls{gap:8px}#robin .heat button{min-width:68px}}
+</style>
+<div id="robin">
+<header><div class="wrap"><b>KengGo &nbsp; / &nbsp; Private evaluation &nbsp; / &nbsp; 30–31 December 2026</b>
+<h1>Can you tell the players apart?</h1>
+<p id="rr-lead"></p>
+</div></header>
+<nav><div class="wrap">
+<a href="#rr-summary">Results</a><a href="#rr-style">Habits</a><a href="#rr-games">Matchups</a>
+<a href="#rr-shared">Identical boards</a><a href="#rr-flags">Anomalies</a><a href="#rr-audit">Evidence</a>
+<a href="#robin-history">Earlier checks</a><a href="#training">Learning curves</a></div></nav>
+<main class="wrap">
+<section class="chapter" id="rr-summary">
+<div class="stats" id="rr-highlights"></div>
+<div class="box">
+<h2>How often did the habits identify the player?</h2>
+<p>We split eight rounds into two groups, odd and even. For each named player we found the closest set of habits in the other half of that level. A random guess gets one in ten. The stricter second comparison removes opening moves from the measurements.</p>
+<div id="rr-levels" class="scroll compact"></div>
+<p class="minor">Pick a level to explore it. The green bars show how many of the ten names we identified. The orange bars use only moves 21–180. Spread measures a typical repeatable difference from the level average in percentage points. The last two columns compare final move probabilities on identical boards.</p>
+<div class="strip" id="rr-evidence"></div>
+<p id="rr-exception"></p>
+<div class="grid3 compact" id="rr-engine"></div>
+<p class="minor">Every entrant played each rival eight times as Black and eight times as White. Score ranges count all undecided games as losses, then as wins. These are fresh matches with fixed settings. The two reference engines each play all ten names and one another at each level.</p>
+<details><summary>Reference results by level</summary><div class="scroll" id="rr-anchors"></div>
+<p class="minor">Each named group has 160 starts against each engine. Only 16 games per level compare the engines directly. W, L, D and U mean wins, losses, draws and undecided games for the first side.</p></details>
+</div></section>
+<section class="chapter" id="rr-style">
+<h2>Which habits persist?</h2>
+<div class="box"><h3>Same level, same settings, different habits</h3><div id="rr-fixed"></div>
+<p class="minor">For each pair with identical weights, we asked which assignment of names across halves has the smaller sum of squared differences in habits. Ties earn no credit. These pairs share players. This extra diagnostic and the examples below are descriptive.</p></div>
+<div class="box"><p>We counted what the players actually did. Each row shows the largest consistent contrast, chosen by the smaller of the two gaps in the odd and even rounds. These examples illustrate the size of a difference. They are selected extremes.</p>
+<div id="rr-traits" class="scroll compact"></div>
+<p class="minor">Correlation compares each player’s deviation from its level average across the two halves. It ranges from −1 to 1. A high value can describe a very small difference. Check the gaps too.</p>
+<details><summary>What the ten measurements mean</summary>
+<p>We divide counts by eligible stone moves. Through move 20 we count corners (the four 6×6 squares) and specific points from either edge, including both orientations. Through move 60 we count moves on lines 1–3 and line 5 or higher from the nearest edge.</p>
+<p>From move 21 to 180 we count direct contact with an enemy stone, playing in an area with at least three enemy stones and no ally within three lines, moving at least seven lines away from the opponent’s last move, and taking stones. Distances use the larger of the row and column differences. The switch measure skips replies to a pass. Contact and the invasion measure do not establish intent.</p></details>
+<details><summary>Tests, uncertainty and the common-opponent check</summary>
+<div id="rr-tests" class="scroll"></div>
+<p>Within each level and half, subtract the ten named players’ mean for each habit. Average the products of corresponding deviations across players, features and levels with equal weights. Positive values measure a persistent spread. Tables give the square root of positive products in percentage points, or a signed product in squared points if negative.</p>
+<p>Shuffle whole second-half player vectors independently within level 20,000 times. The p-value is the count at least as large as observed, plus one, divided by 20,001. The main test pools all levels at 5%. For its 12 individual tests we use 0.05/12. The other comparisons are diagnostics. Identification uses Euclidean distance from odd to even rounds, sharing credit for ties. Several players can match the same name.</p>
+<p>Peer games link both sides of each contest, and each name faces the other nine. Restricting play to the same two reference opponents is a sensitivity check. Different game states, colors, opponents and calibration can all influence these observations. Even after excluding early moves, the opening can influence the rest of the game.</p>
+</details></div></section>
+<section class="chapter" id="rr-games">
+<div class="heading"><h2>All 66 pairings at a level</h2><label>Level <select id="rr-rank"></select></label></div>
+<div class="box">
+<div class="controls"><label>Compare <select id="rr-view"><option value="score">Results out of 16 games</option><option value="deployed">Move distance · deployed</option><option value="standard">Move distance · common mix</option><option value="mix_only">Move distance · mix only</option><option value="policy">Move distance · raw policy</option><option value="top">Top choice disagreement</option></select></label></div>
+<p class="minor" id="rr-key"></p>
+<div class="scroll heat" id="rr-matrix"></div>
+<div id="rr-duel" class="strip"></div>
+<div class="scroll" id="rr-roster"></div>
+<p class="minor">The field includes all 11 opponents. Brackets give a pointwise 95% interval, resampling paired colors 10,000 times within opponent. A constant endpoint uses the conservative E0 bound. A single duel has just eight pairs. Take the extremes as leads to investigate.</p>
+<details><summary>Measured rates and eligible move counts for both players</summary><div class="scroll" id="rr-rates"></div>
+<p class="minor">Each count is hits / eligible moves. The two right columns give the difference in percentage points, first player minus second. Verified undecided games contribute to behavior. Faults do not.</p></details>
+</div></section>
+<section class="chapter" id="rr-shared">
+<h2>Would they choose the same move here?</h2>
+<div class="box">
+<p>We took positions from games between the two reference engines. No named player shaped these boards. We asked all ten players at that level to move from the same history with the same color.</p>
+<div class="controls"><label>Level <select id="rr-rank2"></select></label><label>First <select id="rr-first"></select></label><label>Second <select id="rr-second"></select></label>
+<button id="rr-close">Closest pair</button><button id="rr-far">Most different</button></div>
+<div id="rr-metrics" class="scroll"></div>
+<p id="rr-probes" class="minor"></p>
+<div class="strip" id="rr-common"></div>
+<div class="split">
+<div>
+<div class="board" id="rr-board"></div>
+<div class="board-label" id="rr-board-name"></div>
+<input id="rr-board-index" type="range" min="0" aria-label="Common position">
+<div class="legend compact"><button id="rr-prev">Previous</button><button id="rr-next">Next</button><button id="rr-best">Largest gap</button></div></div>
+<div class="detail">
+<h3 id="rr-case"></h3>
+<div class="scroll" id="rr-actions"></div>
+<div id="rr-example" class="strip"></div>
+<p class="minor">A marker shows the most probable final move after blending the four ways to choose a move. The example starts on the largest difference for this pair, so it can be much more striking than the average. Use the slider to visit every measured board.</p>
+<div class="scroll" id="rr-mix"></div>
+<p class="minor">Weights are the deployed chance of sampling the raw policy, taking the top move or choosing the best estimated lead among five or eight candidates. Each search scores the next position once. Differences in the weights can amplify or suppress a learned preference.</p>
+</div></div>
+<details><summary>How to read the distances and controls</summary>
+<p>Total variation is half the sum of absolute differences in move probabilities. A 10% distance means that at least 10% of the probability must move to make the distributions agree. It is also the largest probability gap on a set of moves. Two independent samples can disagree even at zero distance.</p>
+<p>Raw compares the networks’ legal move distributions. Top compares the single most likely raw moves. Deployed includes the selected sampling and search weights. Common gives both players this level’s Standard weights. Only the learned player vector differs between them. Mix only holds the player vector fixed while changing weights, then averages over all ten vectors. The controls need not add up to the deployed distance.</p>
+<p>One CUDA lead estimate is reused for a given candidate on the same board. We compare the full distributions without sampling them. The first two positions come before moves 5 and 12, and the remaining four before moves 31, 62, 101 and 152. Each panel weights positions equally and the overall result weights levels equally. The level interval resamples eight paired reference games 10,000 times, so it is approximate. Positions in a game share history.</p>
+</details>
+<div id="rr-phases" class="scroll"></div>
+</div></section>
+<section class="chapter" id="rr-flags">
+<h2>What deserves another look?</h2>
+<div class="box"><div id="rr-alerts"></div>
+<p class="minor">The previous 40–60% range applied separately to the two references. We use it here for context against the entire field. All five flagged players’ 95% intervals overlap that band. Isolated 14-point results and close pairs are exploratory screens across many comparisons. A close pair on sampled boards may diverge elsewhere.</p>
+</div></section>
+<section class="chapter" id="rr-audit">
+<h2>Scope and evidence</h2>
+<div class="box"><div id="rr-quality"></div>
+<p class="strip focus" id="rr-stop"></p>
+<p>Fixed 19×19 games from empty, 6.5 komi, color-swapped seeds, full legality history and the usual pass checks and ending rules. KengGo sees its own level with opponent rank and clocks masked. Human SL samples at temperature one with its standard clock context. The original calibrated KengGo has no player vector. Both references are distinct from the jointly trained personality model.</p>
+<p>No training, refitting, service changes or rating updates occurred. The names are fictional. These tests measure this private lineup and these opponents. They cannot establish human strength, identify a real person or prove that all 540 pairs are individually recognizable.</p>
+<details><summary>Completion, undecided games and costs</summary><div id="rr-cost"></div></details>
+<p><a href="./games.csv">Game log and SGF paths</a> · <a href="./players.csv">All 144 entrants</a> · <a href="./pairs.csv">All 792 pairs</a> · <a href="./summary.json">Detailed measurements</a> · <a href="./manifest.json">File hashes</a></p>
+<p class="minor">All charts and controls work offline. Keep the local files together to open downloads. Earlier studies below include model training and separate validation curves. Their samples and selection procedures differ from this tournament.</p>
+</div></section></main></div>
+<script id="rr-data" type="application/json">__ROUND_ROBIN__</script>
+<script>
+;(() => {
+const $ = id => document.getElementById('rr-'+id)
+const d = JSON.parse($('data').textContent)
+const s = d.style, p = d.players, levels = d.boards.levels, pairs = d.boards.order
+const ranks = Object.keys(p).sort((a,b)=>parseInt(b)-parseInt(a)), codes = pairs.flat().filter((c,i,all) => all.indexOf(c)===i)
+const metric = d.boards.metrics, entrants = [...codes,'original','human']
+const table = (heads,rows) => '<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+
+  '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const num = n => n.toLocaleString('en-US',{maximumFractionDigits:1})
+const pct = (n,k=1) => (100*n).toFixed(k)+'%'
+const range = (l,h) => Math.abs(l-h)<1e-10?pct(l):(100*l).toFixed(1)+'–'+pct(h)
+const span = v => range(v.low,v.high)
+const probability = x => x<.0001?'&lt;0.0001':x.toFixed(4)
+const spread = v => v.product<0?(10000*v.product).toFixed(3)+' pp²':(Math.sqrt(v.product)*100).toFixed(2)+' pp'
+const testCount = v => ranks.filter(r=>v.levels[r].p<=.05/12).length
+const bar = (v,label,orange=false) => '<div class="bars"><i><em class="'+(orange?'orange':'')+'" style="width:'+
+  Math.min(100,100*v)+'%"></em></i><span>'+label+'</span></div>'
+const showName = (r,a) => p[r][a].name
+const matchup = (r,a,b) => r+' · '+showName(r,a)+' / '+showName(r,b)
+const link = (label,r,a,b,section='games') => '<a href="#rr-'+section+'" data-rank="'+r+'" data-a="'+a+'" data-b="'+b+'">'+label+'</a>'
+const pairId = (a,b) => pairs.findIndex(pair=>pair.includes(a)&&pair.includes(b))
+const boardPairs = ranks.flatMap(r=>pairs.map(([a,b],i)=>({r,a,b,v:levels[r].all.pairs[i][2]}))).sort((x,y)=>x.v-y.v)
+const boardsN = ranks.reduce((n,r)=>n+levels[r].all.n,0)
+const primary = s.primary.all, middle = s.middle.all, common=d.boards.overall.all[3]
+const number = (v,label) => '<div class="box"><strong>'+v+'</strong><small>'+label+'</small></div>'
+$('lead').innerHTML = (primary.p<=.05?'The named players show repeatable habits.':'The main test did not establish repeatable habits.')+
+  ' We identified '+num(primary.identified)+' of 120 from their playing statistics, and '+num(middle.identified)+
+  ' using only moves 21–180. Chance gives 12. On the same boards, the average move distance was '+pct(common)+
+  ' with identical search and sampling settings.'
+$('highlights').innerHTML = number(num(d.quality.n),'Games across 12 levels')+number(testCount(s.primary)+' of 12','Levels passing the style test')+
+  number(pct(d.boards.overall.all[2]),'Move distance as deployed')+number(pct(d.boards.overall.all[1]),'Top raw moves disagree')
+$('levels').innerHTML = table(['Level','All habits','Moves 21–180','Spread','p-value','Deployed','Common mix'],ranks.map(r=>{
+  const x=s.primary.levels[r], y=s.middle.levels[r], m=levels[r].all.mean
+  return [link(r,r,'A','B'),bar(x.identified/10,num(x.identified)+'/10'),bar(y.identified/10,num(y.identified)+'/10',true),
+    spread(x),probability(x.p),pct(m[2]),pct(m[3])]
+}))
+$('evidence').innerHTML='Across all levels, the repeatable spread was <b>'+spread(primary)+'</b> for all ten habits and <b>'+
+  spread(middle)+'</b> for the four later habits. With only the two common opponents, '+num(s.references.all.identified)+
+  ' names matched across halves. See the tests below for uncertainty.'
+const atOne=levels['1k']
+const afterEight=atOne.samples.reduce((n,row)=>n+pairs.filter(([a,b])=>
+  row.choices[codes.indexOf(a)][2]!==row.choices[codes.indexOf(b)][2]).length,0)/(atOne.all.n*pairs.length)
+$('exception').innerHTML='<b>1k had the weakest evidence.</b> Its p-value of '+s.primary.levels['1k'].p.toFixed(5)+
+  ' missed the cutoff of 0.00417 across 12 levels. The players here search eight candidates on at least 80% of turns. '+
+  'The top policy moves differed '+pct(atOne.all.mean[1])+' of the time. The best of eight differed '+pct(afterEight)+
+  ' of the time. Compare '+link('Fatima and June','1k','F','J','shared')+' on the same boards.'
+const countStr = c => ['W','L','D','U'].map(k=>(c[k]||0)+k).join(' · ')
+$('anchors').innerHTML=table(['Level','Names vs Human SL','Names vs KengGo','KengGo vs Human SL'],ranks.map(r=>{
+  function aggregate(q){
+    const rows=codes.map(c=>p[r][c].duels[q])
+    const sum=k=>rows.reduce((n,v)=>n+(v.counts[k]||0),0)
+    const points=sum('W')+.5*sum('D')
+    return range(points/160,(points+sum('U'))/160)
+  }
+  return [link(r,r,'original','human'),aggregate('human'),aggregate('original'),span(p[r].original.duels.human)]
+}))
+$('engine').innerHTML=[['human','Named players vs Human SL'],['original','Named players vs KengGo'],['engines','KengGo vs Human SL']].map(([k,label])=>{
+  const x=d.totals[k]
+  return '<div>'+label+'<br><strong class="value">'+span(x)+'</strong><br>'+countStr(x.counts)+'</div>'
+}).join('')
+const labels=['Corner','4–4','3–4','3–3','Low line','High line','Contact','Invasion proxy','Switch','Capture']
+const same=s.same_mix
+const examples=[['11k','H','I',1],['7k','J','C',4],['7k','E','J',6],['10k','B','F',8]]
+$('fixed').innerHTML='<p>The correct names gave a closer match than swapping the two names in <b>'+same.aligned+
+  ' of '+same.pairs+'</b> pairs with identical weights. Using only the four later habits, the count was '+same.later+
+  '. The examples link to the full matchup.</p><div class="scroll">'+table(['Pair','Habit','First','Second','Odd gap','Even gap'],
+  examples.map(([r,a,b,i])=>{
+    const u=p[r][a],v=p[r][b],rate=([x,n])=>x/n
+    return [link(matchup(r,a,b),r,a,b),labels[i],pct(u.rates[i]),pct(v.rates[i]),
+      ...[0,1].map(j=>((rate(u.halves[j][i])-rate(v.halves[j][i]))*100).toFixed(1)+' pp')]
+  }))+'</div>'
+$('traits').innerHTML=table(['Habit','Correlation','Spread','More / less','Odd gap','Even gap'],s.traits.map((v,i)=>{
+  const c=v.contrast
+  return [labels[i],v.correlation?.toFixed(2)??'—',spread(v),...(c?
+    [link(matchup(c.rank,c.high,c.low),c.rank,c.high,c.low),...c.halves.map(n=>(100*n).toFixed(2)+' pp')]:['—','—','—'])]
+}))
+$('tests').innerHTML=table(['Games and habits','Spread','Match','Correlation','Pooled p','Levels ≤ 0.05/12'],
+  [['All · primary',s.primary],['Later moves only',s.middle],['References only',s.references],['Peers only',s.peers],
+    ['Excluding round six',s.uninterrupted]].map(([label,v])=>
+  [label,spread(v.all),num(v.all.identified)+'/120',v.all.correlation?.toFixed(3)??'—',probability(v.all.p),testCount(v)+'/12']))
+let rank=ranks[0], a='A', b='B', x='A', y='B'
+const options = (values, label=v=>v) => values.map(v=>'<option value="'+v+'">'+label(v)+'</option>').join('')
+$('rank').innerHTML=$('rank2').innerHTML=options(ranks)
+function matrix(){
+  const view=$('view').value, score=view==='score', items=score?entrants:codes, level=p[rank]
+  $('key').innerHTML=score?'Row player’s points out of 16. Each undecided game adds a possible point. Green favors the row and orange favors the column. Pick a cell to inspect both players.':
+    'Average distance on identical boards, for named players only. Darker green means a larger difference. Select a cell to inspect the pair below.'
+  $('matrix').innerHTML=table([rank,...items.map(c=>level[c].name)],items.map(c=>[level[c].name,...items.map(o=>{
+    if(c===o)return '·'
+    const row=level[c].duels[o], lo=row.low*16, hi=Math.round(row.high*16*2)/2
+    const v=score?(lo+hi)/32:levels[rank].all.pairs[pairId(c,o)][metric.indexOf(view)]
+    const color=score&&v<.5?'210,108,50':'30,154,121', alpha=score?Math.abs(v-.5):Math.min(.62,v*2)
+    const current=score?c===a&&o===b:c===x&&o===y
+    return '<button class="'+(current?'current':'')+'" style="background:rgba('+color+','+alpha+')" data-a="'+c+'" data-b="'+o+
+      '" title="'+level[c].name+' vs '+level[o].name+'">'+(score?(lo===hi?lo:lo+'–'+hi):pct(v))+'</button>'
+  })]))
+  const one=level[a], two=level[b], game=one.duels[b]
+  $('duel').innerHTML='<b>'+matchup(rank,a,b)+'</b> &nbsp; '+one.name+' scored '+span(game)+' · '+countStr(game.counts)+
+    ' · '+game.faults+' faults. '+(pairId(a,b)>=0?'<a href="#rr-shared">See their decisions on the same boards</a>':'Reference engines supplied the shared positions.')
+  $('roster').innerHTML=table(['Entrant','Field score','95% interval','As Black','As White','Faults','Record'],
+    [...entrants].sort((c,o)=>level[o].score.low-level[c].score.low).map(c=>{
+      const v=level[c].score, col=k=>{const u=v.colors[k], low=((u.W||0)+.5*(u.D||0))/88;return range(low,low+(u.U||0)/88)}
+      return [(c===a||c===b?'<b>'+level[c].name+'</b>':level[c].name),span(v),'['+range(...v.interval)+']',
+        col('B'),col('W'),v.faults,countStr(v.counts)]
+    }))
+  const rate=([u,v])=>u/v, gap=(i,j)=>((rate(one.halves[j][i])-rate(two.halves[j][i]))*100).toFixed(2)
+  const count=(player,i)=>pct(player.rates[i])+' · '+player.counts[i].map(num).join('/')
+  $('rates').innerHTML=table(['Habit',one.name,two.name,'Odd gap','Even gap'],
+    labels.map((v,i)=>[v,count(one,i),count(two,i),gap(i,0),gap(i,1)]))
+}
+const sampleIndex = $('board-index')
+const point = i => i===361?'Pass':'ABCDEFGHJKLMNOPQRST'[i%19]+(19-Math.floor(i/19))
+function diagram(row,u,v){
+  const pos=i=>22+20*i
+  let svg='<svg viewBox="0 0 404 404" role="img" aria-label="Position before move '+(row.ply+1)+'">'+
+    '<rect width="404" height="404" rx="10" fill="#edce92"/>'
+  for(let i=0;i<19;i++){
+    svg+='<path d="M22 '+pos(i)+'h360M'+pos(i)+' 22v360" fill="none" stroke="#876333" stroke-width=".9"/>'+
+      '<g font-size="10" text-anchor="middle" fill="#594224"><text x="'+pos(i)+'" y="13">'+point(i)[0]+
+      '</text><text x="10" y="'+(pos(i)+3)+'">'+(19-i)+'</text></g>'
+  }
+  function stone(i,r,fill,border){
+    return '<circle cx="'+pos(i%19)+'" cy="'+pos(Math.floor(i/19))+'" r="'+r+'" fill="'+fill+'" stroke="'+border+'"/>'
+  }
+  for(const i of [3,9,15])for(const j of [3,9,15])svg+=stone(19*i+j,2,'#694717','none')
+  for(let i=0;i<361;i++)if(row.board[i]!=='.')svg+=stone(i,9.3,row.board[i]==='B'?'#162321':'#fffdfa','#554830')
+  if(u!==361)svg+=stone(u,8.5,u===v?'#764188':'#244fa7','white')
+  if(v!==361&&u!==v)svg+=stone(v,8.5,'#b43c15','white')
+  return svg+'</svg>'
+}
+function inspect(){
+  const list=levels[rank].samples, index=Number(sampleIndex.value), row=list[index], i=codes.indexOf(x), j=codes.indexOf(y)
+  const first=showName(rank,x), second=showName(rank,y), u=row.mode[i], v=row.mode[j]
+  $('board').innerHTML=diagram(row,u,v)
+  $('board-name').innerHTML=(index+1)+' / '+list.length+' · Round '+row.round+' · <a href="../'+row.folder+'/games/'+
+    row.source+'/match.sgf">Source SGF</a>'
+  $('case').textContent=rank+' · Move '+(row.ply+1)+' · '+(row.color==='B'?'Black':'White')+' to play'
+  $('actions').innerHTML=table(['Player','Top','Best of 5','Best of 8','Final mode'],
+    [i,j].map(k=>[showName(rank,codes[k]),...row.choices[k].map(point),point(row.mode[k])+' · '+pct(row.mass[k])]))
+  $('example').innerHTML='<b>'+pct(row.distances[pairId(x,y)])+' distance here.</b> '+(u===v?
+    'Both favor '+point(u)+(u===361?'.':' (purple).'):'<span class="blue">'+first+' favors '+point(u)+
+    '</span> and <span class="red">'+second+' favors '+point(v)+'</span>.')
+  $('prev').disabled=index===0
+  $('next').disabled=index===list.length-1
+}
+function largest(){
+  const v=levels[rank].samples.map(row=>row.distances[pairId(x,y)])
+  sampleIndex.max=v.length-1
+  sampleIndex.value=v.indexOf(Math.max(...v))
+  inspect()
+}
+const headings=['Raw','Top differs','Deployed','Common','Mix only']
+function shared(){
+  const l=levels[rank], i=pairId(x,y)
+  $('first').value=x
+  $('second').value=y
+  $('metrics').innerHTML=table(['Comparison',...headings],[['Pair · all',l.all.pairs[i]],['Pair · opening',l.opening.pairs[i]],
+    ['Pair · later',l.middle.pairs[i]],['Level · all pairs',l.all.mean]].map(([label,m])=>[label,...m.map(v=>pct(v))]))
+  $('probes').textContent=l.all.n+' boards from '+rank+'. Level mean deployed distance, paired 95% interval '+
+    range(l.all.interval[0][2],l.all.interval[1][2])+'. Boards per move, in order, '+[4,11,30,61,100,151].map(n=>l.sizes[n]||0).join(', ')+'.'
+  const gaps=[0,1,2].map(k=>l.samples.filter(row=>row.choices[codes.indexOf(x)][k]!==row.choices[codes.indexOf(y)][k]).length)
+  $('common').textContent=showName(rank,x)+' and '+showName(rank,y)+' differ on '+gaps[0]+' of '+l.all.n+
+    ' top moves. They differ on '+gaps[1]+' after scoring the best five candidates and '+gaps[2]+' after scoring eight.'
+  $('mix').innerHTML=table(['Weights','Sample','Top','Five','Eight'],[x,y].map(c=>[showName(rank,c),...p[rank][c].mix.map(v=>pct(v/1000))]))
+  largest()
+}
+function select(r,one,two){
+  if(rank!==r){x='A';y='B'}
+  rank=r
+  a=one
+  b=two
+  if(pairId(a,b)>=0){x=a;y=b}else{$('view').value='score'}
+  $('rank').value=$('rank2').value=rank
+  $('first').innerHTML=$('second').innerHTML=options(codes,c=>showName(rank,c))
+  matrix()
+  shared()
+}
+for(const id of ['rank','rank2'])$(id).onchange=()=>select($(id).value,x,y)
+$('first').onchange=()=>select(rank,$('first').value,$('first').value===y?x:y)
+$('second').onchange=()=>select(rank,$('second').value===x?y:x,$('second').value)
+$('view').onchange=()=>select(rank,...($('view').value==='score'?[a,b]:[x,y]))
+document.getElementById('robin').addEventListener('click',e=>{
+  const el=e.target.closest('[data-a]')
+  if(el)select(el.dataset.rank||rank,el.dataset.a,el.dataset.b)
+})
+for(const [key,last] of [['close',0],['far',-1]])$(key).onclick=()=>{
+  const chosen=boardPairs.filter(z=>z.r===rank).at(last)
+  select(rank,chosen.a,chosen.b)
+}
+$('prev').onclick=()=>{sampleIndex.stepDown();inspect()}
+$('next').onclick=()=>{sampleIndex.stepUp();inspect()}
+$('best').onclick=largest
+sampleIndex.oninput=inspect
+$('phases').innerHTML=table(['All levels',...headings],[['All positions','all'],['Opening','opening'],['Later','middle']].map(
+  ([label,k])=>[label,...d.boards.overall[k].map(v=>pct(v))]))
+const narrow=boardPairs.filter(z=>z.v<.05)
+const series=[], out=[]
+for(const r of ranks)for(const [i,c] of entrants.entries()){
+  const player=p[r][c]
+  if(player.score.outside)out.push([link(r+' · '+player.name,r,c,c==='A'?'B':'A'),span(player.score),range(...player.score.interval),countStr(player.score.counts)])
+  for(const q of entrants.slice(i+1)){
+    const duel=player.duels[q]
+    if(duel.low*16>=14||duel.high*16<=2||duel.quality){
+      const reverse=duel.high*16<=2, first=reverse?q:c, second=reverse?c:q, v=p[r][first].duels[second]
+      series.push({r,first,second,v,extreme:v.low*16>=14})
+    }
+  }
+}
+function disclosure(title,columns,rows){
+  return '<details><summary>'+title+' ('+rows.length+')</summary><div class="scroll compact">'+
+    (rows.length?table(columns,rows):'None in this sample.')+'</div></details>'
+}
+const pairRow = z=>[link(matchup(z.r,z.a,z.b),z.r,z.a,z.b,'shared'),pct(z.v),
+  pct(levels[z.r].all.pairs[pairId(z.a,z.b)][3]),pct(levels[z.r].all.pairs[pairId(z.a,z.b)][4])]
+const pairLabels=['Pair','Deployed','Common','Mix only']
+const extreme=series.filter(z=>z.extreme).length
+const flagged=series.filter(z=>z.v.quality).length
+const colors=ranks.flatMap(r=>entrants.map(c=>{
+  const col=p[r][c].score.colors
+  const bounds=u=>[(u.W||0)/88,((u.W||0)+(u.U||0))/88]
+  const black=bounds(col.B), white=bounds(col.W)
+  return {r,c,black,white,gap:Math.max(0,black[0]-white[1],white[0]-black[1])}
+})).sort((a,b)=>b.gap-a.gap)
+$('alerts').innerHTML='<div class="grid3"><div><strong class="value">'+narrow.length+' / 540</strong><br>Named pairs below 5% distance</div>'+
+  '<div><strong class="value">'+out.length+' / 144</strong><br>Field ranges outside 40–60%</div>'+
+  '<div><strong class="value">'+extreme+' / 792</strong><br>At least 14 of 16 points</div></div>'+
+  '<h3 class="detail">Closest and most different on the same boards</h3><div class="scroll">'+
+  table(pairLabels,[pairRow(boardPairs[0]),pairRow(boardPairs.at(-1))])+'</div>'+
+  disclosure('Pairs below 5% deployed distance',pairLabels,narrow.map(pairRow))+
+  disclosure('Field scores outside the context band',['Entrant','Range','95% interval','Record'],out)+
+  disclosure('Largest color gaps, even counting undecided games against the difference',
+    ['Entrant','Black','White','Minimum gap'],colors.slice(0,5).map(v=>[link(v.r+' · '+showName(v.r,v.c),v.r,v.c,v.c==='A'?'B':'A'),
+      range(...v.black),range(...v.white),(100*v.gap).toFixed(1)+' pp']))+
+  disclosure('Extreme results or quality flags',['Scored player / rival','Record','Score','Faults','Reason'],
+    series.map(({r,first,second,v,extreme})=>[link(matchup(r,first,second),r,first,second),countStr(v.counts),span(v),v.faults,
+      [extreme?'≥14 points':'',v.faults/v.n>.05?'faults >5%':'',(v.counts.U||0)/v.n>.2?'undecided >20%':''].filter(Boolean).join(' + ')]))+
+  '<p>'+flagged+' series crossed a quality threshold. A single fault already exceeds 5% of 16. A series can appear for more than one reason. Across the tournament, Black scored '+span(d.totals.black)+'.</p>'
+const q=d.quality, seconds=d.rounds.reduce((n,v)=>n+v.seconds,0), total=d.totals.black
+$('stop').innerHTML='Round six stopped twice with CUDA errors and once when four end checks timed out with synchronous GPU calls. We checked 1,020 signed games by native replay and marked 30 unsigned starts undecided. The three interrupted blocks lost their aggregate GPU dispatch counts. We restored standard timing for the last 534 starts. Excluding round six entirely, we matched <b>'+num(s.uninterrupted.all.identified)+'</b> names, with a spread of '+spread(s.uninterrupted.all)+' and p '+probability(s.uninterrupted.all.p)+'.'
+$('quality').innerHTML=num(q.verified)+' of '+num(q.n)+' starts verified. '+num(total.counts.U||0)+' undecided, including '+
+  num(total.faults)+' failures. Median game length '+num(q.all_lengths[0])+' moves. '+num(boardsN)+' of 1,152 possible boards were available to all ten profiles at their level. Missing or completed positions were skipped for everyone.'
+const reasons=Object.entries(q.unresolved).map(([label,n])=>[label.replace('<lambda> exceeded its judgment budget','End check timed out').replaceAll('_',' '),n])
+$('cost').innerHTML='<p>Matches used '+(seconds/3600).toFixed(2)+' hours, '+(seconds/q.n).toFixed(2)+' seconds per start. One RTX 3090 and CPU cores 0–9. The one-day limit began at 13:14 UTC on 30 December. Common-position checks ran from '+d.gpu.start.slice(0,19)+' to '+d.gpu.end.slice(0,19)+' UTC, with '+num(d.gpu.policies)+' policy evaluations and '+num(d.gpu.leads)+' one-visit queries.</p>'+
+  '<div class="scroll">'+table(['Round','Seconds','Starts','Undecided','Finished UTC'],d.rounds.map(row=>
+    [row.n,num(row.seconds),num(Object.values(row.counts).reduce((a,b)=>a+b,0)),row.counts.U||0,row.end.slice(0,19)]))+'</div>'+
+  '<p class="minor">The match totals include '+num(q.turns)+' verified turns, '+num(q.lead)+' recorded search queries and '+num(q.empirical)+' empirical endings. See the game log for all exceptions.</p>'+
+  '<div class="scroll">'+table(['Undecided reason','Games'],reasons)+'</div>'
+select(rank,a,b)
+})()
+</script>
