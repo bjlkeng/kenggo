@@ -1,4 +1,5 @@
 import {PASS, personalStyle, recipe, type Color, type Game} from './game.ts'
+import {playerCard, type Profiles} from './persona.ts'
 import type {LocalState} from './rules.ts'
 
 const rules = 'kgs_japanese_certified_v1'
@@ -42,6 +43,7 @@ export async function exportSgf(
   game: Game, state: LocalState,
   policy: {checkpoint: string, sha256: string, normalizerHash: string},
   lead: {model: string, sha256: string},
+  profiles?: Profiles,
 ): Promise<string> {
   const {human, rank, style, seed, version} = game
   if (state.ply !== game.moves.length || game.resigned !== (state.outcome?.kind === 'resignation')) {
@@ -61,7 +63,8 @@ export async function exportSgf(
     ...(personalStyle(style) ? {mixture_per_thousand: game.trial} : {}),
     normalizer: policy.normalizerHash, backend: 'webgl2', search: five + eight > 0,
     ...(style === 'soft' || style === 'top' ? {} : {
-      recipe: searchRecipe[style],
+      recipe: style === 'matched' && playerCard(game, profiles)?.previous
+        ? 'e3-persona-field-v3' : searchRecipe[style],
       lead_model: lead.model, lead_weights: lead.sha256,
     }),
   }

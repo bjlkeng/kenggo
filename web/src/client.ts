@@ -94,7 +94,7 @@ export async function play({saved}: Match, action: number | 'resign' | 'undo') {
 
 export async function download(game: Game) {
   resolveProfile(assets.profiles, game)
-  const sgf = await exportSgf(game, replay(game), assets.policy, assets.lead)
+  const sgf = await exportSgf(game, replay(game), assets.policy, assets.lead, assets.profiles)
   saveFile(new Blob([sgf], {type: 'application/x-go-sgf'}), 'KengGo-' + game.rank + '-' + game.seed + '.sgf')
 }
 

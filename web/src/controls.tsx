@@ -62,6 +62,9 @@ export function PlayerDetails({card, rank}: {card: PlayerCard, rank: string}) {
             <p>{styleDetail('matched', rank, card.matched)}</p>
             <p>{card.check.inside ? 'Both scores fell inside the 40–60% target.' :
               'This mix missed the 40–60% target against at least one engine.'}</p>
+            {card.check.field && <p>Against all 11 opponents at this level, {card.name} scored {card.check.field.low}
+              {card.check.field.low !== card.check.field.high && '–' + card.check.field.high}%.
+              Each opponent counts equally across {card.check.field.n} games.</p>}
           </> : <>
             <small>{card.trial ? 'Player trial' : 'Standard search'} · Both colors · {rank} opponents</small>
             {card.trial && <p>Choose Advanced → Search → Player trial to try this mix. It checks candidates on {(card.trial[2]+card.trial[3])/10}% of turns.</p>}

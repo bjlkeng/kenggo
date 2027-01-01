@@ -1,0 +1,143 @@
+<style>
+#five .band{position:relative;background:linear-gradient(to right,#eef0eb 40%,#c4e6d5 40% 60%,#eef0eb 60%);height:20px;min-width:180px;border-radius:4px}
+#five .band i,#five .band b,#five .band em{display:block;position:absolute}
+#five .band i{top:9px;border-top:2px solid #295045}
+#five .band b{top:5px;height:10px;min-width:3px;background:#065642;border-radius:3px}
+#five .band em{top:3px;width:3px;height:14px;background:#c05b2b}
+#five .scroll{max-width:100%}#five button{font-size:14px;padding:5px 9px}
+#five .num{font-variant-numeric:tabular-nums}#five details{margin:12px 0}
+#five .callout{padding:14px;background:#e0f0e5;border-radius:12px}
+#five .accent{color:#944418}#five .stats small{display:block}
+#f-reasons td{white-space:normal;overflow-wrap:anywhere}
+#five-earlier>summary{font-size:20px}
+@media(max-width:650px){#five .stats strong{font-size:24px}#five .stats .box{padding:13px}}
+</style>
+<div id="five">
+<header><div class="wrap"><b>KengGo &nbsp; / &nbsp; Private calibration &nbsp; / &nbsp; 31 December 2026</b>
+<h1>Checking five players against their level</h1>
+<p id="f-lead"></p></div></header>
+<nav><div class="wrap"><a href="#f-check">Scores</a><a href="#f-compare">Matched controls</a>
+<a href="#f-details">Player details</a><a href="#f-protocol">Method and costs</a>
+<a href="#five-earlier">Earlier checks</a><a href="#training">Learning curves</a></div></nav>
+<main class="wrap">
+<section id="f-check" class="chapter"><div id="f-stats" class="stats"></div>
+<div class="box">
+<h2>Which scores reached the 40–60% band?</h2>
+<p>Each player faced nine named opponents, KataGo Human SL and KengGo without a personality. The field weights these eleven opponents equally. More games against the two engines make those individual scores easier to estimate.</p>
+<div class="scroll" id="f-chart"></div>
+<p class="note">On a 0–100% scale, green shading marks the target. The orange tick marks the earlier field midpoint. The dark bar shows the latest range with undecided games counted as losses, then wins. The thin line shows the approximate 95% interval. The earlier games selected the five players and used different seeds.</p>
+<div id="f-decision" class="callout"></div>
+</div></section>
+<section id="f-compare" class="chapter"><h2>Did the new settings help?</h2>
+<div class="box"><p>For the first fresh check, we also played the old lineup on the same starts, with the same colors, seeds and opponents. Both 8k players changed together. We measured error as the distance of the farther score endpoint from 50%.</p>
+<div id="f-matched" class="scroll"></div><p id="f-gain" class="callout"></p>
+<p id="f-control"></p>
+<p class="note">This comparison uses 12 pairs per peer and 60 per engine. We keep unchanged games on both sides of a comparison, counting them once in costs. Positive gains mean closer to 50%. Later fitting cannot change this result.</p></div></section>
+<section id="f-details" class="chapter"><h2>Inspect a player</h2>
+<div class="box"><label>Player <select id="f-who"></select></label>
+<h3 id="f-mix" style="margin-top:16px"></h3><p id="f-weights"></p>
+<h3>All attempts</h3><div class="scroll" id="f-attempts"></div>
+<p class="note">The three screen settings guided selection. Only subsequent checks test the fitted settings. A change to one 8k player replaces both sides of that direct contest. Other matchups for a frozen player keep their last checked results.</p>
+<h3>Latest score ranges and uncertainty</h3><div id="f-current" class="scroll"></div>
+<details open><summary>All eleven opponents</summary><div class="scroll" id="f-duels"></div></details>
+<p class="note">Records show wins, losses, draws and undecided games. Black and White records refer to the selected player. Faults count as undecided. Field scores are equal-weighted and can differ from pooled records.</p></div></section>
+<section id="f-protocol" class="chapter"><h2>Method and coverage</h2>
+<div class="box">
+<p>The five players were flagged in a <a href="../../e3-persona-round-robin-2026-12-30/published/review.html">previous tournament</a>. Their score ranges were outside the band, although their confidence intervals overlapped it. These new results measure strength against fixed engines and peers. They do not establish human rank.</p>
+<p>We changed only the probability of scoring the five highest-priority legal moves with one-ply search instead of taking the policy’s top choice. The level, learned player vector, sampling, eight-candidate search, weights of all networks and 115 other players stayed fixed. No training happened here. Earlier learning curves and validation metrics appear below.</p>
+<p>For each named player we fitted a search response against the peer group and separately against each engine. Fitting used earlier evidence and the completed screen. We locked the settings before playing fresh games. Each check used 28 pairs per peer and 160 per engine, with 150 per engine for any further check. All games started empty on 19×19 at 6.5 komi with full history and the existing pass and ending checks.</p>
+<p>All three observed ranges must lie within 40–60% for a pass. Panels above 5% faults or 20% undecided fail. The two 8k settings can be adopted only together. A pointwise interval comes from 10,000 draws of complete color pairs within opponent, with a conservative bound for constant endpoints. Matching uses shared draws for both settings and both sides of the 8k series. These intervals do not correct for repeated selection.</p>
+<div class="scroll" id="f-cost"></div><p id="f-total"></p><div class="scroll" id="f-reasons"></div>
+<p><a href="./games.csv">All starts and SGF paths</a> · <a href="./summary.json">Measurements</a> · <a href="./players.json">Player cards</a> · <a href="./manifest.json">File hashes</a></p>
+</div></section>
+</main></div>
+<script id="f-data" type="application/json">__FIVE__</script>
+<script>
+;(() => {
+const $=key=>document.getElementById('f-'+key)
+const d=JSON.parse($('data').textContent), p=d.players, keys=Object.keys(p)
+const names={screen:'Screen',check:'First check',repair1:'Second check',repair2:'Third check'}
+const who=k=>k.slice(0,-1)+' · '+p[k].name
+const panels={field:'Whole field',human:'Human SL',original:'KengGo'}
+const f=n=>(Math.sign(n)*Math.round(Math.abs(n)*1000+1e-9)/10).toFixed(1), pc=n=>f(n)+'%', num=n=>n.toLocaleString('en-US')
+const range=([l,h],units='%')=>f(l)+(f(l)===f(h)?'':'–'+f(h))+units
+const span=r=>range([r.low,r.high])
+const gain=g=>(g>0?'+':'')+f(g)+' pp'
+const record=c=>['W','L','D','U'].map(a=>(c[a]||0)+a).join(' ')
+const mark=(text,ok)=>ok?text:'<b class="accent">'+text+'</b>'
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const number=(v,label)=>'<div class="box"><strong>'+v+'</strong><small>'+label+'</small></div>'
+const field=k=>p[k].last.panels.field
+const all=d.stages.reduce((a,s)=>a+s.n,0), applied=keys.filter(k=>p[k].applied).length
+const passed=keys.filter(k=>p[k].last.inside).length, first=keys.filter(k=>d.checks.check[k].inside).length
+const inside=keys.filter(k=>field(k).inside).length
+$('lead').textContent=passed===5?'All five players scored within 40–60% against their level and against each reference engine separately.':
+ keys.filter(k=>field(k).overlap).length+' of 5 field scores overlap the target. '+inside+
+ ' are fully inside. '+passed+' pass the stricter check against the field and both reference engines.'
+$('stats').innerHTML=number(num(all),'New games')+number(first+'/5','First check passes')+
+ number(num(d.stages.reduce((n,s)=>n+s.n-s.status.resolved,0)),'Undecided games')+number(applied+'/5','Accepted for private play')
+function band(k){
+ const z=field(k), [l,h]=z.interval, old=p[k].previous
+ return '<div class="band"><i style="left:'+pc(l)+';width:'+pc(h-l)+'"></i><em style="left:'+pc((old.low+old.high)/2)+
+ '"></em><b style="left:'+pc(z.low)+';width:'+pc(z.high-z.low)+'"></b></div>'
+}
+$('chart').innerHTML=table(['Player','Earlier field','Target 40–60%','Latest field','Human SL','KengGo','Decision'],keys.map(k=>{
+ const row=p[k]
+ return ['<button data-player="'+k+'">'+who(k)+'</button>',span(row.previous),band(k),
+ ...Object.keys(panels).map(a=>mark(span(row.last.panels[a]),row.last.panels[a].inside)),
+ row.applied?'Use mix':'Keep earlier']
+}))
+const within=r=>r.interval[0]>=.4&&r.interval[1]<=.6
+const engines=keys.flatMap(k=>['human','original'].map(a=>p[k].last.panels[a]))
+$('decision').textContent=keys.filter(k=>within(field(k))).length+
+ ' of 5 field intervals and '+engines.filter(within).length+' of 10 individual engine intervals lie fully inside the target. The decision uses observed scores. Select a player to inspect both engine intervals.'
+const c=d.comparison
+$('matched').innerHTML=table(['Player','Old field','New field','Error reduction','95% interval'],keys.map(k=>{
+ const m=c.players[k]
+ return [who(k),span(m.old),span(m.selected),mark(gain(m.gain),m.gain>=0),gain(m.interval[0])+' to '+gain(m.interval[1])]
+}))
+$('gain').innerHTML='Average error reduction <b>'+gain(c.gain)+'</b> · paired 95% interval '+gain(c.interval[0])+' to '+
+ gain(c.interval[1])+'. '+(c.useful?'This passed':'This did not pass')+' the threshold of a two-point gain with a positive lower limit.'
+const farther=keys.filter(k=>c.players[k].gain<0).map(k=>p[k].name)
+const inBand=keys.filter(k=>c.players[k].old.inside).length
+$('control').textContent='On the same starts, '+inBand+' of the five old settings already scored inside the field band. '+
+ (farther.length?farther.join(', ')+' moved farther from 50% on this subset. ':'')+
+ 'We chose these five because they missed the band in the earlier tournament. Some movement toward 50% was likely even without changing settings.'
+$('who').innerHTML=keys.map(k=>'<option value="'+k+'">'+who(k)+'</option>').join('')
+function show(){
+ const k=$('who').value, x=p[k], z=x.last
+ function mix(w){return 'sample '+pc(w[0]/1000)+', top move '+pc(w[1]/1000)+', search five '+pc(w[2]/1000)+', search eight '+pc(w[3]/1000)}
+ $('mix').textContent=who(k)+' · '+(x.applied?'Use checked settings':'Keep earlier settings')
+ $('weights').textContent='Earlier mix — '+mix(x.start)+'. Latest check — '+mix(z.mix)+'.'
+ const listing=[...['old','small','large'].map(v=>['Screen · '+v,x.screen[v]]),
+   ...d.stages.slice(1).filter(s=>d.checks[s.label][k]).map(s=>[names[s.label]+(s.active.includes(k)?'':' · rival changed'),d.checks[s.label][k]])]
+ $('attempts').innerHTML=table(['Stage','Search five','Starts','Field','Human SL','KengGo'],listing.map(([v,o])=>
+   [v,pc(o.mix[2]/1000),num(o.panels.field.n),...Object.keys(panels).map(a=>mark(span(o.panels[a]),o.panels[a].inside))]))
+ $('current').innerHTML=table(['Panel','Starts','Score','95% interval','Undecided','Faults'],Object.entries(panels).map(([a,label])=>{
+   const r=z.panels[a]
+   return [label,num(r.n),mark(span(r),r.inside),range(r.interval),r.counts.U||0,r.faults]
+ }))
+ $('duels').innerHTML=table(['Opponent','Score','Record','Black','White','Faults'],Object.keys(z.duels).sort().map(a=>{
+   const g=z.duels[a]
+   return [panels[a]||d.opponents[k.slice(0,-1)+a],span(g),record(g.counts),record(g.colors.B),record(g.colors.W),g.faults]
+ }))
+}
+$('who').onchange=show
+$('chart').onclick=e=>{
+ if(!e.target.dataset.player)return
+ $('who').value=e.target.dataset.player
+ show()
+ $('details').scrollIntoView()
+}
+show()
+$('cost').innerHTML=table(['Stage','Starts','Verified','Undecided','Faults','Hours','Median moves'],d.stages.map(s=>
+ [names[s.label],num(s.n),num(s.verified),Object.values(s.unresolved).reduce((a,b)=>a+b,0),s.n-s.verified,
+  (s.seconds/3600).toFixed(2),s.all_lengths[0]]))
+const hours=d.stages.reduce((x,s)=>x+s.seconds,0)/3600
+$('total').textContent=hours.toFixed(2)+' hours of matches on one RTX 3090 and CPU cores 0–9. Each shared game counts once. The wall limit ran from 14:49 UTC on 31 December to 14:49 UTC on 1 January.'
+const reasons={}
+for(const s of d.stages)for(const [why,n] of Object.entries(s.unresolved))reasons[why]=(reasons[why]||0)+n
+$('reasons').innerHTML=table(['Undecided reason','Starts'],Object.entries(reasons).map(([r,n])=>[r.replaceAll('_',' ').replaceAll('<','&lt;'),n]))
+})()
+</script>

@@ -158,7 +158,9 @@ try {
     }
     await page.setViewportSize({width: 1400, height: 900})
     console.log('120 unique names and narrow style dialogs passed')
-    for (const [mode, id] of [['trial', process.env.TRIAL], ['matched', mixes && '11kA']]) {
+    const updated = mixes ? Object.keys(mixes).filter(k => mixes[k].card.previous) : []
+    for (const [mode, id] of [['trial', process.env.TRIAL], ['matched', mixes && '11kA'],
+                              ...updated.map(k => ['matched', k])]) {
       if (!id) continue
       await page.selectOption('#rank', id.slice(0, -1))
       await page.selectOption('#profile', id.slice(-1))
@@ -188,7 +190,8 @@ try {
       await page.getByRole('heading', {name: 'Your turn'}).waitFor()
       assert.match(await page.locator('.match-info').innerText(), mode === 'matched' ? /Player mix/ : /Player trial/)
       const metadata = await sgfMetadata()
-      assert.equal(metadata.recipe, mode === 'matched' ? 'e3-persona-refine-v2' : 'e3-persona-calibration-v1')
+      const matchedRecipe = updated.includes(id) ? 'e3-persona-field-v3' : 'e3-persona-refine-v2'
+      assert.equal(metadata.recipe, mode === 'matched' ? matchedRecipe : 'e3-persona-calibration-v1')
       assert.deepEqual(metadata.mixture_per_thousand, mode === 'matched' ?
         mixes[id].card.matched : JSON.parse(process.env.MIX))
       await page.goto(url)

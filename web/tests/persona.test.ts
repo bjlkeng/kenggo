@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {empty, PASS, type Game} from '../src/game.ts'
-import {profileKey, profileName, resolveProfile, spatialFeatures} from '../src/persona.ts'
+import {playerCard, profileKey, profileName, resolveProfile, spatialFeatures, type Profiles} from '../src/persona.ts'
 import {replay} from '../src/rules.ts'
 import {canRank} from '../src/rank.ts'
 import {exportSgf} from '../src/sgf.ts'
@@ -123,4 +123,22 @@ test('a player mix is bound to the named opponent and separate from its old tria
   const picks = (g: Game) => Array.from({length: 512}, (_, seed) => component({...g, seed}))
   assert.deepEqual(new Set(picks(saved)), new Set(['raw', 'top']))
   assert.deepEqual(picks(saved), picks({...saved, style: 'trial'}))
+  const upgraded: Profiles = structuredClone(joint)
+  const newMix = [445, 505, 50, 0]
+  const next = {...saved, trial: newMix}
+  upgraded.ranks['11k'].A.card = {...card, matched: newMix,
+    previous: {matched, check: {inside: true, source: 'Original check'}}}
+  for (const g of [saved, next]) {
+    resolveProfile(upgraded, g)
+    assert.deepEqual(playerCard(g, upgraded)?.matched, g.trial)
+    const file = await exportSgf(g, replay(g), {checkpoint: 'joint', sha256: 'weights', normalizerHash: 'n'},
+      {model: 'test', sha256: 'l'}, upgraded)
+    const {metadata} = JSON.parse(atob(file.match(/KGM\[([^\]]+)\]/)![1]))
+    assert.equal(metadata.recipe, g === next ? 'e3-persona-field-v3' : 'e3-persona-refine-v2')
+    assert.deepEqual(metadata.mixture_per_thousand, g.trial)
+  }
+  assert.equal(playerCard(saved, upgraded)?.check?.source, 'Original check')
+  assert.deepEqual(picks(saved), picks(current))
+  assert.throws(() => resolveProfile(upgraded, {...next, trial: [440, 510, 50, 0]}))
+  assert.throws(() => resolveProfile(upgraded, {...saved, style: 'trial'}))
 })

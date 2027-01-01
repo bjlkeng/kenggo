@@ -12,7 +12,8 @@ export interface PlayerCard {
   scores?: {label: string, n: number, low: number, high: number, interval: number[]}[]
   trial?: number[]
   matched?: number[]
-  check?: {source: string, inside: boolean}
+  check?: {source: string, inside: boolean, field?: {low: number, high: number, n: number}}
+  previous?: Pick<PlayerCard, 'matched' | 'scores' | 'check'>
 }
 
 export interface Profile {
@@ -45,9 +46,11 @@ export function resolveProfile(profiles: Profiles | undefined, game: Game) {
       !profile || profile.weights?.length !== (joint ? 128 : 144) || !profile.weights.every(Number.isFinite)) {
     throw Error('This saved game needs its original personality model.')
   }
-  if (personalStyle(game.style) && (!joint || !profile.card?.[game.style] ||
-      JSON.stringify(game.trial) !== JSON.stringify(profile.card[game.style]))) {
-    throw Error('This game needs its original player settings.')
+  if (personalStyle(game.style)) {
+    const weights = playerCard(game, profiles)?.[game.style]
+    if (!weights || JSON.stringify(game.trial) !== JSON.stringify(weights)) {
+      throw Error('This game needs its original player settings.')
+    }
   }
   return profile
 }
@@ -55,7 +58,13 @@ export function resolveProfile(profiles: Profiles | undefined, game: Game) {
 export function playerCard(game: Game, profiles?: Profiles) {
   if (!profiles?.joint || game.version !== 'joint-output-v1' || !game.persona) return
   const [id, rank, code] = game.persona.split('/')
-  if (id === profiles.id && rank === game.rank) return profiles.ranks[rank]?.[code]?.card
+  if (id !== profiles.id || rank !== game.rank) return
+  const card = profiles.ranks[rank]?.[code]?.card
+  if (game.style === 'matched' && card?.previous?.matched &&
+      JSON.stringify(card.previous.matched) === JSON.stringify(game.trial)) {
+    return {...card, ...card.previous, previous: undefined}
+  }
+  return card
 }
 
 export function profileName(game: Game, profiles?: Profiles) {
