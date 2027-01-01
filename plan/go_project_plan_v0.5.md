@@ -184,6 +184,8 @@ Start fixed search at 32 additional simulations. Initially allocate simulations 
 
 **Goal:** Establish valid policy-gradient learning and its cost before scaling.
 
+The [fixed 12k starter experiment](e6_fixed_12k_v1.md) begins with one frozen raw opponent. It compares the win/loss baseline below with a logarithmic final margin. Report any easier-opponent warm-up separately from learning exclusively against 12k.
+
 - Initialize a separate policy/value network from random weights. Reuse architecture or rules code, but copy no SL weights. Initially omit MCTS, imitation loss, persona/rank inputs, timing prediction and reward shaping. Play untimed games with equally sampled learner colors.
 - One transition is B's move plus A's reply, unless play ends first. When B is White, reset includes A's opening move. Decision observations are learner-to-move; rewards/values use B's fixed view. Use gamma = 1, zero intermediate rewards and terminal +1/-1 for win/loss, or 0 for a permitted draw.
 - Use PPO with GAE [13, 14]. Start lambda at 0.95 and compare complete-game lambda = 1 returns in the pilot. Keep sampling/log-probability legal masks consistent, use fresh on-policy rollouts and track KL, entropy and update stability.
