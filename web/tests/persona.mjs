@@ -158,7 +158,7 @@ try {
     }
     await page.setViewportSize({width: 1400, height: 900})
     console.log('120 unique names and narrow style dialogs passed')
-    const updated = mixes ? Object.keys(mixes).filter(k => mixes[k].card.previous) : []
+    const updated = mixes ? Object.keys(mixes).filter(k => mixes[k].card.previous || mixes[k].card.priorMix) : []
     for (const [mode, id] of [['trial', process.env.TRIAL], ['matched', mixes && '11kA'],
                               ...updated.map(k => ['matched', k])]) {
       if (!id) continue
@@ -190,7 +190,8 @@ try {
       await page.getByRole('heading', {name: 'Your turn'}).waitFor()
       assert.match(await page.locator('.match-info').innerText(), mode === 'matched' ? /Player mix/ : /Player trial/)
       const metadata = await sgfMetadata()
-      const matchedRecipe = updated.includes(id) ? 'e3-persona-field-v3' : 'e3-persona-refine-v2'
+      const matchedRecipe = mixes?.[id].card.priorMix ? 'e3-persona-center-v4' :
+        updated.includes(id) ? 'e3-persona-field-v3' : 'e3-persona-refine-v2'
       assert.equal(metadata.recipe, mode === 'matched' ? matchedRecipe : 'e3-persona-calibration-v1')
       assert.deepEqual(metadata.mixture_per_thousand, mode === 'matched' ?
         mixes[id].card.matched : JSON.parse(process.env.MIX))

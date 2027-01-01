@@ -48,8 +48,11 @@ function Desk({gpu, prefs, coords}: DeskProps) {
         code = players[Math.floor(Math.random() * players.length)]
       }
       const persona = assets.profiles && code ? profileKey(assets.profiles, rank, code) : undefined
-      const trial = personalStyle(settings.style) ? assets.profiles?.ranks[rank][code].card?.[settings.style] : undefined
-      const {saved} = await start({...settings, ...(persona && {persona}), ...(trial && {trial})}, first)
+      const card = assets.profiles?.ranks[rank][code]?.card
+      const trial = personalStyle(settings.style) ? card?.[settings.style] : undefined
+      const revised = settings.style === 'matched' && card?.priorMix
+      const {saved} = await start({...settings, ...(persona && {persona}), ...(trial && {trial}),
+        ...(revised && {mixVersion: 4})}, first)
       if (!active.current) return
       if (first !== undefined && prefs.sound) clickStone('B')
       location.hash = 'game/' + saved.id

@@ -142,3 +142,34 @@ test('a player mix is bound to the named opponent and separate from its old tria
   assert.throws(() => resolveProfile(upgraded, {...next, trial: [440, 510, 50, 0]}))
   assert.throws(() => resolveProfile(upgraded, {...saved, style: 'trial'}))
 })
+
+test('three generations keep their own player checks when a mix is used again', async () => {
+  const old = [100,800,100,0], recent = [100,720,180,0]
+  const card = {name: 'Jasper', tag: '', star: 40, komoku: 30, opening: '', details: [], traits: [],
+    matched: old, check: {inside: true, source: 'New'},
+    priorMix: {matched: recent, check: {inside: true, source: 'Recent'},
+      previous: {matched: old, check: {inside: true, source: 'Original'}}}}
+  const profile = {label: 'J', detail: '', weights: Array(128).fill(0), card}
+  const profiles = {id: '4'.repeat(64), joint: true, ranks: {'12k': {J: profile}}}
+  const saved: Game = {...game, version: 'joint-output-v1', rank: '12k', persona: profileKey(profiles, '12k', 'J'),
+    style: 'matched', trial: old}
+  const fresh: Game = {...saved, mixVersion: 4}
+  for (const [g, source, recipe] of [
+    [saved, 'Original', 'e3-persona-refine-v2'],
+    [{...saved, trial: recent}, 'Recent', 'e3-persona-field-v3'],
+    [fresh, 'New', 'e3-persona-center-v4'],
+  ] as const) {
+    assert.equal(resolveProfile(profiles, g), profile)
+    assert.equal(playerCard(g, profiles)?.check?.source, source)
+    const file = await exportSgf(g, replay(g), {checkpoint: 'joint', sha256: 'weights', normalizerHash: 'n'},
+      {model: 'test', sha256: 'l'}, profiles)
+    const {metadata} = JSON.parse(atob(file.match(/KGM\[([^\]]+)\]/)![1]))
+    assert.equal(metadata.recipe, recipe)
+    assert.deepEqual(metadata.mixture_per_thousand, g.trial)
+  }
+  assert.throws(() => resolveProfile(profiles, {...fresh, trial: recent}))
+  assert.throws(() => replay({...fresh, style: 'trial'}))
+  assert.throws(() => replay({...fresh, mixVersion: 5} as unknown as Game))
+  assert.throws(() => resolveProfile({...profiles, ranks: {'12k': {J: {...profile,
+    card: {...card, priorMix: undefined}}}}}, fresh))
+})

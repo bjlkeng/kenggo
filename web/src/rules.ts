@@ -14,7 +14,9 @@ const adjacent = Array.from({length: PASS}, (_, p) =>
 function validate(game: Game) {
   const profile = game && Object.hasOwn(game, 'persona')
   const trial = game && personalStyle(game.style)
-  if (!game || Object.keys(game).length !== (profile ? 8 : 7) + Number(trial) ||
+  const revised = game && Object.hasOwn(game, 'mixVersion')
+  if (!game || Object.keys(game).length !== (profile ? 8 : 7) + Number(trial) + Number(revised) ||
+      (revised && (game.style !== 'matched' || game.mixVersion !== 4)) ||
       trial !== Object.hasOwn(game, 'trial') || (trial && game.version !== 'joint-output-v1') ||
       (game.version !== 'scratch-93756-v1' && !(profile && game.version === 'joint-output-v1')) ||
       (profile && (typeof game.persona !== 'string' ||

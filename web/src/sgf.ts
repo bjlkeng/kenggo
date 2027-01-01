@@ -63,8 +63,8 @@ export async function exportSgf(
     ...(personalStyle(style) ? {mixture_per_thousand: game.trial} : {}),
     normalizer: policy.normalizerHash, backend: 'webgl2', search: five + eight > 0,
     ...(style === 'soft' || style === 'top' ? {} : {
-      recipe: style === 'matched' && playerCard(game, profiles)?.previous
-        ? 'e3-persona-field-v3' : searchRecipe[style],
+      recipe: game.mixVersion === 4 ? 'e3-persona-center-v4' :
+        style === 'matched' && playerCard(game, profiles)?.previous ? 'e3-persona-field-v3' : searchRecipe[style],
       lead_model: lead.model, lead_weights: lead.sha256,
     }),
   }

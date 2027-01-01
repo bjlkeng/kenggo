@@ -12,8 +12,9 @@ export interface PlayerCard {
   scores?: {label: string, n: number, low: number, high: number, interval: number[]}[]
   trial?: number[]
   matched?: number[]
-  check?: {source: string, inside: boolean, field?: {low: number, high: number, n: number}}
+  check?: {source: string, inside: boolean, field?: {low: number, high: number, n: number, interval?: number[]}}
   previous?: Pick<PlayerCard, 'matched' | 'scores' | 'check'>
+  priorMix?: Pick<PlayerCard, 'matched' | 'scores' | 'check' | 'previous'>
 }
 
 export interface Profile {
@@ -59,8 +60,11 @@ export function playerCard(game: Game, profiles?: Profiles) {
   if (!profiles?.joint || game.version !== 'joint-output-v1' || !game.persona) return
   const [id, rank, code] = game.persona.split('/')
   if (id !== profiles.id || rank !== game.rank) return
-  const card = profiles.ranks[rank]?.[code]?.card
-  if (game.style === 'matched' && card?.previous?.matched &&
+  let card = profiles.ranks[rank]?.[code]?.card
+  if (game.style !== 'matched') return card
+  if (game.mixVersion === 4) return card?.priorMix ? card : undefined
+  if (card?.priorMix) card = {...card, ...card.priorMix, priorMix: undefined}
+  if (card?.previous?.matched &&
       JSON.stringify(card.previous.matched) === JSON.stringify(game.trial)) {
     return {...card, ...card.previous, previous: undefined}
   }

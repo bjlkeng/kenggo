@@ -1,0 +1,145 @@
+<style>
+#eight .range{position:relative;min-width:165px;height:26px;background:linear-gradient(to right,#f0f2ee 30%,#daede0 30% 70%,#f0f2ee 70%);border-radius:6px}
+#eight .range:after{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed var(--ink)}
+#eight .range b,#eight .range i{display:block;position:absolute;min-width:2px;border-radius:3px}
+#eight .range b{height:4px;top:11px;background:var(--green)}
+#eight .range.miss b{background:var(--rust)}
+#eight .range i{height:12px;top:7px;background:var(--ink)}
+#eight button{font-size:14px;padding:5px 8px}
+#eight td,#eight th{padding:8px 6px}#eight td:first-child,#eight th:first-child{text-align:left}
+#eight .hint{color:var(--dim);font-size:14px;margin-top:14px}#eight .call{max-width:none}
+#eight .stats small{display:block}#eight .box{min-width:0}#eight .scroll{max-width:100%}
+#eight .wraptext td{white-space:normal;overflow-wrap:anywhere}
+#e-past>summary{font-size:20px}
+@media(max-width:650px){#eight .stats strong{font-size:24px}#eight .stats .box{padding:13px}}
+</style>
+<div id="eight">
+<header><div class="wrap"><b>Private KengGo &nbsp; / &nbsp; 1 January 2027</b>
+<h1>How close are eight players to 50%?</h1><p id="e-lead"></p></div></header>
+<nav><div class="wrap"><a href="#e-scores">Results</a><a href="#e-player">Player checks</a>
+<a href="#e-controls">Matched games</a><a href="#e-peers">Other players</a>
+<a href="#e-method">Method and costs</a><a href="#e-past">Earlier checks</a><a href="#training">Learning curves</a></div></nav>
+<main class="wrap">
+<section id="e-scores" class="chapter"><div class="stats" id="e-stats"></div>
+<div class="box"><h2>Does the 95% interval include 50%?</h2>
+<p>Each player faced nine named peers and two engines at the same level. We weighted all eleven equally. Select a player to inspect their settings and every check.</p>
+<div class="scroll" id="e-table"></div>
+<p class="hint">Scale from 25% to 75%. The line spans the 95% interval. The dark bar spans the observed score, counting undecided games first as losses and then as wins. The dashed mark is 50%. Shading marks 40–60%.</p>
+<p id="e-banner" class="call"></p></div></section>
+<section id="e-player" class="chapter"><h2>Player checks</h2>
+<div class="box"><label>Player <select id="e-who"></select></label>
+<h3 id="e-choice" style="margin-top:18px"></h3><p id="e-mix"></p>
+<div class="scroll" id="e-attempts"></div>
+<p class="hint">The screen guided fitting. Each full check used 912 games, 48 per peer and 240 per engine. If one 9k player changed, both received a new head-to-head result. Other results for a frozen player were retained.</p>
+<h3>Latest checked setting</h3><div class="scroll" id="e-uncertainty"></div>
+<p class="hint">The 50% rule applies to the whole field. Each engine score must also stay within 40–60%. A passing interval can still be wide. It does not prove equal strength.</p>
+<details open><summary>All eleven opponents</summary><div class="scroll" id="e-series"></div></details>
+<p class="hint">Records show wins, losses, draws and undecided games from the selected player's side. The pooled record gives the engines extra weight. The field score keeps each opponent's weight equal.</p>
+</div></section>
+<section id="e-controls" class="chapter"><h2>Did the adjustment help on matched starts?</h2>
+<div class="box"><p>We ran the old lineup on a subset of the first check with identical colors, opponents and random streams. Both 9k players changed together. A positive gain means the more distant endpoint moved closer to 50%. Gains are in percentage points.</p>
+<div id="e-matched" class="scroll"></div><p class="call" id="e-mean"></p>
+<p class="hint">Eight pairs per peer and 24 per engine. The paired 95% intervals use 10,000 draws. Both settings and both sides of the direct Eve–Gia games share draws. Later checks cannot change this comparison.</p></div></section>
+<section id="e-peers" class="chapter"><h2>What might change for other players?</h2>
+<div class="box"><p id="e-coverage"></p>
+<p>Start with the round robin and replace the games against players changed in the five-player update. Then replace only the series covered by accepted mixes here. This mixes dates and sample sizes. It is a way to spot possible issues, without a new full tournament.</p>
+<label>Show <select id="e-filter"><option value="miss">Intervals missing 50%</option><option value="other">Other players with new results</option><option value="all">All 120 players</option></select></label>
+<div class="scroll" id="e-roster"></div>
+<p class="hint">All intervals here use the same exact resampling calculation, even for older games. They may differ slightly from estimates in earlier reports. The count of players missing 50% can change through sampling alone.</p></div></section>
+<section id="e-method" class="chapter"><h2>Method and costs</h2><div class="box">
+<p>Six players missed the 50% mark in their latest published checks. Blake was flagged after including his newer games against Jamie. Isla's earlier lower limit was close to 50%. We used the same fixed sample sizes for every new check.</p>
+<p>We varied the chance of examining five legal candidates instead of taking the top move. We fitted a separate response for peers and each reference, then froze settings before each new check. The two 9k players were fitted together. No networks or embeddings were trained. The other 112 settings, sampling and eight-candidate searches stayed fixed. Earlier training and validation curves are below.</p>
+<p>The field interval must include 50% before rounding. All three score ranges must fit inside 40–60%. A panel fails above 5% unverified or 20% undecided. Eve and Gia can be adopted only together. We keep the latest check for each player, including misses. The interval limits come from the distribution of all resamples of color pairs within each opponent, with a conservative bound for constant results. These are individual intervals. Selection and multiple attempts limit what they establish.</p>
+<p>All games started empty on 19×19 at 6.5 komi. We used the existing full history, pass checks, cleanup and native replay. The reference opponents were raw KataGo Human SL at temperature one and calibrated KengGo without a personality. Results describe these opponents and do not establish human rank.</p>
+<div class="scroll" id="e-cost"></div><p id="e-resources" class="hint"></p>
+<div id="e-reasons" class="wraptext"></div>
+<p><a href="./games.csv">Starts and SGF paths</a> · <a href="./summary.json">Scores</a> · <a href="./players.json">Player cards</a> · <a href="./manifest.json">Hashes</a></p>
+</div></section>
+</main></div>
+<script id="e-data" type="application/json">__EIGHT__</script>
+<script>
+;(() => {
+const $=s=>document.getElementById('e-'+s)
+const d=JSON.parse($('data').textContent),players=d.players,keys=Object.keys(players)
+const title=k=>k.slice(0,-1)+' · '+d.names[k]
+const labels={screen:'Screen',check:'First check',repair1:'Second check',repair2:'Third check'}
+const panels={field:'Whole field',human:'Human SL',original:'KengGo'}
+const pct=(n,m=1)=>(Math.sign(n)*Math.round(Math.abs(n)*100*10**m+1e-9)/10**m).toFixed(m)
+const range=(l,h,m=1)=>pct(l,m)+(pct(l,m)===pct(h,m)?'':'–'+pct(h,m))+'%'
+const observed=g=>range(g.low,g.high),ci=g=>range(...g.interval,2),gain=x=>(x>0?'+':'')+pct(x,2)
+const number=n=>n.toLocaleString('en-US')
+const mark=(s,ok)=>ok?s:'<b class="red">'+s+'</b>'
+const rec=c=>['W','L','D','U'].map(x=>(c[x]||0)+x).join(' ')
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+const count=(n,s)=>'<div class="box"><strong>'+n+'</strong><small>'+s+'</small></div>'
+const result=k=>players[k].last.panels.field
+const first=keys.filter(k=>d.checks.check[k].passed).length,accepted=keys.filter(k=>players[k].applied)
+const cover=keys.filter(k=>result(k).covers).length,retained=keys.filter(k=>!players[k].applied)
+$('lead').textContent=cover+' of 8 latest field intervals include 50%. '+accepted.length+' of 8 settings met the conditions for private play.'
+$('stats').innerHTML=count(number(d.stages.reduce((a,s)=>a+s.n,0)),'Game starts')+count(first+'/8','Passed first check')+
+ count(cover+'/8','Latest intervals include 50%')+count(accepted.length+'/8','Accepted for play')
+function bar(g){
+ const pos=n=>Math.max(0,Math.min(100,200*n-50))
+ const line=(tag,l,h)=>'<'+tag+' style="left:'+pos(l)+'%;width:'+(pos(h)-pos(l))+'%"></'+tag+'>'
+ return '<div class="range'+(g.covers?'':' miss')+'">'+line('b',...g.interval)+line('i',g.low,g.high)+'</div>'
+}
+$('table').innerHTML=table(['Player','Earlier 95%','Target 50%','Latest 95%','Field','Human SL','KengGo','Use mix'],keys.map(k=>{
+ const z=players[k].last,g=result(k)
+ return ['<button data-id="'+k+'">'+title(k)+'</button>',ci(d.field[k].old),bar(g),mark(ci(g),g.covers),
+ ...Object.keys(panels).map(q=>mark(observed(z.panels[q]),z.panels[q].inside)),players[k].applied?'Yes':'Keep old']
+}))
+$('banner').textContent=(retained.length?'Kept the earlier mix for '+retained.map(k=>d.names[k]).join(', ')+'.':'All eight settings passed.')+
+ ' The earlier column combines prior results at the settings used before this study. Use the matched games to judge improvement.'
+$('who').innerHTML=keys.map(k=>'<option value="'+k+'">'+title(k)+'</option>').join('')
+function show(){
+ const k=$('who').value,x=players[k],last=x.last
+ const mix=w=>['sample','top move','search five','search eight'].map((s,i)=>s+' '+pct(w[i]/1000)+'%').join(', ')
+ $('choice').textContent=title(k)+' · '+(x.applied?'Use latest mix':'Keep earlier mix')
+ $('mix').textContent='Earlier mix — '+mix(x.start)+'. Latest check — '+mix(last.mix)+'.'
+ const attempts=[['Screen · old',x.screen.old],['Screen · probe',x.screen.probe],
+ ...d.stages.slice(1).filter(s=>k in d.checks[s.label]).map(s=>[labels[s.label]+(s.active.includes(k)?'':' · rival changed'),d.checks[s.label][k]])]
+ $('attempts').innerHTML=table(['Stage','Search five','Starts','Field','Field 95%','Human SL','KengGo','Passed'],attempts.map(([name,o],i)=>{
+  const g=o.panels.field
+  return [name,pct(o.mix[2]/1000)+'%',g.n,observed(g),mark(ci(g),g.covers),observed(o.panels.human),observed(o.panels.original),i<2?'—':o.passed?'Yes':'No']
+ }))
+ $('uncertainty').innerHTML=table(['Panel','Starts','Score','95% interval','Undecided','Faults'],Object.entries(panels).map(([q,name])=>{
+  const g=last.panels[q]
+  return [name,g.n,mark(observed(g),g.inside),mark(ci(g),q!=='field'||g.covers),g.counts.U||0,g.faults]
+ }))
+ $('series').innerHTML=table(['Opponent','Score','Record','Black','White','Faults'],Object.keys(x.duels).sort().map(q=>{
+  const g=x.duels[q]
+  return [panels[q]||d.names[k.slice(0,-1)+q],observed(g),rec(g.counts),rec(g.colors.B),rec(g.colors.W),g.faults]
+ }))
+}
+$('who').onchange=show
+$('table').onclick=event=>{if(event.target.dataset.id){$('who').value=event.target.dataset.id;show();$('player').scrollIntoView()}}
+show()
+const c=d.comparison
+$('matched').innerHTML=table(['Player','Old field','First check subset','Gain','Paired 95% interval'],keys.map(k=>{
+ const r=c.players[k]
+ return [title(k),observed(r.old),observed(r.selected),mark(gain(r.gain),r.gain>=0),r.interval.map(gain).join(' to ')]
+}))
+$('mean').textContent='Mean gain of '+gain(c.gain)+' points, with a paired 95% interval of '+c.interval.map(gain).join(' to ')+
+ ' points. This '+(c.useful?'met':'missed')+' the requirement of a two-point gain with a positive lower limit.'
+const all=Object.keys(d.field).sort((a,b)=>parseInt(b)-parseInt(a)||a.localeCompare(b))
+const miss=tag=>all.filter(k=>!d.field[k][tag].covers).length
+$('coverage').textContent='Using the latest games available for each matchup, '+miss('current')+' of 120 intervals miss 50%. Before this update, '+miss('old')+' missed.'
+function roster(){
+ const f=$('filter').value
+ $('roster').innerHTML=table(['Player','Earlier 95%','Updated 95%','Updated score','Refreshed series'],all.filter(k=>
+ f==='all'||(f==='miss'?!d.field[k].current.covers:!players[k]&&d.field[k].refreshed)).map(k=>{
+ const x=d.field[k]
+ return [title(k),ci(x.old),mark(ci(x.current),x.current.covers),observed(x.current),x.refreshed+'/11']
+ }))
+}
+$('filter').onchange=roster
+roster()
+$('cost').innerHTML=table(['Stage','Starts','Verified','Undecided','Faults','Median moves','Hours'],d.stages.map(s=>
+ [labels[s.label],number(s.n),number(s.verified),s.n-s.status.resolved,s.n-s.verified,s.all_lengths[0],(s.seconds/3600).toFixed(2)]))
+$('resources').textContent=(d.stages.reduce((a,s)=>a+s.seconds,0)/3600).toFixed(2)+' hours of matches on one RTX 3090 and cores 0–9. Shared games count once. The wall limit ran from 04:54 UTC on 1 January to 04:54 UTC on 2 January.'
+const reasons={}
+for(const s of d.stages)for(const [k,v] of Object.entries(s.unresolved))reasons[k]=(reasons[k]||0)+v
+$('reasons').innerHTML=table(['Undecided reason','Starts'],Object.entries(reasons).map(([k,v])=>[k.replaceAll('_',' ').replaceAll('<','&lt;'),v]))
+})()
+</script>

@@ -65,6 +65,8 @@ export function PlayerDetails({card, rank}: {card: PlayerCard, rank: string}) {
             {card.check.field && <p>Against all 11 opponents at this level, {card.name} scored {card.check.field.low}
               {card.check.field.low !== card.check.field.high && '–' + card.check.field.high}%.
               Each opponent counts equally across {card.check.field.n} games.</p>}
+            {card.check.field?.interval && <p>The 95% interval against all 11 opponents was
+              {' '}{card.check.field.interval.join('–')}%. It includes 50%.</p>}
           </> : <>
             <small>{card.trial ? 'Player trial' : 'Standard search'} · Both colors · {rank} opponents</small>
             {card.trial && <p>Choose Advanced → Search → Player trial to try this mix. It checks candidates on {(card.trial[2]+card.trial[3])/10}% of turns.</p>}

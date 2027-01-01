@@ -17,6 +17,7 @@ export interface Settings {
   persona?: string
   // Both versions keep the exact player mixture in the original save field.
   trial?: number[]
+  mixVersion?: 4
   human: Color
   rank: string
   style: Style
