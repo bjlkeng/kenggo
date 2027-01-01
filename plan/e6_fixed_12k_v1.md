@@ -1,5 +1,10 @@
 # Can a learner outgrow one fixed KengGo opponent?
 
+**Scope updated before training.** Follow the [study of all 12 calibrated
+levels](e6_calibrated_levels_v2.md). It replaces this draft's raw 12k
+target, sequence and budget proposal. The learner and return calculations
+below still apply.
+
 31 December 2026 · [E6](go_project_plan_v0.5.md#e6-train-b-from-random-weights) · `kenggo-3m8`
 
 Train a new player, B, against one frozen version of KengGo, A. Start

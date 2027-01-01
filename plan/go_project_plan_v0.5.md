@@ -184,7 +184,7 @@ Start fixed search at 32 additional simulations. Initially allocate simulations 
 
 **Goal:** Establish valid policy-gradient learning and its cost before scaling.
 
-The [fixed 12k starter experiment](e6_fixed_12k_v1.md) begins with one frozen raw opponent. It compares the win/loss baseline below with a logarithmic final margin. Report any easier-opponent warm-up separately from learning exclusively against 12k.
+The [calibrated level study](e6_calibrated_levels_v2.md) covers all 12 KengGo settings from 12k through 1k, one at a time. Measure what B learns at each level, what it retains and how far it gets against that opponent alone. Compare win/loss with logarithmic final margin. Each calibrated setting uses some search on A's side, so qualify and budget this study separately after the raw pilot. B plays without search throughout.
 
 - Initialize a separate policy/value network from random weights. Reuse architecture or rules code, but copy no SL weights. Initially omit MCTS, imitation loss, persona/rank inputs, timing prediction and reward shaping. Play untimed games with equally sampled learner colors.
 - One transition is B's move plus A's reply, unless play ends first. When B is White, reset includes A's opening move. Decision observations are learner-to-move; rewards/values use B's fixed view. Use gamma = 1, zero intermediate rewards and terminal +1/-1 for win/loss, or 0 for a permitted draw.
